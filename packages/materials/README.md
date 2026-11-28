@@ -91,6 +91,12 @@ The gate checks that DESIGN.md is in spec order with tokens, that refraction is 
 
 The frame cost is measured, not assumed, on every mount: the median of 12 probe frames timed around `render()` plus `gl.finish()`. `GlassSurface` reports it through `onPlan` and writes it to `data-glass-ms` on the scene. The numbers for the devices this has run on are in the pull request that landed each version; re-measure on the slowest target device before shipping glass on a new page.
 
+## Orbital dial
+
+`OrbitalDial` draws N marks on one ring with one active, plus an optional caption. It is server-rendered SVG with no script and no motion. `dialPoints()` is the geometry, kept in its own module so the placement is tested without a renderer (twelve marks, the first at twelve o'clock, even spacing, out-of-range active marks nothing, and no marks means no dial).
+
+Use it where a record already carries a count, never as decoration: a page with no such number has no dial. A count above MAX_MARKS (360) renders nothing rather than clamping to a misleading ring.
+
 ## Not in v0.1
 
 Light, grain and depth materials; `useBeat` and GSAP motion (routes here use CSS transitions only); a Dialog primitive; a built `dist/`; npm publication (Frank's).
