@@ -107,3 +107,20 @@ surface modes remain authoritative. The candidate's narrow specimen scope is
 not a new global palette, an approved character, a published Figma library or
 proof of product adoption. Use its [acceptance gate](../../evals/starlight-material-foundations.md)
 with actual rendered evidence before promotion.
+
+## Provenance is a component, not a caption
+
+Every baked number on a Starlight surface wears its age. That rule is now
+`ProvenanceStamp` and `provenanceAge()` in `@starlight/materials`
+(`packages/materials/src/provenance`, PR #142), and it is tested as arithmetic
+rather than described as intent:
+
+- a date inside the window is **fresh** and reports its age in days;
+- a date past the window is **stale**;
+- a **missing, unreadable or future** date is stale. An unknown age is not a
+  recent one, and a date in the future is wrong rather than new.
+
+The stamp prints `as of <date>` and the age, and frosts when stale. Do not render
+it beside a number whose date you cannot point to; do not animate a stale value,
+because a count-up on stale data misrepresents freshness. This is the same law as
+`design.md` §10, now with one implementation.
