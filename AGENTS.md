@@ -13,7 +13,7 @@ This repo is the owned premium design-intelligence layer for FrankX, Starlight I
 - Write with taste and specificity. Avoid generic "premium, sleek, modern" unless it is translated into concrete behavior.
 - Every brand rule should guide an implementer: color, type, space, motion, image, copy, interaction, and QA implications.
 - Distinguish Starlight and Arcanea clearly:
-  - Starlight: calm operational intelligence, trust, systems, evidence, command centers.
+  - Starlight: calm operational intelligence, trust, systems and inspectable evidence. Choose a command center only for a real monitoring or coordination task.
   - Arcanea: mythic creative intelligence, worlds, rituals, cinematic reveal, creator magic.
 - Do not leak Arcanea mythic language into FrankX or enterprise Starlight surfaces unless explicitly requested.
 
@@ -28,7 +28,7 @@ This repo is the owned premium design-intelligence layer for FrankX, Starlight I
 For product, editorial, identity or multimedia work, read
 `portfolio/frontier-experience-constitution.md` before implementation and
 `evals/frontier-experience-review.md` before review. Record the resolved source
-revision and apply the owning product's release checks. The [skill registry](SKILLS.md#frontier-experience-routing) provides a commit-pinned read for each of the five production tasks.
+revision and apply the owning product's release checks. The [skill registry](SKILLS.md#frontier-experience-routing) provides a commit-pinned read for each production task. For interactive products, select `product-journey` and exercise the owning product’s first useful output. Use its design contract, route and authorized assets to select the interaction. Preserve the evidence gap when a test depends on unavailable customer access or a protected preview.
 
 ## Product outcome evaluation
 

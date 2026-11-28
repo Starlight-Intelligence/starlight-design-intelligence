@@ -58,9 +58,9 @@ test('archive scope excludes host configuration, credentials and generated artif
   for (const path of ['plugin.json', 'skills/design-orchestrator/SKILL.md', 'vendor/impeccable/NOTICE.md', 'brand-packs/frankx/DESIGN.md']) assert.equal(included(path), true, path);
 });
 
-test('five production tasks read the committed constitution, skill and review contract', () => {
+test('production tasks read the committed constitution, skill and review contract', () => {
   const revision = execFileSync('git', ['-C', root, 'rev-parse', 'HEAD'], {encoding: 'utf8'}).trim();
-  for (const stage of ['visual-design', 'editorial-experience', 'character-consistency', 'multimedia-production', 'interface-review']) {
+  for (const stage of ['visual-design', 'product-journey', 'editorial-experience', 'character-consistency', 'multimedia-production', 'interface-review']) {
     const receipt = readDesignSources(stage, revision);
     assert.equal(receipt.scope, 'design-source-read');
     assert.deepEqual(receipt.sources.map(source => source.path), [

@@ -10,15 +10,15 @@ After GStack/persona GO, before/during build:
 2. Load SDI skills: `anti-slop-frontend`, `product-ui-polish`, `world-class-web-release`, `motion-and-interaction`  
 3. Pick ≤5 pattern IDs from ops `examples/PATTERN-LIBRARY.md`  
 4. Use brand pack for this product’s register  
-5. Verify with `evals/ui-quality-scorecard.md` + `web-release-gate.md`  
+5. Verify the changed journey using the owning product’s checks. Apply the [flagship web release gate](../evals/web-release-gate.md) when its scope applies.
 
 ## Style law (short)
 
 - Job hierarchy first  
-- shadcn + Lucide + Motion restraint  
-- States are product  
-- Imagine for heroes, components for chrome  
-- Screenshot evidence for ship  
+- Start with the owning product's components, icons and motion behavior. Use accessible shadcn primitives or Lucide where they fit that vocabulary.
+- Bind visible states to the underlying operation. Use [Product UI Polish](../skills/product-ui-polish/SKILL.md) for task selection and functional proof.
+- Place licensed or approved imagery where it helps the user recognize the product, understand the work or inspect a result.
+- Verify the task on the candidate, capture responsive states and obtain an independent review before acceptance.
 
 ## Related templates in this repo
 
