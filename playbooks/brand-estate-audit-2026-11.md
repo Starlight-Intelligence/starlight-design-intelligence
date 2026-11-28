@@ -60,7 +60,7 @@ The original priority queue above is the 26 November record. Subsequent browser 
 | GenCreator | The blue G still has a JSON-LD consumer. The gold G remains a candidate. Preserve both while the owner resolves brand scope, then migrate each consumer explicitly. | [Historical decision record](https://github.com/frankxai/agentic-ops/pull/641). [Field Notes](https://github.com/frankxai/gencreator.ai/pull/394) is an independent product change. |
 | Anime Legends | Existing 16px and 32px owning cuts were available. Use these for the proposed browser exports. The 16px seal remains dense. Preserve the simpler optical study for a human comparison. | [Optical proof and export PR](https://github.com/Arcanea-Labs/AnimeLegends/pull/89). Full application preview requires the hosting integration to access the transferred private repository. |
 
-The repository pass indexed 5,285 asset and metadata records across 62 repositories and 70 revisions. The runtime pass found 22,203 placements across eligible public documents, including manifests and structured data. Of those placements, 10,394 matched a blob in the observed serving revision. The two passes count different things. The remaining placements include generated endpoints, transformed or inlined assets and unresolved sources. Approved geometry, rights and named approvers each require independent evidence.
+The repository pass indexed 5,285 asset and metadata records across 62 repositories and 70 revisions. The runtime pass found 22,203 placements across eligible public documents, including declared icons, manifest entries and social artwork. Of those placements, 10,394 matched a blob in the observed serving revision. The two passes count different things. The remaining placements include generated endpoints, transformed or inlined assets and unresolved sources. Approved geometry, rights and named approvers each require independent evidence.
 
 The [merged Living Library](https://github.com/Starlight-Intelligence/starlight-design-intelligence/pull/97) already has an [Orbital Glass specimen](https://github.com/Starlight-Intelligence/starlight-design-intelligence/pull/121). [Reduced-transparency relief](https://github.com/Starlight-Intelligence/starlight-design-intelligence/pull/135) extends that specimen. The owning PR records the distinct MaterialReview image gate and the candidate's own verification.
 
@@ -74,3 +74,18 @@ The three recovered creative boards are indexed in their [editable source compar
 - The existing [kernel transfer migration](https://github.com/Starlight-Intelligence/starlight-design-intelligence/pull/134) covers Arcanea's repository owner change. [Network's build preflight](https://github.com/Starlight-Intelligence/starlight-network/pull/10) covers three identity exports and two tamper cases. Branch settings and adoption by every downstream repository remain unverified.
 
 The per-source disposition table resolves all 5,285 records to 5,252 retain, 28 refine, three replace and two archive. Of the retain decisions, 4,463 preserve source pending assessment and 724 recommend retaining a byte-matched public placement while visual and rights review remain open. Three records contained a named approver. These counts do not confer new publishing permissions.
+
+### Publisher, editorial and adoption follow-through
+
+An independent structured-data pass re-fetched 2,530 unique requested URLs. It parsed 4,269 JSON-LD blocks and found logo declarations or references on 1,450 URLs. GenCreator's blue G appeared on 178 and the Passive Income hub JPEG on 17. FrankX used a 1200 × 630 workspace share card as a publisher logo on 289. That publisher treatment awaits its own identity decision. Two other logo URLs returned HTTP 404.
+
+| Observed placement | Owning follow-through |
+|---|---|
+| FrankX catalogue declared missing hero files for 22 articles | [Match the article's own covers and restore keyboard access](https://github.com/frankxai/frankx.ai-vercel-website/pull/1366) |
+| Two missing teaching diagrams had their complete sequence in the article | [Original mobile-readable vector illustrations](https://github.com/frankxai/frankx.ai-vercel-website/pull/1367) |
+| FrankX Shorts VideoObject and RSS used an unavailable logo | [Remove the missing optional image from Shorts](https://github.com/frankxai/frankx.ai-vercel-website/pull/1368) |
+| Arcanea's engineering article used an unavailable publisher and social image | [Keep the publisher identity and restore the article-specific social card](https://github.com/Arcanea-Labs/arcanea-ai-app/pull/796) |
+| Academy static documentation pointed to the wrong GitHub Pages owner | [Restore the owning artwork for 22 documents and correct learner links](https://github.com/frankxai/ai-architect-academy/pull/123) |
+| Arcanea transferred repositories while its validator still referred to the former caller | [Downstream contract migration](https://github.com/Arcanea-Labs/arcanea-ai-app/pull/795); the hosting workflow was manually disabled at inspection. |
+
+The [Arcanea state storyboard](https://www.figma.com/design/SOKZn0OuBdsS2fJXa585LU?node-id=110-100) contains actual reduced-motion screenshots of pending, provider denial, retry and the sign-in route. The [editable Starlight optical source](https://drive.google.com/file/d/1iVQO64Yq0-G7HO4yXRAUQY0d23oFHbqf/view) is filed in the Creative Vault's agent outputs. Its ZIP SHA-256 is `0ead9a31ef5450423c2770dd26e983a56d6394704a48920404c8e8762b89bbb1`. These are review artifacts.
