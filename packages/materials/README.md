@@ -93,3 +93,10 @@ The frame cost is measured, not assumed, on every mount: the median of 12 probe 
 ## Not in v0.1
 
 Light, grain and depth materials; `useBeat` and GSAP motion (routes here use CSS transitions only); a Dialog primitive; a built `dist/`; npm publication (Frank's).
+
+### Orbital dial
+
+`OrbitalDial` draws N marks on one ring with one active, plus an optional caption. It is server-rendered SVG with no script and no motion. `dialPoints()` is the geometry, kept in its own module so the placement is tested without a renderer (twelve marks, the first at twelve o'clock, even spacing, out-of-range active marks nothing, and no marks means no dial).
+
+Use it where a record already carries a count, never as decoration: a page with no such number has no dial.
+
