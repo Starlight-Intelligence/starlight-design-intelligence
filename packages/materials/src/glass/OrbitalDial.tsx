@@ -6,7 +6,7 @@ export interface OrbitalDialProps {
   marks: number;
   /** Which mark is the one that matters, zero-based. */
   active?: number;
-  /** Accessible sentence for the graphic. It should include the caption text. */
+  /** Accessible sentence for the graphic alone; the caption is announced separately. */
   label: string;
   /** Visible ring caption, one short phrase. */
   caption?: string;
