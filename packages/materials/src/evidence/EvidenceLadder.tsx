@@ -1,4 +1,4 @@
-import { EVIDENCE_STATES, evidenceRank } from './rank.ts';
+import { EVIDENCE_STATES, evidenceRankIn } from './rank.ts';
 
 /**
  * The rungs of a declared evidence state, drawn from the state itself.
@@ -9,9 +9,13 @@ import { EVIDENCE_STATES, evidenceRank } from './rank.ts';
  * history the record does not have.
  *
  * An unknown or missing state renders nothing rather than a partial ladder.
+ * `states` lets a surface pass its own published scale; the default is the
+ * estate's four states.
  */
 export interface EvidenceLadderProps {
   state?: string | null;
+  /** The surface's own ordered scale, lowest first. Defaults to the estate's. */
+  states?: readonly string[];
   /** Fill colour for the declared rung. Defaults to currentColor. */
   color?: string;
   className?: string;
@@ -21,11 +25,16 @@ const W = 96;
 const H = 14;
 const Y = H - 3;
 
-export function EvidenceLadder({ state, color, className }: EvidenceLadderProps) {
-  const rank = evidenceRank(state);
+export function EvidenceLadder({
+  state,
+  states = EVIDENCE_STATES,
+  color,
+  className,
+}: EvidenceLadderProps) {
+  const rank = evidenceRankIn(state, states);
   if (!rank.known) return null;
 
-  const gap = (W - 12) / (rank.total - 1);
+  const gap = rank.total > 1 ? (W - 12) / (rank.total - 1) : 0;
 
   return (
     <svg
@@ -35,10 +44,10 @@ export function EvidenceLadder({ state, color, className }: EvidenceLadderProps)
       className={className}
       aria-hidden="true"
       focusable="false"
-      data-evidence-ladder={EVIDENCE_STATES[rank.index]}
+      data-evidence-ladder={states[rank.index]}
     >
       <path d={`M6 ${Y}h${W - 12}`} stroke="currentColor" strokeOpacity="0.25" strokeWidth="1" />
-      {EVIDENCE_STATES.map((entry, i) => {
+      {states.map((entry, i) => {
         const cx = 6 + i * gap;
         const active = i === rank.index;
         return (
