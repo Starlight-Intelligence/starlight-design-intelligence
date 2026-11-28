@@ -37,3 +37,8 @@ test('a record with no marks has no dial', () => {
   assert.deepEqual(dialPoints({ marks: 0 }), []);
   assert.deepEqual(dialPoints({ marks: -3 }), []);
 });
+
+test('a count above the cap renders nothing rather than millions of circles', () => {
+  assert.deepEqual(dialPoints({ marks: 1e7 }), []);
+  assert.equal(dialPoints({ marks: 360 }).length, 360);
+});

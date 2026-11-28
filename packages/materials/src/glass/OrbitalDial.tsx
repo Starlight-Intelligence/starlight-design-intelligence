@@ -2,13 +2,13 @@ import type { CSSProperties } from 'react';
 import { dialPoints } from './orbital-dial.ts';
 
 export interface OrbitalDialProps {
-  /** How many marks the record carries. */
+  /** How many marks the record carries. Above 360 the dial does not render. */
   marks: number;
   /** Which mark is the one that matters, zero-based. */
   active?: number;
-  /** Accessible sentence; the dial is otherwise decorative. */
+  /** Accessible sentence for the graphic. It should include the caption text. */
   label: string;
-  /** Ring label, one short phrase. Omit for a bare dial. */
+  /** Visible ring caption, one short phrase. */
   caption?: string;
   className?: string;
   style?: CSSProperties;
@@ -18,8 +18,9 @@ export interface OrbitalDialProps {
  * The orbital dial: N marks on one ring, one active, with an optional caption
  * and a hairline outer ring. Server-renderable, no script, no motion.
  *
- * It carries `role="img"` and an `aria-label` because the geometry alone is
- * meaningless to a screen reader; the caption, when present, is visible text.
+ * `role="img"` and the label sit on the `<svg>`, not on the `<figure>`: an
+ * `img` role makes children presentational, which would hide the caption from
+ * assistive tech. The caption is visible text and stays announced.
  */
 export function OrbitalDial({
   marks,
@@ -33,8 +34,15 @@ export function OrbitalDial({
   if (!points.length) return null;
 
   return (
-    <figure className={className} style={style} role="img" aria-label={label}>
-      <svg viewBox="0 0 400 400" width="100%" height="100%" aria-hidden="true" focusable="false">
+    <figure className={className} style={{ margin: 0, ...style }}>
+      <svg
+        viewBox="0 0 400 400"
+        width="100%"
+        height="100%"
+        role="img"
+        aria-label={label}
+        focusable="false"
+      >
         <circle cx="200" cy="200" r="196" fill="none" stroke="currentColor" strokeOpacity="0.18" />
         <circle
           cx="200"

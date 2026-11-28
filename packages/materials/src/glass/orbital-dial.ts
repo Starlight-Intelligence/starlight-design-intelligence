@@ -3,11 +3,12 @@
  * active. Kept separate from the component so the placement can be tested
  * without a renderer.
  *
- * The dial is a data shape, not a decoration: the estate uses it to show the
- * marks a record already carries (twelve tested models, one first-pass fit) and
- * the ring a record is reviewed on. If a page has no such numbers, it has no
- * dial.
+ * The dial is a data shape, not a decoration: it shows the marks a record
+ * already carries, and the ring a record is reviewed on. If a page has no such
+ * numbers, it has no dial.
  */
+export const MAX_MARKS = 360;
+
 export interface DialPoint {
   index: number;
   x: number;
@@ -33,7 +34,7 @@ export function dialPoints({
   cy = 200,
   startAngleDeg = -90,
 }: DialOptions): DialPoint[] {
-  if (!Number.isFinite(marks) || marks <= 0) return [];
+  if (!Number.isFinite(marks) || marks <= 0 || marks > MAX_MARKS) return [];
   const count = Math.floor(marks);
   const activeIndex = Number.isInteger(active) && active >= 0 && active < count ? active : -1;
 
