@@ -42,3 +42,10 @@ test('a count above the cap renders nothing rather than millions of circles', ()
   assert.deepEqual(dialPoints({ marks: 1e7 }), []);
   assert.equal(dialPoints({ marks: 360 }).length, 360);
 });
+
+test('a custom radius moves the ring, not the count', () => {
+  const points = dialPoints({ marks: 12, active: 3, radius: 186 });
+  assert.equal(points.length, 12);
+  assert.equal(points[3].active, true);
+  assert.ok(Math.abs(points[0].y - (200 - 186)) < 0.01);
+});

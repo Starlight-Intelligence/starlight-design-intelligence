@@ -10,6 +10,10 @@ export interface OrbitalDialProps {
   label: string;
   /** Visible ring caption, one short phrase. */
   caption?: string;
+  /** Radius of the mark ring inside the 400-unit viewBox. Default 150. */
+  radius?: number;
+  /** Colour of the active mark only. Defaults to the ring colour. */
+  activeColor?: string;
   className?: string;
   style?: CSSProperties;
 }
@@ -21,16 +25,22 @@ export interface OrbitalDialProps {
  * `role="img"` and the label sit on the `<svg>`, not on the `<figure>`: an
  * `img` role makes children presentational, which would hide the caption from
  * assistive tech. The caption is visible text and stays announced.
+ *
+ * `radius` and `activeColor` exist because a caller may place the ring between
+ * two other rings, and because the one mark that matters usually has to read as
+ * different from its neighbours by more than size.
  */
 export function OrbitalDial({
   marks,
   active = -1,
   label,
   caption,
+  radius = 150,
+  activeColor,
   className,
   style,
 }: OrbitalDialProps) {
-  const points = dialPoints({ marks, active });
+  const points = dialPoints({ marks, active, radius });
   if (!points.length) return null;
 
   return (
@@ -47,7 +57,7 @@ export function OrbitalDial({
         <circle
           cx="200"
           cy="200"
-          r="150"
+          r={radius}
           fill="none"
           stroke="currentColor"
           strokeOpacity="0.14"
@@ -59,8 +69,8 @@ export function OrbitalDial({
             cx={point.x}
             cy={point.y}
             r={point.active ? 5 : 2.6}
-            fill={point.active ? 'currentColor' : 'none'}
-            stroke="currentColor"
+            fill={point.active ? (activeColor ?? 'currentColor') : 'none'}
+            stroke={point.active ? (activeColor ?? 'currentColor') : 'currentColor'}
             strokeOpacity={point.active ? 1 : 0.5}
             strokeWidth="1.2"
           />
