@@ -11,7 +11,7 @@
 //   public/manifest.json           the vendorable set + file lists
 //   public/components/<name>/       per-component page: doc + full source
 
-import { mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { COMPONENTS, COMPONENT_DOCS } from '../../src/vendor/components.mjs';
@@ -62,6 +62,13 @@ const PAGE = `<!doctype html>
   pre code { font-family:ui-monospace,Consolas,monospace; }
   .file { margin-top:40px; }
   .file h3 { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--accent); margin:0 0 12px; }
+  .demo { border:1px solid var(--hairline); border-radius:14px; padding:20px; margin-top:16px;
+    background:rgba(251,246,235,.03); color:var(--ink); }
+  .demo .demo-name { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle);
+    letter-spacing:.06em; margin-bottom:14px; }
+  .demo .demo-empty { font-size:13px; color:var(--subtle); font-style:italic; }
+  .demo svg { color:var(--ink); }
+  .demo figure { max-width:220px; margin:0; }
   .mono { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); letter-spacing:.06em; }
   footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--hairline); }
 </style>
@@ -78,7 +85,9 @@ function page(body) {
 }
 
 function esc(s) {
-  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  // Quotes are escaped too: token names and values also land inside style
+  // attributes, where a bare quote would break out of the attribute.
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
 // --- 1. tokens ---
@@ -125,7 +134,7 @@ writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\
 // --- 3. components index ---
 const indexBody = `<div class="shell">
 <h1>Components</h1>
-<p class="lede">The vendorable set. Each page shows the component's contract and its full source; the manifest is machine-readable at <a href="/manifest.json" style="color:var(--bright)">/manifest.json</a>.</p>
+<p class="lede">The vendorable set. Each page shows the component's contract, its rendered states and its full source; the manifest is machine-readable at <a href="/manifest.json" style="color:var(--bright)">/manifest.json</a>.</p>
 <div class="grid">` +
   Object.keys(COMPONENTS).map((name) => `<div class="card"><a href="/components/${name}/">${esc(name)}</a><small>${esc(COMPONENT_DOCS[name])}</small></div>`).join('\n') +
   `</div></div>`;
@@ -133,10 +142,37 @@ mkdirSync(join(out, 'components'), { recursive: true });
 writeFileSync(join(out, 'components/index.html'), page(indexBody));
 
 // --- 4. per-component pages ---
+// The rendered demos are server-rendered from the same source files by
+// render-demos.mjs. Required, not optional: the committed pages carry them,
+// so a regeneration without them would silently drop a section.
+const demosPath = join(here, 'demos.generated.json');
+if (!existsSync(demosPath)) {
+  console.error('missing scripts/demos.generated.json — from this directory run: npm install && node scripts/render-demos.mjs');
+  process.exit(1);
+}
+const DEMOS = JSON.parse(readFileSync(demosPath, 'utf8'));
+
+function demoSection(name) {
+  const demos = DEMOS[name];
+  if (!demos || demos.length === 0) return '';
+  let html = `<h2>Rendered</h2>\n<p class="lede">Server-rendered from the source below at generation time — not a hand-copy. The component's own rules hold: an undeclared state, an unreadable date or an over-budget page shows exactly what the code emits.</p>\n`;
+  for (const demo of demos) {
+    html += `<div class="demo"><div class="demo-name">${esc(demo.name)}</div>`;
+    if (demo.html === '') {
+      html += `<div class="demo-empty">renders nothing</div>`;
+    } else {
+      html += demo.html;
+    }
+    html += `</div>\n`;
+  }
+  return html;
+}
+
 for (const [name, spec] of Object.entries(COMPONENTS)) {
   let body = `<div class="shell">
 <h1>${esc(name)}</h1>
 <p class="lede">${esc(COMPONENT_DOCS[name])}</p>
+${demoSection(name)}
 <h2>Source</h2>`;
   for (const file of spec.files) {
     const source = readFileSync(join(src, file), 'utf8');

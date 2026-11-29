@@ -39,6 +39,13 @@
   pre code { font-family:ui-monospace,Consolas,monospace; }
   .file { margin-top:40px; }
   .file h3 { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--accent); margin:0 0 12px; }
+  .demo { border:1px solid var(--hairline); border-radius:14px; padding:20px; margin-top:16px;
+    background:rgba(251,246,235,.03); color:var(--ink); }
+  .demo .demo-name { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle);
+    letter-spacing:.06em; margin-bottom:14px; }
+  .demo .demo-empty { font-size:13px; color:var(--subtle); font-style:italic; }
+  .demo svg { color:var(--ink); }
+  .demo figure { max-width:220px; margin:0; }
   .mono { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); letter-spacing:.06em; }
   footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--hairline); }
 </style>
@@ -51,6 +58,12 @@
 <div class="shell">
 <h1>evidence-ladder</h1>
 <p class="lede">The declared evidence level on a scale. Only the declared rung fills; an unknown state draws nothing; a surface may pass its own scale.</p>
+<h2>Rendered</h2>
+<p class="lede">Server-rendered from the source below at generation time — not a hand-copy. The component's own rules hold: an undeclared state, an unreadable date or an over-budget page shows exactly what the code emits.</p>
+<div class="demo"><div class="demo-name">the declared rung on the estate scale, hands-on</div><svg viewBox="0 0 96 14" width="96" height="14" aria-hidden="true" focusable="false" data-evidence-ladder="hands-on"><path d="M6 11h84" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"></path><circle cx="6" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></circle><circle cx="34" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></circle><circle cx="62" cy="11" r="3.4" fill="currentColor" stroke="currentColor" stroke-opacity="1" stroke-width="1.2"></circle><circle cx="90" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></circle></svg></div>
+<div class="demo"><div class="demo-name">a surface with its own scale: source, draft, measured, signal</div><svg viewBox="0 0 96 14" width="96" height="14" aria-hidden="true" focusable="false" data-evidence-ladder="measured"><path d="M6 11h84" stroke="currentColor" stroke-opacity="0.25" stroke-width="1"></path><circle cx="6" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></circle><circle cx="34" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></circle><circle cx="62" cy="11" r="3.4" fill="currentColor" stroke="currentColor" stroke-opacity="1" stroke-width="1.2"></circle><circle cx="90" cy="11" r="2.2" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1.2"></circle></svg></div>
+<div class="demo"><div class="demo-name">an undeclared state draws nothing</div><div class="demo-empty">renders nothing</div></div>
+
 <h2>Source</h2><div class="file"><h3>src/evidence/rank.ts</h3><pre><code>/**
  * Evidence states as a rank, so a ladder can draw the level a record declares.
  *

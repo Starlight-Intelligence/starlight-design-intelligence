@@ -1,0 +1,14 @@
+{
+  "name": "starlight-materials-reference-worker",
+  "private": true,
+  "description": "Build tooling for the @starlight/materials living reference Worker. The Worker itself is static assets; these deps only server-render the component demos at generation time.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/render-demos.mjs && node scripts/build-reference.mjs"
+  },
+  "devDependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "~5.9.3"
+  }
+}
