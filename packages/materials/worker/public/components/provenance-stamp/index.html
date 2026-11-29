@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>@starlight/materials · reference</title>
+<style>
+  :root { --surface:#070a10; --ink:#fbf6eb; --muted:rgba(251,246,235,.68); --subtle:rgba(251,246,235,.5);
+    --hairline:rgba(251,246,235,.1); --accent:#c9a15c; --bright:#f0c87e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,sans-serif; line-height:1.55; padding-bottom:80px; }
+  .shell { width:min(900px,100% - 48px); margin-inline:auto; }
+  header { border-bottom:1px solid var(--hairline); padding:14px 0; margin-bottom:48px; }
+  header .shell { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .brand b { color:var(--ink); }
+  nav a { font-size:12px; color:var(--muted); text-decoration:none; margin-left:18px; }
+  nav a:hover { color:var(--ink); }
+  h1 { font-family:ui-serif,Iowan Old Style,Georgia,serif; font-weight:500; font-size:clamp(2rem,5vw,3rem);
+    letter-spacing:-.03em; margin:0 0 8px; }
+  h2 { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:56px 0 20px; }
+  p.lede { color:var(--muted); max-width:60ch; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:24px; }
+  .card { border:1px solid var(--hairline); border-radius:14px; padding:16px; background:rgba(251,246,235,.03); }
+  .card a { color:var(--ink); text-decoration:none; font-weight:600; }
+  .card a:hover { color:var(--bright); }
+  .card small { display:block; margin-top:6px; color:var(--subtle); font-size:12px; line-height:1.5; }
+  .swatch { border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
+  .swatch .chip { height:56px; }
+  .swatch .meta { padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); }
+  .swatch .meta b { display:block; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--hairline);
+    font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .row span:last-child { color:var(--subtle); }
+  pre { background:rgba(251,246,235,.04); border:1px solid var(--hairline); border-radius:12px;
+    padding:20px; overflow-x:auto; font-size:12px; line-height:1.6; }
+  pre code { font-family:ui-monospace,Consolas,monospace; }
+  .file { margin-top:40px; }
+  .file h3 { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--accent); margin:0 0 12px; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); letter-spacing:.06em; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--hairline); }
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="brand"><b>@starlight/materials</b> · living reference</div>
+  <nav><a href="/">lab</a><a href="/tokens/">tokens</a><a href="/components/">components</a><a href="/manifest.json">manifest</a></nav>
+</div></header>
+<div class="shell">
+<h1>provenance-stamp</h1>
+<p class="lede">The as-of date and age of a baked value, frosted once it passes its window. A missing, unreadable or future date reads as stale.</p>
+<h2>Source</h2><div class="file"><h3>src/provenance/age.ts</h3><pre><code>/**
+ * How old a baked number is, and whether it has gone stale.
+ *
+ * The estate's material doctrine says provenance is part of the design: every
+ * baked number carries "as of &lt;date&gt;", and a stale value frosts rather than
+ * animating. This module is that rule as arithmetic, so a stamp cannot be
+ * rendered with a freshness the date does not support.
+ *
+ * Dates are UTC calendar days. A missing or unparseable date is stale, never
+ * fresh: an unknown age is not a recent one.
+ */
+export type ProvenanceTone = 'fresh' | 'stale';
+
+export interface ProvenanceAge {
+  tone: ProvenanceTone;
+  days: number | null;
+  reason?: string;
+}
+
+const DAY_MS = 86_400_000;
+
+export function provenanceAge(asOf: string, now: Date = new Date(), staleAfterDays = 90): ProvenanceAge {
+  const trimmed = (asOf ?? '').trim();
+  if (!trimmed) return { tone: 'stale', days: null, reason: 'no date' };
+
+  const then = new Date(trimmed.length === 10 ? `${trimmed}T00:00:00Z` : trimmed);
+  const thenMs = then.getTime();
+  if (!Number.isFinite(thenMs)) return { tone: 'stale', days: null, reason: 'unreadable date' };
+
+  const days = Math.floor((now.getTime() - thenMs) / DAY_MS);
+  // A future date is not a fresh one either; it is a wrong one.
+  if (days &lt; 0) return { tone: 'stale', days, reason: 'future date' };
+
+  return { tone: days &gt; staleAfterDays ? 'stale' : 'fresh', days };
+}
+</code></pre></div><div class="file"><h3>src/provenance/ProvenanceStamp.tsx</h3><pre><code>import { provenanceAge } from './age.ts';
+
+/**
+ * The stamp a baked number wears: its as-of date, its age, and whether it has
+ * gone stale. An unknown or unreadable date prints as stale, never as fresh.
+ *
+ * Not a badge for decoration: render it beside a number the page is asking a
+ * reader to trust, and only where the date is real.
+ */
+export interface ProvenanceStampProps {
+  /** ISO date or timestamp the value was measured at. */
+  asOf: string;
+  /** Days after which the value is considered stale. Default 90. */
+  staleAfterDays?: number;
+  /** Clock for tests and server renders. Defaults to now. */
+  now?: Date;
+  /** Optional noun for the thing measured, e.g. "pulse". */
+  subject?: string;
+  className?: string;
+}
+
+export function ProvenanceStamp({
+  asOf,
+  staleAfterDays = 90,
+  now,
+  subject,
+  className,
+}: ProvenanceStampProps) {
+  const age = provenanceAge(asOf, now, staleAfterDays);
+  const stale = age.tone === 'stale';
+
+  return (
+    &lt;span
+      className={className}
+      data-provenance={age.tone}
+      data-provenance-days={age.days ?? ''}
+      title={age.reason ? `Provenance: ${age.reason}` : `Provenance: ${age.days} days old`}
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 6,
+        padding: '2px 8px',
+        borderRadius: 999,
+        border: `1px solid ${stale ? 'currentColor' : 'transparent'}`,
+        background: stale ? 'transparent' : 'currentColor',
+        color: stale ? 'inherit' : 'inherit',
+        fontFamily: 'ui-monospace, Consolas, monospace',
+        fontSize: '10px',
+        letterSpacing: '0.08em',
+        textTransform: 'uppercase',
+        opacity: stale ? 0.62 : 0.9,
+      }}
+    &gt;
+      &lt;span aria-hidden="true" style={{ fontSize: '8px' }}&gt;{stale ? '○' : '●'}&lt;/span&gt;
+      {subject ? &lt;span&gt;{subject}&lt;/span&gt; : null}
+      &lt;span&gt;as of {asOf.slice(0, 10)}&lt;/span&gt;
+      {age.days === null ? &lt;span&gt;age unknown&lt;/span&gt; : &lt;span&gt;{age.days}d&lt;/span&gt;}
+    &lt;/span&gt;
+  );
+}
+</code></pre></div></div>
+<footer><div class="shell mono">generated from the package source · @starlight/materials · Apache-2.0</div></footer>
+</body>
+</html>

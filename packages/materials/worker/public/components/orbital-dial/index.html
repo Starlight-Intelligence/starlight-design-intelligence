@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>@starlight/materials · reference</title>
+<style>
+  :root { --surface:#070a10; --ink:#fbf6eb; --muted:rgba(251,246,235,.68); --subtle:rgba(251,246,235,.5);
+    --hairline:rgba(251,246,235,.1); --accent:#c9a15c; --bright:#f0c87e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,sans-serif; line-height:1.55; padding-bottom:80px; }
+  .shell { width:min(900px,100% - 48px); margin-inline:auto; }
+  header { border-bottom:1px solid var(--hairline); padding:14px 0; margin-bottom:48px; }
+  header .shell { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .brand b { color:var(--ink); }
+  nav a { font-size:12px; color:var(--muted); text-decoration:none; margin-left:18px; }
+  nav a:hover { color:var(--ink); }
+  h1 { font-family:ui-serif,Iowan Old Style,Georgia,serif; font-weight:500; font-size:clamp(2rem,5vw,3rem);
+    letter-spacing:-.03em; margin:0 0 8px; }
+  h2 { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:56px 0 20px; }
+  p.lede { color:var(--muted); max-width:60ch; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:24px; }
+  .card { border:1px solid var(--hairline); border-radius:14px; padding:16px; background:rgba(251,246,235,.03); }
+  .card a { color:var(--ink); text-decoration:none; font-weight:600; }
+  .card a:hover { color:var(--bright); }
+  .card small { display:block; margin-top:6px; color:var(--subtle); font-size:12px; line-height:1.5; }
+  .swatch { border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
+  .swatch .chip { height:56px; }
+  .swatch .meta { padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); }
+  .swatch .meta b { display:block; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--hairline);
+    font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .row span:last-child { color:var(--subtle); }
+  pre { background:rgba(251,246,235,.04); border:1px solid var(--hairline); border-radius:12px;
+    padding:20px; overflow-x:auto; font-size:12px; line-height:1.6; }
+  pre code { font-family:ui-monospace,Consolas,monospace; }
+  .file { margin-top:40px; }
+  .file h3 { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--accent); margin:0 0 12px; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); letter-spacing:.06em; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--hairline); }
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="brand"><b>@starlight/materials</b> · living reference</div>
+  <nav><a href="/">lab</a><a href="/tokens/">tokens</a><a href="/components/">components</a><a href="/manifest.json">manifest</a></nav>
+</div></header>
+<div class="shell">
+<h1>orbital-dial</h1>
+<p class="lede">N marks on one ring, one active. Use where a record already carries a count; a page with no such number has no dial.</p>
+<h2>Source</h2><div class="file"><h3>src/glass/orbital-dial.ts</h3><pre><code>/**
+ * Geometry for the orbital dial: N marks evenly placed on a ring, one of them
+ * active. Kept separate from the component so the placement can be tested
+ * without a renderer.
+ *
+ * The dial is a data shape, not a decoration: it shows the marks a record
+ * already carries, and the ring a record is reviewed on. If a page has no such
+ * numbers, it has no dial.
+ */
+export const MAX_MARKS = 360;
+
+export interface DialPoint {
+  index: number;
+  x: number;
+  y: number;
+  active: boolean;
+}
+
+export interface DialOptions {
+  marks: number;
+  active?: number;
+  radius?: number;
+  cx?: number;
+  cy?: number;
+  /** First mark at twelve o'clock unless set. */
+  startAngleDeg?: number;
+}
+
+export function dialPoints({
+  marks,
+  active = -1,
+  radius = 150,
+  cx = 200,
+  cy = 200,
+  startAngleDeg = -90,
+}: DialOptions): DialPoint[] {
+  if (!Number.isFinite(marks) || marks &lt;= 0 || marks &gt; MAX_MARKS) return [];
+  const count = Math.floor(marks);
+  const activeIndex = Number.isInteger(active) &amp;&amp; active &gt;= 0 &amp;&amp; active &lt; count ? active : -1;
+
+  return Array.from({ length: count }, (_, i) =&gt; {
+    const angle = ((startAngleDeg + (360 / count) * i) * Math.PI) / 180;
+    return {
+      index: i,
+      x: round(cx + radius * Math.cos(angle)),
+      y: round(cy + radius * Math.sin(angle)),
+      active: i === activeIndex,
+    };
+  });
+}
+
+function round(value: number): number {
+  // Two decimals is enough for a 400-unit viewBox and keeps snapshots stable.
+  return Math.round(value * 100) / 100;
+}
+</code></pre></div><div class="file"><h3>src/glass/OrbitalDial.tsx</h3><pre><code>import type { CSSProperties } from 'react';
+import { dialPoints } from './orbital-dial.ts';
+
+export interface OrbitalDialProps {
+  /** How many marks the record carries. Above 360 the dial does not render. */
+  marks: number;
+  /** Which mark is the one that matters, zero-based. */
+  active?: number;
+  /** Accessible sentence for the graphic alone; the caption is announced separately. */
+  label: string;
+  /** Visible ring caption, one short phrase. */
+  caption?: string;
+  /** Radius of the mark ring inside the 400-unit viewBox. Default 150. */
+  radius?: number;
+  /** Colour of the active mark only. Defaults to the ring colour. */
+  activeColor?: string;
+  className?: string;
+  style?: CSSProperties;
+}
+
+/**
+ * The orbital dial: N marks on one ring, one active, with an optional caption
+ * and a hairline outer ring. Server-renderable, no script, no motion.
+ *
+ * `role="img"` and the label sit on the `&lt;svg&gt;`, not on the `&lt;figure&gt;`: an
+ * `img` role makes children presentational, which would hide the caption from
+ * assistive tech. The caption is visible text and stays announced.
+ *
+ * `radius` and `activeColor` exist because a caller may place the ring between
+ * two other rings, and because the one mark that matters usually has to read as
+ * different from its neighbours by more than size.
+ */
+export function OrbitalDial({
+  marks,
+  active = -1,
+  label,
+  caption,
+  radius = 150,
+  activeColor,
+  className,
+  style,
+}: OrbitalDialProps) {
+  const points = dialPoints({ marks, active, radius });
+  if (!points.length) return null;
+
+  return (
+    &lt;figure className={className} style={{ margin: 0, ...style }}&gt;
+      &lt;svg
+        viewBox="0 0 400 400"
+        width="100%"
+        height="100%"
+        role="img"
+        aria-label={label}
+        focusable="false"
+      &gt;
+        &lt;circle cx="200" cy="200" r="196" fill="none" stroke="currentColor" strokeOpacity="0.18" /&gt;
+        &lt;circle
+          cx="200"
+          cy="200"
+          r={radius}
+          fill="none"
+          stroke="currentColor"
+          strokeOpacity="0.14"
+          strokeDasharray="1 9"
+        /&gt;
+        {points.map((point) =&gt; (
+          &lt;circle
+            key={point.index}
+            cx={point.x}
+            cy={point.y}
+            r={point.active ? 5 : 2.6}
+            fill={point.active ? (activeColor ?? 'currentColor') : 'none'}
+            stroke={point.active ? (activeColor ?? 'currentColor') : 'currentColor'}
+            strokeOpacity={point.active ? 1 : 0.5}
+            strokeWidth="1.2"
+          /&gt;
+        ))}
+      &lt;/svg&gt;
+      {caption ? &lt;figcaption&gt;{caption}&lt;/figcaption&gt; : null}
+    &lt;/figure&gt;
+  );
+}
+</code></pre></div></div>
+<footer><div class="shell mono">generated from the package source · @starlight/materials · Apache-2.0</div></footer>
+</body>
+</html>
