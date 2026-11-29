@@ -8,6 +8,14 @@ Serves:
 - `/` — the glass-lab preview (self-contained HTML, no external requests)
 - `/healthz` — build marker (added by the deploy command, not hand-edited)
 
+## Build the reference
+
+`ash
+node worker/scripts/build-reference.mjs
+`
+
+Generates /tokens, /manifest.json and /components/<name> from the package source: change a component, rerun, redeploy. The component list lives in src/vendor/components.mjs, shared with the vendor CLI.
+
 ## Run locally
 
 ```bash

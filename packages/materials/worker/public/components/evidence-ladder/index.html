@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>@starlight/materials · reference</title>
+<style>
+  :root { --surface:#070a10; --ink:#fbf6eb; --muted:rgba(251,246,235,.68); --subtle:rgba(251,246,235,.5);
+    --hairline:rgba(251,246,235,.1); --accent:#c9a15c; --bright:#f0c87e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,sans-serif; line-height:1.55; padding-bottom:80px; }
+  .shell { width:min(900px,100% - 48px); margin-inline:auto; }
+  header { border-bottom:1px solid var(--hairline); padding:14px 0; margin-bottom:48px; }
+  header .shell { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .brand b { color:var(--ink); }
+  nav a { font-size:12px; color:var(--muted); text-decoration:none; margin-left:18px; }
+  nav a:hover { color:var(--ink); }
+  h1 { font-family:ui-serif,Iowan Old Style,Georgia,serif; font-weight:500; font-size:clamp(2rem,5vw,3rem);
+    letter-spacing:-.03em; margin:0 0 8px; }
+  h2 { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:56px 0 20px; }
+  p.lede { color:var(--muted); max-width:60ch; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:24px; }
+  .card { border:1px solid var(--hairline); border-radius:14px; padding:16px; background:rgba(251,246,235,.03); }
+  .card a { color:var(--ink); text-decoration:none; font-weight:600; }
+  .card a:hover { color:var(--bright); }
+  .card small { display:block; margin-top:6px; color:var(--subtle); font-size:12px; line-height:1.5; }
+  .swatch { border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
+  .swatch .chip { height:56px; }
+  .swatch .meta { padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); }
+  .swatch .meta b { display:block; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--hairline);
+    font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .row span:last-child { color:var(--subtle); }
+  pre { background:rgba(251,246,235,.04); border:1px solid var(--hairline); border-radius:12px;
+    padding:20px; overflow-x:auto; font-size:12px; line-height:1.6; }
+  pre code { font-family:ui-monospace,Consolas,monospace; }
+  .file { margin-top:40px; }
+  .file h3 { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--accent); margin:0 0 12px; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); letter-spacing:.06em; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--hairline); }
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="brand"><b>@starlight/materials</b> · living reference</div>
+  <nav><a href="/">lab</a><a href="/tokens/">tokens</a><a href="/components/">components</a><a href="/manifest.json">manifest</a></nav>
+</div></header>
+<div class="shell">
+<h1>evidence-ladder</h1>
+<p class="lede">The declared evidence level on a scale. Only the declared rung fills; an unknown state draws nothing; a surface may pass its own scale.</p>
+<h2>Source</h2><div class="file"><h3>src/evidence/rank.ts</h3><pre><code>/**
+ * Evidence states as a rank, so a ladder can draw the level a record declares.
+ *
+ * The estate's own four states are the default, in this order:
+ * inferred, source-backed, hands-on, owned-and-tested. "inferred" ranks lowest on
+ * purpose: it is a decision-model reading with no hands on the artifact.
+ *
+ * A surface with its own published scale passes it in (`states`), because a
+ * ladder that only knows one vocabulary would force a page to relabel real data.
+ * Whatever the list, a state it does not contain is unknown, and an unknown state
+ * draws nothing: a ladder must never invent a rung for a record that has not
+ * declared one.
+ */
+export const EVIDENCE_STATES = ['inferred', 'source-backed', 'hands-on', 'owned-and-tested'] as const;
+export type EvidenceState = (typeof EVIDENCE_STATES)[number];
+
+export interface EvidenceRank {
+  index: number;
+  total: number;
+  known: boolean;
+}
+
+export function evidenceRankIn(
+  state: string | undefined | null,
+  states: readonly string[] = EVIDENCE_STATES,
+): EvidenceRank {
+  const total = states.length;
+  const normalised = (state ?? '').trim().toLowerCase().replace(/[_\s]+/g, '-');
+  const index = states.map((s) =&gt; s.toLowerCase()).indexOf(normalised);
+  return { index, total, known: index &gt;= 0 };
+}
+
+export function evidenceRank(state: string | undefined | null): EvidenceRank {
+  return evidenceRankIn(state, EVIDENCE_STATES);
+}
+</code></pre></div><div class="file"><h3>src/evidence/EvidenceLadder.tsx</h3><pre><code>import { EVIDENCE_STATES, evidenceRankIn } from './rank.ts';
+
+/**
+ * The rungs of a declared evidence state, drawn from the state itself.
+ *
+ * The label is required and visible in the caller's text (the badge prints the
+ * code and the full name); this figure exists to show *position* at a glance, so
+ * only the declared rung is filled. Filling the rungs below would read as a
+ * history the record does not have.
+ *
+ * An unknown or missing state renders nothing rather than a partial ladder.
+ * `states` lets a surface pass its own published scale; the default is the
+ * estate's four states.
+ */
+export interface EvidenceLadderProps {
+  state?: string | null;
+  /** The surface's own ordered scale, lowest first. Defaults to the estate's. */
+  states?: readonly string[];
+  /** Fill colour for the declared rung. Defaults to currentColor. */
+  color?: string;
+  className?: string;
+}
+
+const W = 96;
+const H = 14;
+const Y = H - 3;
+
+export function EvidenceLadder({
+  state,
+  states = EVIDENCE_STATES,
+  color,
+  className,
+}: EvidenceLadderProps) {
+  const rank = evidenceRankIn(state, states);
+  if (!rank.known) return null;
+
+  const gap = rank.total &gt; 1 ? (W - 12) / (rank.total - 1) : 0;
+
+  return (
+    &lt;svg
+      viewBox={`0 0 ${W} ${H}`}
+      width={W}
+      height={H}
+      className={className}
+      aria-hidden="true"
+      focusable="false"
+      data-evidence-ladder={states[rank.index]}
+    &gt;
+      &lt;path d={`M6 ${Y}h${W - 12}`} stroke="currentColor" strokeOpacity="0.25" strokeWidth="1" /&gt;
+      {states.map((entry, i) =&gt; {
+        const cx = 6 + i * gap;
+        const active = i === rank.index;
+        return (
+          &lt;circle
+            key={entry}
+            cx={cx}
+            cy={Y}
+            r={active ? 3.4 : 2.2}
+            fill={active ? (color ?? 'currentColor') : 'none'}
+            stroke={active ? (color ?? 'currentColor') : 'currentColor'}
+            strokeOpacity={active ? 1 : 0.5}
+            strokeWidth="1.2"
+          /&gt;
+        );
+      })}
+    &lt;/svg&gt;
+  );
+}
+</code></pre></div></div>
+<footer><div class="shell mono">generated from the package source · @starlight/materials · Apache-2.0</div></footer>
+</body>
+</html>

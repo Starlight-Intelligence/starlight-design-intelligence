@@ -1,0 +1,41 @@
+{
+  "package": "Starlight-Intelligence/starlight-design-intelligence packages/materials",
+  "generated": "2026-11-29",
+  "components": {
+    "orbital-dial": {
+      "description": "N marks on one ring, one active. Use where a record already carries a count; a page with no such number has no dial.",
+      "files": [
+        "src/glass/orbital-dial.ts",
+        "src/glass/OrbitalDial.tsx"
+      ]
+    },
+    "provenance-stamp": {
+      "description": "The as-of date and age of a baked value, frosted once it passes its window. A missing, unreadable or future date reads as stale.",
+      "files": [
+        "src/provenance/age.ts",
+        "src/provenance/ProvenanceStamp.tsx"
+      ]
+    },
+    "evidence-ladder": {
+      "description": "The declared evidence level on a scale. Only the declared rung fills; an unknown state draws nothing; a surface may pass its own scale.",
+      "files": [
+        "src/evidence/rank.ts",
+        "src/evidence/EvidenceLadder.tsx"
+      ]
+    },
+    "term-bar": {
+      "description": "One labelled track for a published term. A settled percentage fills; a range, tier, rate cap, seller-set or default rate draws the hollow rule.",
+      "files": [
+        "src/metrics/parse-rate.ts",
+        "src/metrics/TermBar.tsx"
+      ]
+    },
+    "material-budget": {
+      "description": "Glass and metal counted against a ceiling, with named violations. Three glass surfaces and one metal accent is the default.",
+      "files": [
+        "src/budget/material-budget.ts",
+        "src/budget/MaterialBudget.tsx"
+      ]
+    }
+  }
+}
