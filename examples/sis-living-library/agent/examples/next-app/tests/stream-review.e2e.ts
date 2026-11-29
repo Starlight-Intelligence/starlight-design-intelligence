@@ -29,8 +29,9 @@ test("the sample recovers from a failed transport", async ({ page }) => {
   await page.goto("/agent/ai-sdk");
   const run = page.getByRole("button", { name: "Run sample review" });
   await run.click();
-  await expect(page.getByRole("alert")).toContainText("The stream was interrupted");
+  const streamError = page.getByRole("region", { name: "Review request" }).getByRole("alert");
+  await expect(streamError).toContainText("The stream was interrupted");
   await run.click();
   await expect(page.getByRole("heading", { name: "Evidence review", exact: true })).toBeVisible();
-  await expect(page.getByRole("alert")).toHaveCount(0);
+  await expect(streamError).toHaveCount(0);
 });
