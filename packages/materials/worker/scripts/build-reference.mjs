@@ -87,8 +87,14 @@ writeFileSync(join(out, 'tokens.css'), tokensCss);
 
 const vars = [...tokensCss.matchAll(/(--[a-z0-9-]+)\s*:\s*([^;]+);/g)]
   .map((m) => ({ name: m[1], value: m[2].trim() }));
-const colorVars = vars.filter((v) => /^#|rgba?\(|oklch\(|color-mix/.test(v.value));
-const otherVars = vars.filter((v) => !/^#|rgba?\(|oklch\(|color-mix/.test(v.value));
+// A token value is only rendered as a CSS background when it matches a known
+// colour grammar; anything else prints as a row and never reaches a style
+// attribute.
+const COLOR_VALUE = /^(#[0-9a-f]{3,8}|rgba?\([^()]{1,60}\)|oklch\([^()]{1,60}\)|color-mix\(in oklab,[^()]{1,80}\))$/i;
+const isColor = (value) => COLOR_VALUE.test(value);
+
+const colorVars = vars.filter((v) => isColor(v.value));
+const otherVars = vars.filter((v) => !isColor(v.value));
 
 let tokensBody = `<div class="shell">
 <h1>Tokens</h1>
@@ -121,7 +127,7 @@ const indexBody = `<div class="shell">
 <h1>Components</h1>
 <p class="lede">The vendorable set. Each page shows the component's contract and its full source; the manifest is machine-readable at <a href="/manifest.json" style="color:var(--bright)">/manifest.json</a>.</p>
 <div class="grid">` +
-  Object.keys(COMPONENTS).map((name) => `<div class="card"><a href="/components/${name}/">${name}</a><small>${COMPONENT_DOCS[name]}</small></div>`).join('\n') +
+  Object.keys(COMPONENTS).map((name) => `<div class="card"><a href="/components/${name}/">${esc(name)}</a><small>${esc(COMPONENT_DOCS[name])}</small></div>`).join('\n') +
   `</div></div>`;
 mkdirSync(join(out, 'components'), { recursive: true });
 writeFileSync(join(out, 'components/index.html'), page(indexBody));
@@ -129,8 +135,8 @@ writeFileSync(join(out, 'components/index.html'), page(indexBody));
 // --- 4. per-component pages ---
 for (const [name, spec] of Object.entries(COMPONENTS)) {
   let body = `<div class="shell">
-<h1>${name}</h1>
-<p class="lede">${COMPONENT_DOCS[name]}</p>
+<h1>${esc(name)}</h1>
+<p class="lede">${esc(COMPONENT_DOCS[name])}</p>
 <h2>Source</h2>`;
   for (const file of spec.files) {
     const source = readFileSync(join(src, file), 'utf8');
@@ -141,9 +147,9 @@ for (const [name, spec] of Object.entries(COMPONENTS)) {
   writeFileSync(join(out, `components/${name}/index.html`), page(body));
 }
 
-// --- 5. glass lab with nav injected ---
-const lab = readFileSync(join(out, 'index.html'), 'utf8');
-const nav = `<header style="position:static;border-bottom:1px solid rgba(251,246,235,.1);margin:0;padding:14px max(24px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;gap:16px;background:rgba(7,10,16,.72);backdrop-filter:blur(18px) saturate(1.2)">
+// --- 5. glass lab with nav injected (idempotent: always from the pristine copy) ---
+const lab = readFileSync(join(here, '../lab.html'), 'utf8');
+const nav = `<header id="sl-reference-nav" style="position:static;border-bottom:1px solid rgba(251,246,235,.1);margin:0;padding:14px max(24px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;gap:16px;background:rgba(7,10,16,.72);backdrop-filter:blur(18px) saturate(1.2)">
   <span style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(251,246,235,.68)"><b style="color:#fbf6eb">@starlight/materials</b> · reference</span>
   <nav style="font-size:12px"><a href="/tokens/" style="color:rgba(251,246,235,.68);text-decoration:none;margin-left:18px">tokens</a><a href="/components/" style="color:rgba(251,246,235,.68);text-decoration:none;margin-left:18px">components</a><a href="/manifest.json" style="color:rgba(251,246,235,.68);text-decoration:none;margin-left:18px">manifest</a></nav>
 </header>`;
