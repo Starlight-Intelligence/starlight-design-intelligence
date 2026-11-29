@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { execFileSync } = require('node:child_process');
 const { mkdir } = require('node:fs/promises');
+const { writeFileSync } = require('node:fs');
 const path = require('node:path');
 
 const roots = [process.env.MATERIAL_REFERENCE_DIR, path.resolve(__dirname, '..')];
@@ -55,10 +56,21 @@ for (const width of [375, 768, 1440]) {
           element.scrollIntoView({ block: 'start', behavior: 'instant' });
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
-        const pixels = await region.screenshot({
-          animations: 'disabled',
-          path: index === 0 ? baseline : info.outputPath(file),
-        });
+        // `fonts.ready` plus two frames is not always enough on a composited
+        // layer: Chromium can present a font swap on a backdrop-filtered
+        // surface frames after the frames have already fired, and a CI runner
+        // under load loses that race more often than it wins. Capture only
+        // once the region has stopped changing: two consecutive identical
+        // captures are the evidence the presentation settled. The comparison
+        // thresholds are not touched.
+        let pixels = await region.screenshot({ animations: 'disabled' });
+        for (let attempt = 0; attempt < 5; attempt++) {
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          const next = await region.screenshot({ animations: 'disabled' });
+          if (next.equals(pixels)) break;
+          pixels = next;
+        }
+        writeFileSync(index === 0 ? baseline : info.outputPath(file), pixels);
         if (index === 1) {
           expect(pixels).toMatchSnapshot(file, { threshold: 0.1, maxDiffPixelRatio: 0.001 });
         }

@@ -11,7 +11,7 @@
 // directory (worker/package.json, `npm install`); TypeScript must be the 5.x
 // classic compiler, whose transpileModule API the loader below uses.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,8 +46,15 @@ function loadTs(absolutePath) {
     if (spec === 'react' || spec === 'react-dom/server' || spec === 'react/jsx-runtime') return req(spec);
     if (spec.startsWith('.')) {
       // Relative specifiers keep their authored extension (.ts/.tsx) — the
-      // files exist under those names on disk.
-      return loadTs(resolve(dirname(absolutePath), spec));
+      // files exist under those names on disk. An extensionless specifier is
+      // TypeScript-style: resolve it the way tsc would, or say so clearly.
+      let resolved = resolve(dirname(absolutePath), spec);
+      if (!existsSync(resolved)) {
+        const withExt = ['.ts', '.tsx'].find((ext) => existsSync(resolved + ext));
+        if (!withExt) throw new Error(`cannot resolve '${spec}' from ${absolutePath}`);
+        resolved += withExt;
+      }
+      return loadTs(resolved);
     }
     return req(spec);
   };
