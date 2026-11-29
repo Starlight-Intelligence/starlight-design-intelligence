@@ -40,7 +40,18 @@ for (const width of [375, 768, 1440]) {
         await expect(region.getByTestId('backdrop-filter')).toHaveText(filter);
         await region.evaluate(async element => {
           document.activeElement?.blur();
+          // Fonts are @fontsource webfonts served by Vite. `document.fonts.ready`
+          // resolves on the faces the page has already requested; a face whose
+          // text was painted with a fallback before its file arrived stays out
+          // of that set, and one page can settle a beat later than the other.
+          // Force every declared face to load on THIS page, then re-settle.
+          const faces = [];
+          document.fonts.forEach((face) => faces.push(face.load().catch(() => {})));
+          await Promise.all(faces);
           await document.fonts.ready;
+          // Re-layout with the loaded faces, then two frames so the compositor
+          // presents them before the capture.
+          void document.body.offsetWidth;
           element.scrollIntoView({ block: 'start', behavior: 'instant' });
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
