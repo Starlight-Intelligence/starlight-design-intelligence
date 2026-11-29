@@ -76,8 +76,13 @@ for (const name of Object.keys(DEMOS)) {
   for (const demo of DEMOS[name]) {
     let props = demo.props;
     // material-budget demos carry `usage`; the result is computed by the same
-    // function the page ships, never hand-typed.
+    // function the page ships, never hand-typed. A usage demo needs the
+    // component's .ts logic file to exist — say so instead of crashing on
+    // undefined.
     if (demo.usage !== undefined) {
+      if (!logicFile) {
+        throw new Error(`${name}: demo "${demo.name}" carries usage but ${tsxFile} has no .ts logic file to compute the result`);
+      }
       const logic = loadTs(join(pkg, 'src', logicFile));
       props = { result: logic.materialBudget(demo.usage) };
     }

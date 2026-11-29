@@ -145,7 +145,7 @@ writeFileSync(join(out, 'components/index.html'), page(indexBody));
 // so a regeneration without them would silently drop a section.
 const demosPath = join(here, 'demos.generated.json');
 if (!existsSync(demosPath)) {
-  console.error('missing scripts/demos.generated.json — run: node worker/scripts/render-demos.mjs');
+  console.error('missing scripts/demos.generated.json — from this directory run: npm install && node scripts/render-demos.mjs');
   process.exit(1);
 }
 const DEMOS = JSON.parse(readFileSync(demosPath, 'utf8'));

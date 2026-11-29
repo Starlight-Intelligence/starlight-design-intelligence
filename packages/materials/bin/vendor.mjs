@@ -23,6 +23,11 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+// A component is a name plus the files that make it work on its own. Every
+// entry lists the leaf modules and the React wrapper; nothing pulls in another
+// directory's code. The list lives in src/vendor/components.mjs, shared with
+// the reference worker and the tests, so the CLI cannot drift from the site.
+import { COMPONENTS } from '../src/vendor/components.mjs';
 
 import {
   buildEntry,
@@ -39,10 +44,7 @@ const srcRoot = join(pkgRoot, 'src');
 
 // A component is a name plus the files that make it work on its own. Every
 // entry lists the leaf modules and the React wrapper; nothing pulls in another
-// directory's code. The list lives in src/vendor/components.mjs, shared with
-// the reference worker and the tests, so the CLI cannot drift from the site.
-import { COMPONENTS } from '../src/vendor/components.mjs';
-
+// directory's code.
 const MANIFEST_PATH = '.materials-vendor.json';
 const VENDOR_DIR = 'components/starlight-materials';
 
