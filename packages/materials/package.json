@@ -31,7 +31,8 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint:design": "npx --yes @google/design.md lint DESIGN.md",
     "tokens": "npx --yes @google/design.md export DESIGN.md --format css-vars --prefix sl > src/tokens/tokens.css && npx --yes @google/design.md export DESIGN.md --format css-tailwind > src/tokens/theme.css",
-    "registry:build": "shadcn build registry.json --output public/r"
+    "registry:build": "shadcn build registry.json --output public/r",
+    "vendor:check": "node bin/vendor.mjs check --at ."
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
@@ -68,5 +69,8 @@
   },
   "engines": {
     "node": ">=22.18.0"
+  },
+  "bin": {
+    "vendor": "./bin/vendor.mjs"
   }
 }
