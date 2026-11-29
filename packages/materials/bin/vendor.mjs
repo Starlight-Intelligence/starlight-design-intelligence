@@ -39,14 +39,9 @@ const srcRoot = join(pkgRoot, 'src');
 
 // A component is a name plus the files that make it work on its own. Every
 // entry lists the leaf modules and the React wrapper; nothing pulls in another
-// directory's code.
-const COMPONENTS = {
-  'orbital-dial': { files: ['glass/orbital-dial.ts', 'glass/OrbitalDial.tsx'] },
-  'provenance-stamp': { files: ['provenance/age.ts', 'provenance/ProvenanceStamp.tsx'] },
-  'evidence-ladder': { files: ['evidence/rank.ts', 'evidence/EvidenceLadder.tsx'] },
-  'term-bar': { files: ['metrics/parse-rate.ts', 'metrics/TermBar.tsx'] },
-  'material-budget': { files: ['budget/material-budget.ts', 'budget/MaterialBudget.tsx'] },
-};
+// directory's code. The list lives in src/vendor/components.mjs, shared with
+// the reference worker and the tests, so the CLI cannot drift from the site.
+import { COMPONENTS } from '../src/vendor/components.mjs';
 
 const MANIFEST_PATH = '.materials-vendor.json';
 const VENDOR_DIR = 'components/starlight-materials';
