@@ -101,10 +101,10 @@ let tokensBody = `<div class="shell">
 <p class="lede">Every <code>--sl-*</code> custom property in <code>tokens.css</code>, generated from the source of truth. Raw file: <a href="/tokens.css" style="color:var(--bright)">tokens.css</a></p>
 <h2>Colour</h2>
 <div class="grid">` +
-  colorVars.map((v) => `<div class="swatch"><div class="chip" style="background:${v.value}"></div><div class="meta"><b>${v.name}</b>${v.value}</div></div>`).join('\n') +
+  colorVars.map((v) => `<div class="swatch"><div class="chip" style="background:${esc(v.value)}"></div><div class="meta"><b>${esc(v.name)}</b>${esc(v.value)}</div></div>`).join('\n') +
   `</div>
 <h2>Space, radius, type</h2>` +
-  otherVars.map((v) => `<div class="row"><span>${v.name}</span><span>${v.value}</span></div>`).join('\n') +
+  otherVars.map((v) => `<div class="row"><span>${esc(v.name)}</span><span>${esc(v.value)}</span></div>`).join('\n') +
   `</div>`;
 mkdirSync(join(out, 'tokens'), { recursive: true });
 writeFileSync(join(out, 'tokens/index.html'), page(tokensBody));
