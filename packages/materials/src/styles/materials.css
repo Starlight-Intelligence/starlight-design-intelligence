@@ -180,4 +180,156 @@
     animation: none;
     transition: none;
   }
+
+  /* Liquid-glass stack is static by design — no motion under reduced motion. */
+  .sl-liquid-leaf {
+    transform: none;
+  }
+}
+
+/* Orbital glass — a hairline ring with one marker, CSS only, contained by the stack. */
+.sl-liquid-orbit {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  border: 1px solid var(--sl-color-hairline);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.sl-liquid-orbit::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--sl-color-accent);
+  box-shadow: 0 0 8px var(--sl-color-accent);
+}
+
+/* Liquid-glass stack — layered glass panels with real content. */
+.sl-liquid-stack {
+  position: relative;
+  isolation: isolate;
+}
+
+.sl-liquid-scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+/* Reduced transparency: glass becomes the opaque designed still, orbit withdrawn. */
+@media (prefers-reduced-transparency: reduce) {
+  .sl-liquid-orbit {
+    display: none;
+  }
+}
+
+/* Liquid glass leaf — each layer is an honest content block. Blur grows deeper; inset narrows; opacity fades. */
+.sl-liquid-leaf {
+  position: relative;
+  /* Track spacing: top/bottom moved by offset; left/right moved by inset. */
+  margin-top: calc(var(--sl-leaf-offset, 0px) + var(--sl-spacing-base, 16px));
+  margin-inline: calc(var(--sl-leaf-inset, 0px) + var(--sl-spacing-gutter, 24px));
+  margin-bottom: var(--sl-spacing-base, 16px);
+
+  /* Lagging tint: multiply leaf opacity by the glass base tint for the backface. */
+  background: rgba(7, 10, 16, calc(var(--sl-leaf-opacity, 0.96) * 0.07));
+
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: var(--sl-rounded-lg);
+  box-shadow: 0 4px 12px -2px var(--sl-color-primary);
+  backdrop-filter: blur(var(--sl-leaf-blur, 24px));
+  -webkit-backdrop-filter: blur(var(--sl-leaf-blur, 24px));
+
+  color: var(--sl-color-on-surface);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  opacity: var(--sl-leaf-opacity, 0.96);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .sl-liquid-leaf {
+    background: var(--sl-color-glass-opaque);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Fallback for browsers that do not support backdrop-filter. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sl-liquid-leaf {
+    background: var(--sl-color-glass-opaque);
+  }
+}
+
+/* Style variables default values, registered here so the component can omit them. */
+.sl-liquid-leaf:not([style*="--sl-leaf-blur"]) {
+  --sl-leaf-blur: 24px;
+}
+
+.sl-liquid-leaf:not([style*="--sl-leaf-opacity"]) {
+  --sl-leaf-opacity: 0.96;
+}
+
+/* Panel gradient and inset highlight for liquid glass sheen. */
+.sl-liquid-leaf::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  background: linear-gradient(
+    160deg,
+    var(--sl-color-highlight, #fbf6eb) 0%,
+    transparent 50%,
+    var(--sl-color-primary, #070a10) 100%
+  );
+  opacity: 0.4;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Top highlight strip. */
+.sl-liquid-leaf::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: var(--sl-leaf-inset, 24px);
+  right: var(--sl-leaf-inset, 24px);
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--sl-color-highlight, #fbf6eb) 0%,
+    transparent 50%,
+    var(--sl-color-highlight, #fbf6eb) 100%
+  );
+  pointer-events: none;
+}
+
+/* Text styles within each leaf. */
+.sl-liquid-leaf-title {
+  margin: 0 0.5em;
+  font-size: 1.125em;
+  font-weight: 600;
+  color: var(--sl-color-on-surface);
+}
+
+.sl-liquid-leaf-body {
+  margin: 0 0.5em;
+  font-size: 1em;
+}
+
+/* "X more sections below" marker. */
+.sl-liquid-more {
+  margin: 1em auto;
+  font-size: 0.875em;
+  font-style: italic;
+  color: var(--sl-color-on-surface);
+  opacity: 0.6;
 }

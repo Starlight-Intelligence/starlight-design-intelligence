@@ -6,3 +6,7 @@ export { OrbitalDial } from './OrbitalDial.tsx';
 export type { OrbitalDialProps } from './OrbitalDial.tsx';
 export { dialPoints } from './orbital-dial.ts';
 export type { DialPoint, DialOptions } from './orbital-dial.ts';
+export { LiquidGlassStack } from './LiquidGlassStack.tsx';
+export type { LiquidGlassStackProps } from './LiquidGlassStack.tsx';
+export { glassLeaves, MAX_LEAVES } from './liquid-glass-stack.ts';
+export type { GlassLayer, GlassLeaf } from './liquid-glass-stack.ts';
