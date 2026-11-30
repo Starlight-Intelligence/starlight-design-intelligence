@@ -13,7 +13,7 @@ export type GlassLeaf = {
   index: number;
   /** `backdrop-filter: blur()` for this leaf. Front is crispest; depth frosts. */
   blurPx: number;
-  /** Upward offset from the front panel, in px. Front is 0. */
+  /** Upward lip this leaf keeps visible above the next shallower panel, in px. Front is 0. */
   offsetPx: number;
   /** Horizontal inset from the front panel, in px. Deeper leaves sit narrower. */
   insetPx: number;
