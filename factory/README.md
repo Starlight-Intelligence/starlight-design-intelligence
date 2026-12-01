@@ -100,6 +100,28 @@ It writes `factory/align/report/alignment.json` and `alignment.md`. Where a join
 Exit is 1 when any blocker exists, so it can run in CI. It is an index, not a new authority. Nothing
 is edited here.
 
+`factory/align/aliases.json` holds brand labels that name the same brand under different words
+(`Starlight` and `Starlight Intelligence`). Each entry carries its evidence and a status. A
+`proposed` alias is applied to the join and still reported as a finding, so nothing is claimed
+silently.
+
+## Live surface audit
+
+`node factory/factory.mjs surface` runs the same check table against every property marked `live` in
+`properties.graph.json` and writes `factory/surface/report/surface-audit.{json,md}`.
+
+The checks travel: a surface that fails `viewport-cover` in a job fails it in production, because it
+is the same code reading the same markup. What changes is the evidence base. Only the served HTML is
+read, so checks that live in an external stylesheet are recorded as `unknown` rather than passed or
+failed, and the report says so in its own limits block.
+
+Where a `viewport-cover` failure is found, the audit reads the checkout and names the file that
+would fix it, whether `viewportFit` is already declared, and whether the repo exports `viewport`,
+`generateViewport` or metadata only. It does not edit anything.
+
+Measured 2026-12-01: 24 live targets reachable, 17 failing, all 17 on `viewport-cover` alone, 13
+with a located file in the checkout.
+
 ## What a job refuses to claim
 
 A job at `stage: ship` is a candidate. It has passed static source checks and it has a preview

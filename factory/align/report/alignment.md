@@ -1,12 +1,12 @@
 # Estate alignment index
 
-Generated 2026-12-01T02:51:10.749Z from five sources. This is an index, not an authority.
+Generated 2026-12-01T02:54:49.453Z from five sources. This is an index, not an authority.
 
 ## State
 
 | Measure | Count |
 | --- | --- |
-| Brands resolved | 25 |
+| Brands resolved | 22 |
 | Brands with a brand pack | 12 |
 | Brands with a design-system row | 13 |
 | Brand packs on disk | 12 |
@@ -22,17 +22,17 @@ Generated 2026-12-01T02:51:10.749Z from five sources. This is an index, not an a
 | --- | --- | --- | --- | --- |
 | blocker | registry-says-missing-but-pack-exists | Anime Legends | design system design_anime_legends reports pack_status "local_brand_docs_require_central_reconciliation" with pack_id null, but brand-packs/ contains animelegends | set pack_id to animelegends and re-check adoption_status |
 | blocker | registry-says-missing-but-pack-exists | agentic-income | design system design_agentic_income reports pack_status "missing" with pack_id null, but brand-packs/ contains agentic-income | set pack_id to agentic-income and re-check adoption_status |
-| major | brand-alias-candidate | Income | no design system row; looks like "agentic-income" (design_agentic_income) and covers agenticincome.ai, go.agenticincome.ai, agenticpassiveincome.com, disruptivepassiveincome.com | confirm the alias and merge the labels, or give this brand its own design system row |
-| major | brand-alias-candidate | Starlight | no design system row; looks like "Starlight Intelligence" (design_starlight_intelligence) and covers starlightintelligence.org, starlight.technology, starlight.you, starlightintelligence.academy, starlight.domains, starlightintelligence.ai | confirm the alias and merge the labels, or give this brand its own design system row |
-| major | brand-alias-candidate | AI-Architect | no design system row; looks like "ai-architect-academy" (design_ai_architect_academy) and covers no live property | confirm the alias and merge the labels, or give this brand its own design system row |
+| major | brand-alias-proposed | Starlight | merged into "Starlight Intelligence". Evidence: 6 live properties (starlightintelligence.org, starlight.technology, starlight.you, starlightintelligence.academy, starlight.domains, starlightintelligence.ai) sit under the short label; design_starlight_intelligence owns pack sis and all six are Starlight domains. | confirm or reject in factory/align/aliases.json |
+| major | brand-alias-proposed | Income | merged into "Agentic Income". Evidence: 4 properties (agenticincome.ai, go.agenticincome.ai, agenticpassiveincome.com, disruptivepassiveincome.com); design_agentic_income is the only design system for that family and brand-packs/agentic-income exists. | confirm or reject in factory/align/aliases.json |
+| major | brand-alias-proposed | AI-Architect | merged into "AI Architect Academy". Evidence: ecosystem brand label with no live property of its own; design_ai_architect_academy owns pack ai-coe and aiarchitectacademy.com is already filed under FrankX. | confirm or reject in factory/align/aliases.json |
 | major | live-surface-not-adopted | FrankX | audit_required while frankx.ai, aiarchitectacademy.com is live | run the adoption audit, then record the verdict |
 | major | live-surface-not-adopted | Arcanea | audit_required while arcanea.ai, arcanea.dev, arcanean.org, arcanealabs.com, arcanea.academy, akamoto.io is live | run the adoption audit, then record the verdict |
 | major | live-surface-not-adopted | GenCreator | audit_required while gencreator.ai, gencreator.community is live | run the adoption audit, then record the verdict |
 | major | live-surface-not-adopted | RealityArchitect | audit_required while realityarchitect.ai is live | run the adoption audit, then record the verdict |
 | major | live-surface-not-adopted | Anime Legends | blocked_until_pack_is_centralized while animelegends.ai is live | run the adoption audit, then record the verdict |
 | major | live-surface-not-adopted | Blue Life Commons | blocked_until_pack_exists while bluelifecommons.org is live | run the adoption audit, then record the verdict |
-| major | live-surface-without-design-system | Income | 4 live properties and no design system row | add a design system row, or record why the surface has no brand system |
-| major | live-surface-without-design-system | Starlight | 6 live properties and no design system row | add a design system row, or record why the surface has no brand system |
+| major | live-surface-not-adopted | Starlight Intelligence | audit_required while starlightintelligence.org, starlight.technology, starlight.you, starlightintelligence.academy, starlight.domains, starlightintelligence.ai is live | run the adoption audit, then record the verdict |
+| major | live-surface-not-adopted | agentic-income | blocked_until_pack_exists while agenticincome.ai, go.agenticincome.ai, agenticpassiveincome.com, disruptivepassiveincome.com is live | run the adoption audit, then record the verdict |
 | major | live-surface-without-design-system | Tooling | 1 live property and no design system row | add a design system row, or record why the surface has no brand system |
 | major | live-surface-without-design-system | Mind Intelligence | 1 live property and no design system row | add a design system row, or record why the surface has no brand system |
 | major | pack-without-design-system-row | starlight-technology | brand-packs/starlight-technology exists with no design_systems.yaml item | add a design system row so adoption can be tracked |
@@ -56,8 +56,7 @@ Generated 2026-12-01T02:51:10.749Z from five sources. This is an index, not an a
 
 | Brand | Pack | Design system | Adoption | Live URLs | Products |
 | --- | --- | --- | --- | --- | --- |
-| agentic-income | agentic-income | design_agentic_income | blocked_until_pack_exists | — | — |
-| AI-Architect | — | — | — | — | — |
+| agentic-income | agentic-income | design_agentic_income | blocked_until_pack_exists | agenticincome.ai, go.agenticincome.ai, agenticpassiveincome.com, disruptivepassiveincome.com | 2 |
 | ai-architect-academy | ai-coe | design_ai_architect_academy | audit_required | — | — |
 | ana-cecilia-cancino | — | design_ana_cecilia_cancino | blocked_until_owner_approved | — | — |
 | Anime Legends | animelegends | design_anime_legends | blocked_until_pack_is_centralized | animelegends.ai | — |
@@ -67,7 +66,6 @@ Generated 2026-12-01T02:51:10.749Z from five sources. This is an index, not an a
 | Domain Intelligence | — | — | — | — | — |
 | FrankX | frankx | design_frankx | audit_required | frankx.ai, aiarchitectacademy.com | 3 |
 | GenCreator | gencreator | design_gencreator | audit_required | gencreator.ai, gencreator.community | 3 |
-| Income | — | — | — | agenticincome.ai, go.agenticincome.ai, agenticpassiveincome.com, disruptivepassiveincome.com | 2 |
 | Mind Intelligence | — | — | — | oceanintelligence.app | — |
 | ocean-intelligence | — | design_ocean_intelligence | blocked_until_pack_exists | — | — |
 | Property Intelligence | — | — | — | — | — |
@@ -76,8 +74,7 @@ Generated 2026-12-01T02:51:10.749Z from five sources. This is an index, not an a
 | rial-energy | rial-energy | — | — | — | — |
 | Rova Resort | — | — | — | — | — |
 | sacred-visions | sacred-visions | — | — | — | — |
-| Starlight | — | — | — | starlightintelligence.org, starlight.technology, starlight.you, starlightintelligence.academy, starlight.domains, starlightintelligence.ai | 11 |
-| Starlight Intelligence | sis | design_starlight_intelligence | audit_required | — | 2 |
+| Starlight Intelligence | sis | design_starlight_intelligence | audit_required | starlightintelligence.org, starlight.technology, starlight.you, starlightintelligence.academy, starlight.domains, starlightintelligence.ai | 13 |
 | starlight-technology | starlight-technology | — | — | — | — |
 | Tooling | — | — | — | vibeclubs.ai | — |
 | Vibeclubs | vibeclubs | design_vibe_clubs | audit_required | — | 1 |

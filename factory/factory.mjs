@@ -321,6 +321,26 @@ async function cmdAlign(flags) {
   return s.bySeverity.blocker > 0 ? EXIT.fail : EXIT.ok;
 }
 
+async function cmdSurface(flags) {
+  const { auditEstate, toMarkdown } = await import('./surface/audit.mjs');
+  const estate = flags.estate && flags.estate !== true ? String(flags.estate) : 'C:/Users/frank/starlight';
+  const out = flags.out && flags.out !== true ? String(flags.out) : join(FACTORY_ROOT, 'surface', 'report');
+  const only = flags.only && flags.only !== true ? String(flags.only).split(',').map((s) => s.trim()).filter(Boolean) : undefined;
+
+  const report = await auditEstate({ estate, ...(only ? { only } : {}) });
+  await mkdir(out, { recursive: true });
+  await writeFile(join(out, 'surface-audit.json'), JSON.stringify(report, null, 2) + '\n', 'utf8');
+  await writeFile(join(out, 'surface-audit.md'), toMarkdown(report), 'utf8');
+
+  const s = report.summary;
+  console.log(`wrote ${out}/surface-audit.{json,md}`);
+  console.log(`reachable ${s.reachable}/${s.targets} · gate failures ${s.gateFail} · tier-1 failing ${s.tier1Failing}/${s.tier1Total}`);
+  for (const c of report.commonFailures.slice(0, 6)) console.log(`  ${String(c.count).padStart(3)}  ${c.id}`);
+  const located = report.results.filter((r) => r.fix?.status === 'found').length;
+  if (located) console.log(`  ${located} failures have a located fix in the checkout`);
+  return EXIT.ok;
+}
+
 async function cmdGate(flags) {  const id = resolveId(flags);
   const job = await readJob(id);
   const audits = await loadAudits(job);
@@ -349,6 +369,7 @@ function usage() {
   node factory/factory.mjs status  --id <slug>
   node factory/factory.mjs gate    --id <slug>
   node factory/factory.mjs align   [--estate <root>] [--out <dir>]
+  node factory/factory.mjs surface [--estate <root>] [--only <id,id>]
 
   exit codes: 0 ok, 1 gate/job failure, 2 usage, 3 blocked on a dependency
 
@@ -363,7 +384,8 @@ async function main() {
 
   const table = {
     init: cmdInit, variants: cmdVariants, audit: cmdAudit, render: cmdRender,
-    promote: cmdPromote, ship: cmdShip, status: cmdStatus, gate: cmdGate, align: cmdAlign,
+    promote: cmdPromote, ship: cmdShip, status: cmdStatus, gate: cmdGate,
+    align: cmdAlign, surface: cmdSurface,
   };
   if (!cmd || cmd === 'help' || flags.help) return usage();
   const fn = table[cmd];
@@ -371,7 +393,7 @@ async function main() {
     console.error(`unknown command "${cmd}"`);
     return usage();
   }
-  if (!resolveId(flags) && cmd !== 'init' && cmd !== 'align') {
+  if (!resolveId(flags) && cmd !== 'init' && cmd !== 'align' && cmd !== 'surface') {
     console.error(`--id is required for "${cmd}"`);
     return EXIT.usage;
   }

@@ -109,6 +109,17 @@ function hostOf(url) {
   try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return null; }
 }
 
+/** Move everything from one brand record into another; used only by an explicit alias or a pack-only merge. */
+function mergeInto(dst, src) {
+  for (const p of src.properties) dst.properties.push(p);
+  for (const p of src.products) dst.products.push(p);
+  for (const r of src.repos) dst.repos.push(r);
+  for (const c of src.coreSurfaces) dst.coreSurfaces.push(c);
+  for (const pack of src.packs) if (!dst.packs.some((x) => compact(x) === compact(pack))) dst.packs.push(pack);
+  for (const s of src.sources) dst.sources.add(s);
+  if (!dst.designSystem && src.designSystem) dst.designSystem = src.designSystem;
+}
+
 function repoNameOf(value) {
   if (!value || value === '—') return null;
   return String(value).replace(/^repos\//, '').replace(/^.*\//, '').trim() || null;
@@ -237,14 +248,31 @@ export async function build({ estate = DEFAULTS.estate, registry = DEFAULTS.regi
   // Merge only when the pack record carries nothing else, so no real record is
   // discarded by a guess.
   const dsBrands = () => [...brands.values()].filter((b) => b.designSystem);
+
+  // Explicit aliases run first: a short label in properties.graph.json is the
+  // same brand as the design system that owns its pack. The decision lives in
+  // aliases.json, with evidence, rather than being re-guessed here.
+  const aliasesApplied = [];
+  const aliasFile = join(dirname(fileURLToPath(import.meta.url)), 'aliases.json');
+  const aliasDoc = (await readJson(aliasFile)) ?? { aliases: [] };
+  for (const alias of aliasDoc.aliases ?? []) {
+    const from = brands.get(compact(alias.from));
+    const to = brands.get(compact(alias.to));
+    if (!from || !to || from === to) {
+      aliasesApplied.push({ ...alias, applied: false, reason: !from ? 'source brand not present' : !to ? 'target brand not present' : 'same record' });
+      continue;
+    }
+    mergeInto(to, from);
+    brands.delete(from.key);
+    aliasesApplied.push({ ...alias, applied: true });
+  }
+
   for (const b of [...brands.values()]) {
     if (b.designSystem || !b.packs.length) continue;
     if (b.properties.length || b.products.length || b.repos.length) continue;
     const owner = dsBrands().find((d) => d !== b && d.designSystem?.packId && compact(d.designSystem.packId) === compact(b.packs[0]));
     if (!owner) continue;
-    for (const p of b.packs) if (!owner.packs.some((x) => compact(x) === compact(p))) owner.packs.push(p);
-    for (const s of b.sources) owner.sources.add(s);
-    for (const c of b.coreSurfaces) owner.coreSurfaces.push(c);
+    mergeInto(owner, b);
     brands.delete(b.key);
   }
 
@@ -284,6 +312,16 @@ export async function build({ estate = DEFAULTS.estate, registry = DEFAULTS.regi
     add('minor', 'provider-brand-not-canonical', n.domain,
       `brand value ${JSON.stringify(n.brand)} is not a usable brand label (from ${n.source})`,
       'replace it with the canonical brand label so the surface can join a design system');
+  }
+
+  for (const a of aliasesApplied) {
+    if (!a.applied) {
+      add('minor', 'brand-alias-unused', a.from, `alias to "${a.to}" was not applied: ${a.reason}`, 'remove it from aliases.json or correct the target');
+      continue;
+    }
+    add(a.status === 'confirmed' ? 'minor' : 'major', 'brand-alias-proposed', a.from,
+      `merged into "${a.to}". Evidence: ${a.evidence}`,
+      a.status === 'confirmed' ? 'recorded' : 'confirm or reject in factory/align/aliases.json');
   }
 
   for (const a of aliasCandidates) {
@@ -391,6 +429,7 @@ export async function build({ estate = DEFAULTS.estate, registry = DEFAULTS.regi
       return rank[a.severity] - rank[b.severity] || a.kind.localeCompare(b.kind);
     }),
     aliasCandidates,
+    aliases: aliasesApplied,
     nonCanonicalBrandValues: nonCanonical,
     sdiProperty: sdiProperty ?? null,
   };

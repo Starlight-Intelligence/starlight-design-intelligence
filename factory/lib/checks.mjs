@@ -14,7 +14,7 @@ const SLOP_WORDS = [
   'supercharge', 'empower', 'cutting-edge', 'game-changing', 'world-class',
 ];
 
-const PLACEHOLDER = /\b(lorem ipsum|todo\b|tbd\b|insert (your|a)\b|your company\b|placeholder\b|coming soon\b)/i;
+const PLACEHOLDER = /\b(lorem ipsum|todo\b|tbd\b|insert (your|a)\b|your company\b|coming soon\b|placeholder (copy|text))\b/i;
 
 const GENERIC_FAMILIES = new Set([
   'system-ui', 'sans-serif', 'serif', 'monospace', 'cursive', 'fantasy',
