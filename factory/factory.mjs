@@ -321,6 +321,37 @@ async function cmdAlign(flags) {
   return s.bySeverity.blocker > 0 ? EXIT.fail : EXIT.ok;
 }
 
+async function cmdResolve(flags) {
+  const raw = flags.brand && flags.brand !== true ? String(flags.brand) : null;
+  if (!raw) {
+    console.error('usage: factory resolve --brand "<label>" [--estate <root>]');
+    return EXIT.usage;
+  }
+  const { build } = await import('./align/align.mjs');
+  const estate = flags.estate && flags.estate !== true ? String(flags.estate) : 'C:/Users/frank/starlight';
+  const index = await build({ estate, sdiRoot: resolve(FACTORY_ROOT, '..') });
+  const key = raw.trim().toLowerCase().replace(/[^a-z0-9]+/g, '');
+  const hits = index.brands.filter((b) => b.key === key
+    || b.key.includes(key) || key.includes(b.key));
+  if (!hits.length) {
+    console.error(`no brand matches "${raw}". Known: ${index.brands.map((b) => b.display).join(', ')}`);
+    return EXIT.fail;
+  }
+  for (const b of hits) {
+    console.log('');
+    console.log(`${b.display}  (key ${b.key})`);
+    console.log(`  brand pack    ${b.packs.length ? b.packs.map((p) => `brand-packs/${p}`).join(', ') : 'none on disk'}`);
+    console.log(`  design system ${b.designSystem ? `${b.designSystem.id} · ${b.designSystem.packStatus} · adoption ${b.designSystem.adoptionStatus}` : 'none'}`);
+    console.log(`  discipline    ${b.designSystem?.surfaceModes?.join(', ') || '—'}`);
+    for (const p of b.properties) {
+      console.log(`  surface       ${p.domain} (${p.tier}) -> ${p.repo ?? 'no repo'} · ${p.stack ?? 'stack unknown'}`);
+    }
+    if (!b.properties.length) console.log('  surface       no live property');
+    console.log(`  products      ${b.products.length ? b.products.map((p) => p.id).join(', ') : 'none'}`);
+  }
+  return EXIT.ok;
+}
+
 async function cmdSurface(flags) {
   const { auditEstate, toMarkdown } = await import('./surface/audit.mjs');
   const estate = flags.estate && flags.estate !== true ? String(flags.estate) : 'C:/Users/frank/starlight';
@@ -370,6 +401,7 @@ function usage() {
   node factory/factory.mjs gate    --id <slug>
   node factory/factory.mjs align   [--estate <root>] [--out <dir>]
   node factory/factory.mjs surface [--estate <root>] [--only <id,id>]
+  node factory/factory.mjs resolve --brand "<label>"
 
   exit codes: 0 ok, 1 gate/job failure, 2 usage, 3 blocked on a dependency
 
@@ -385,7 +417,7 @@ async function main() {
   const table = {
     init: cmdInit, variants: cmdVariants, audit: cmdAudit, render: cmdRender,
     promote: cmdPromote, ship: cmdShip, status: cmdStatus, gate: cmdGate,
-    align: cmdAlign, surface: cmdSurface,
+    align: cmdAlign, surface: cmdSurface, resolve: cmdResolve,
   };
   if (!cmd || cmd === 'help' || flags.help) return usage();
   const fn = table[cmd];
@@ -393,7 +425,7 @@ async function main() {
     console.error(`unknown command "${cmd}"`);
     return usage();
   }
-  if (!resolveId(flags) && cmd !== 'init' && cmd !== 'align' && cmd !== 'surface') {
+  if (!resolveId(flags) && !['init', 'align', 'surface', 'resolve'].includes(cmd)) {
     console.error(`--id is required for "${cmd}"`);
     return EXIT.usage;
   }
