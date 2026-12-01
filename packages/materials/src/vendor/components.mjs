@@ -7,6 +7,7 @@ export const COMPONENTS = {
   'evidence-ladder': { files: ['evidence/rank.ts', 'evidence/EvidenceLadder.tsx'] },
   'term-bar': { files: ['metrics/parse-rate.ts', 'metrics/TermBar.tsx'] },
   'material-budget': { files: ['budget/material-budget.ts', 'budget/MaterialBudget.tsx'] },
+  'liquid-glass-stack': { files: ['glass/liquid-glass-stack.ts', 'glass/LiquidGlassStack.tsx'] },
 };
 
 /** What each component is for, in the reference site's own voice. */
@@ -16,6 +17,8 @@ export const COMPONENT_DOCS = {
   'evidence-ladder': 'The declared evidence level on a scale. Only the declared rung fills; an unknown state draws nothing; a surface may pass its own scale.',
   'term-bar': 'One labelled track for a published term. A settled percentage fills; a range, tier, rate cap, seller-set or default rate draws the hollow rule.',
   'material-budget': 'Glass and metal counted against a ceiling, with named violations. Three glass surfaces and one metal accent is the default.',
+  'liquid-glass-stack':
+    'Real sections stacked as glass layers, front crispest, depth frosted; at most four leaves draw and the rest are stated in words, never invented.',
 };
 
 /**
@@ -87,6 +90,34 @@ export const DEMOS = {
     {
       name: 'five glass and two metal: over budget, violations named',
       usage: { glass: 5, metal: 2 },
+    },
+  ],
+  'liquid-glass-stack': [
+    {
+      name: 'three honest layers over a scene, orbital marker on',
+      props: {
+        layers: [
+          { title: 'Governance tier', body: 'Foundation rules, open contributions, contributor privileges.' },
+          { title: 'Blueprint tier', body: 'Design contracts, component schemas, computation contracts.' },
+          { title: 'Live tier', body: 'Operational dashboards, fleet tracking, runtime telemetry.' },
+        ],
+        orbit: true,
+        label: 'Three production tiers',
+      },
+    },
+    {
+      name: 'six layers: four drawn, two stated in words',
+      props: {
+        layers: [
+          { title: 'Tier one', body: 'First real section.' },
+          { title: 'Tier two', body: 'Second real section.' },
+          { title: 'Tier three', body: 'Third real section.' },
+          { title: 'Tier four', body: 'Fourth real section.' },
+          { title: 'Tier five', body: 'Fifth real section.' },
+          { title: 'Tier six', body: 'Sixth real section.' },
+        ],
+        label: 'Six declared sections',
+      },
     },
   ],
 };
