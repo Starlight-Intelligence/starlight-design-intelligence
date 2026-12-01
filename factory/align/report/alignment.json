@@ -1,0 +1,2963 @@
+{
+  "schema": "starlight.estate_alignment.v1",
+  "generatedAt": "2026-12-01T02:51:10.749Z",
+  "sources": {
+    "properties": "C:\\Users\\frank\\starlight\\graph\\properties.graph.json",
+    "products": "C:\\Users\\frank\\starlight\\graph\\products.graph.json",
+    "ecosystem": "C:\\Users\\frank\\starlight\\ecosystem.json",
+    "coreSurfaces": "C:\\Users\\frank\\starlight\\worktrees\\sdi-factory-20261201\\portfolio\\core-surfaces.json",
+    "designSystems": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml",
+    "brandPacks": "C:\\Users\\frank\\starlight\\worktrees\\sdi-factory-20261201\\brand-packs"
+  },
+  "note": "Generated index. It joins existing authorities and records where they disagree. It is not a new authority and nothing should be edited here.",
+  "summary": {
+    "brands": 25,
+    "withPack": 12,
+    "withDesignSystem": 13,
+    "liveProperties": 27,
+    "products": 29,
+    "repos": 182,
+    "packsOnDisk": 12,
+    "designSystemRows": 13,
+    "findings": 31,
+    "bySeverity": {
+      "blocker": 2,
+      "major": 22,
+      "minor": 7
+    }
+  },
+  "brands": [
+    {
+      "key": "agenticincome",
+      "display": "agentic-income",
+      "sources": [
+        "core-surfaces",
+        "brand-packs",
+        "design_systems.yaml"
+      ],
+      "packs": [
+        "agentic-income"
+      ],
+      "designSystem": {
+        "id": "design_agentic_income",
+        "packId": null,
+        "packStatus": "missing",
+        "adoptionStatus": "blocked_until_pack_exists",
+        "personality": "commercially_clear_evidence_led_and_disclosure_first",
+        "surfaceModes": [
+          "offer",
+          "proof",
+          "education"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/agenticincome",
+          "surfaces": [
+            "income-home"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "aiarchitect",
+      "display": "AI-Architect",
+      "sources": [
+        "ecosystem.brands",
+        "ecosystem.repos"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [],
+      "products": [],
+      "repos": [
+        {
+          "name": "ai-architect-academy",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "ai-coe",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-ai-coe",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "claude-code-oracle-skills",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "oci-ai-architect",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "oracle-genai-guides",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": []
+    },
+    {
+      "key": "aiarchitectacademy",
+      "display": "ai-architect-academy",
+      "sources": [
+        "design_systems.yaml",
+        "core-surfaces",
+        "brand-packs"
+      ],
+      "packs": [
+        "ai-coe"
+      ],
+      "designSystem": {
+        "id": "design_ai_architect_academy",
+        "packId": "ai-coe",
+        "packStatus": "available_but_naming_reconciliation_required",
+        "adoptionStatus": "audit_required",
+        "personality": "precise_architectural_and_proof_led",
+        "surfaceModes": [
+          "academy",
+          "architecture",
+          "enterprise"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/ai-architect-academy",
+          "surfaces": [
+            "academy-home"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "anaceciliacancino",
+      "display": "ana-cecilia-cancino",
+      "sources": [
+        "design_systems.yaml"
+      ],
+      "packs": [],
+      "designSystem": {
+        "id": "design_ana_cecilia_cancino",
+        "packId": null,
+        "packStatus": "missing_and_requires_ana_approval",
+        "adoptionStatus": "blocked_until_owner_approved",
+        "personality": "owner_defined_bilingual_and_human",
+        "surfaceModes": [
+          "personal",
+          "service",
+          "workshop"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": []
+    },
+    {
+      "key": "animelegends",
+      "display": "Anime Legends",
+      "sources": [
+        "properties",
+        "ecosystem.brands",
+        "ecosystem.repos",
+        "core-surfaces",
+        "brand-packs",
+        "design_systems.yaml"
+      ],
+      "packs": [
+        "animelegends"
+      ],
+      "designSystem": {
+        "id": "design_anime_legends",
+        "packId": null,
+        "packStatus": "local_brand_docs_require_central_reconciliation",
+        "adoptionStatus": "blocked_until_pack_is_centralized",
+        "personality": "cinematic_character_led_and_fandom_native",
+        "surfaceModes": [
+          "story",
+          "character",
+          "community"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [
+        {
+          "id": "animelegends",
+          "domain": "animelegends.ai",
+          "url": "https://www.animelegends.ai/",
+          "tier": "tier-2",
+          "status": "live",
+          "repo": "repos/animelegends",
+          "vercelProject": "anime-legends",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-arcanea"
+        }
+      ],
+      "products": [],
+      "repos": [
+        {
+          "name": "awesome-anime-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-anime-agent-skills",
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/AnimeLegends",
+          "surfaces": [
+            "world-home"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "arcanea",
+      "display": "Arcanea",
+      "sources": [
+        "properties",
+        "products",
+        "ecosystem.brands",
+        "ecosystem.repos",
+        "core-surfaces",
+        "brand-packs",
+        "design_systems.yaml"
+      ],
+      "packs": [
+        "arcanea"
+      ],
+      "designSystem": {
+        "id": "design_arcanea",
+        "packId": "arcanea",
+        "packStatus": "available",
+        "adoptionStatus": "audit_required",
+        "personality": "mythic_precise_cinematic_and_world_coherent",
+        "surfaceModes": [
+          "world",
+          "tool",
+          "lore"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [
+        {
+          "id": "arcanea",
+          "domain": "arcanea.ai",
+          "url": "https://www.arcanea.ai/",
+          "tier": "tier-1",
+          "status": "live",
+          "repo": "repos/arcanea-ai-app",
+          "vercelProject": "arcanea-ai-app",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-arcanea"
+        },
+        {
+          "id": "arcanea-dev",
+          "domain": "arcanea.dev",
+          "url": "https://arcanea.dev/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": null,
+          "vercelProject": "arcanea-domain-portals",
+          "stack": "static",
+          "designReference": false,
+          "steward": "steward-arcanea"
+        },
+        {
+          "id": "arcanean-org",
+          "domain": "arcanean.org",
+          "url": "https://arcanean.org/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": null,
+          "vercelProject": "arcanea-domain-portals",
+          "stack": "static",
+          "designReference": false,
+          "steward": "steward-arcanea"
+        },
+        {
+          "id": "arcanealabs",
+          "domain": "arcanealabs.com",
+          "url": "https://arcanealabs.com/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": null,
+          "vercelProject": "arcanea-domain-portals",
+          "stack": "static",
+          "designReference": false,
+          "steward": "steward-arcanea"
+        },
+        {
+          "id": "arcanea-academy",
+          "domain": "arcanea.academy",
+          "url": "https://arcanea.academy/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": null,
+          "vercelProject": "arcanea-academy",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-arcanea"
+        },
+        {
+          "id": "akamoto",
+          "domain": "akamoto.io",
+          "url": "https://akamoto.io/",
+          "tier": "tier-3",
+          "status": "pending-cutover",
+          "repo": "repos/akamoto",
+          "vercelProject": "akamoto",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-arcanea"
+        }
+      ],
+      "products": [
+        {
+          "id": "arcanea-mcp",
+          "stage": "gated",
+          "surface": "arcanea.ai",
+          "listType": "arcanea",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "arcanea-subscription",
+          "stage": "building",
+          "surface": "arcanea.ai",
+          "listType": "arcanea",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "books-arcanea-legends",
+          "stage": "building",
+          "surface": "frankx.ai + KDP",
+          "listType": "arcanea",
+          "gate": "UNGATED - EPUB built, covers and epubcheck missing (TRUTH.md 3)",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "akamoto-prophecies",
+          "stage": "concept",
+          "surface": "akamoto.io",
+          "listType": "arcanea",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "arcanea-academy-world-proof-lab",
+          "stage": "concept",
+          "surface": "arcanea.academy",
+          "listType": "arcanea",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet"
+        }
+      ],
+      "repos": [
+        {
+          "name": "AnimeLegends",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": "animelegends.ai"
+        },
+        {
+          "name": "arcanea-academy",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/arcanea-academy",
+          "deploys": null
+        },
+        {
+          "name": "arcanea-agent",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-agent-profile",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-agent-skills",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-agents",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-ai-app",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": "arcanea.ai"
+        },
+        {
+          "name": "arcanea-ai-app-production-worktree",
+          "tier": "experimental",
+          "status": "active",
+          "github": "frankxai/arcanea-ai-app",
+          "deploys": null
+        },
+        {
+          "name": "arcanea-claw",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-ecosystem",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-mcp",
+          "tier": "revenue",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-onchain",
+          "tier": "experimental",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-orchestrator",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-publishing-house",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-spellbound",
+          "tier": "experimental",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "arcanea-studio",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-design-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-motion-design-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "gencreator.ai",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": "gencreator.ai"
+        },
+        {
+          "name": "kura",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "magic-intelligence-system",
+          "tier": "core",
+          "status": "idle",
+          "github": "frankxai/magic-intelligence-system",
+          "deploys": null
+        },
+        {
+          "name": "visual-intelligence",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/arcanea-ai-app",
+          "surfaces": [
+            "homepage"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "bluelifecommons",
+      "display": "Blue Life Commons",
+      "sources": [
+        "properties",
+        "design_systems.yaml"
+      ],
+      "packs": [],
+      "designSystem": {
+        "id": "design_blue_life_commons",
+        "packId": null,
+        "packStatus": "missing",
+        "adoptionStatus": "blocked_until_pack_exists",
+        "personality": "open_commons_oriented_credible_and_participatory",
+        "surfaceModes": [
+          "commons",
+          "research",
+          "stewardship"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [
+        {
+          "id": "blue-life-commons",
+          "domain": "bluelifecommons.org",
+          "url": "https://bluelifecommons.org/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/blue-life-commons",
+          "vercelProject": "blue-life-commons",
+          "stack": "next",
+          "designReference": false,
+          "steward": "[OPEN]"
+        }
+      ],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": []
+    },
+    {
+      "key": "cecilia",
+      "display": "cecilia",
+      "sources": [
+        "design_systems.yaml"
+      ],
+      "packs": [],
+      "designSystem": {
+        "id": "design_cecilia",
+        "packId": null,
+        "packStatus": "missing_and_requires_ana_approval",
+        "adoptionStatus": "blocked_until_owner_approved",
+        "personality": "transparent_gentle_bounded_and_handoff_ready",
+        "surfaceModes": [
+          "conversation",
+          "consent",
+          "handoff"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": []
+    },
+    {
+      "key": "domainintelligence",
+      "display": "Domain Intelligence",
+      "sources": [
+        "ecosystem.brands",
+        "ecosystem.repos"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [],
+      "products": [],
+      "repos": [
+        {
+          "name": "domain-intelligence-system",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "domain-venture-foundry",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/domain-venture-foundry",
+          "deploys": null
+        },
+        {
+          "name": "frankx-domain-command",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": []
+    },
+    {
+      "key": "frankx",
+      "display": "FrankX",
+      "sources": [
+        "properties",
+        "products",
+        "ecosystem.brands",
+        "ecosystem.repos",
+        "core-surfaces",
+        "brand-packs",
+        "design_systems.yaml"
+      ],
+      "packs": [
+        "frankx"
+      ],
+      "designSystem": {
+        "id": "design_frankx",
+        "packId": "frankx",
+        "packStatus": "available",
+        "adoptionStatus": "audit_required",
+        "personality": "founder_led_direct_clear_artifact_and_proof_driven",
+        "surfaceModes": [
+          "editorial",
+          "product",
+          "soul"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [
+        {
+          "id": "frankx",
+          "domain": "frankx.ai",
+          "url": "https://www.frankx.ai/",
+          "tier": "tier-1",
+          "status": "live",
+          "repo": "repos/frankx.ai-vercel-website",
+          "vercelProject": "frankx-ai-vercel-website",
+          "stack": "next",
+          "designReference": true,
+          "steward": "steward-frankx"
+        },
+        {
+          "id": "aiarchitectacademy",
+          "domain": "aiarchitectacademy.com",
+          "url": "https://aiarchitectacademy.com/",
+          "tier": "tier-2",
+          "status": "pending-cutover",
+          "repo": "repos/ai-architect-academy",
+          "vercelProject": "aiarchitectacademy",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-frankx"
+        }
+      ],
+      "products": [
+        {
+          "id": "creative-ai-toolkit",
+          "stage": "building",
+          "surface": "frankx.ai",
+          "listType": "premium-packs",
+          "gate": "G1 FAIL 2026-07-18 - CTA pointed at a dead Gumroad link",
+          "priceEvidence": "none yet - the waitlist price_band field is the evidence"
+        },
+        {
+          "id": "creation-chronicles",
+          "stage": "building",
+          "surface": "frankx.ai",
+          "listType": "creation-chronicles",
+          "gate": "G1 FAIL 2026-07-18 - CTA pointed at a dead Gumroad link",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "ai-architect-academy",
+          "stage": "concept",
+          "surface": "aiarchitectacademy.com",
+          "listType": "courses-waitlist",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet"
+        }
+      ],
+      "repos": [
+        {
+          "name": "affiliate-agent-skills",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-architecture-field-guide",
+          "tier": "experimental",
+          "status": "active",
+          "github": "frankxai/agentic-architecture-field-guide",
+          "deploys": null
+        },
+        {
+          "name": "agentic-creator-os",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-income-skills",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-income-template",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agenticincome",
+          "tier": "core",
+          "status": "uncommitted",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agenticpassiveincome",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "ai-music-academy",
+          "tier": "experimental",
+          "status": "dormant",
+          "github": "frankxai/ai-music-academy",
+          "deploys": null
+        },
+        {
+          "name": "amsterdam-workspace-intel",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/amsterdam-workspace-intel",
+          "deploys": null
+        },
+        {
+          "name": "ana cecilia cancino",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/Ana",
+          "deploys": null
+        },
+        {
+          "name": "author-os",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-agentic-income",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-music-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-music-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "awesome-suno-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-suno-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "codex-sites-founder-playbook",
+          "tier": "satellite",
+          "status": "active",
+          "github": "https://git.chatgpt-team.site/73d711f5-737e-4b44-969d-f9c42c461f44/appgprj_6a5fe7d2c6a08191ae7303878232427a",
+          "deploys": null
+        },
+        {
+          "name": "creator-skills",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "disruptivepassiveincome",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "expert-intelligence-system",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/expert-intelligence-system",
+          "deploys": null
+        },
+        {
+          "name": "FrankX",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "frankx-ana-install-ux",
+          "tier": "experimental",
+          "status": "active",
+          "github": "frankxai/frankx.ai-vercel-website",
+          "deploys": null
+        },
+        {
+          "name": "frankx-blog-vos-worktree",
+          "tier": "experimental",
+          "status": "active",
+          "github": "frankxai/frankx.ai-vercel-website",
+          "deploys": null
+        },
+        {
+          "name": "frankx-events-os",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/frankx-events-os",
+          "deploys": null
+        },
+        {
+          "name": "frankx-mind-page",
+          "tier": "experimental",
+          "status": "idle",
+          "github": "frankxai/frankx.ai-vercel-website",
+          "deploys": null
+        },
+        {
+          "name": "frankx-strategy",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/frankx-strategy",
+          "deploys": null
+        },
+        {
+          "name": "frankx-visual-expansion-worktree",
+          "tier": "experimental",
+          "status": "active",
+          "github": "frankxai/frankx.ai-vercel-website",
+          "deploys": null
+        },
+        {
+          "name": "frankx-x-growth",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/frankx-x-growth",
+          "deploys": null
+        },
+        {
+          "name": "frankx.ai-vercel-website",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": "frankx.ai"
+        },
+        {
+          "name": "frankxai",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/frankxai",
+          "deploys": null
+        },
+        {
+          "name": "music-intelligence-os",
+          "tier": "flagship",
+          "status": "uncommitted",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "prompt-engine",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "publishing-house",
+          "tier": "core",
+          "status": "unknown",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "skills",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/frankx.ai-vercel-website",
+          "surfaces": [
+            "homepage",
+            "ai-architecture"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gencreator",
+      "display": "GenCreator",
+      "sources": [
+        "properties",
+        "products",
+        "ecosystem.brands",
+        "ecosystem.repos",
+        "core-surfaces",
+        "brand-packs",
+        "design_systems.yaml"
+      ],
+      "packs": [
+        "gencreator"
+      ],
+      "designSystem": {
+        "id": "design_gencreator",
+        "packId": "gencreator",
+        "packStatus": "available",
+        "adoptionStatus": "audit_required",
+        "personality": "warm_practical_and_artifact_led",
+        "surfaceModes": [
+          "activation",
+          "product",
+          "community"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [
+        {
+          "id": "gencreator",
+          "domain": "gencreator.ai",
+          "url": "https://gencreator.ai/",
+          "tier": "tier-1",
+          "status": "live",
+          "repo": "repos/gencreator.ai",
+          "vercelProject": "gencreator-ai",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-revenue"
+        },
+        {
+          "id": "gencreator-community",
+          "domain": "gencreator.community",
+          "url": "https://gencreator.community/",
+          "tier": "tier-2",
+          "status": "live",
+          "repo": "repos/gencreator-community",
+          "vercelProject": "gencreator-community",
+          "stack": "next",
+          "designReference": false,
+          "steward": "[OPEN]"
+        }
+      ],
+      "products": [
+        {
+          "id": "gencreator-studio",
+          "stage": "building",
+          "surface": "gencreator.ai",
+          "listType": "platform",
+          "gate": "UNGATED - private alpha (ADR-010); no checkout",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "gencreator-templates",
+          "stage": "building",
+          "surface": "gencreator.ai",
+          "listType": "premium-packs",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "gencreator-community-cohort",
+          "stage": "concept",
+          "surface": "gencreator.community",
+          "listType": "cohort",
+          "gate": "UNGATED - no gate run. No operator, no scheduled room, no capture built.",
+          "priceEvidence": "none yet"
+        }
+      ],
+      "repos": [
+        {
+          "name": "agentic-creator-skills",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "creator-intelligence-system",
+          "tier": "core",
+          "status": "idle",
+          "github": "frankxai/creator-intelligence-system",
+          "deploys": null
+        },
+        {
+          "name": "creator-intelligence-systems",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "gencreator-community",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/gencreator-community",
+          "deploys": null
+        },
+        {
+          "name": "GenCreator-Studio",
+          "tier": "flagship",
+          "status": "active",
+          "github": "frankxai/GenCreator-Studio",
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/gencreator.ai",
+          "surfaces": [
+            "product-home"
+          ]
+        },
+        {
+          "repository": "frankxai/gencreator-community",
+          "surfaces": [
+            "community-home"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "income",
+      "display": "Income",
+      "sources": [
+        "properties",
+        "products",
+        "ecosystem.brands",
+        "ecosystem.repos"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [
+        {
+          "id": "agenticincome",
+          "domain": "agenticincome.ai",
+          "url": "https://www.agenticincome.ai/",
+          "tier": "tier-2",
+          "status": "live",
+          "repo": "repos/agenticincome",
+          "vercelProject": "agenticincome",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-revenue"
+        },
+        {
+          "id": "go-agenticincome",
+          "domain": "go.agenticincome.ai",
+          "url": "https://go.agenticincome.ai/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/go-agenticincome",
+          "vercelProject": "go-agenticincome",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-revenue"
+        },
+        {
+          "id": "agenticpassiveincome",
+          "domain": "agenticpassiveincome.com",
+          "url": "https://www.agenticpassiveincome.com/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/agenticpassiveincome",
+          "vercelProject": "agenticpassiveincome",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-revenue"
+        },
+        {
+          "id": "disruptivepassiveincome",
+          "domain": "disruptivepassiveincome.com",
+          "url": "https://www.disruptivepassiveincome.com/",
+          "tier": "tier-3",
+          "status": "pending-cutover",
+          "repo": "repos/dpi",
+          "vercelProject": "dpi-open-core",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-revenue"
+        }
+      ],
+      "products": [
+        {
+          "id": "agentic-income",
+          "stage": "concept",
+          "surface": "agenticincome.ai",
+          "listType": "premium-packs",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "agentic-passive-income-toolkit",
+          "stage": "concept",
+          "surface": "agenticpassiveincome.com",
+          "listType": "premium-packs",
+          "gate": "UNGATED - no PRODUCT-RELEASE-GATE run yet. Waitlist only; no checkout exists.",
+          "priceEvidence": "none yet"
+        }
+      ],
+      "repos": [
+        {
+          "name": "agentic-influencer-os",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-payment-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-payment-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "dpi",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/dpi",
+          "deploys": null
+        },
+        {
+          "name": "go-agenticincome",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/go-agenticincome",
+          "deploys": null
+        },
+        {
+          "name": "influencer-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/influencer-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "starlight-agentic-influencer-swarm",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": []
+    },
+    {
+      "key": "mindintelligence",
+      "display": "Mind Intelligence",
+      "sources": [
+        "properties",
+        "ecosystem.brands",
+        "ecosystem.repos"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [
+        {
+          "id": "oceanintelligence-app",
+          "domain": "oceanintelligence.app",
+          "url": "https://oceanintelligence.app/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/ocean-intelligence",
+          "vercelProject": "ocean-intelligence",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-infra"
+        }
+      ],
+      "products": [],
+      "repos": [
+        {
+          "name": "agentic-mind-os",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-world-os",
+          "tier": "experimental",
+          "status": "idle",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-manifestation-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-manifestation-skills",
+          "deploys": null
+        },
+        {
+          "name": "awesome-mind-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "dream-intelligence-system",
+          "tier": "experimental",
+          "status": "idle",
+          "github": "frankxai/dream-intelligence-system",
+          "deploys": null
+        },
+        {
+          "name": "family-intelligence-os",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "family-intelligence-systems",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "frankx-mind-palace",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "health-intelligence-system",
+          "tier": "product-public",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "human-mind-intelligence-system",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "mind-intelligence-systems",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "mind-palace-agent-skills",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "neuroscience-research-intelligence-system",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "ocean-intelligence",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/ocean-intelligence",
+          "deploys": null
+        },
+        {
+          "name": "psychology-research-intelligence-system",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "research-intelligence-os",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "research-intelligence-systems",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-mind-os-pro",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": []
+    },
+    {
+      "key": "oceanintelligence",
+      "display": "ocean-intelligence",
+      "sources": [
+        "design_systems.yaml"
+      ],
+      "packs": [],
+      "designSystem": {
+        "id": "design_ocean_intelligence",
+        "packId": null,
+        "packStatus": "missing",
+        "adoptionStatus": "blocked_until_pack_exists",
+        "personality": "scientific_traceable_and_oceanic_without_greenwashing",
+        "surfaceModes": [
+          "data",
+          "field",
+          "institution"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": []
+    },
+    {
+      "key": "propertyintelligence",
+      "display": "Property Intelligence",
+      "sources": [
+        "ecosystem.brands",
+        "ecosystem.repos"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [],
+      "products": [],
+      "repos": [
+        {
+          "name": "brother-property-os",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/brother-property-os",
+          "deploys": null
+        },
+        {
+          "name": "property-intelligence-system",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/property-intelligence-system",
+          "deploys": null
+        },
+        {
+          "name": "property-os-template",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/property-os-template",
+          "deploys": null
+        },
+        {
+          "name": "property-portal-template",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/property-portal-template",
+          "deploys": null
+        },
+        {
+          "name": "pv-lager-agentic",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/pv-lager-agentic",
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": []
+    },
+    {
+      "key": "realityarchitect",
+      "display": "RealityArchitect",
+      "sources": [
+        "properties",
+        "products",
+        "ecosystem.brands",
+        "ecosystem.repos",
+        "core-surfaces",
+        "brand-packs",
+        "design_systems.yaml"
+      ],
+      "packs": [
+        "reality-architect"
+      ],
+      "designSystem": {
+        "id": "design_reality_architect",
+        "packId": "reality-architect",
+        "packStatus": "available",
+        "adoptionStatus": "audit_required",
+        "personality": "grounded_reflective_and_specific_without_vague_mysticism",
+        "surfaceModes": [
+          "practice",
+          "editorial",
+          "experience"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [
+        {
+          "id": "realityarchitect",
+          "domain": "realityarchitect.ai",
+          "url": "https://www.realityarchitect.ai/",
+          "tier": "tier-2",
+          "status": "live",
+          "repo": "repos/realityarchitect",
+          "vercelProject": "realityarchitect",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-content"
+        }
+      ],
+      "products": [
+        {
+          "id": "realityarchitect-vault",
+          "stage": "concept",
+          "surface": "realityarchitect.ai",
+          "listType": "premium-packs",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet"
+        }
+      ],
+      "repos": [
+        {
+          "name": "realityarchitect",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": "realityarchitect.ai"
+        },
+        {
+          "name": "realityarchitect-vault",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/realityarchitect",
+          "surfaces": [
+            "method-home"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "realitydiffusion",
+      "display": "RealityDiffusion",
+      "sources": [
+        "products"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [],
+      "products": [
+        {
+          "id": "reality-check-investigator-pack",
+          "stage": "building",
+          "surface": "realitydiffusion.ai",
+          "listType": "premium-packs",
+          "gate": "UNGATED - no PRODUCT-RELEASE-GATE run. Waitlist only; no checkout exists and the static page posts nowhere.",
+          "priceEvidence": "none yet - the waitlist price_band field is the evidence"
+        }
+      ],
+      "repos": [],
+      "coreSurfaces": []
+    },
+    {
+      "key": "rialenergy",
+      "display": "rial-energy",
+      "sources": [
+        "core-surfaces",
+        "brand-packs"
+      ],
+      "packs": [
+        "rial-energy"
+      ],
+      "designSystem": null,
+      "properties": [],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/pv-lager-agentic",
+          "surfaces": [
+            "buyer-quiz"
+          ]
+        },
+        {
+          "repository": "frankxai/aurevia-solar",
+          "surfaces": [
+            "energy-home"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "rovaresort",
+      "display": "Rova Resort",
+      "sources": [
+        "ecosystem.brands",
+        "ecosystem.repos"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [],
+      "products": [],
+      "repos": [
+        {
+          "name": "hospitality-intelligence-system",
+          "tier": "core",
+          "status": "idle",
+          "github": "frankxai/hospitality-intelligence-system",
+          "deploys": null
+        },
+        {
+          "name": "jojo-hospitality-house-os",
+          "tier": "sensitive",
+          "status": "idle",
+          "github": "frankxai/jojo-hospitality-house-os",
+          "deploys": null
+        },
+        {
+          "name": "retreat-os",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "rova-resort",
+          "tier": "revenue",
+          "status": "active",
+          "github": "frankxai/rova-resort",
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": []
+    },
+    {
+      "key": "sacredvisions",
+      "display": "sacred-visions",
+      "sources": [
+        "brand-packs"
+      ],
+      "packs": [
+        "sacred-visions"
+      ],
+      "designSystem": null,
+      "properties": [],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": []
+    },
+    {
+      "key": "starlight",
+      "display": "Starlight",
+      "sources": [
+        "properties",
+        "products",
+        "ecosystem.brands",
+        "ecosystem.repos"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [
+        {
+          "id": "starlightintelligence-org",
+          "domain": "starlightintelligence.org",
+          "url": "https://starlightintelligence.org/",
+          "tier": "tier-2",
+          "status": "live",
+          "repo": null,
+          "vercelProject": "site",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-substrate"
+        },
+        {
+          "id": "starlight-technology",
+          "domain": "starlight.technology",
+          "url": "https://starlight.technology/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/starlight-technology",
+          "vercelProject": "starlight-technology",
+          "stack": "next",
+          "designReference": false,
+          "steward": "[OPEN]"
+        },
+        {
+          "id": "starlight-you",
+          "domain": "starlight.you",
+          "url": "https://starlight.you/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/starlight-you",
+          "vercelProject": "starlight-you",
+          "stack": "next",
+          "designReference": false,
+          "steward": "[OPEN]"
+        },
+        {
+          "id": "starlight-intelligence-academy",
+          "domain": "starlightintelligence.academy",
+          "url": "https://starlightintelligence.academy/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/starlight-intelligence-academy",
+          "vercelProject": "starlight-intelligence-academy",
+          "stack": "next",
+          "designReference": false,
+          "steward": "[OPEN]"
+        },
+        {
+          "id": "starlight-domains",
+          "domain": "starlight.domains",
+          "url": "https://starlight.domains/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/starlight-domains",
+          "vercelProject": "starlight-domains",
+          "stack": "next",
+          "designReference": false,
+          "steward": "[OPEN]"
+        },
+        {
+          "id": "starlightintelligence-ai",
+          "domain": "starlightintelligence.ai",
+          "url": "https://starlightintelligence.ai/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/starlightintelligence.ai",
+          "vercelProject": "starlightintelligence-ai",
+          "stack": "next",
+          "designReference": false,
+          "steward": "[OPEN]"
+        }
+      ],
+      "products": [
+        {
+          "id": "visual-creation-loop",
+          "stage": "building",
+          "surface": "starlightintelligence.org",
+          "listType": "premium-packs",
+          "gate": "FAIL 2026-08-05 - 5 x P0, receipt on file. NOT SELLABLE.",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "portfolio-architecture-audit",
+          "stage": "concept",
+          "surface": "starlight.domains",
+          "listType": "domain-intelligence",
+          "gate": "UNGATED",
+          "priceEvidence": "none yet - the waitlist price_band field is the evidence"
+        },
+        {
+          "id": "starlight-you-personal-os-kit",
+          "stage": "building",
+          "surface": "starlight.you",
+          "listType": "premium-packs",
+          "gate": "UNGATED - no PRODUCT-RELEASE-GATE run yet. Waitlist only; no checkout exists.",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "starlight-academy-operator-lab",
+          "stage": "concept",
+          "surface": "starlightintelligence.academy",
+          "listType": "cohort",
+          "gate": "UNGATED - no gate has been run; no checkout exists on .academy",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "starlight-technology-build-sheets",
+          "stage": "building",
+          "surface": "starlight.technology",
+          "listType": "premium-packs",
+          "gate": "UNGATED - no PRODUCT-RELEASE-GATE run yet. Waitlist only; no checkout exists.",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "claude-skills-eval-pack",
+          "stage": "concept",
+          "surface": "github.com/frankxai/claude-skills-library",
+          "listType": "skills",
+          "gate": "UNGATED - no PRODUCT-RELEASE-GATE run. Waitlist only; no checkout exists and none is planned until G5 has price evidence.",
+          "priceEvidence": "none yet - the waitlist price_band field is the evidence"
+        },
+        {
+          "id": "starlight-human-roster",
+          "stage": "concept",
+          "surface": "starlightintelligence.ai",
+          "listType": "partner-systems",
+          "gate": "UNGATED - no PRODUCT-RELEASE-GATE run. Waitlist only; no checkout exists and none is planned until G5 has price evidence.",
+          "priceEvidence": "none yet - one inbound request is interest, not a price. The waitlist price_band field is the evidence."
+        },
+        {
+          "id": "starlight-knowledge-tree",
+          "stage": "building",
+          "surface": "starlightintelligence.ai",
+          "listType": "intelligence-graph",
+          "gate": "UNGATED - the claimed 'G1 PASS 2026-09-09' has no receipt under queen/reports/product-gates/ (AGENTS.md section 12). No waitlist for this row runs on starlightintelligence.ai: the site's own registry (data/products.graph.json) does not list it, and production waitlist storage reported open:false on 2026-10-19 (KV env unset). Measured 2026-10-19 by claude/si-lab-front-door.",
+          "priceEvidence": "Waitlist price_band field is the revealed evidence"
+        },
+        {
+          "id": "starlight-kernel",
+          "stage": "building",
+          "surface": "starlightintelligence.ai",
+          "listType": "mcp-server",
+          "gate": "UNGATED - free open-source door (Apache-2.0 with NOTICE, commit 34b6ae9 in repos/starlight-kernel). 46 tests at row creation; M2 landed 2026-11-29 on PR #47 (agent/opencode/mcp-http-door): gate_verify, lane_audit, receipt_verify as MCP tools with 14 planted-fault behavior cases, stdio + Streamable HTTP transport (loopback-default, token fail-closed off-loopback), shared door module + Cloudflare Worker at https://starlight-kernel-door.frankxai.workers.dev serving only the three stateless judging tools; mcp-doctor score 14/14 (was 4/14); five-round Codex cross-provider review PASS. No checkout; npm publish and the private-to-public flip stay Frank's (GO-PUBLIC-CHECKLIST rows 19-22).",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "starlight-mcp-catalog",
+          "stage": "live",
+          "surface": "https://starlight-mcp-catalog.frankxai.workers.dev",
+          "listType": "platform",
+          "gate": "UNGATED - free discovery surface, no checkout, no data custody. Built and deployed 2026-11-29 (ops/agent-plugins/mcp-catalog), sentinel-watched. Canonical topology: queen/reports/ultimate-ai-startup-topology-2026-11-29.md.",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "multi-agent-ops",
+          "stage": "building",
+          "surface": "starlightintelligence.ai",
+          "listType": "premium-packs",
+          "gate": "UNGATED - P1 in frankxai/product-plans (products/multi-agent-ops): outline, chapters 4, 6 and 7, and 3 replayable kit cases on main (f3da692). Waitlist only; no checkout until G0-G5 and waitlist price_band evidence land (M5-M6).",
+          "priceEvidence": "none yet"
+        }
+      ],
+      "repos": [
+        {
+          "name": "Agent-Intelligence-System",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/agentic-intelligence-system",
+          "deploys": null
+        },
+        {
+          "name": "agentic-business-os",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/agentic-business-os",
+          "deploys": null
+        },
+        {
+          "name": "agentic-intelligence-system",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/agentic-intelligence-system",
+          "deploys": null
+        },
+        {
+          "name": "agentic-investor-os",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-life-os",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-money-os",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-ops",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-ops-hub",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "agentic-wealth-os",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "ai-capability-registry",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/ai-capability-registry",
+          "deploys": null
+        },
+        {
+          "name": "ai-cfo",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-cosmos-ai-agents",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-investor-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-wealth-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "blue-life-commons",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/blue-life-commons",
+          "deploys": null
+        },
+        {
+          "name": "collaboration-os",
+          "tier": "sensitive",
+          "status": "needs-push",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "content-os",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "dino-life-commons",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/dino-life-commons",
+          "deploys": null
+        },
+        {
+          "name": "frankx-starlight-command",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "hermes",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/hermes",
+          "deploys": null
+        },
+        {
+          "name": "hermes-cockpit",
+          "tier": "experimental",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "jarvisops-desktop",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/jarvisops-desktop",
+          "deploys": null
+        },
+        {
+          "name": "second-brain-os",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "second-brain-vault",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/second-brain-vault",
+          "deploys": null
+        },
+        {
+          "name": "sentinel-swarm-cockpit",
+          "tier": "experimental",
+          "status": "naming-conflict",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-agent-army-architecture",
+          "tier": "experimental",
+          "status": "active",
+          "github": "frankxai/starlight-agent-army-architecture",
+          "deploys": null
+        },
+        {
+          "name": "starlight-agent-canvas",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/starlight-agent-canvas",
+          "deploys": null
+        },
+        {
+          "name": "starlight-agent-config",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-agent-skills",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-agentic-os",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/starlight-agentic-os",
+          "deploys": null
+        },
+        {
+          "name": "starlight-command-center",
+          "tier": "core",
+          "status": "needs-push",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-communities",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/starlight-communities",
+          "deploys": null
+        },
+        {
+          "name": "starlight-cosmos-engine",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-design-intelligence",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-devices",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-evals",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/starlight-evals",
+          "deploys": null
+        },
+        {
+          "name": "starlight-genius-forge",
+          "tier": "experimental",
+          "status": "active",
+          "github": "frankxai/starlight-genius-forge",
+          "deploys": null
+        },
+        {
+          "name": "starlight-handprint-intelligence",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/starlight-handprint-intelligence",
+          "deploys": null
+        },
+        {
+          "name": "starlight-intelligence-academy",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/starlight-intelligence-academy",
+          "deploys": null
+        },
+        {
+          "name": "starlight-intelligence-lab",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "Starlight-Intelligence-System",
+          "tier": "flagship",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-knowledge-tree",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-memory",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-memory-vault",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/starlight-memory-vault",
+          "deploys": null
+        },
+        {
+          "name": "starlight-private-memory",
+          "tier": "sensitive",
+          "status": "active",
+          "github": "frankxai/starlight-private-memory",
+          "deploys": null
+        },
+        {
+          "name": "starlight-social",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-swarm",
+          "tier": "core",
+          "status": "reconcile",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-technology",
+          "tier": "revenue",
+          "status": "active",
+          "github": "frankxai/starlight-technology",
+          "deploys": null
+        },
+        {
+          "name": "starlight-token-tracker",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/starlight-token-tracker",
+          "deploys": null
+        },
+        {
+          "name": "starlight-voice",
+          "tier": "experimental",
+          "status": "idle",
+          "github": "frankxai/starlight-voice",
+          "deploys": null
+        },
+        {
+          "name": "starlight-creator-mcp",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": []
+    },
+    {
+      "key": "starlightintelligence",
+      "display": "Starlight Intelligence",
+      "sources": [
+        "products",
+        "design_systems.yaml",
+        "core-surfaces",
+        "brand-packs"
+      ],
+      "packs": [
+        "sis"
+      ],
+      "designSystem": {
+        "id": "design_starlight_intelligence",
+        "packId": "sis",
+        "packStatus": "available",
+        "adoptionStatus": "audit_required",
+        "personality": "calm_operational_intelligence_and_evidence_led",
+        "surfaceModes": [
+          "institution",
+          "protocol",
+          "operator"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [],
+      "products": [
+        {
+          "id": "starlight-managed-agent-teams",
+          "stage": "building",
+          "surface": "starlightintelligence.ai",
+          "listType": "platform",
+          "gate": "UNGATED - in build (repos/starlight-cloud-agents tenants/ worker, docs/TENANT-PLATFORM.md, 2026-11-29). No checkout; prices are Frank-set [RULED 2026-10-22]. Waitlist only until G0-G5 and price evidence land.",
+          "priceEvidence": "none yet"
+        },
+        {
+          "id": "tokenpass",
+          "stage": "building",
+          "surface": "starlight-tokenpass-store.frankxai.workers.dev",
+          "listType": "platform",
+          "gate": "UNGATED - in build (Starlight-Intelligence/starlight-token-tracker PR #27 draft; rail, agents fleet and storefront live 2026-11-30). No checkout; paid-tier prices are Frank-set. Demand capture only until G0-G5 and price evidence land.",
+          "priceEvidence": "none yet - the waitlist price_band field is the evidence"
+        }
+      ],
+      "repos": [],
+      "coreSurfaces": [
+        {
+          "repository": "Starlight-Intelligence/Starlight-Intelligence-System",
+          "surfaces": [
+            "homepage"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "starlighttechnology",
+      "display": "starlight-technology",
+      "sources": [
+        "core-surfaces",
+        "brand-packs"
+      ],
+      "packs": [
+        "starlight-technology"
+      ],
+      "designSystem": null,
+      "properties": [],
+      "products": [],
+      "repos": [],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/starlight-technology",
+          "surfaces": [
+            "creator-studio-home"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "tooling",
+      "display": "Tooling",
+      "sources": [
+        "properties",
+        "ecosystem.brands",
+        "ecosystem.repos"
+      ],
+      "packs": [],
+      "designSystem": null,
+      "properties": [
+        {
+          "id": "vibeclubs",
+          "domain": "vibeclubs.ai",
+          "url": "https://vibeclubs.ai/",
+          "tier": "tier-3",
+          "status": "live",
+          "repo": "repos/vibeclubs",
+          "vercelProject": "vibeclubs-web",
+          "stack": "next",
+          "designReference": false,
+          "steward": "steward-infra"
+        }
+      ],
+      "products": [],
+      "repos": [
+        {
+          "name": "agentic-operating-system-standard",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/agentic-operating-system-standard",
+          "deploys": null
+        },
+        {
+          "name": "agentmail-template-starkhq",
+          "tier": "experimental",
+          "status": "idle",
+          "github": "frankxai/agentmail-template-starkhq",
+          "deploys": null
+        },
+        {
+          "name": "awesome-agent-operating-systems",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-agent-operating-systems",
+          "deploys": null
+        },
+        {
+          "name": "awesome-animation-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-animation-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "awesome-automation-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-automation-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "awesome-gamification-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-gamification-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "awesome-hermes-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-hermes-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "awesome-hermes-agents",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/awesome-hermes-agents",
+          "deploys": null
+        },
+        {
+          "name": "awesome-jarvis",
+          "tier": "experimental",
+          "status": "idle",
+          "github": "frankxai/awesome-jarvis",
+          "deploys": null
+        },
+        {
+          "name": "awesome-product-development-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "awesome-repo-control-plane",
+          "tier": "core",
+          "status": "active",
+          "github": "frankxai/awesome-repo-control-plane",
+          "deploys": null
+        },
+        {
+          "name": "awesome-sustainability-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "claude-code-config",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "claude-code-hooks",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "claude-skills-library",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "epic-ways-agent-os",
+          "tier": "experimental",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "familiar",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "litellm-agent-platform",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "mcp-doctor",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "peak-performance",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "prompt-library",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "starlight-automation-agent-skills",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/starlight-automation-agent-skills",
+          "deploys": null
+        },
+        {
+          "name": "starlight-sustainability-agent-skills",
+          "tier": "satellite",
+          "status": "idle",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "suno-mcp-server",
+          "tier": "satellite",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "v0-template-os",
+          "tier": "experimental",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        },
+        {
+          "name": "vibeclubs",
+          "tier": "satellite",
+          "status": "active",
+          "github": "frankxai/vibeclubs",
+          "deploys": null
+        },
+        {
+          "name": "workflow-tier-plugin",
+          "tier": "core",
+          "status": "active",
+          "github": null,
+          "deploys": null
+        }
+      ],
+      "coreSurfaces": []
+    },
+    {
+      "key": "vibeclubs",
+      "display": "Vibeclubs",
+      "sources": [
+        "products",
+        "core-surfaces",
+        "brand-packs",
+        "design_systems.yaml"
+      ],
+      "packs": [
+        "vibeclubs"
+      ],
+      "designSystem": {
+        "id": "design_vibe_clubs",
+        "packId": "vibeclubs",
+        "packStatus": "available",
+        "adoptionStatus": "audit_required",
+        "personality": "warm_participatory_social_energy",
+        "surfaceModes": [
+          "club",
+          "event",
+          "ritual"
+        ],
+        "source": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml"
+      },
+      "properties": [],
+      "products": [
+        {
+          "id": "vibeclubs-host-pack",
+          "stage": "concept",
+          "surface": "vibeclubs.ai",
+          "listType": "premium-packs",
+          "gate": "UNGATED - no PRODUCT-RELEASE-GATE run. Waitlist only; no checkout.",
+          "priceEvidence": "none yet - the waitlist price_band field is the evidence"
+        }
+      ],
+      "repos": [],
+      "coreSurfaces": [
+        {
+          "repository": "frankxai/vibeclubs",
+          "surfaces": [
+            "format-home"
+          ]
+        }
+      ]
+    }
+  ],
+  "stacks": {
+    "frankx.ai-vercel-website": {
+      "known": true,
+      "next": "16.4.3",
+      "react": "18.3.1",
+      "tailwind": "3.4.17"
+    },
+    "arcanea-ai-app": {
+      "known": true,
+      "next": "16.2.6",
+      "react": null,
+      "tailwind": "3.4.9"
+    },
+    "gencreator.ai": {
+      "known": true,
+      "next": "16.4.5",
+      "react": "19.3.1",
+      "tailwind": "4.3.4"
+    },
+    "realityarchitect": {
+      "known": true,
+      "next": "16.0.0",
+      "react": "19.0.0",
+      "tailwind": "4.1.0"
+    },
+    "agenticincome": {
+      "known": true,
+      "next": "16.0.0",
+      "react": "19.0.0",
+      "tailwind": "4.1.0"
+    },
+    "animelegends": {
+      "known": false
+    },
+    "go-agenticincome": {
+      "known": true,
+      "next": "16.2.9",
+      "react": "19.2.4",
+      "tailwind": "4"
+    },
+    "agenticpassiveincome": {
+      "known": true,
+      "next": "16.0.0",
+      "react": "19.0.0",
+      "tailwind": "4.1.0"
+    },
+    "vibeclubs": {
+      "known": true,
+      "next": null,
+      "react": null,
+      "tailwind": null
+    },
+    "ocean-intelligence": {
+      "known": true,
+      "next": "16.2.10",
+      "react": "19.2.7",
+      "tailwind": null
+    },
+    "starlight-technology": {
+      "known": true,
+      "next": "16.2.10",
+      "react": "19.2.7",
+      "tailwind": null
+    },
+    "starlight-you": {
+      "known": true,
+      "next": "16.3.0",
+      "react": "19.2.8",
+      "tailwind": null
+    },
+    "starlight-intelligence-academy": {
+      "known": true,
+      "next": "16.4.3",
+      "react": "19.3.1",
+      "tailwind": null
+    },
+    "starlight-domains": {
+      "known": true,
+      "next": "16.3.0",
+      "react": "19.2.8",
+      "tailwind": null
+    },
+    "blue-life-commons": {
+      "known": true,
+      "next": "16.2.10",
+      "react": "19.2.7",
+      "tailwind": "4.3.2"
+    },
+    "Ana": {
+      "known": true,
+      "next": "15.5.18",
+      "react": "19.2.6",
+      "tailwind": "3.4.15"
+    },
+    "gencreator-community": {
+      "known": true,
+      "next": "16.2.10",
+      "react": "19.2.7",
+      "tailwind": null
+    },
+    "starlightintelligence.ai": {
+      "known": true,
+      "next": "16.4.2",
+      "react": "19.3.1",
+      "tailwind": "4.1.0"
+    },
+    "ai-architect-academy": {
+      "known": true,
+      "next": null,
+      "react": null,
+      "tailwind": null
+    },
+    "akamoto": {
+      "known": true,
+      "next": "16.3.4",
+      "react": "19.2.8",
+      "tailwind": "4.3.3"
+    },
+    "dpi": {
+      "known": true,
+      "next": null,
+      "react": null,
+      "tailwind": null
+    }
+  },
+  "stackCounts": {
+    "16.4.3 / react 18.3.1 / tw 3.4.17": [
+      "frankx.ai-vercel-website"
+    ],
+    "16.2.6 / react ? / tw 3.4.9": [
+      "arcanea-ai-app"
+    ],
+    "16.4.5 / react 19.3.1 / tw 4.3.4": [
+      "gencreator.ai"
+    ],
+    "16.0.0 / react 19.0.0 / tw 4.1.0": [
+      "realityarchitect",
+      "agenticincome",
+      "agenticpassiveincome"
+    ],
+    "package.json unreadable": [
+      "animelegends"
+    ],
+    "16.2.9 / react 19.2.4 / tw 4": [
+      "go-agenticincome"
+    ],
+    "no-next / react ? / tw ?": [
+      "vibeclubs",
+      "ai-architect-academy",
+      "dpi"
+    ],
+    "16.2.10 / react 19.2.7 / tw ?": [
+      "ocean-intelligence",
+      "starlight-technology",
+      "gencreator-community"
+    ],
+    "16.3.0 / react 19.2.8 / tw ?": [
+      "starlight-you",
+      "starlight-domains"
+    ],
+    "16.4.3 / react 19.3.1 / tw ?": [
+      "starlight-intelligence-academy"
+    ],
+    "16.2.10 / react 19.2.7 / tw 4.3.2": [
+      "blue-life-commons"
+    ],
+    "15.5.18 / react 19.2.6 / tw 3.4.15": [
+      "Ana"
+    ],
+    "16.4.2 / react 19.3.1 / tw 4.1.0": [
+      "starlightintelligence.ai"
+    ],
+    "16.3.4 / react 19.2.8 / tw 4.3.3": [
+      "akamoto"
+    ]
+  },
+  "findings": [
+    {
+      "severity": "blocker",
+      "kind": "registry-says-missing-but-pack-exists",
+      "subject": "Anime Legends",
+      "detail": "design system design_anime_legends reports pack_status \"local_brand_docs_require_central_reconciliation\" with pack_id null, but brand-packs/ contains animelegends",
+      "fix": "set pack_id to animelegends and re-check adoption_status"
+    },
+    {
+      "severity": "blocker",
+      "kind": "registry-says-missing-but-pack-exists",
+      "subject": "agentic-income",
+      "detail": "design system design_agentic_income reports pack_status \"missing\" with pack_id null, but brand-packs/ contains agentic-income",
+      "fix": "set pack_id to agentic-income and re-check adoption_status"
+    },
+    {
+      "severity": "major",
+      "kind": "brand-alias-candidate",
+      "subject": "Income",
+      "detail": "no design system row; looks like \"agentic-income\" (design_agentic_income) and covers agenticincome.ai, go.agenticincome.ai, agenticpassiveincome.com, disruptivepassiveincome.com",
+      "fix": "confirm the alias and merge the labels, or give this brand its own design system row"
+    },
+    {
+      "severity": "major",
+      "kind": "brand-alias-candidate",
+      "subject": "Starlight",
+      "detail": "no design system row; looks like \"Starlight Intelligence\" (design_starlight_intelligence) and covers starlightintelligence.org, starlight.technology, starlight.you, starlightintelligence.academy, starlight.domains, starlightintelligence.ai",
+      "fix": "confirm the alias and merge the labels, or give this brand its own design system row"
+    },
+    {
+      "severity": "major",
+      "kind": "brand-alias-candidate",
+      "subject": "AI-Architect",
+      "detail": "no design system row; looks like \"ai-architect-academy\" (design_ai_architect_academy) and covers no live property",
+      "fix": "confirm the alias and merge the labels, or give this brand its own design system row"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-not-adopted",
+      "subject": "FrankX",
+      "detail": "audit_required while frankx.ai, aiarchitectacademy.com is live",
+      "fix": "run the adoption audit, then record the verdict"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-not-adopted",
+      "subject": "Arcanea",
+      "detail": "audit_required while arcanea.ai, arcanea.dev, arcanean.org, arcanealabs.com, arcanea.academy, akamoto.io is live",
+      "fix": "run the adoption audit, then record the verdict"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-not-adopted",
+      "subject": "GenCreator",
+      "detail": "audit_required while gencreator.ai, gencreator.community is live",
+      "fix": "run the adoption audit, then record the verdict"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-not-adopted",
+      "subject": "RealityArchitect",
+      "detail": "audit_required while realityarchitect.ai is live",
+      "fix": "run the adoption audit, then record the verdict"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-not-adopted",
+      "subject": "Anime Legends",
+      "detail": "blocked_until_pack_is_centralized while animelegends.ai is live",
+      "fix": "run the adoption audit, then record the verdict"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-not-adopted",
+      "subject": "Blue Life Commons",
+      "detail": "blocked_until_pack_exists while bluelifecommons.org is live",
+      "fix": "run the adoption audit, then record the verdict"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-without-design-system",
+      "subject": "Income",
+      "detail": "4 live properties and no design system row",
+      "fix": "add a design system row, or record why the surface has no brand system"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-without-design-system",
+      "subject": "Starlight",
+      "detail": "6 live properties and no design system row",
+      "fix": "add a design system row, or record why the surface has no brand system"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-without-design-system",
+      "subject": "Tooling",
+      "detail": "1 live property and no design system row",
+      "fix": "add a design system row, or record why the surface has no brand system"
+    },
+    {
+      "severity": "major",
+      "kind": "live-surface-without-design-system",
+      "subject": "Mind Intelligence",
+      "detail": "1 live property and no design system row",
+      "fix": "add a design system row, or record why the surface has no brand system"
+    },
+    {
+      "severity": "major",
+      "kind": "pack-without-design-system-row",
+      "subject": "starlight-technology",
+      "detail": "brand-packs/starlight-technology exists with no design_systems.yaml item",
+      "fix": "add a design system row so adoption can be tracked"
+    },
+    {
+      "severity": "major",
+      "kind": "pack-without-design-system-row",
+      "subject": "rial-energy",
+      "detail": "brand-packs/rial-energy exists with no design_systems.yaml item",
+      "fix": "add a design system row so adoption can be tracked"
+    },
+    {
+      "severity": "major",
+      "kind": "pack-without-design-system-row",
+      "subject": "sacred-visions",
+      "detail": "brand-packs/sacred-visions exists with no design_systems.yaml item",
+      "fix": "add a design system row so adoption can be tracked"
+    },
+    {
+      "severity": "major",
+      "kind": "property-without-repo",
+      "subject": "arcanea.dev",
+      "detail": "no repo binding in properties.graph.json",
+      "fix": "bind the domain to its repo, or record that it is externally served"
+    },
+    {
+      "severity": "major",
+      "kind": "property-without-repo",
+      "subject": "arcanean.org",
+      "detail": "no repo binding in properties.graph.json",
+      "fix": "bind the domain to its repo, or record that it is externally served"
+    },
+    {
+      "severity": "major",
+      "kind": "property-without-repo",
+      "subject": "arcanealabs.com",
+      "detail": "no repo binding in properties.graph.json",
+      "fix": "bind the domain to its repo, or record that it is externally served"
+    },
+    {
+      "severity": "major",
+      "kind": "property-without-repo",
+      "subject": "arcanea.academy",
+      "detail": "no repo binding in properties.graph.json",
+      "fix": "bind the domain to its repo, or record that it is externally served"
+    },
+    {
+      "severity": "major",
+      "kind": "property-without-repo",
+      "subject": "starlightintelligence.org",
+      "detail": "no repo binding in properties.graph.json",
+      "fix": "bind the domain to its repo, or record that it is externally served"
+    },
+    {
+      "severity": "major",
+      "kind": "registry-outside-repo",
+      "subject": "C:/Users/frank/.starlight/audits/software-factory-20261016/registry/design_systems.yaml",
+      "detail": "the design-system registry lives outside every repository, inside a dated audit snapshot, so nothing reviews it and nothing versions it",
+      "fix": "move it to an owning repo path and freeze the snapshot; that is the root cause of the pack_id drift below"
+    },
+    {
+      "severity": "minor",
+      "kind": "product-surface-not-a-live-property",
+      "subject": "books-arcanea-legends",
+      "detail": "surface \"frankx.ai + KDP\" has no row in properties.graph.json",
+      "fix": "link the product to a live surface or mark it unlaunched"
+    },
+    {
+      "severity": "minor",
+      "kind": "product-surface-not-a-live-property",
+      "subject": "reality-check-investigator-pack",
+      "detail": "surface \"realitydiffusion.ai\" has no row in properties.graph.json",
+      "fix": "link the product to a live surface or mark it unlaunched"
+    },
+    {
+      "severity": "minor",
+      "kind": "product-surface-not-a-live-property",
+      "subject": "claude-skills-eval-pack",
+      "detail": "surface \"github.com/frankxai/claude-skills-library\" has no row in properties.graph.json",
+      "fix": "link the product to a live surface or mark it unlaunched"
+    },
+    {
+      "severity": "minor",
+      "kind": "product-surface-not-a-live-property",
+      "subject": "starlight-mcp-catalog",
+      "detail": "surface \"https://starlight-mcp-catalog.frankxai.workers.dev\" has no row in properties.graph.json",
+      "fix": "link the product to a live surface or mark it unlaunched"
+    },
+    {
+      "severity": "minor",
+      "kind": "product-surface-not-a-live-property",
+      "subject": "tokenpass",
+      "detail": "surface \"starlight-tokenpass-store.frankxai.workers.dev\" has no row in properties.graph.json",
+      "fix": "link the product to a live surface or mark it unlaunched"
+    },
+    {
+      "severity": "minor",
+      "kind": "provider-brand-not-canonical",
+      "subject": "cecilia.chat",
+      "detail": "brand value \"[OPEN]\" is not a usable brand label (from properties)",
+      "fix": "replace it with the canonical brand label so the surface can join a design system"
+    },
+    {
+      "severity": "minor",
+      "kind": "provider-brand-not-canonical",
+      "subject": "anaceciliacancino.com",
+      "detail": "brand value \"[OPEN] - not a Starlight brand. Personal site for a named individual.\" is not a usable brand label (from properties)",
+      "fix": "replace it with the canonical brand label so the surface can join a design system"
+    }
+  ],
+  "aliasCandidates": [
+    {
+      "brand": "Income",
+      "key": "income",
+      "candidate": "agentic-income",
+      "candidateId": "design_agentic_income",
+      "properties": [
+        "agenticincome.ai",
+        "go.agenticincome.ai",
+        "agenticpassiveincome.com",
+        "disruptivepassiveincome.com"
+      ]
+    },
+    {
+      "brand": "Starlight",
+      "key": "starlight",
+      "candidate": "Starlight Intelligence",
+      "candidateId": "design_starlight_intelligence",
+      "properties": [
+        "starlightintelligence.org",
+        "starlight.technology",
+        "starlight.you",
+        "starlightintelligence.academy",
+        "starlight.domains",
+        "starlightintelligence.ai"
+      ]
+    },
+    {
+      "brand": "AI-Architect",
+      "key": "aiarchitect",
+      "candidate": "ai-architect-academy",
+      "candidateId": "design_ai_architect_academy",
+      "properties": []
+    }
+  ],
+  "nonCanonicalBrandValues": [
+    {
+      "brand": "[OPEN]",
+      "domain": "cecilia.chat",
+      "source": "properties"
+    },
+    {
+      "brand": "[OPEN] - not a Starlight brand. Personal site for a named individual.",
+      "domain": "anaceciliacancino.com",
+      "source": "properties"
+    }
+  ],
+  "sdiProperty": null
+}

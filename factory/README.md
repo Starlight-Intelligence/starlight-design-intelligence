@@ -78,6 +78,28 @@ translation is where the fidelity you paid for disappears.
 
 The factory sequences them and keeps the record. It never signs off on its own output.
 
+## Estate alignment
+
+`node factory/factory.mjs align` joins the five authorities that describe where a design lives:
+
+- `graph/properties.graph.json` (domain, tier, repo, Vercel project, stack)
+- `graph/products.graph.json` (product id, brand, surface, gate)
+- `ecosystem.json` (brands, 182 repos)
+- `portfolio/core-surfaces.json` (owner/repo slug, brand_id, surface ids)
+- `design_systems.yaml` (synthetic `brand_*` ids, pack ids, adoption status)
+- `brand-packs/` (the directories that actually exist)
+
+None of them share a key. The tool performs the three transformations by hand before this existed:
+domain ↔ `surface`, bare repo name ↔ `repo` minus `repos/`, and brand label ↔ brand-pack directory
+through a hyphen-insensitive key (`vibe-clubs` = `vibeclubs`).
+
+It writes `factory/align/report/alignment.json` and `alignment.md`. Where a join fails it records
+`unknown` and a finding. It never merges two brands on a guess; a plausible alias becomes a
+`brand-alias-candidate` finding for a person to confirm.
+
+Exit is 1 when any blocker exists, so it can run in CI. It is an index, not a new authority. Nothing
+is edited here.
+
 ## What a job refuses to claim
 
 A job at `stage: ship` is a candidate. It has passed static source checks and it has a preview

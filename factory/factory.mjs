@@ -10,7 +10,7 @@
 // Exit codes: 0 ok, 1 gate or job failure, 2 usage, 3 blocked on a dependency.
 
 import { mkdir, writeFile, readFile } from 'node:fs/promises';
-import { join, basename } from 'node:path';
+import { join, basename, resolve } from 'node:path';
 import { existsSync } from 'node:fs';
 import {
   FACTORY_ROOT, JOBS_DIR, ID_RE, jobsPath, jobFile,
@@ -300,8 +300,28 @@ async function cmdStatus(flags) {
   return EXIT.ok;
 }
 
-async function cmdGate(flags) {
-  const id = resolveId(flags);
+async function cmdAlign(flags) {
+  const { build, toMarkdown } = await import('./align/align.mjs');
+  const estate = flags.estate && flags.estate !== true ? String(flags.estate) : 'C:/Users/frank/starlight';
+  const registry = flags.registry && flags.registry !== true ? String(flags.registry) : undefined;
+  const out = flags.out && flags.out !== true ? String(flags.out) : join(FACTORY_ROOT, 'align', 'report');
+
+  const index = await build({ estate, ...(registry ? { registry } : {}), sdiRoot: resolve(FACTORY_ROOT, '..') });
+  await mkdir(out, { recursive: true });
+  await writeFile(join(out, 'alignment.json'), JSON.stringify(index, null, 2) + '\n', 'utf8');
+  await writeFile(join(out, 'alignment.md'), toMarkdown(index), 'utf8');
+
+  const s = index.summary;
+  console.log(`wrote ${out}/alignment.json and alignment.md`);
+  console.log(`brands ${s.brands} · packs ${s.packsOnDisk} · design rows ${s.designSystemRows} · properties ${s.liveProperties}`);
+  console.log(`findings ${s.findings}: ${s.bySeverity.blocker} blocker, ${s.bySeverity.major} major, ${s.bySeverity.minor} minor`);
+  for (const f of index.findings.filter((x) => x.severity === 'blocker')) {
+    console.log(`  blocker  ${f.kind}  ${f.subject}`);
+  }
+  return s.bySeverity.blocker > 0 ? EXIT.fail : EXIT.ok;
+}
+
+async function cmdGate(flags) {  const id = resolveId(flags);
   const job = await readJob(id);
   const audits = await loadAudits(job);
   const passes = audits.filter((a) => a.gate === 'pass');
@@ -328,6 +348,7 @@ function usage() {
   node factory/factory.mjs ship    --id <slug> [--variant <id>]
   node factory/factory.mjs status  --id <slug>
   node factory/factory.mjs gate    --id <slug>
+  node factory/factory.mjs align   [--estate <root>] [--out <dir>]
 
   exit codes: 0 ok, 1 gate/job failure, 2 usage, 3 blocked on a dependency
 
@@ -342,7 +363,7 @@ async function main() {
 
   const table = {
     init: cmdInit, variants: cmdVariants, audit: cmdAudit, render: cmdRender,
-    promote: cmdPromote, ship: cmdShip, status: cmdStatus, gate: cmdGate,
+    promote: cmdPromote, ship: cmdShip, status: cmdStatus, gate: cmdGate, align: cmdAlign,
   };
   if (!cmd || cmd === 'help' || flags.help) return usage();
   const fn = table[cmd];
@@ -350,7 +371,7 @@ async function main() {
     console.error(`unknown command "${cmd}"`);
     return usage();
   }
-  if (!resolveId(flags) && cmd !== 'init') {
+  if (!resolveId(flags) && cmd !== 'init' && cmd !== 'align') {
     console.error(`--id is required for "${cmd}"`);
     return EXIT.usage;
   }
