@@ -74,6 +74,7 @@ paths from the package and verify their package source receipt.
 ## Integrated specialist adapters
 
 - `design-orchestrator`
+- `design-factory` (brief to reviewed candidate: three directions, deterministic gate, render, adversarial critique, prompt-to-ui-kit handoff)
 - `taste-studio`
 - `impeccable-studio`
 - `browser-verify`

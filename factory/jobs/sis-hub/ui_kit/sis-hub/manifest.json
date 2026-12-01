@@ -1,0 +1,57 @@
+{
+  "schema": "starlight.design_factory_promotion.v1",
+  "job": "sis-hub",
+  "variant": "a",
+  "source": "jobs/sis-hub/variants/a.html",
+  "sourceSha256": "770ed47ceddd59dd656e62989068ab408a494ec3ca5d53127dc9f51c36a1c889",
+  "extractedTokens": 12,
+  "audit": {
+    "gate": "pass",
+    "score": 1,
+    "pass": 17,
+    "total": 17,
+    "blocking": [],
+    "warnings": []
+  },
+  "brief": {
+    "job": "Let a stranger name what Starlight Intelligence does and reach any of its thirteen products in one step",
+    "audience": "operators and technical buyers evaluating an agent platform, arriving cold from search",
+    "surface": "landing-page",
+    "brand": "starlight-intelligence",
+    "referenceBar": [
+      {
+        "name": "Linear",
+        "dimension": "density without noise"
+      },
+      {
+        "name": "Stripe",
+        "dimension": "a product index that is itself the navigation"
+      },
+      {
+        "name": "Vercel",
+        "dimension": "documentation as the primary surface"
+      }
+    ],
+    "constraints": [
+      "self-contained HTML",
+      "no remote assets",
+      "one h1",
+      "390px first",
+      "reduced-motion path",
+      "no invented customers or metrics"
+    ],
+    "acceptance": [
+      "passes the factory gate with zero blocking checks",
+      "the proposition is legible in the first viewport at 390",
+      "every one of the thirteen products is reachable in one step",
+      "the index reads as data, not as a card wall"
+    ]
+  },
+  "generator": {
+    "name": "agent",
+    "kind": "agent"
+  },
+  "state": "candidate",
+  "note": "Candidate for a person to review and for an owning repo to adopt. Not an approved design, not rendered proof, not adoption.",
+  "createdAt": "2026-12-01T03:36:34.443Z"
+}
