@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GenCreator · an edition made from a source you wrote</title>
+<meta name="description" content="Compose one edition from a page you already wrote. Three lines, each cut from a sentence you can still read underneath, and nothing leaves until you sign.">
+<style>
+:root{
+  --paper:#fbf9f5;
+  --ink:#221f1b;
+  --ink-2:#6b635a;
+  --ink-3:#746b61;
+  --rule:rgba(34,31,27,.13);
+  --rule-2:rgba(34,31,27,.32);
+  --red:#c8322a;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  --sans:"Instrument Sans","Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  background:var(--paper);
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button,a{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:1.5px solid var(--red);outline-offset:3px}
+
+.mono{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:.05em;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+/* The page is one viewport column: the bar and the footer take their measured
+   height, and the opening screen fills what is left. No height is assumed. */
+.page{
+  max-width:1180px;
+  margin:0 auto;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(22px, env(safe-area-inset-right))
+    max(48px, env(safe-area-inset-bottom))
+    max(22px, env(safe-area-inset-left));
+}
+main{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+}
+
+.bar{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:18px;
+  padding-bottom:11px;
+  border-bottom:1px solid var(--rule);
+}
+.brand{font-size:15px;font-weight:500;letter-spacing:.005em}
+.bar-note{
+  font-size:11.5px;
+  color:var(--ink-2);
+  letter-spacing:.01em;
+  text-align:right;
+}
+
+/* ---- opening ---- */
+
+.opening{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  min-height:0;
+  padding-top:clamp(40px,10vh,104px);
+  padding-bottom:max(24px, env(safe-area-inset-bottom));
+}
+.kicker{
+  margin:0 0 14px;
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+}
+h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(34px,9.4vw,58px);
+  line-height:1.04;
+  letter-spacing:-.018em;
+  text-wrap:balance;
+}
+h1 em{
+  font-style:italic;
+  letter-spacing:-.012em;
+}
+.lede{
+  margin:20px 0 0;
+  max-width:34ch;
+  font-size:16px;
+  line-height:1.55;
+  color:var(--ink-2);
+}
+.act{
+  margin-top:auto;
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+  display:grid;
+  gap:11px;
+  max-width:360px;
+}
+.action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:54px;
+  padding:0 22px;
+  border:1px solid var(--ink);
+  border-radius:2px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:17px;
+  font-weight:500;
+  letter-spacing:.005em;
+  cursor:pointer;
+  transition:background-color .18s ease, color .18s ease, opacity .18s ease;
+}
+.action[disabled]{opacity:.34;cursor:not-allowed}
+.action--quiet{
+  background:transparent;
+  color:var(--ink);
+}
+.fine{
+  margin:0;
+  font-size:12px;
+  line-height:1.45;
+  color:var(--ink-3);
+}
+.act-status{
+  display:none;
+  gap:3px;
+}
+.is-made .act-status{display:grid}
+.is-made .action{display:none}
+.is-made .act-hint{display:none}
+.act-status b{
+  font-weight:500;
+  font-size:15px;
+  letter-spacing:.005em;
+}
+
+/* ---- the sheet ---- */
+
+.work{display:none}
+.work.is-open{display:block}
+.fold{
+  height:1px;
+  margin:0;
+  background:var(--rule-2);
+  transform:scaleX(0);
+  transform-origin:0 50%;
+  transition:transform .9s var(--ease);
+}
+.is-open .fold{transform:scaleX(1)}
+
+.sheet{padding-top:30px}
+.sheet-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--rule);
+}
+.sheet-head:focus,
+.lines li:focus{outline:none}
+.lines li:focus-visible p{
+  text-decoration:underline;
+  text-decoration-color:var(--rule-2);
+  text-underline-offset:5px;
+}
+.state{
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+}
+.state.is-signed{color:var(--red)}
+.state.is-signed::before{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;
+  margin-right:7px;
+  vertical-align:1px;
+  border-radius:50%;
+  background:var(--red);
+}
+.lines{list-style:none;margin:0;padding:0}
+.lines li{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:16px;
+  align-items:baseline;
+  padding:20px 0;
+  border-bottom:1px solid var(--rule);
+}
+.lines p{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(17px,4.7vw,21px);
+  line-height:1.26;
+  letter-spacing:-.004em;
+}
+.lines li:first-child p{
+  font-size:clamp(23px,6.6vw,31px);
+  line-height:1.14;
+  letter-spacing:-.014em;
+}
+.lines .src{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.06em;
+  color:var(--ink-3);
+  white-space:nowrap;
+}
+.sheet-foot{
+  margin:12px 0 0;
+  display:flex;
+  justify-content:flex-end;
+}
+
+.source{
+  margin-top:38px;
+  padding-top:20px;
+  border-top:1px solid var(--rule-2);
+}
+.label{
+  margin:0 0 12px;
+  font-size:12.5px;
+  letter-spacing:.015em;
+  color:var(--ink-2);
+}
+.source ol{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:9px;
+}
+.source li{
+  display:grid;
+  grid-template-columns:26px minmax(0,1fr);
+  gap:4px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.source .mono{padding-top:1px}
+
+/* ---- review and signature ---- */
+
+.sign{
+  margin-top:34px;
+  padding-top:22px;
+  border-top:1px solid var(--rule-2);
+  display:grid;
+  gap:16px;
+  max-width:420px;
+}
+.check{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:6px 0;
+  font-size:15px;
+  line-height:1.4;
+  cursor:pointer;
+}
+.check input{
+  flex:0 0 auto;
+  width:19px;
+  height:19px;
+  margin:2px 0 0;
+  accent-color:#221f1b;
+}
+.keep{display:none;gap:10px}
+.keep.is-shown{display:grid}
+.keep-link{
+  justify-self:start;
+  display:inline-block;
+  font-size:15px;
+  font-weight:500;
+  text-decoration:none;
+  padding:7px 0 5px;
+  border-bottom:1px solid var(--ink);
+}
+.signed-line{
+  display:none;
+  margin:0;
+  font-size:15px;
+  color:var(--ink);
+}
+.signed-line.is-shown{display:block}
+
+/* The demo is one surface, not the product. This is where it hands over. */
+.next{
+  display:none;
+  gap:12px;
+  margin-top:2px;
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+}
+.next.is-shown{display:grid}
+.next p{
+  margin:0;
+  font-size:14.5px;
+  line-height:1.5;
+  color:var(--ink-2);
+}
+.next .action{
+  min-height:52px;
+  font-size:16px;
+  text-decoration:none;
+}
+.link-quiet{
+  justify-self:start;
+  margin-top:4px;
+  padding:10px 0 8px;
+  border:0;
+  border-bottom:1px solid var(--rule-2);
+  border-radius:0;
+  background:none;
+  font-size:14px;
+  letter-spacing:.01em;
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:color .16s ease, border-color .16s ease;
+}
+
+.foot{
+  margin-top:clamp(28px,5vh,64px);
+  padding-top:18px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+}
+.foot p{
+  margin:0;
+  font-family:var(--serif);
+  font-size:16px;
+  letter-spacing:-.004em;
+}
+
+/* ---- desktop composition ---- */
+
+@media (min-width:900px){
+  .opening{
+    display:block;
+    padding-top:clamp(84px,17vh,180px);
+    padding-bottom:clamp(56px,10vh,110px);
+  }
+  .hero{max-width:760px}
+  .act{
+    margin-top:clamp(40px,6vh,64px);
+    padding-top:0;
+    border-top:0;
+    max-width:340px;
+  }
+  h1{font-size:clamp(46px,4.4vw,64px);max-width:17ch}
+  .lede{margin-top:26px;font-size:16.5px;max-width:38ch}
+  .lines li{padding:24px 0}
+  .lines li:first-child p{font-size:38px}
+  .lines p{font-size:23px}
+  .sheet{padding-top:40px}
+  .source li{font-size:14px}
+  .foot{flex-direction:row;align-items:baseline;justify-content:space-between}
+}
+
+/* ---- hover, only where hover exists ---- */
+
+@media (hover: hover) and (pointer: fine){
+  .action:hover{background:transparent;color:var(--ink)}
+  .action--quiet:hover{background:var(--ink);color:var(--paper)}
+  .keep-link:hover{opacity:.62}
+  .link-quiet:hover{color:var(--ink);border-bottom-color:var(--ink)}
+}
+
+/* ---- motion ---- */
+
+@media (prefers-reduced-motion: no-preference){
+  .is-open .lines li{
+    animation:rise .6s var(--ease) both;
+    animation-delay:calc(var(--i,0) * 85ms + 140ms);
+  }
+  .is-open .source,
+  .is-open .sign{
+    animation:rise .55s var(--ease) both;
+    animation-delay:620ms;
+  }
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(9px)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+  .fold{transform:none}
+  .is-open .fold{transform:scaleX(1)}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="bar">
+    <span class="brand">GenCreator</span>
+    <span class="bar-note">A studio for authored editions</span>
+  </header>
+
+  <main>
+    <section class="opening" id="opening">
+      <div class="hero">
+        <p class="kicker">Editions</p>
+        <h1>Your source is the beginning. <em>Your choices make the edition.</em></h1>
+        <p class="lede">This page is one surface of GenCreator, where a creator makes an edition from their own source. It composes three lines from the notebook page printed under it, each cut from a sentence you can still read. Nothing leaves until you sign.</p>
+      </div>
+
+      <div class="act" id="act">
+        <button class="action" id="make" type="button">Make the edition</button>
+        <p class="fine act-hint">Sample source · three sentences from a notebook page</p>
+        <div class="act-status" id="actStatus">
+          <b>Edition 001, in draft.</b>
+          <span class="fine">Three lines below, each naming the sentence it kept.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work" aria-labelledby="workName">
+      <h2 class="sr-only" id="workName">Edition 001 and its source</h2>
+      <div class="fold" aria-hidden="true"></div>
+
+      <div class="sheet">
+        <div class="sheet-head" id="sheetHead" tabindex="-1">
+          <span class="mono">edition 001</span>
+          <span class="state" id="state" role="status" aria-live="polite"></span>
+        </div>
+        <ol class="lines" id="lines"></ol>
+        <p class="sheet-foot mono" id="sheetFoot">source 1–3</p>
+      </div>
+
+      <div class="source">
+        <p class="label">Source, as written</p>
+        <ol id="source-list">
+          <li><span class="mono">1</span><span class="src-line">I keep writing about the same door, and every draft finds a different room behind it.</span></li>
+          <li><span class="mono">2</span><span class="src-line">The first version was six pages and the last one is a paragraph that still says most of it.</span></li>
+          <li><span class="mono">3</span><span class="src-line">What changed was not the idea but how long I let it sit before I cut anything.</span></li>
+        </ol>
+      </div>
+
+      <div class="sign">
+        <p class="label">Review</p>
+        <label class="check" for="read">
+          <input type="checkbox" id="read">
+          <span>I read each line against the source.</span>
+        </label>
+        <button class="action action--quiet" id="sign" type="button" disabled>Sign this edition</button>
+        <p class="signed-line" id="signedLine">Signed. The edition is yours to keep.</p>
+        <div class="keep" id="keepBlock">
+          <a class="keep-link" id="keep" href="#" download="edition-001.md">Keep edition 001 (.md)</a>
+          <p class="fine">This page stores nothing after you close it. The file is the edition.</p>
+        </div>
+        <div class="next" id="nextStep">
+          <p>GenCreator is the studio that keeps the source, the draft and the signed edition together.</p>
+          <a class="action" id="studio" href="https://gencreator.ai/">Open the studio</a>
+        </div>
+        <button class="link-quiet" id="again" type="button">Make another</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Make your first edition. Make the next one better.</p>
+    <span class="mono">gencreator</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var makeBtn = document.getElementById("make");
+  var act = document.getElementById("act");
+  var work = document.getElementById("work");
+  var linesEl = document.getElementById("lines");
+  var stateEl = document.getElementById("state");
+  var footEl = document.getElementById("sheetFoot");
+  var readEl = document.getElementById("read");
+  var signBtn = document.getElementById("sign");
+  var signedLine = document.getElementById("signedLine");
+  var keepBlock = document.getElementById("keepBlock");
+  var keepLink = document.getElementById("keep");
+  var sheetHead = document.getElementById("sheetHead");
+  var nextStep = document.getElementById("nextStep");
+  var againBtn = document.getElementById("again");
+
+  var sentences = Array.prototype.map.call(
+    document.querySelectorAll("#source-list .src-line"),
+    function (el) { return el.textContent.replace(/\s+/g, " ").trim(); }
+  );
+
+  var composed = [];
+  var state = "draft";
+  var signedOn = null;
+  var blobUrl = null;
+
+  function clauseOf(text) {
+    var clean = text.replace(/\s+/g, " ").trim();
+    var parts = clean.split(/\s*[,;:—–]\s*|\s+(?:and|but|then|because|so)\s+/i);
+    var first = (parts[0] || clean).replace(/[.,;:—–\s]+$/, "").trim();
+    if (first.split(/\s+/).length < 3) {
+      first = clean.replace(/[.\s]+$/, "");
+    }
+    return first;
+  }
+
+  function today() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function buildEdition() {
+    composed = sentences.map(clauseOf);
+    linesEl.innerHTML = "";
+    composed.forEach(function (line, i) {
+      var li = document.createElement("li");
+      if (i === 0) li.tabIndex = -1;
+      li.style.setProperty("--i", String(i));
+      var p = document.createElement("p");
+      p.textContent = line;
+      var tag = document.createElement("span");
+      tag.className = "src";
+      tag.textContent = "src " + (i + 1);
+      li.appendChild(p);
+      li.appendChild(tag);
+      linesEl.appendChild(li);
+    });
+  }
+
+  function editionFile() {
+    var out = ["edition 001"];
+    out.push(state === "signed" ? "signed " + signedOn : "draft, unsigned");
+    out.push("");
+    composed.forEach(function (line) { out.push(line); });
+    out.push("");
+    out.push("source");
+    sentences.forEach(function (s, i) { out.push((i + 1) + ". " + s); });
+    out.push("");
+    out.push("Nothing publishes until you sign.");
+    return out.join("\n");
+  }
+
+  function openEdition() {
+    if (act.classList.contains("is-made")) return;
+    act.classList.add("is-made");
+    buildEdition();
+    work.classList.add("is-open");
+    var behavior = reduceQuery.matches ? "auto" : "smooth";
+    window.setTimeout(function () {
+      work.scrollIntoView({ behavior: behavior, block: "start" });
+    }, reduceQuery.matches ? 0 : 90);
+
+    // The button that opened this is gone, so focus lands on the first line
+    // and the live region states the edition once.
+    window.requestAnimationFrame(function () {
+      stateEl.textContent = "draft, unsigned";
+      var first = linesEl.querySelector("li");
+      (first || sheetHead).focus({ preventScroll: true });
+    });
+  }
+
+  function signEdition() {
+    if (state === "signed") return;
+    state = "signed";
+    signedOn = today();
+    stateEl.textContent = "signed " + signedOn;
+    stateEl.classList.add("is-signed");
+    footEl.textContent = "source 1–3 · signed " + signedOn;
+    readEl.disabled = true;
+    signBtn.hidden = true;
+    signedLine.classList.add("is-shown");
+    keepBlock.classList.add("is-shown");
+    nextStep.classList.add("is-shown");
+
+    var blob = new Blob([editionFile()], { type: "text/plain;charset=utf-8" });
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(blob);
+    keepLink.href = blobUrl;
+
+    // The sign button is gone too; hand focus to the file it just produced.
+    window.requestAnimationFrame(function () {
+      keepLink.focus({ preventScroll: true });
+    });
+  }
+
+  function makeAnother() {
+    if (blobUrl) {
+      URL.revokeObjectURL(blobUrl);
+      blobUrl = null;
+    }
+    keepLink.removeAttribute("href");
+
+    // Hide the sheet before clearing the live region so the reset is silent.
+    work.classList.remove("is-open");
+    act.classList.remove("is-made");
+
+    composed = [];
+    state = "draft";
+    signedOn = null;
+    linesEl.innerHTML = "";
+    readEl.checked = false;
+    readEl.disabled = false;
+    signBtn.hidden = false;
+    signBtn.disabled = true;
+    signedLine.classList.remove("is-shown");
+    keepBlock.classList.remove("is-shown");
+    nextStep.classList.remove("is-shown");
+    stateEl.classList.remove("is-signed");
+    stateEl.textContent = "";
+    footEl.textContent = "source 1–3";
+
+    makeBtn.focus();
+  }
+
+  readEl.addEventListener("change", function () {
+    signBtn.disabled = !readEl.checked;
+  });
+  makeBtn.addEventListener("click", openEdition);
+  signBtn.addEventListener("click", signEdition);
+  againBtn.addEventListener("click", makeAnother);
+
+  // A keyboard or reader.user reaching the button with Enter is the same press.
+  makeBtn.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      openEdition();
+    }
+  });
+})();
+</script>
+</body>
+</html>

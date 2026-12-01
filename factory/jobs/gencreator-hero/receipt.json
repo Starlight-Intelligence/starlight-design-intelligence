@@ -1,0 +1,70 @@
+{
+  "schema": "starlight.design_factory_receipt.v1",
+  "job": "gencreator-hero",
+  "at": "2026-12-01T03:28:25.070Z",
+  "variant": "a",
+  "sourceSha256": "1289c2058e6a115e110adf91b32c837a48682c84de5279ed347b01a6bfbcf4f7",
+  "bundleSha256": "1289c2058e6a115e110adf91b32c837a48682c84de5279ed347b01a6bfbcf4f7",
+  "files": [
+    "index.html"
+  ],
+  "audit": {
+    "gate": "pass",
+    "score": 1,
+    "pass": 17,
+    "total": 17,
+    "blocking": [],
+    "warnings": []
+  },
+  "captures": [],
+  "brief": {
+    "job": "Give a creator one reason to sign up in the first viewport, and a second screen that proves it works",
+    "audience": "creators who already use AI daily and are tired of prompt dumps",
+    "surface": "landing-page",
+    "brand": "gencreator",
+    "referenceBar": [
+      {
+        "name": "Linear",
+        "dimension": "restraint under density"
+      },
+      {
+        "name": "Arc",
+        "dimension": "the first viewport earns the scroll"
+      },
+      {
+        "name": "Framer",
+        "dimension": "motion that explains state rather than decorating it"
+      }
+    ],
+    "constraints": [
+      "self-contained HTML",
+      "no remote assets",
+      "one h1",
+      "390px first",
+      "reduced-motion path required"
+    ],
+    "acceptance": [
+      "passes the factory gate with zero blocking checks",
+      "a stranger can state what the product does after one screen",
+      "no claim that is not evidenced in the page"
+    ]
+  },
+  "generator": {
+    "name": "agent",
+    "kind": "agent"
+  },
+  "statement": {
+    "is": "A local, self-contained preview bundle with reproducible hashes.",
+    "isNot": [
+      "a deployment",
+      "a human design approval",
+      "an adoption by an owning repo",
+      "proof of visual quality"
+    ]
+  },
+  "next": [
+    "Open C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gencreator-hero/dist/gencreator-hero/index.html in a browser at 390 and 1440.",
+    "Run the owning repo link check before any deploy.",
+    "Deploy through the owning repo pipeline, not from this folder."
+  ]
+}

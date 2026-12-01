@@ -2,7 +2,7 @@
   "schema": "starlight.design_factory_job.v1",
   "id": "gate-demo",
   "created": "2026-12-01T02:41:41.707Z",
-  "updated": "2026-12-01T02:41:57.847Z",
+  "updated": "2026-12-01T03:28:25.439Z",
   "stage": "ship",
   "brief": {
     "job": "Prove the factory gate separates a compliant surface from three named defects",
@@ -80,7 +80,7 @@
   },
   "ship": {
     "dist": "C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gate-demo/dist/gate-demo",
-    "receipt": "C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gate-demo/dist/gate-demo/receipt.json",
-    "at": "2026-12-01T02:41:44.191Z"
+    "receipt": "C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gate-demo/receipt.json",
+    "at": "2026-12-01T03:28:25.439Z"
   }
 }

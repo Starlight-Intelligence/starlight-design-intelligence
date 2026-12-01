@@ -64,7 +64,10 @@ export async function ship({ job, variant, audit, captures = [], jobDir }) {
       'Deploy through the owning repo pipeline, not from this folder.',
     ],
   };
-  await writeFile(join(dist, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n', 'utf8');
+  // The receipt is evidence, so it lives in the job folder where it is versioned.
+  // The bundle itself may be ignored by a global `dist/` rule; the receipt may not.
+  const receiptPath = join(jobDir, 'receipt.json');
+  await writeFile(receiptPath, JSON.stringify(receipt, null, 2) + '\n', 'utf8');
 
-  return { dist: dist.replace(/\\/g, '/'), receipt: join(dist, 'receipt.json').replace(/\\/g, '/'), files: copied.length };
+  return { dist: dist.replace(/\\/g, '/'), receipt: receiptPath.replace(/\\/g, '/'), files: copied.length };
 }

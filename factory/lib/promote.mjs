@@ -4,13 +4,19 @@ import { sha256, nowIso } from './job.mjs';
 
 const TOKEN_RE = /--([a-z0-9-]+)\s*:\s*([^;}]+);/gi;
 
-/** Pull declared custom properties out of the source. Real values, no invention. */
+/**
+ * Pull custom properties out of `:root` blocks only.
+ * A class like `.action--quiet:hover{...}` is not a token, and reading the whole
+ * document for `--x: y;` picks it up.
+ */
 export function extractTokens(html) {
   const seen = new Map();
-  for (const m of html.matchAll(TOKEN_RE)) {
-    const name = m[1].trim();
-    const value = m[2].trim();
-    if (!seen.has(name)) seen.set(name, value);
+  for (const block of html.matchAll(/:root\s*\{([^}]*)\}/g)) {
+    for (const m of block[1].matchAll(TOKEN_RE)) {
+      const name = m[1].trim();
+      const value = m[2].trim();
+      if (!seen.has(name)) seen.set(name, value);
+    }
   }
   return seen;
 }

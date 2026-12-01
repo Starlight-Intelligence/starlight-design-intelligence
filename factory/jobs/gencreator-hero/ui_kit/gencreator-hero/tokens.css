@@ -1,0 +1,14 @@
+/* Extracted from jobs/gencreator-hero/variants/a.html by the design factory. 11 properties. */
+:root {
+  --paper: #fbf9f5;
+  --ink: #221f1b;
+  --ink-2: #6b635a;
+  --ink-3: #746b61;
+  --rule: rgba(34,31,27,.13);
+  --rule-2: rgba(34,31,27,.32);
+  --red: #c8322a;
+  --serif: "Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  --sans: "Instrument Sans","Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono: "JetBrains Mono","SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --ease: cubic-bezier(.2,.75,.2,1);
+}

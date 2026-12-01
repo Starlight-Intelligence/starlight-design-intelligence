@@ -1,0 +1,354 @@
+{
+  "schema": "starlight.design_factory_audit.v1",
+  "job": "gencreator-hero",
+  "at": "2026-12-01T03:27:59.714Z",
+  "ranking": [
+    "a",
+    "b",
+    "c"
+  ],
+  "variants": {
+    "a": {
+      "id": "a",
+      "file": "jobs/gencreator-hero/variants/a.html",
+      "pass": 17,
+      "total": 17,
+      "score": 1,
+      "gate": "pass",
+      "blocking": [],
+      "warnings": [],
+      "results": [
+        {
+          "id": "viewport-cover",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Every env(safe-area-inset-*) resolves to 0 without viewport-fit=cover, so safe-area padding is dead code that reads as done."
+        },
+        {
+          "id": "no-zoom-lock",
+          "severity": "blocking",
+          "ok": true,
+          "why": "user-scalable=no and maximum-scale=1 remove zoom, which is an accessibility right. Fix the input size instead."
+        },
+        {
+          "id": "no-100vh",
+          "severity": "blocking",
+          "ok": true,
+          "why": "100vh hides the bottom of the screen behind mobile browser chrome. Use 100dvh for shells and 100svh for heroes."
+        },
+        {
+          "id": "reduced-motion",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Anything that moves needs a first-class prefers-reduced-motion path, not a courtesy."
+        },
+        {
+          "id": "document-title",
+          "severity": "blocking",
+          "ok": true,
+          "why": "A surface without a real title is not shippable and is not indexable."
+        },
+        {
+          "id": "no-placeholder-copy",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Placeholder copy is the clearest tell that a draft was handed over as finished."
+        },
+        {
+          "id": "slop-budget",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Two or more rows of the estate slop table matched. The bar is not met however the diff reads."
+        },
+        {
+          "id": "tap-highlight",
+          "severity": "warning",
+          "ok": true,
+          "why": "Without -webkit-tap-highlight-color: transparent every tap flashes grey, which reads as a website."
+        },
+        {
+          "id": "text-size-adjust",
+          "severity": "warning",
+          "ok": true,
+          "why": "Text inflates on rotate without -webkit-text-size-adjust: 100%."
+        },
+        {
+          "id": "touch-action",
+          "severity": "warning",
+          "ok": true,
+          "why": "Buttons and links need touch-action: manipulation or they carry a tap delay."
+        },
+        {
+          "id": "hover-gated",
+          "severity": "warning",
+          "ok": true,
+          "why": "Hover styles outside @media (hover: hover) leave a sticky hover state after tap on touch devices."
+        },
+        {
+          "id": "input-16px",
+          "severity": "warning",
+          "ok": true,
+          "why": "Form fields below 16px trigger iOS focus zoom."
+        },
+        {
+          "id": "single-h1",
+          "severity": "warning",
+          "ok": true,
+          "why": "One screen, one job. More than one h1 means the hierarchy was not decided."
+        },
+        {
+          "id": "meta-description",
+          "severity": "warning",
+          "ok": true,
+          "why": "A surface with no description cannot be shared honestly."
+        },
+        {
+          "id": "html-lang",
+          "severity": "warning",
+          "ok": true,
+          "why": "The document language drives screen-reader pronunciation."
+        },
+        {
+          "id": "font-identity",
+          "severity": "warning",
+          "ok": true,
+          "why": "Default browser fonts are a named estate tell. Declare a real family or ship a face."
+        },
+        {
+          "id": "self-contained",
+          "severity": "warning",
+          "ok": true,
+          "why": "A review artifact that depends on a remote script or stylesheet can fail to render the same way twice."
+        }
+      ]
+    },
+    "b": {
+      "id": "b",
+      "file": "jobs/gencreator-hero/variants/b.html",
+      "pass": 17,
+      "total": 17,
+      "score": 1,
+      "gate": "pass",
+      "blocking": [],
+      "warnings": [],
+      "results": [
+        {
+          "id": "viewport-cover",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Every env(safe-area-inset-*) resolves to 0 without viewport-fit=cover, so safe-area padding is dead code that reads as done."
+        },
+        {
+          "id": "no-zoom-lock",
+          "severity": "blocking",
+          "ok": true,
+          "why": "user-scalable=no and maximum-scale=1 remove zoom, which is an accessibility right. Fix the input size instead."
+        },
+        {
+          "id": "no-100vh",
+          "severity": "blocking",
+          "ok": true,
+          "why": "100vh hides the bottom of the screen behind mobile browser chrome. Use 100dvh for shells and 100svh for heroes."
+        },
+        {
+          "id": "reduced-motion",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Anything that moves needs a first-class prefers-reduced-motion path, not a courtesy."
+        },
+        {
+          "id": "document-title",
+          "severity": "blocking",
+          "ok": true,
+          "why": "A surface without a real title is not shippable and is not indexable."
+        },
+        {
+          "id": "no-placeholder-copy",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Placeholder copy is the clearest tell that a draft was handed over as finished."
+        },
+        {
+          "id": "slop-budget",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Two or more rows of the estate slop table matched. The bar is not met however the diff reads."
+        },
+        {
+          "id": "tap-highlight",
+          "severity": "warning",
+          "ok": true,
+          "why": "Without -webkit-tap-highlight-color: transparent every tap flashes grey, which reads as a website."
+        },
+        {
+          "id": "text-size-adjust",
+          "severity": "warning",
+          "ok": true,
+          "why": "Text inflates on rotate without -webkit-text-size-adjust: 100%."
+        },
+        {
+          "id": "touch-action",
+          "severity": "warning",
+          "ok": true,
+          "why": "Buttons and links need touch-action: manipulation or they carry a tap delay."
+        },
+        {
+          "id": "hover-gated",
+          "severity": "warning",
+          "ok": true,
+          "why": "Hover styles outside @media (hover: hover) leave a sticky hover state after tap on touch devices."
+        },
+        {
+          "id": "input-16px",
+          "severity": "warning",
+          "ok": true,
+          "why": "Form fields below 16px trigger iOS focus zoom."
+        },
+        {
+          "id": "single-h1",
+          "severity": "warning",
+          "ok": true,
+          "why": "One screen, one job. More than one h1 means the hierarchy was not decided."
+        },
+        {
+          "id": "meta-description",
+          "severity": "warning",
+          "ok": true,
+          "why": "A surface with no description cannot be shared honestly."
+        },
+        {
+          "id": "html-lang",
+          "severity": "warning",
+          "ok": true,
+          "why": "The document language drives screen-reader pronunciation."
+        },
+        {
+          "id": "font-identity",
+          "severity": "warning",
+          "ok": true,
+          "why": "Default browser fonts are a named estate tell. Declare a real family or ship a face."
+        },
+        {
+          "id": "self-contained",
+          "severity": "warning",
+          "ok": true,
+          "why": "A review artifact that depends on a remote script or stylesheet can fail to render the same way twice."
+        }
+      ]
+    },
+    "c": {
+      "id": "c",
+      "file": "jobs/gencreator-hero/variants/c.html",
+      "pass": 17,
+      "total": 17,
+      "score": 1,
+      "gate": "pass",
+      "blocking": [],
+      "warnings": [],
+      "results": [
+        {
+          "id": "viewport-cover",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Every env(safe-area-inset-*) resolves to 0 without viewport-fit=cover, so safe-area padding is dead code that reads as done."
+        },
+        {
+          "id": "no-zoom-lock",
+          "severity": "blocking",
+          "ok": true,
+          "why": "user-scalable=no and maximum-scale=1 remove zoom, which is an accessibility right. Fix the input size instead."
+        },
+        {
+          "id": "no-100vh",
+          "severity": "blocking",
+          "ok": true,
+          "why": "100vh hides the bottom of the screen behind mobile browser chrome. Use 100dvh for shells and 100svh for heroes."
+        },
+        {
+          "id": "reduced-motion",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Anything that moves needs a first-class prefers-reduced-motion path, not a courtesy."
+        },
+        {
+          "id": "document-title",
+          "severity": "blocking",
+          "ok": true,
+          "why": "A surface without a real title is not shippable and is not indexable."
+        },
+        {
+          "id": "no-placeholder-copy",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Placeholder copy is the clearest tell that a draft was handed over as finished."
+        },
+        {
+          "id": "slop-budget",
+          "severity": "blocking",
+          "ok": true,
+          "why": "Two or more rows of the estate slop table matched. The bar is not met however the diff reads."
+        },
+        {
+          "id": "tap-highlight",
+          "severity": "warning",
+          "ok": true,
+          "why": "Without -webkit-tap-highlight-color: transparent every tap flashes grey, which reads as a website."
+        },
+        {
+          "id": "text-size-adjust",
+          "severity": "warning",
+          "ok": true,
+          "why": "Text inflates on rotate without -webkit-text-size-adjust: 100%."
+        },
+        {
+          "id": "touch-action",
+          "severity": "warning",
+          "ok": true,
+          "why": "Buttons and links need touch-action: manipulation or they carry a tap delay."
+        },
+        {
+          "id": "hover-gated",
+          "severity": "warning",
+          "ok": true,
+          "why": "Hover styles outside @media (hover: hover) leave a sticky hover state after tap on touch devices."
+        },
+        {
+          "id": "input-16px",
+          "severity": "warning",
+          "ok": true,
+          "why": "Form fields below 16px trigger iOS focus zoom."
+        },
+        {
+          "id": "single-h1",
+          "severity": "warning",
+          "ok": true,
+          "why": "One screen, one job. More than one h1 means the hierarchy was not decided."
+        },
+        {
+          "id": "meta-description",
+          "severity": "warning",
+          "ok": true,
+          "why": "A surface with no description cannot be shared honestly."
+        },
+        {
+          "id": "html-lang",
+          "severity": "warning",
+          "ok": true,
+          "why": "The document language drives screen-reader pronunciation."
+        },
+        {
+          "id": "font-identity",
+          "severity": "warning",
+          "ok": true,
+          "why": "Default browser fonts are a named estate tell. Declare a real family or ship a face."
+        },
+        {
+          "id": "self-contained",
+          "severity": "warning",
+          "ok": true,
+          "why": "A review artifact that depends on a remote script or stylesheet can fail to render the same way twice."
+        }
+      ]
+    }
+  }
+}

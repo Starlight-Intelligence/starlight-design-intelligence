@@ -27,9 +27,17 @@ function countOf(html, re) {
 
 function context(html) {
   const low = html.toLowerCase();
+  // Prose checks read text, not markup: a class named .nextgen or a placeholder=""
+  // attribute is not a copy decision.
+  const text = html
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ');
   return {
     html,
     low,
+    text,
+    lowText: text.toLowerCase(),
     hasInput: /<(input|select|textarea)\b/i.test(html),
     hasHover: /:hover\b/.test(html),
     hasMotion: /(transition|animation)\s*:/.test(html),
@@ -72,14 +80,14 @@ export const CHECKS = [
     id: 'no-placeholder-copy',
     severity: 'blocking',
     why: 'Placeholder copy is the clearest tell that a draft was handed over as finished.',
-    test: (c) => !PLACEHOLDER.test(c.html),
+    test: (c) => !PLACEHOLDER.test(c.text),
   },
   {
     id: 'slop-budget',
     severity: 'blocking',
     why: 'Two or more rows of the estate slop table matched. The bar is not met however the diff reads.',
     test: (c) => {
-      const hits = SLOP_WORDS.filter((w) => c.low.includes(w));
+      const hits = SLOP_WORDS.filter((w) => c.lowText.includes(w));
       return hits.length < 2;
     },
   },

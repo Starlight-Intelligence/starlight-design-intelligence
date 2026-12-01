@@ -1,0 +1,59 @@
+{
+  "schema": "starlight.design_factory_receipt.v1",
+  "job": "gate-demo",
+  "at": "2026-12-01T03:28:25.436Z",
+  "variant": "a",
+  "sourceSha256": "0eac28d9c8ff4c3b665eb210978a06fea93cce2f3b5be341e4494d63456ef9d7",
+  "bundleSha256": "0eac28d9c8ff4c3b665eb210978a06fea93cce2f3b5be341e4494d63456ef9d7",
+  "files": [
+    "index.html"
+  ],
+  "audit": {
+    "gate": "pass",
+    "score": 1,
+    "pass": 17,
+    "total": 17,
+    "blocking": [],
+    "warnings": []
+  },
+  "captures": [],
+  "brief": {
+    "job": "Prove the factory gate separates a compliant surface from three named defects",
+    "audience": "the person reviewing this pipeline",
+    "surface": "landing-page",
+    "brand": "starlight",
+    "referenceBar": [
+      {
+        "name": "Linear",
+        "dimension": "restraint under density"
+      }
+    ],
+    "constraints": [
+      "self-contained HTML",
+      "no remote assets",
+      "one h1"
+    ],
+    "acceptance": [
+      "one variant passes the gate",
+      "two variants fail on named blocking checks"
+    ]
+  },
+  "generator": {
+    "name": "fixture",
+    "kind": "fixture"
+  },
+  "statement": {
+    "is": "A local, self-contained preview bundle with reproducible hashes.",
+    "isNot": [
+      "a deployment",
+      "a human design approval",
+      "an adoption by an owning repo",
+      "proof of visual quality"
+    ]
+  },
+  "next": [
+    "Open C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gate-demo/dist/gate-demo/index.html in a browser at 390 and 1440.",
+    "Run the owning repo link check before any deploy.",
+    "Deploy through the owning repo pipeline, not from this folder."
+  ]
+}
