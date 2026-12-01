@@ -28,6 +28,8 @@
     "validate:experience": "node scripts/validate-experience.mjs",
     "check:frankx-voice": "node scripts/check-frankx-voice.mjs",
     "export:brand": "node scripts/export-brand-handoff.mjs",
+    "factory": "node factory/factory.mjs",
+    "factory:test": "node --test factory/test/factory.test.mjs",
     "design:toolkit": "node scripts/design-toolkit.mjs",
     "build:plugin": "node scripts/build-design-plugin.mjs"
   },

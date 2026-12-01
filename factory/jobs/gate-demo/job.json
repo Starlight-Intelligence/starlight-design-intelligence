@@ -1,0 +1,86 @@
+{
+  "schema": "starlight.design_factory_job.v1",
+  "id": "gate-demo",
+  "created": "2026-12-01T02:41:41.707Z",
+  "updated": "2026-12-01T02:41:57.847Z",
+  "stage": "ship",
+  "brief": {
+    "job": "Prove the factory gate separates a compliant surface from three named defects",
+    "audience": "the person reviewing this pipeline",
+    "surface": "landing-page",
+    "brand": "starlight",
+    "referenceBar": [
+      {
+        "name": "Linear",
+        "dimension": "restraint under density"
+      }
+    ],
+    "constraints": [
+      "self-contained HTML",
+      "no remote assets",
+      "one h1"
+    ],
+    "acceptance": [
+      "one variant passes the gate",
+      "two variants fail on named blocking checks"
+    ]
+  },
+  "generator": {
+    "name": "fixture",
+    "kind": "fixture"
+  },
+  "variants": [
+    {
+      "id": "a",
+      "path": "jobs/gate-demo/variants/a.html",
+      "sha256": "0eac28d9c8ff4c3b665eb210978a06fea93cce2f3b5be341e4494d63456ef9d7",
+      "score": 1,
+      "passed": 17,
+      "total": 17,
+      "blocking": []
+    },
+    {
+      "id": "b",
+      "path": "jobs/gate-demo/variants/b.html",
+      "sha256": "916cd740eedb0f4b28c0eadc9d95f7e7fe2d0b56cc05500676b88a960a9843e9",
+      "score": 0.529,
+      "passed": 9,
+      "total": 17,
+      "blocking": [
+        "viewport-cover",
+        "no-zoom-lock",
+        "no-100vh",
+        "no-placeholder-copy"
+      ]
+    },
+    {
+      "id": "c",
+      "path": "jobs/gate-demo/variants/c.html",
+      "sha256": "494dc72728549e56aff9690021300ad565bdc307bea8f08b571cf978d96a3cd0",
+      "score": 0.882,
+      "passed": 15,
+      "total": 17,
+      "blocking": [
+        "reduced-motion",
+        "slop-budget"
+      ]
+    }
+  ],
+  "winner": "a",
+  "render": {
+    "status": "blocked",
+    "reason": "playwright is not installed in this checkout",
+    "fix": "npm ci && node factory/factory.mjs render --job <id>",
+    "captures": []
+  },
+  "promotion": {
+    "uiKit": "C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gate-demo/ui_kit/gate-demo",
+    "tokens": 6,
+    "at": "2026-12-01T02:41:44.025Z"
+  },
+  "ship": {
+    "dist": "C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gate-demo/dist/gate-demo",
+    "receipt": "C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gate-demo/dist/gate-demo/receipt.json",
+    "at": "2026-12-01T02:41:44.191Z"
+  }
+}

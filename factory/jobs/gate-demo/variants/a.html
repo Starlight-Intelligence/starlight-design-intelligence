@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Gate fixture A, a minimal compliant surface used to prove the design factory audit passes.">
+<title>Gate fixture A</title>
+<style>
+  :root {
+    --ink: #16150f;
+    --paper: #f6f4ef;
+    --rule: #d8d2c7;
+    --accent: #2f5d50;
+    --measure: 33rem;
+    --step: 1.5rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-tap-highlight-color: transparent;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  main {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: calc(var(--step) * 3) var(--step);
+  }
+  h1 {
+    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 0 var(--step);
+    text-wrap: balance;
+  }
+  p { margin: 0 0 var(--step); max-width: 30rem; }
+  .rule { height: 1px; background: var(--rule); margin: calc(var(--step) * 1.5) 0; }
+  button, a.action {
+    font: inherit;
+    touch-action: manipulation;
+    display: inline-block;
+    padding: 0.65rem 1.1rem;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 160ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover, a.action:hover { background: #24483e; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button, a.action { transition: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>A surface built to pass the gate on purpose</h1>
+  <p>This document exists so the audit can be shown passing. It is not a design
+  proposal. Every check it satisfies is listed in <code>audit.json</code>.</p>
+  <div class="rule"></div>
+  <p>The point of a fixture is that it stops moving. If this file changes, the
+  audit result should be expected to change with it.</p>
+  <a class="action" href="#next">Continue</a>
+</main>
+</body>
+</html>
