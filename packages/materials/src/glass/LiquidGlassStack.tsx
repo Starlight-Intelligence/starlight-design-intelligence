@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from 'react';
-import { glassLeaves, type GlassLayer, type GlassLeaf } from './liquid-glass-stack.ts';
+import { glassLeaves, overlapPx, paddingBottomPx, LEAF_PADDING_Y, type GlassLayer, type GlassLeaf } from './liquid-glass-stack.ts';
 
 export interface LiquidGlassStackProps {
   /** The real sections this stack carries, front to back. Empty means nothing renders. */
@@ -15,13 +15,40 @@ export interface LiquidGlassStackProps {
 }
 
 // The component is self-styled on purpose: a consumer that vendors it through
-// bin/vendor.mjs gets two files and needs nothing else — no stylesheet import,
-// no token dependency. The only rules that live in materials.css are the
-// prefers-reduced-transparency and no-backdrop-filter fallbacks, which inline
-// styles cannot express; the vendored copy stays readable without them.
+// bin/vendor.mjs gets two files and needs nothing else, no stylesheet import,
+// no token dependency. Glass, orbit and layout are all inline styles. The two
+// rules inline CSS cannot express (prefers-reduced-transparency, and browsers
+// with no backdrop-filter) are rendered by the component itself as a <style>
+// element, so the vendored copy keeps them too.
 
 const INK = '7, 10, 16';
 const LIGHT = '251, 246, 235';
+/** The opaque designed still: the `--sl-color-glass-opaque` token, inlined so a
+ * vendored copy needs no token file. */
+const OPAQUE = '17, 17, 19';
+
+/**
+ * The two preference rules inline styles cannot express, rendered by the
+ * component itself so a vendored copy keeps them. `!important` beats the
+ * inline declarations on the leaves, by design.
+ *
+ * A consumer that already imports `styles/materials.css` gets the same rules
+ * twice; identical declarations, so the cascade result is unchanged.
+ */
+export const LIQUID_GLASS_FALLBACK_CSS = `
+@media (prefers-reduced-transparency: reduce) {
+  .sl-liquid-leaf {
+    background: rgb(${OPAQUE}) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    opacity: 1 !important;
+  }
+  .sl-liquid-orbit { display: none !important; }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sl-liquid-leaf { background: rgb(${OPAQUE}) !important; }
+}
+`;
 
 /** Estate glass ink tier: the flat glass material's 62%, scaled by leaf presence. */
 const inkFor = (leaf: GlassLeaf) => `rgba(${INK}, ${(leaf.opacity * 0.62).toFixed(3)})`;
@@ -30,7 +57,7 @@ const inkFor = (leaf: GlassLeaf) => `rgba(${INK}, ${(leaf.opacity * 0.62).toFixe
  * predecessor, keeping that predecessor's lip (its offset) visible above it. */
 const leafStyle = (leaf: GlassLeaf, prev: GlassLeaf | undefined): CSSProperties => ({
   position: 'relative',
-  marginTop: prev ? `${-(prev.offsetPx + 16)}px` : undefined,
+  marginTop: prev ? `${-overlapPx(prev)}px` : undefined,
   marginInline: `${leaf.insetPx}px`,
   zIndex: 10 - leaf.index,
   borderRadius: '16px',
@@ -39,7 +66,11 @@ const leafStyle = (leaf: GlassLeaf, prev: GlassLeaf | undefined): CSSProperties 
   backdropFilter: `blur(${leaf.blurPx}px)`,
   WebkitBackdropFilter: `blur(${leaf.blurPx}px)`,
   boxShadow: `0 8px 24px rgba(${INK}, 0.35), inset 0 1px 0 rgba(${LIGHT}, 0.22)`,
-  padding: '14px 20px',
+  paddingTop: LEAF_PADDING_Y,
+  paddingInline: 20,
+  // Bottom padding absorbs the overlap the next shallower panel applies, so the
+  // lip is covered but the title and body never are.
+  paddingBottom: paddingBottomPx(leaf),
   opacity: leaf.opacity,
   lineHeight: 1.6,
   color: `rgba(${LIGHT}, 0.96)`,
@@ -92,6 +123,7 @@ export function LiquidGlassStack({
       className={className ? `sl-liquid-stack ${className}` : 'sl-liquid-stack'}
       style={{ position: 'relative', isolation: 'isolate', ...style }}
     >
+      <style data-slot="liquid-glass-fallback">{LIQUID_GLASS_FALLBACK_CSS}</style>
       {scene ? (
         <div
           data-slot="liquid-glass-scene"

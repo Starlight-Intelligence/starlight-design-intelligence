@@ -1,6 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { glassLeaves, MAX_LEAVES } from '../src/glass/liquid-glass-stack.ts';
+import {
+  glassLeaves,
+  MAX_LEAVES,
+  overlapPx,
+  paddingBottomPx,
+  LEAF_PADDING_Y,
+} from '../src/glass/liquid-glass-stack.ts';
 
 test('no layers draws nothing', () => {
   assert.deepEqual(glassLeaves(), { leaves: [], hidden: 0 });
@@ -45,4 +51,28 @@ test('the honest maximum draws everything and hides nothing', () => {
   const { leaves, hidden } = glassLeaves(four);
   assert.equal(leaves.length, 4);
   assert.equal(hidden, 0);
+});
+
+test('the overlap a panel applies never reaches the content beneath it', () => {
+  const { leaves } = glassLeaves(
+    Array.from({ length: MAX_LEAVES }, (_, i) => ({ title: `T${i}`, body: `body ${i}` })),
+  );
+  for (const leaf of leaves) {
+    // The panel in front pulls up by overlapPx(leaf); the leaf's own bottom
+    // padding has to absorb all of it, or body text is covered.
+    assert.ok(
+      paddingBottomPx(leaf) >= overlapPx(leaf),
+      `leaf ${leaf.index}: bottom padding ${paddingBottomPx(leaf)} < overlap ${overlapPx(leaf)}`,
+    );
+    assert.ok(paddingBottomPx(leaf) > overlapPx(leaf), 'a lip of padding stays visible');
+  }
+  // The deepest leaf of the three-layer demo: overlap 44px, padding 58px.
+  const three = glassLeaves([
+    { title: 'One', body: 'a' },
+    { title: 'Two', body: 'b' },
+    { title: 'Three', body: 'c' },
+  ]).leaves;
+  assert.equal(overlapPx(three[2]), 44);
+  assert.equal(paddingBottomPx(three[2]), 58);
+  assert.equal(paddingBottomPx(three[0]), LEAF_PADDING_Y + 16);
 });

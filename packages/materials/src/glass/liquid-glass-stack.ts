@@ -24,6 +24,27 @@ export type GlassLeaf = {
 /** The most leaves one stack may draw. Beyond this the stack stops pretending and reports the rest. */
 export const MAX_LEAVES = 4;
 
+/** Vertical padding inside every leaf, before the lip allowance below. */
+export const LEAF_PADDING_Y = 14;
+
+/**
+ * How far the next shallower panel pulls up over this leaf, in px.
+ *
+ * The component paints back to front, so each leaf is overlapped at its bottom
+ * by the panel in front of it. The overlap must never reach the leaf's content.
+ */
+export function overlapPx(leaf: GlassLeaf): number {
+  return leaf.offsetPx + 16;
+}
+
+/**
+ * The leaf's bottom padding. It is at least `overlapPx(leaf)`, so the panel in
+ * front can cover the lip and the padding but never the title or the body.
+ */
+export function paddingBottomPx(leaf: GlassLeaf): number {
+  return LEAF_PADDING_Y + overlapPx(leaf);
+}
+
 /** Blur per tier. Tier 0 is the existing CSS glass tier (24px); each depth step frosts 8px more. */
 const BLUR_BY_TIER = [24, 32, 40, 48];
 
