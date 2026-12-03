@@ -23,6 +23,11 @@ test("installer preserves host instructions and updates one managed block", () =
   const agents = readFileSync(join(repo, "AGENTS.md"), "utf8");
   assert.match(agents, /Keep this line\./u);
   assert.equal((agents.match(/STARLIGHT-EDITORIAL:START/gu) ?? []).length, 1);
+  const creator = readFileSync(join(repo, "CREATOR.md"), "utf8");
+  const standard = readFileSync("editorial/shared-editorial-standard.md", "utf8").trim();
+  const profile = readFileSync("brand-packs/frankx/COPY.md", "utf8").trim();
+  assert.ok(creator.includes(profile));
+  assert.equal(creator.split(standard).length, 2);
   const contract = JSON.parse(readFileSync(join(repo, ".starlight/editorial-contract.json"), "utf8"));
   assert.equal(contract.brand_id, "frankx");
   assert.equal(contract.source.ref, sha);

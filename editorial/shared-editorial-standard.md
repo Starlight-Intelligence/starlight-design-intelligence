@@ -38,3 +38,22 @@ Signals require judgment. Technical terms such as optimize, robust, verify, alig
 ## Final read
 
 Read the copy aloud. Remove any line that sounds engineered to impress. A separate editor or deterministic audit must review generated public copy before release.
+
+## Writing a web page
+
+Give the visitor a reason to stay in the first screen. A listener wants to hear a record. A buyer wants to see what arrives after checkout. A reader opening a fantasy chapter can start in the middle of a scene. Use the opening that belongs to this work. Save a founder's first person for judgments or experiences the founder has actually expressed.
+
+Choose one detail another brand could never inherit by changing the logo. Follow it far enough to reveal a choice or consequence. A production note such as “playback waits on an owned audio file” belongs with the implementation. On a record sleeve the useful words are the track name, what it sounds like and where to play it. When a limitation changes the visitor's decision, say exactly how.
+
+Compose the page around the work. On a music page, give the cover enough room to read and put the listening link beside the title. For software, show the artifact a person gets at the end of a real task. For fiction, choose the scene detail that makes the next line matter. On a phone, reframe around the subject and keep the action in reach. Review the still frame with motion off. Let movement reveal a relationship that the still can only suggest.
+
+| Reader or system | What the page owes them | Check on the candidate |
+| --- | --- | --- |
+| Visitor | A reason to care, one piece of evidence close to its claim, and an intelligible next move. | Open on a phone. Read the first screen aloud. Follow the primary action to the promised work. |
+| Search engine | A descriptive title, a stable canonical address and ordinary links to public work. | Run the design kernel’s `scripts/audit-route-seo.py` on the intended public or preview configuration. Check that important text survives extraction. |
+| Answer engine | On factual pages, a passage that answers a real question precisely enough to quote in context. Name its subject, source and any condition that changes the answer. | Ask one question a visitor would ask. Quote the shortest sufficient passage from the page and follow its evidence. Leave a scene, player or checkout free of questions added solely for discovery. |
+| Agent performing a task | A stable destination and a clearly named action. Where a supported API, feed or MCP tool exists, link its actual contract from developer documentation. | Follow the same link a visitor receives. Verify the documented input, output and access requirements before claiming an integration. |
+
+Use a shared source for public facts repeated in prose and machine-readable records. Structured data should describe what a visitor can verify. Keep private routes private. Treat eligibility, observed citations and completed customer actions as separate measurements.
+
+Google's guidance covers search and its generative features. It calls for useful original content and ordinary SEO. Special AI files and schema are unnecessary for eligibility. OpenAI documents separate controls for search crawling and training. The site owner sets those policies independently. [Google Search guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) · [OpenAI crawler documentation](https://developers.openai.com/api/docs/bots)

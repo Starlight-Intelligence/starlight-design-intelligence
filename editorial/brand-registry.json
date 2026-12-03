@@ -16,6 +16,13 @@
       "repositories": ["frankxai/starlight-intelligence-web", "frankxai/Starlight-Intelligence-System"],
       "profile": "brand-packs/sis/COPY.md"
     },
+    "arcanea": {
+      "display_name": "Arcanea",
+      "state": "active",
+      "domains": ["arcanea.ai"],
+      "repositories": ["frankxai/arcanea-ai-app"],
+      "profile": "brand-packs/arcanea/COPY.md"
+    },
     "gencreator": {
       "display_name": "GenCreator",
       "state": "active",

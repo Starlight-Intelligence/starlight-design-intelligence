@@ -17,6 +17,19 @@ test("flags the screenshot's rhetorical contrast and pseudo-taxonomy", () => {
   assert.ok(findings.some((finding) => finding.rule === "pseudo-taxonomy"));
 });
 
+test("typeset slogans trigger the same rules as their plain-text originals", () => {
+  for (const line of [
+    "It isn't a dashboard. It's a compass.",
+    "This isn't a dashboard but a compass.",
+    "In today's fast-paced world, speed matters."
+  ]) {
+    const rules = (text) => auditText(text, { policy }).map((finding) => finding.rule);
+    assert.ok(rules(line).length > 0);
+    assert.deepEqual(rules(line.replaceAll("'", "’")), rules(line));
+  }
+  assert.deepEqual(auditText("It isn’t available offline. It is available on the web.", { policy }), []);
+});
+
 test("allows literal negation required for accuracy", () => {
   const findings = auditText("This plan is not available in Germany.", { policy });
   assert.equal(findings.filter((finding) => finding.severity === "hard_fail").length, 0);
