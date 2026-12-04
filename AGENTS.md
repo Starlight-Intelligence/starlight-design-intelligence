@@ -55,6 +55,8 @@ When motion, scroll, generated media, GIF/video, or premium polish matters, use
 `skills/motion-and-interaction/SKILL.md` and verify the exported result visually.
 Optional plugins may accelerate production but are not canonical dependencies.
 
+For major experience changes, resolve the [design decision preflight](playbooks/design-decision.md) before implementation. The same contract feeds the scoped Frontier review.
+
 ## Integrated specialist routing
 
 Use `skills/design-orchestrator/SKILL.md` to route design work through the pinned

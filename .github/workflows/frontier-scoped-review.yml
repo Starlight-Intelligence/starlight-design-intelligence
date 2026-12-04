@@ -6,6 +6,10 @@ on:
         description: One literal file or directory prefix ending in / per line
         type: string
         required: true
+      design-decision:
+        description: Product-relative decision record for a major experience covered by these paths
+        type: string
+        default: ''
       evidence-location:
         description: External review links, or authorized artifacts in the private owning repository
         type: string
@@ -36,6 +40,7 @@ jobs:
           sparse-checkout: |
             /scripts/classify-frontier-surface.mjs
             /tests/frontier-surface.test.mjs
+            /scripts/verify-design-decision.mjs
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Exercise trusted scope fixtures
@@ -58,6 +63,32 @@ jobs:
           gh api --paginate --slurp "$endpoint/files?per_page=100" > "$scratch/files.json"
           gh api "$endpoint" > "$scratch/after.json"
           node scripts/classify-frontier-surface.mjs "$scratch/before.json" "$scratch/files.json" "$scratch/after.json"
+
+      - name: Load the prior design decision
+        if: steps.scope.outputs.covered == 'true' && inputs.design-decision != ''
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: decision-base
+          persist-credentials: false
+      - name: Load candidate evidence
+        if: steps.scope.outputs.covered == 'true' && inputs.design-decision != ''
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: decision-head
+          persist-credentials: false
+      - name: Verify the prior selection and candidate evidence
+        if: steps.scope.outputs.covered == 'true' && inputs.design-decision != ''
+        env:
+          DECISION: ${{ inputs.design-decision }}
+        run: |
+          set -euo pipefail
+          [[ "$DECISION" =~ ^docs/experience/([a-zA-Z0-9_-]+/)+design-decision[.]json$ ]]
+          for root in decision-base decision-head; do
+            node scripts/verify-design-decision.mjs "$root/$DECISION" --root "$root"
+          done
+          cmp -- "decision-base/$DECISION" "decision-head/$DECISION"
 
   frontier:
     needs: scope

@@ -29,6 +29,14 @@ jobs:
       - name: Check the constitution loading paths in the kernel
         run: node scripts/audit-frontier-instructions.mjs --authority --pin "$(git rev-parse HEAD)" --check
       - run: npm run validate:experience
+      - name: Validate owned design decisions against the candidate tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          find docs/experience -name design-decision.json -print0 > "$RUNNER_TEMP/design-decisions"
+          while IFS= read -r -d '' decision; do
+            node scripts/verify-design-decision.mjs "$decision" --root .
+          done < "$RUNNER_TEMP/design-decisions"
       - run: npm run validate:observatory
       - run: npm run check:observatory-index
       - name: Install independently scoped component test dependencies
