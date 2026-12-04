@@ -83,10 +83,10 @@ Do not accept first-pass generated visual media unless it passes the 26/30 gate 
 <!-- STARLIGHT-REPO-CONTRACT:START -->
 ## Starlight repository contract
 
-Contract: `starlight.repo_profile.v2` · Team: `frankx-product-revenue-team` · Priority: `tier-0`
+Contract: `starlight.repo_profile.v2` ┬À Team: `frankx-product-revenue-team` ┬À Priority: `tier-0`
 - Work only in assigned paths and preserve unrelated dirty files.
 - Read `SYSTEM.md`, `SCHEMA.md`, and `SKILLS.md` before architectural changes.
-- Use the smallest 3–5 role team and an independent verifier for release-affecting work.
+- Use the smallest 3ÔÇô5 role team and an independent verifier for release-affecting work.
 - Required handoff: artifacts, checks, verifier verdict, risks, approvals, rollback, and next bounded action.
 - Human-gated actions: DNS, secrets, billing, spend, migrations, destructive operations, permissions, legal/IP, brand identity, external sends, and high-risk production changes.
 <!-- STARLIGHT-REPO-CONTRACT:END -->
@@ -94,3 +94,14 @@ Contract: `starlight.repo_profile.v2` · Team: `frankx-product-revenue-team` · 
 ## InfoGenius (infographics, diagrams, data visuals)
 
 For a sourced infographic, technical diagram, data visual, lesson or deck visual, start at `skills/infogenius/SKILL.md` and load further files only as its table directs. Exact text, labels, numbers and charts are deterministic HTML/SVG. Do not generate or invent characters; casting goes through `skills/infogenius/casting/`. Maker is never the sole reviewer. Scored by `benchmarks/infogenius/RUBRIC.md` (26/30 plus hard gates). Existing skills and workflows are unchanged.
+
+## Skill spine
+
+Four owned skills are canonical. Read on demand, never inlined.
+
+- `ambition` - sizes the work before any work starts.
+- `spec-spine` - the only spec entry point; acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on done; rung 1 (reading the diff) is not evidence.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
+
+Ambition raises the standard, not the permissions. Money, credentials, publish, merge and delete stay with Frank.
