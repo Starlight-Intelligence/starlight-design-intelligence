@@ -1,0 +1,125 @@
+{
+  "schema_version": "starlight.visual_steward_roster.v1",
+  "updated_on": "2026-12-04",
+  "loop_contract": {
+    "stages": [
+      "1. Refero Reference Lock + Brand Pack Read",
+      "2. Isolated Worktree Build -> Vercel Preview URL",
+      "3. Cloudflare Browser Run / Kitesurf Multi-Viewport Capture (1440x900, 768x1024, 390x844) -> R2 PNGs",
+      "4. Independent Multimodal Vision Critique (Gemini Pro / Non-Maker Harness)",
+      "5. Refinement Loop + Maker!=Checker pr-gate Signoff"
+    ],
+    "invariants": [
+      "Strict brand separation: FrankX, SIS, GenCreator, Arcanea, Agentic Income, and VibeClubs never share generic styling.",
+      "Zero autonomous production deploys or pricing edits (Doctrine 0).",
+      "Refero MCP grounds visual direction before any code edit; v0 is 0->1 concept exploration only."
+    ]
+  },
+  "stewards": [
+    {
+      "id": "steward-frankx",
+      "brand_id": "frankx",
+      "domain": "www.frankx.ai",
+      "repository": "frankxai/frankx.ai-vercel-website",
+      "brand_pack": "brand-packs/frankx",
+      "surface_mode": "Commercial Authority",
+      "refero_lock": "Linear + Stripe Editorial",
+      "primary_builder": "codex-or-claude",
+      "independent_critic": "antigravity-gemini-vision",
+      "cloudflare_qa_lane": "browser-qa",
+      "r2_prefix": "screenshots/frankx/"
+    },
+    {
+      "id": "steward-gencreator",
+      "brand_id": "gencreator",
+      "domain": "gencreator.ai",
+      "repository": "frankxai/gencreator.ai",
+      "brand_pack": "brand-packs/gencreator",
+      "surface_mode": "Creator Studio Tactile",
+      "refero_lock": "Luma + Hex Drafting",
+      "primary_builder": "antigravity-or-claude",
+      "independent_critic": "codex-vision-gate",
+      "cloudflare_qa_lane": "browser-qa",
+      "r2_prefix": "screenshots/gencreator/"
+    },
+    {
+      "id": "steward-arcanea",
+      "brand_id": "arcanea",
+      "domain": "www.arcanea.ai",
+      "repository": "frankxai/arcanea-ai-app",
+      "brand_pack": "brand-packs/arcanea",
+      "surface_mode": "Mythic Luminous Craft",
+      "refero_lock": "BitcoinOS + Josephmark",
+      "primary_builder": "antigravity",
+      "independent_critic": "claude-canon-vision",
+      "cloudflare_qa_lane": "site-qa",
+      "r2_prefix": "screenshots/arcanea/"
+    },
+    {
+      "id": "steward-starlight",
+      "brand_id": "sis",
+      "domain": "starlightintelligence.ai",
+      "repository": "Starlight-Intelligence/starlight-command-center",
+      "brand_pack": "brand-packs/sis",
+      "surface_mode": "Operator + Horizon",
+      "refero_lock": "Linear + Vercel + Modal",
+      "primary_builder": "antigravity-or-codex",
+      "independent_critic": "claude-pr-gate",
+      "cloudflare_qa_lane": "browser-qa",
+      "r2_prefix": "screenshots/starlight/"
+    },
+    {
+      "id": "steward-agenticincome",
+      "brand_id": "agentic-income",
+      "domain": "www.agenticincome.ai",
+      "repository": "frankxai/agenticincome",
+      "brand_pack": "brand-packs/agentic-income",
+      "surface_mode": "Conversion Sharp",
+      "refero_lock": "Stripe + Sourcegraph",
+      "primary_builder": "claude-or-codex",
+      "independent_critic": "antigravity-gemini-vision",
+      "cloudflare_qa_lane": "site-qa",
+      "r2_prefix": "screenshots/agenticincome/"
+    },
+    {
+      "id": "steward-vibeclubs",
+      "brand_id": "vibeclubs",
+      "domain": "vibeclubs.ai",
+      "repository": "frankxai/vibeclubs",
+      "brand_pack": "brand-packs/vibeclubs",
+      "surface_mode": "Cultural Sensory",
+      "refero_lock": "Tapbots + Berd Tactile",
+      "primary_builder": "antigravity",
+      "independent_critic": "codex-vision-gate",
+      "cloudflare_qa_lane": "site-qa",
+      "r2_prefix": "screenshots/vibeclubs/"
+    }
+  ],
+  "toolchain": [
+    {
+      "tool": "Refero MCP",
+      "role": "Taste & Reference Lock before UI implementation",
+      "boundary": "Never clone a single site; synthesize 1 leading direction + 1-2 craft details"
+    },
+    {
+      "tool": "Google AI Studio / Gemini Vision",
+      "role": "Multimodal screenshot critic + native editorial imagery (NanoBanana)",
+      "boundary": "Critiques actual 1440px/390px renders against brand packs; not repo git authority"
+    },
+    {
+      "tool": "Cloudflare Browser Run / Kitesurf",
+      "role": "24/7 cloud capture, 63-bit DCT visual diff, contrast & broken CTA sweep -> R2",
+      "boundary": "Read-only capture; emits bounded proposals to starlight-commerce-ops / conductor"
+    },
+    {
+      "tool": "Vercel Preview Environments",
+      "role": "Ephemeral per-PR visual dev environments across desktop and phone",
+      "boundary": "Zero laptop RAM burn; Draft PR gate keeps CI minutes bounded"
+    },
+    {
+      "tool": "Vercel v0 (Optional)",
+      "role": "Rapid 0->1 concept exploration",
+      "boundary": "Never owns production repositories or bypasses brand-pack token contracts"
+    }
+  ]
+}
