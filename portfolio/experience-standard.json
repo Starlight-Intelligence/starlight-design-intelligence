@@ -403,7 +403,7 @@
     {
       "domain_id": "arcanea-ai",
       "brand_id": "arcanea",
-      "repository": "frankxai/arcanea-ai-app",
+      "repository": "Arcanea-Labs/arcanea-ai-app",
       "surface_id": "homepage",
       "mode": "mythic-world",
       "recipient": "A creator beginning an original world or narrative.",
@@ -547,7 +547,7 @@
     {
       "domain_id": "starlight-technology",
       "brand_id": "starlight-technology",
-      "repository": "frankxai/starlight-technology",
+      "repository": "Starlight-Intelligence/starlight-technology",
       "surface_id": "creator-studio-home",
       "mode": "buying-guide",
       "recipient": "A creator choosing a compatible tool or equipment system.",

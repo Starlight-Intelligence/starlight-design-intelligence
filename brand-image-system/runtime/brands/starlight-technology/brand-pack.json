@@ -4,7 +4,7 @@
   "displayName": "Starlight Technology",
   "operatingUnit": "buying-intelligence",
   "sourceDocs": ["brand-packs/starlight-technology/BRAND.md", "brand-packs/starlight-technology/DESIGN.md"],
-  "canonicalRepos": ["frankxai/starlight-technology"],
+  "canonicalRepos": ["Starlight-Intelligence/starlight-technology"],
   "surfaceModes": ["buying-guide", "comparison", "system-builder"],
   "audiences": ["AI-native creators", "small creative teams", "local-AI buyers"],
   "positioning": {
