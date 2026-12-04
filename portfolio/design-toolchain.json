@@ -20,7 +20,7 @@
       ]
     },
     "design_intelligence": {
-      "repository": "frankxai/starlight-design-intelligence",
+      "repository": "Starlight-Intelligence/starlight-design-intelligence",
       "owns": [
         "brand packs",
         "design standards",
@@ -126,23 +126,27 @@
       ]
     },
     "central_dam": {
-      "status": "connected-pilot",
+      "status": "media-worker-and-storage-observed",
       "role": "Approved shared media, provenance, derivatives, rights, usage tracking, and delivery references.",
-      "current_control_plane": "brand-image-system/runtime/asset-registry.json",
+      "current_control_plane": "frankxai/visual-intelligence",
       "observed": [
-        "A connected Cloudinary account contains a small FrankX namespace and a mostly sample/pilot inventory.",
-        "The account has not yet demonstrated an organisation-wide metadata, transformation, or delivery workflow."
+        "The Cloudflare media hostname is routed to starlight-dam with private, public, and archive R2 bindings.",
+        "The public R2 bucket has no direct custom domain. Publish eligible derivatives through the owning media service.",
+        "Hosted Cloudflare Images reports zero capacity. No Cloudflare Stream videos were returned.",
+        "Inventory and routing evidence do not establish read/write, rights, or publication acceptance for a particular asset."
       ],
       "requirements": [
         "one selected DAM",
         "brand/campaign/rights/source/status/usage/owner metadata",
         "asset IDs referenced from code and content manifests"
       ],
-      "decision_gate": "Keep Cloudinary as a pilot until it passes a single-brand metadata, approval, transformation, delivery, and usage-tracking proof. Do not migrate or run a second unmanaged library in parallel.",
+      "decision_gate": "Verify one rights-approved asset from VIS decision through the Worker delivery URL and intended product placement before migration or bulk publishing.",
       "prohibited": [
         "parallel ungoverned asset libraries",
         "public use before rights and approval metadata"
-      ]
+      ],
+      "architecture_decision": "architecture_media_fabric_v3",
+      "last_reviewed": "2026-11-29"
     },
     "vercel": {
       "status": "active-portfolio",
@@ -159,7 +163,7 @@
   "asset_flow": [
     "Working original and rights context in Google Drive",
     "Human review and approval",
-    "Register in the selected DAM plus asset-registry.json",
+    "Register the asset and intended use in VIS",
     "Deliver via approved site media path or transformation",
     "Record every live use in usedIn or an equivalent manifest"
   ],
