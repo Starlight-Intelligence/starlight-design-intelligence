@@ -1,0 +1,14 @@
+{
+  "schema": "starlight.agentic-ui-registry.v1",
+  "name": "@starlight/agentic-ui",
+  "license": "Apache-2.0",
+  "protocols": ["AG-UI", "A2UI", "MCP-Apps", "Vercel-AI-SDK"],
+  "components": [
+    "MissionCard",
+    "ApprovalGate",
+    "RoutingInspector",
+    "QuotaCostDashboard",
+    "WorkflowInspector",
+    "SandboxedArtifactPreview"
+  ]
+}

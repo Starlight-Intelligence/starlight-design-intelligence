@@ -1,0 +1,228 @@
+.sl-aui-card {
+  background: var(--sl-color-surface, #070a10);
+  color: var(--sl-color-on-surface, #fbf6eb);
+  border: 1px solid var(--sl-color-hairline, rgba(251, 246, 235, 0.14));
+  border-radius: var(--sl-rounded-md, 14px);
+  padding: var(--sl-spacing-lg, 24px);
+  font-family: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  display: grid;
+  gap: 16px;
+}
+
+.sl-aui-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sl-aui-kicker {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: rgba(251, 246, 235, 0.68);
+}
+
+.sl-aui-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sl-aui-body {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(251, 246, 235, 0.88);
+}
+
+.sl-aui-sub {
+  display: block;
+  font-size: 12px;
+  color: rgba(251, 246, 235, 0.64);
+}
+
+.sl-aui-mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.sl-aui-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid rgba(251, 246, 235, 0.18);
+  background: rgba(251, 246, 235, 0.06);
+}
+
+.sl-aui-badge[data-tone='signal'] {
+  border-color: rgba(130, 216, 230, 0.4);
+  color: var(--sl-color-signal, #82d8e6);
+}
+
+.sl-aui-badge[data-tone='accent'] {
+  border-color: rgba(201, 161, 92, 0.45);
+  color: var(--sl-color-accent-bright, #f0c87e);
+}
+
+.sl-aui-badge[data-tone='error'] {
+  border-color: rgba(224, 108, 91, 0.45);
+  color: var(--sl-color-error, #e06c5b);
+}
+
+.sl-aui-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.sl-aui-meta dt {
+  font-size: 12px;
+  color: rgba(251, 246, 235, 0.64);
+  margin-bottom: 4px;
+}
+
+.sl-aui-meta dd {
+  margin: 0;
+}
+
+.sl-aui-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.sl-aui-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid rgba(251, 246, 235, 0.22);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.sl-aui-btn:focus-visible,
+.sl-aui-select:focus-visible {
+  outline: 2px solid var(--sl-color-focus, #f0c87e);
+  outline-offset: 2px;
+}
+
+.sl-aui-btn-primary {
+  background: var(--sl-color-surface-paper, #efede7);
+  color: var(--sl-color-on-paper, #070a10);
+  border-color: transparent;
+}
+
+.sl-aui-btn-ghost {
+  background: transparent;
+  color: var(--sl-color-on-surface, #fbf6eb);
+}
+
+.sl-aui-table-wrap {
+  overflow-x: auto;
+}
+
+.sl-aui-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sl-aui-table th,
+.sl-aui-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(251, 246, 235, 0.1);
+}
+
+.sl-aui-table tr[data-selected='true'] {
+  background: rgba(130, 216, 230, 0.08);
+}
+
+.sl-aui-meters {
+  display: grid;
+  gap: 12px;
+}
+
+.sl-aui-meter-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.sl-aui-bar {
+  height: 8px;
+  border-radius: 9999px;
+  background: rgba(251, 246, 235, 0.12);
+  overflow: hidden;
+}
+
+.sl-aui-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--sl-color-signal, #82d8e6);
+}
+
+.sl-aui-stages,
+.sl-aui-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.sl-aui-stages li,
+.sl-aui-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(251, 246, 235, 0.1);
+}
+
+.sl-aui-iframe {
+  width: 100%;
+  min-height: 220px;
+  border: 1px solid rgba(251, 246, 235, 0.16);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.sl-aui-pre {
+  margin: 0;
+  padding: 14px;
+  border-radius: 8px;
+  background: #111113;
+  overflow-x: auto;
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.sl-aui-empty {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px dashed rgba(251, 246, 235, 0.22);
+  font-size: 13px;
+  color: rgba(251, 246, 235, 0.72);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sl-aui-btn {
+    transition: none;
+  }
+}
