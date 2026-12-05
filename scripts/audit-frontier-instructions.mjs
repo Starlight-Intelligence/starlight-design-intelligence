@@ -14,6 +14,7 @@ function kind(path) {
   if (instructionNames.has(name)) return "instructions";
   if (/^(?:opencode\.jsonc?|\.opencode\/opencode\.jsonc?)$/.test(path)) return "opencode";
   if (/(?:^|\/)\.(?:agent|agents|claude|gemini)\/rules\/.*\.md$/.test(path)) return "agent-rule";
+  if (/(?:^|\/)\.codex\/config\.toml$/.test(path)) return "codex-config";
   if (name === "SKILL.md") return "skill";
   if (/(?:^|\/)(?:\.mcp\.json|mcp\.json|mcp_config\.json)$/.test(path)) return "mcp-config";
   if (/^\.github\/(?:workflows|workflow-templates)\/[^/]+\.ya?ml$/.test(path)) return "workflow";
@@ -125,7 +126,7 @@ export function audit({ repo, pin, ref = "HEAD", authorityCheckout = false }) {
     const pins = new Set(), gaps = new Set(), via = new Set();
     const required = role === "instructions" || role === "opencode";
     if (required || role === "agent-rule" || role === "skill") inspect(file, new Set(), pins, gaps, via);
-    // MCP and CI definitions are inventory. Their presence cannot show that a
+    // Codex configuration, MCP and CI definitions are inventory. Their presence cannot show that a
     // server, workflow, or external agent loaded the constitution.
     let status = required ? "missing" : "inventory-only";
     if (pins.size > 1 || pins.has("other-authority")) status = "conflict";

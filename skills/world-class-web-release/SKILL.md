@@ -17,12 +17,16 @@ evidence tell one coherent story.
 2. **Capture current truth.** For a redesign, capture the existing desktop and
    mobile states. For a greenfield route, capture the host site's desktop and
    mobile context. Gather real workflows, artifacts, quotations, results, and
-   authorized imagery. Stop when a referenced existing surface cannot be captured.
+   authorized imagery. When production is inaccessible, record the URL and
+   blocker. In an isolated branch, exercise the current base revision locally
+   where possible. Label those captures with their origin. Continue reversible
+   fixes and defer visual acceptance until the required baseline is available.
 3. **Write the experience thesis.** State one recipient, job, promise, primary
    action, signature proof, and intended feeling.
-4. **Compare exactly three directions.** Each must materially differ in
-   composition, typography, imagery, interaction, and motion posture. Select one
-   before implementation.
+4. **Resolve the creative direction.** For a flagship public release compare
+   exactly three materially different directions, or recover the three approved
+   studies and their selection when the direction carries forward. For a scoped
+   repair, work from the existing product direction and name the defect.
 5. **Build the static composition.** Resolve hierarchy, pacing, typography, proof,
    responsive behavior, and conversion before motion.
 6. **Pass editorial articulation.** Use `skills/editorial-articulation/SKILL.md`.
@@ -54,7 +58,7 @@ evidence tell one coherent story.
     intended family and weights actually rendered. Remote URLs are references, not
     release evidence.
 
-The manifest must validate against
+For a flagship public release, the post-deployment manifest must validate against
 `schemas/web-release-evidence.schema.json`. It records three distinct direction
 artifacts, item-level scores, reviewed-copy hash, selected font and computed-font
 proof, required engineering reports, production commit, and rollback evidence.
@@ -65,9 +69,12 @@ Validate it:
 npm run validate:release -- path/to/release-evidence.json --repo-root /path/to/owning-repo
 ```
 
-## Hard Stops
+## Acceptance and promotion
 
-Do not build, merge, or promote when an applicable condition is true:
+Hold release acceptance while any applicable condition below is unresolved.
+Use isolated branches and authorized previews to obtain missing evidence.
+Production inspection and its receipt follow an authorized deployment. Before
+promotion confirm the candidate, rollback target and access for verification.
 
 - an existing URL has no current desktop and mobile capture;
 - recipient evidence is invented, inferred as fact, or copied from generic language;
@@ -78,13 +85,14 @@ Do not build, merge, or promote when an applicable condition is true:
 - proof consists only of claims, repository names, frameworks, or diagrams;
 - mobile is merely stacked desktop;
 - the same identity made, verified, and approved the release;
-- production cannot be inspected or rolled back.
+- production cannot be inspected or rolled back;
 - the production receipt is embedded in the production commit it claims to prove.
 
 ## Output
 
-Return the experience thesis, selected direction, working preview, changed
-artifacts, editorial/visual/type/motion/accessibility/performance/privacy/
+For a draft, return the implemented path, candidate revision, available preview,
+checks actually run and the evidence still missing. For a release, return the
+experience thesis, selected direction, working preview, changed artifacts, editorial/visual/type/motion/accessibility/performance/privacy/
 engineering evidence, independent verdict, production proof, and rollback.
 
 Do not substitute a plan, score, CI result, or attractive screenshot for the

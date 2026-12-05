@@ -13,6 +13,7 @@ export const routes = Object.freeze({
   references: 'skills/design-reference-selector/SKILL.md',
   threejs: 'skills/image-to-threejs/SKILL.md',
   'visual-design': 'skills/design-orchestrator/SKILL.md',
+  'product-journey': 'skills/product-ui-polish/SKILL.md',
   'editorial-experience': 'skills/design-editorial-experience/SKILL.md',
   'character-consistency': 'skills/review-character-continuity/SKILL.md',
   'multimedia-production': 'skills/edit-multimedia-edition/SKILL.md',

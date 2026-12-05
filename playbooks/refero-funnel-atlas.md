@@ -1,20 +1,18 @@
 # Refero Digital Product & Funnel Inspiration Atlas
 
 > **Owner:** `frankx-product-revenue-team` · **Status:** Canonical Playbook · **Method:** `refero-design` (`Styles → Screens → Flows → Reference Lock`)
-> **Doctrine Gate:** Agents design, build, wire `DemandSignal` capture, and stage checkout surfaces. Flipping any product live for payment (`for sale`), changing prices, or executing external sends remains human-gated under Doctrine 0.
+> **Doctrine Gate:** Agents may stage the product’s approved checkout and demand events where the journey includes them. Flipping any product live for payment (`for sale`), changing prices, or executing external sends remains human-gated under Doctrine 0.
 
 ---
 
-## 1. Why Most AI Digital Product Funnels Fail
+## 1. Questions to check on a product journey
 
-Generic creator funnels fail for four structural reasons:
+1. Does the first screen use the brand’s approved type, materials and assets consistently?
+2. Can the visitor inspect what the offer delivers before committing? A file tree can answer this for software, while a chapter or playable excerpt can answer it for a book or recording.
+3. Does the visitor receive the promised result? Ask about a stack, goal or delivery preference only when the answer changes the outcome or enables requested delivery.
+4. Which claims have an identifiable source and which outcomes still need measurement?
 
-1. **Averaged visual mush:** Mixing dark SaaS cards, indigo-to-purple Tailwind gradients (`#6366f1` / `#8b5cf6`), warm cream sections, and emoji bullets produces instant "AI template" distrust.
-2. **Opaque deliverables:** Asking a technical or creative buyer for USD 47 to USD 297 behind a vague Mockup Box and five benefit bullets hides the actual artifact. Builders want to inspect the file tree, schema, and sample excerpt before paying.
-3. **Dead-end lead magnets:** Offering a generic PDF newsletter signup captures low-intent emails without segmenting runtime, skill level, or 14-day build goal, and drops the user onto a dead "Check your inbox" message instead of bridging to the next step.
-4. **Rhetorical inflation:** Generic hype slogans, unverified multiplier promises, abstract buzzwords, and contrast clichés lose a perceptive reader in three seconds.
-
-This atlas replaces template guesswork with **seven battle-tested conversion funnel archetypes** extracted from live **Refero MCP** research across real web flows, screens, and design systems.
+The seven patterns below describe observed reference flows. Use a pattern when it supports the product’s actual transaction. Measure the result against that product’s own funnel before making a conversion claim.
 
 ---
 
@@ -33,8 +31,8 @@ This atlas replaces template guesswork with **seven battle-tested conversion fun
   2. **Step 2 (14-Day Build Target):** What concrete artifact ships in the next 14 days? (`Digital skill pack`, `Content + SEO engine`, `Music / media catalog`, `Client audit / internal automation`).
   3. **Step 3 (Bottleneck):** Where does work stall right now? (`No repeatable offer spec`, `Generic copy and visuals`, `Manual glue across tools`, `Compliance / claims risk`).
   4. **Step 4 (Price / Commitment Band):** Preferred starting lane (`Free starter kit`, `Focused single pack under USD 50`, `Complete blueprint under USD 100`, `Full multi-agent team harness`).
-  5. **Output Desk:** Immediate deterministic Week-1 checklist + downloadable free Starter Kit + single matched paid pack (`92% fit` reason shown in plain language) + `DemandSignal` event logged with explicit band intent.
-- **Drop-Off Killers:** Never exceed 4 questions before showing value. Keep keyboard `1-4` shortcuts and `Enter` progression active. Allow viewing the diagnostic summary immediately while gating the downloadable `.zip` + Week-1 Markdown checklist behind a single email input.
+  5. **Output Desk:** Immediate deterministic Week-1 checklist + downloadable free Starter Kit + a relevant pack with the matching answers shown in plain language + `DemandSignal` event logged with explicit band intent.
+- **Drop-Off Killers:** Never exceed 4 questions before showing value. Keep keyboard `1-4` shortcuts and `Enter` progression active. Make the diagnostic and its advertised sample immediately usable. Request an email when the buyer selects email delivery or follow-up.
 
 ---
 
@@ -47,9 +45,9 @@ This atlas replaces template guesswork with **seven battle-tested conversion fun
 - **Primary Visual Containers:**
   - **Warp** (`Style 40a9c295-7a6f-48b3-ae15-2c4d171cf8fb`) + **Convex** (`Style d500b995-352a-4a4f-8016-cb00cdb6eb17`): Dark charcoal workbench (`#121212` / `#141414`), 1px `#2f2f2f` dividers, syntax colors (`#948ae3`, `#fc618d`, `#7bd88f`) strictly locked inside the code/markdown preview pane.
 - **Conversion Mechanics:**
-  - Every digital pack exposes its real directory tree (`00-README.md`, `SKILL.md`, `schemas/*.json`, `scripts/*.mjs`, `checklists/*.md`), exact file count, total uncompressed kilobytes, and SHA-256 package digest.
+  - For a software or source-code pack, expose its real directory tree (`00-README.md`, `SKILL.md`, `schemas/*.json`, `scripts/*.mjs`, `checklists/*.md`), exact file count, total uncompressed kilobytes, and SHA-256 package digest.
   - Clicking any file in the left tree renders an authentic 25-to-40 line excerpt on the right, with a blurred lower fold and an honest footer note (`Showing lines 1-32 of 218 in 01-offer-architecture.md`).
-- **Why It Converts:** Replaces marketing adjectives with verifiable craftsmanship. If a reader sees clean schemas, real shell commands, and crisp editorial structure in the preview pane, price resistance drops sharply.
+- **What a buyer can verify:** Open a representative file and check whether its contents match the promised deliverable. Measure sample engagement and completed purchases separately.
 
 ---
 
@@ -127,10 +125,31 @@ Resolve the owning `brand-packs/<brand>/DESIGN.md` contract first; Refero refere
 
 ---
 
-## 4. Universal Craft & Conversion Rules
+### Reference screens for individual product tasks
 
-1. **Sentence-case labels everywhere:** Badges, tabs, navigation items, and buttons use sentence case (`Free starter kit`, `Inspect 6 files`, `Reserve edition 01`), never shouting `ALL CAPS` banners.
-2. **One primary action per viewport:** Secondary paths (`Inspect files`, `Read sample chapter`) use quiet ghost or text-link treatments so hierarchy is instantaneous.
-3. **Code-exact SVG plates over fake 3D boxes:** Digital products are software, specifications, vaults, and prompt systems. Represent them with razor-sharp vector schematic plates (`viewBox="0 0 640 360"`, `16:9` aspect), real file manifests, and live interactive previews rather than warped Photoshop book boxes.
-4. **Motion budget:** Micro-feedback (`90-150ms`), tab/file-tree state switches (`160-220ms cubic-bezier(0.0, 0.0, 0.2, 1)`), and full `prefers-reduced-motion: reduce` instant state swaps.
-5. **Structured `DemandSignal` telemetry:** Every pre-checkout door, fit-check completion, and waitlist reservation records `{ productSlug, funnelArchetype, priceBand, runtimeStack, goal14d, sourcePath }` without PII leakage so human promotion decisions follow real buyer pull.
+These screens refine a single interaction within the owning brand’s established visual direction. Use the linked reference for that task. The product owner retains the typography, assets, tone and current release decision. A reference screenshot establishes design provenance. Count acquisition, activation or sales only from an observed customer event.
+
+| Product task | Reference | Interaction to test |
+| --- | --- | --- |
+| Starlight Intelligence | [Linear](https://refero.design/pages/1a493a2c-7d09-4143-b0dd-745781ea7991) | When the source cannot open, show the failed retrieval alongside the result. |
+| GenCreator | [Runway](https://refero.design/pages/84ff3cca-5f7b-4ef7-9a67-a921e5934a21) | A prompt, a tool run and the resulting editable asset must survive reopening the same project. |
+| FrankX | [Stripe](https://refero.design/pages/e79de296-bea7-49b7-bfa4-6ccd76259386) | Count a qualified offer click only after the reader reaches a relevant sample or demonstration. |
+| Starlight Technology | [Apple](https://refero.design/pages/8417a985-889a-48bc-85e7-a0e054c5ef11) | Each changed hardware option changes the attributable bill of materials or a visible compatibility explanation. |
+| Reality Architect | [Open](https://refero.design/pages/246153d3-4f1f-420e-ace9-ddf0006e0bc3) | Reopen the saved practice and inspect the entry and time. Avoid invented streaks. |
+| Starlight Academy | [Promova](https://refero.design/pages/8c5289da-77a6-474f-b7eb-e0bcec60163e) | Resume the assigned exercise with the recorded answer or clearly labeled unsaved state. |
+| Agentic Income | [Vercel](https://refero.design/pages/73675061-8485-4c1d-854d-d3061ce2e334) | Paid or earned status requires a trusted receipt. Forecasts must identify their assumptions. |
+| Arcanea | [SAVEE](https://refero.design/pages/5251d485-36ba-4e65-88d8-792639963ed3) | The bookplate opens its owning folio. A cropped cover keeps the identifying silhouette and edition visible. |
+| Vibeclubs | [Volkshotel](https://refero.design/pages/9c005302-f20f-4f60-af83-734627e3960a) | The session page resolves to the registration or listening destination and keeps date, timezone and availability visible. |
+| Anime Legends | [Runway](https://refero.design/pages/2b9edcb0-0f5a-4487-8525-7930d74c7cec) | Selecting an episode opens the indexed work with its credits and medium preserved. |
+| Rial / Aurevia Energy | [Tesla](https://refero.design/pages/bfa2ba01-47ee-4337-9884-9c7bb73762fa) | The selected inquiry reaches the appropriate owner, with origin and consent retained. |
+| AI Architect Academy | [Skillshare](https://refero.design/pages/205cc4a3-ae6d-422b-b6d0-a62b618a905c) | The learner can reopen the exact artifact and its assessment after returning. |
+| Ocean Intelligence | [Windy](https://refero.design/pages/7a58d565-1e99-489f-837b-889d070ed98e) | Changing the site or dataset updates the headline, timestamp and legend together. A missing observation stays visibly unavailable. |
+| Blue Life Commons | [Microsoft Project SPARROW](https://refero.design/pages/5177cdc0-666d-4eb2-aabc-90f5f3debf3b) | Opening the specimen preserves its identifier, its source and the photograph credit on phone and desktop. |
+
+## 4. Craft and measurement at the point of decision
+
+1. **Navigation and action labels.** Follow the owning brand’s editorial rules. Keep actions distinguishable at narrow widths and under keyboard navigation.
+2. **Decision hierarchy.** Give the visitor a clear next action where a decision is required. Keep navigation, secondary actions and exploration available where they serve the actual journey.
+3. **Show the actual deliverable.** Use a source excerpt for software, a readable spread for a publication, a playable clip for audio or a manipulable object for a spatial product. Caption what is included. Keep labels and prices selectable and accessible.
+4. **Motion.** Use the product’s motion tokens for interactions it actually supports. Verify that reduced-motion users can reach the same result.
+5. **Commercial evidence.** Reuse the product’s approved events for real decisions. An existing `DemandSignal` event can qualify interest when that product collects it. Record only fields the event uses and respect the product’s consent policy. Confirm payment from a trusted transaction receipt.
