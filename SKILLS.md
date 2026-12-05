@@ -71,6 +71,8 @@ paths from the package and verify their package source receipt.
 | `multimedia-production` | [Edit multimedia edition](skills/edit-multimedia-edition/SKILL.md) | Versioned export, playback or crop inspection, rights and destination |
 | `interface-review` | [Browser verification](skills/browser-verify/SKILL.md) | Responsive captures, exercised task, recovery and independent verdict |
 
+For major new experiences, use the existing `ambition` skill to size the journey and the [design decision preflight](playbooks/design-decision.md) to select the direction before implementation.
+
 ## Integrated specialist adapters
 
 - `design-orchestrator`

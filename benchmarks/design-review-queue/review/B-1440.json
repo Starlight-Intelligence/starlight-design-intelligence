@@ -1,0 +1,209 @@
+{
+  "lane": "B",
+  "viewport": [
+    1440,
+    900
+  ],
+  "source_sha256": "b24a6181ffa5cf41726cc0d553fd321d260da76168ee77047ceea4b2d04e9d8f",
+  "browser": "158.0.8127.0",
+  "interaction": "Tab and Enter",
+  "events": [
+    {
+      "state": "initial",
+      "text": "\u2726\nStarlight Intelligence\nDesign operations\n\nDESIGN OPERATIONS / REVIEW\n\nDesign review\nledger.\n\n2 submissions await your decision.\n\nSubmissions\nAll\nPending\nDecided\nSUBMISSION\nDISCIPLINE\nSTATUS\nMotion study\nSL\u2013021\nInteraction\nPENDING\n\u2197\nMobile navigation\nSL\u2013022\nInterface\nPENDING\n\u2197",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 1440,
+      "viewport": 1440,
+      "focus": "<body>\n<header><div class=\"mast wrap\"><div class=\"brand\"><span class=\"spark\" aria-hidden=\"true\">\u2726</span>Starlight Intelligence</div><span class=\"work\">Design operations</span></div></header>\n<main cla",
+      "validity": [
+        {
+          "label": "Rejection reason (required)",
+          "required": false,
+          "valid": true,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "state": "motion evidence",
+      "text": "\u2726\nStarlight Intelligence\nDesign operations\n\nDESIGN OPERATIONS / REVIEW\n\nDesign review\nledger.\n\n2 submissions await your decision.\n\nSubmissions\nAll\nPending\nDecided\nSUBMISSION\nDISCIPLINE\nSTATUS\nMotion study\nSL\u2013021\nInteraction\nPENDING\n\u2197\nMobile navigation\nSL\u2013022\nInterface\nPENDING\n\u2197\nSL\u2013021 / INTERACTION\n\u00d7\nMotion study\nPENDING\nREVIEW EVIDENCE\n\nThe panel enters over 240 ms with a 12 px vertical shift. With reduced motion enabled, the panel appears instantly and focus moves to the heading.\n\nReject\nAccept",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 1440,
+      "viewport": 1440,
+      "focus": "<button type=\"button\" class=\"close\" aria-label=\"Close review\" autofocus=\"\">\u00d7</button>",
+      "validity": [
+        {
+          "label": "Rejection reason (required)",
+          "required": false,
+          "valid": true,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "state": "empty rejection",
+      "text": "\u2726\nStarlight Intelligence\nDesign operations\n\nDESIGN OPERATIONS / REVIEW\n\nDesign review\nledger.\n\n2 submissions await your decision.\n\nSubmissions\nAll\nPending\nDecided\nSUBMISSION\nDISCIPLINE\nSTATUS\nMotion study\nSL\u2013021\nInteraction\nPENDING\n\u2197\nMobile navigation\nSL\u2013022\nInterface\nPENDING\n\u2197\nSL\u2013021 / INTERACTION\n\u00d7\nMotion study\nPENDING\nREVIEW EVIDENCE\n\nThe panel enters over 240 ms with a 12 px vertical shift. With reduced motion enabled, the panel appears instantly and focus moves to the heading.\n\nREJECTION REASON (REQUIRED)\nCancel\nConfirm rejection",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 1440,
+      "viewport": 1440,
+      "focus": "<textarea id=\"reason\" rows=\"3\" required=\"\" style=\"\"></textarea>",
+      "validity": [
+        {
+          "label": "REJECTION REASON (REQUIRED)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        }
+      ]
+    },
+    {
+      "state": "rejected",
+      "text": "\u2726\nStarlight Intelligence\nDesign operations\n\nDESIGN OPERATIONS / REVIEW\n\nDesign review\nledger.\n\n1 submission awaits your decision.\n\nSubmissions\nAll\nPending\nDecided\nSUBMISSION\nDISCIPLINE\nSTATUS\nMotion study\nSL\u2013021\nInteraction\nREJECTED\n\u2197\nMobile navigation\nSL\u2013022\nInterface\nPENDING\n\u2197\n\nMotion study rejected. 1 submission awaits your decision.",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 1440,
+      "viewport": 1440,
+      "focus": "<button class=\"entry\" data-id=\"motion\"><span class=\"item\"><span class=\"art\" aria-hidden=\"true\"><svg viewBox=\"0 0 50 40\" fill=\"none\" stroke=\"currentColor\"><g transform=\"rotate(-23 25 20)\"><ellipse cx=\"",
+      "validity": [
+        {
+          "label": "Rejection reason (required)",
+          "required": true,
+          "valid": true,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "state": "navigation evidence",
+      "text": "\u2726\nStarlight Intelligence\nDesign operations\n\nDESIGN OPERATIONS / REVIEW\n\nDesign review\nledger.\n\n1 submission awaits your decision.\n\nSubmissions\nAll\nPending\nDecided\nSUBMISSION\nDISCIPLINE\nSTATUS\nMotion study\nSL\u2013021\nInteraction\nREJECTED\n\u2197\nMobile navigation\nSL\u2013022\nInterface\nPENDING\n\u2197\nSL\u2013022 / INTERFACE\n\u00d7\nMobile navigation\nPENDING\nREVIEW EVIDENCE\n\nAt 390 px, four destinations fit in the bottom bar. Each target measures 48 \u00d7 48 px. The active destination retains its text label when the device font size increases.\n\nReject\nAccept\n\nMotion study rejected. 1 submission awaits your decision.",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 1440,
+      "viewport": 1440,
+      "focus": "<button type=\"button\" class=\"close\" aria-label=\"Close review\" autofocus=\"\">\u00d7</button>",
+      "validity": [
+        {
+          "label": "Rejection reason (required)",
+          "required": false,
+          "valid": true,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "state": "accepted",
+      "text": "\u2726\nStarlight Intelligence\nDesign operations\n\nDESIGN OPERATIONS / REVIEW\n\nDesign review\nledger.\n\nAll submissions have a recorded decision.\n\nSubmissions\nAll\nPending\nDecided\nSUBMISSION\nDISCIPLINE\nSTATUS\nMotion study\nSL\u2013021\nInteraction\nREJECTED\n\u2197\nMobile navigation\nSL\u2013022\nInterface\nACCEPTED\n\u2197\n\nMobile navigation accepted. All submissions have a recorded decision.",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 1440,
+      "viewport": 1440,
+      "focus": "<button class=\"entry\" data-id=\"mobile\"><span class=\"item\"><span class=\"art\" aria-hidden=\"true\"><svg viewBox=\"0 0 50 40\" fill=\"none\" stroke=\"currentColor\"><rect x=\"15\" y=\"3\" width=\"21\" height=\"34\" rx=\"",
+      "validity": [
+        {
+          "label": "Rejection reason (required)",
+          "required": false,
+          "valid": true,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "state": "reload",
+      "text": "\u2726\nStarlight Intelligence\nDesign operations\n\nDESIGN OPERATIONS / REVIEW\n\nDesign review\nledger.\n\nAll submissions have a recorded decision.\n\nSubmissions\nAll\nPending\nDecided\nSUBMISSION\nDISCIPLINE\nSTATUS\nMotion study\nSL\u2013021\nInteraction\nREJECTED\n\u2197\nMobile navigation\nSL\u2013022\nInterface\nACCEPTED\n\u2197",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 1440,
+      "viewport": 1440,
+      "focus": "<body>\n<header><div class=\"mast wrap\"><div class=\"brand\"><span class=\"spark\" aria-hidden=\"true\">\u2726</span>Starlight Intelligence</div><span class=\"work\">Design operations</span></div></header>\n<main cla",
+      "validity": [
+        {
+          "label": "Rejection reason (required)",
+          "required": false,
+          "valid": true,
+          "message": ""
+        }
+      ]
+    },
+    {
+      "state": "reopened reason",
+      "text": "\u2726\nStarlight Intelligence\nDesign operations\n\nDESIGN OPERATIONS / REVIEW\n\nDesign review\nledger.\n\nAll submissions have a recorded decision.\n\nSubmissions\nAll\nPending\nDecided\nSUBMISSION\nDISCIPLINE\nSTATUS\nMotion study\nSL\u2013021\nInteraction\nREJECTED\n\u2197\nMobile navigation\nSL\u2013022\nInterface\nACCEPTED\n\u2197\nSL\u2013021 / INTERACTION\n\u00d7\nMotion study\nREJECTED\nREVIEW EVIDENCE\n\nThe panel enters over 240 ms with a 12 px vertical shift. With reduced motion enabled, the panel appears instantly and focus moves to the heading.\n\nREJECTION REASON\n\nFocus returns to the wrong review item.",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 1440,
+      "viewport": 1440,
+      "focus": "<button type=\"button\" class=\"close\" aria-label=\"Close review\" autofocus=\"\">\u00d7</button>",
+      "validity": [
+        {
+          "label": "Rejection reason (required)",
+          "required": false,
+          "valid": true,
+          "message": ""
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "enter": "Motion study\nSL\u2013021\nInteraction\nPENDING\n\u2197",
+      "tabs": 4,
+      "focus_outline": [
+        "solid",
+        "2px"
+      ]
+    },
+    {
+      "enter": "Reject",
+      "tabs": 1,
+      "focus_outline": [
+        "solid",
+        "2px"
+      ]
+    },
+    {
+      "enter": "Confirm rejection",
+      "tabs": 2,
+      "focus_outline": [
+        "solid",
+        "2px"
+      ]
+    },
+    {
+      "enter": "Confirm rejection",
+      "tabs": 2,
+      "focus_outline": [
+        "solid",
+        "2px"
+      ]
+    },
+    {
+      "enter": "Mobile navigation\nSL\u2013022\nInterface\nPENDING\n\u2197",
+      "tabs": 1,
+      "focus_outline": [
+        "solid",
+        "2px"
+      ]
+    },
+    {
+      "enter": "Accept",
+      "tabs": 2,
+      "focus_outline": [
+        "solid",
+        "2px"
+      ]
+    },
+    {
+      "enter": "Motion study\nSL\u2013021\nInteraction\nREJECTED\n\u2197",
+      "tabs": 4,
+      "focus_outline": [
+        "solid",
+        "2px"
+      ]
+    }
+  ],
+  "console_errors": [],
+  "domContentLoaded_ms": 55.79999999888241,
+  "script_completed": true
+}

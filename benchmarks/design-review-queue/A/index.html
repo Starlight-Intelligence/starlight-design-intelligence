@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101318">
+<title>Design review ledger · Starlight Intelligence</title>
+<style>
+:root{color-scheme:dark;--ink:#101318;--paper:#f6f3ec;--gold:#d8bf8f;--soft:#b0b1b1;--line:#424342;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.5 system-ui,-apple-system,sans-serif}button,textarea{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:4px}header{border-bottom:1px solid var(--line)}.frame{max-width:1272px;margin:auto;padding-inline:clamp(24px,6vw,88px)}.nav{display:flex;align-items:center;justify-content:space-between;height:76px}.brand{display:flex;gap:12px;align-items:center;font-size:16px;letter-spacing:-.55px;font-weight:650}.star{width:24px;height:24px;background:var(--gold);clip-path:polygon(50% 0,61% 37%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 37%)}.desk,.label,.category,.tablehead,.tag,dt{font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.12em}.desk{color:var(--soft)}.hero{padding-block:clamp(50px,7vw,92px) 42px;display:flex;align-items:flex-end;justify-content:space-between;gap:32px}.label{color:var(--gold);margin:0 0 20px}.label:before{content:"";display:inline-block;width:28px;height:1px;background:var(--gold);margin:0 10px 3px 0}h1{font-size:clamp(50px,6.8vw,95px);line-height:.99;font-weight:430;letter-spacing:-.074em;margin:0}h1 em{font-family:Georgia,serif;font-weight:400;color:var(--gold);letter-spacing:-.075em}.deck{margin:19px 0 0;color:var(--soft);font-size:16px}.totals{display:flex;gap:26px;margin:0 0 1px}.totals div{display:flex;flex-direction:column-reverse}.totals div+div{border-left:1px solid var(--line);padding-left:26px}dt{color:var(--soft)}dd{font-family:Georgia,serif;font-size:42px;line-height:1.15;margin:0 0 4px;font-variant-numeric:tabular-nums}.gold{color:var(--gold)}.filters{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:4px 0 29px}.filter{padding:12px 0 13px;border:0;background:none;position:relative;color:var(--soft);font-size:14px}.filter[aria-pressed=true]{color:var(--paper)}.filter[aria-pressed=true]:after{content:"";position:absolute;bottom:-1px;height:2px;inset-inline:0;background:var(--gold)}.tablehead,.row{display:grid;grid-template-columns:minmax(0,1fr) 136px 42px;align-items:center;gap:16px}.tablehead{color:var(--soft);padding:0 18px 12px 0;border-bottom:1px solid var(--line)}ul{padding:0;margin:0 0 72px;list-style:none}.entry{border-bottom:1px solid var(--line)}.row{width:100%;text-align:left;padding:22px 18px 22px 0;background:transparent;border:0;min-height:106px}.row:hover,.row[aria-expanded=true]{background:#ffffff04}.subject{display:flex;align-items:center;gap:22px;min-width:0}.thumb{width:88px;height:62px;flex:none;display:grid;place-items:center;border:1px solid #615744;background:#22231f;overflow:hidden;position:relative}.motion:before,.motion:after,.motion i{position:absolute;border:1px solid #b99f73;content:"";width:22px;height:34px;border-radius:50%;transform:rotate(-25deg)}.motion:before{left:19px;opacity:.45}.motion:after{left:45px}.motion i{left:32px;opacity:.75}.navigation:before,.navigation:after{position:absolute;content:"";width:19px;height:36px;top:10px;border:1px solid #baa77e;border-radius:3px;background:linear-gradient(to bottom,transparent 20%,#b9a277 21%,transparent 25%)}.navigation:before{left:20px;transform:rotate(-8deg);opacity:.6}.navigation:after{left:44px;top:14px;transform:rotate(8deg);background:repeating-linear-gradient(to bottom,transparent 0 6px,#907e5e 7px,transparent 8px)}.category{display:block;color:var(--soft);font-size:10px;margin-bottom:4px}.title{font:400 clamp(24px,3vw,36px)/1.1 Georgia,serif;letter-spacing:-.045em}.tag{display:inline-flex;align-items:center;gap:8px;color:var(--gold);letter-spacing:.05em;text-transform:none;font-size:12px}.tag:before{content:"";width:7px;height:7px;border:1px solid currentColor;border-radius:50%}.accepted{color:#b5cbb0}.accepted:before{background:currentColor}.rejected{color:#e5ad9b}.rejected:before{border-radius:1px}.toggle{border:1px solid #595951;border-radius:50%;width:32px;height:32px;display:grid;place-items:center;justify-self:end;font:23px/1 Georgia,serif;color:var(--gold)}.details{padding:8px 18px 28px 110px;max-width:820px}.details h2,.details h3{font:600 13px/1.4 system-ui,sans-serif;margin:0 0 6px}.details p{margin:0 0 16px;color:#cfcec7;line-height:1.6}.details p.reason{white-space:pre-wrap;overflow-wrap:anywhere}.actions{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.action{padding:9px 18px;border:1px solid #747168;background:none;border-radius:3px;font-size:14px}.primary{background:var(--gold);color:var(--ink);border-color:var(--gold);font-weight:600}.action:hover{filter:brightness(1.12)}label{display:block;margin:16px 0 6px;font-size:14px}textarea{display:block;width:100%;max-width:590px;border:1px solid #777;background:#191c20;color:var(--paper);padding:10px;border-radius:3px;min-height:78px;resize:vertical}.empty{padding:24px 0;color:var(--soft)}.notice{font-size:14px;color:var(--gold)}.notice:empty{display:none}[hidden]{display:none!important}
+@media(max-width:760px){.hero{align-items:flex-start;flex-direction:column;gap:24px;padding-bottom:17px}.totals{gap:15px}.totals div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:8px}.totals div+div{padding-left:15px}dd{font-size:22px}.tablehead,.row{grid-template-columns:minmax(0,1fr) 88px 30px;gap:6px}.subject{gap:12px}.thumb{width:65px}.motion:before{left:7px}.motion i{left:20px}.motion:after{left:33px}.navigation:before{left:10px}.navigation:after{left:34px}.details{padding-left:0}.row,.tablehead{padding-right:0}}
+@media(max-width:500px){.nav{height:62px}.desk{font-size:9px}.frame{padding-inline:20px}.brand{font-size:14px;gap:7px}.hero{padding-top:44px}.label{margin-bottom:14px}.deck{font-size:14px;margin-top:15px}.filters{margin-bottom:20px}.thumb{display:none}.row{min-height:87px}.details{padding-right:0}.title{font-size:24px}.toggle{width:27px;height:27px}.tag{font-size:11px}.category{font-size:9px}}
+</style>
+</head>
+<body>
+<header><div class="frame nav"><div class="brand"><span class="star" aria-hidden="true"></span>Starlight Intelligence</div><div class="desk">Design studio</div></div></header>
+<main class="frame">
+<section class="hero" aria-labelledby="heading"><div><p class="label">Review desk</p><h1 id="heading">Design review <em>ledger</em></h1><p class="deck">Inspect the evidence and record a decision for each submission.</p></div><dl class="totals"><div><dt>Pending</dt><dd id="pending" class="gold">2</dd></div><div><dt>Reviewed</dt><dd id="reviewed">0</dd></div></dl></section>
+<div class="filters" role="group" aria-label="Filter submissions"><button class="filter" data-filter="all" aria-pressed="true">All entries</button><button class="filter" data-filter="pending" aria-pressed="false">Pending</button><button class="filter" data-filter="reviewed" aria-pressed="false">Reviewed</button></div>
+<p class="notice" role="status" id="notice"></p><div class="tablehead" aria-hidden="true"><span>Submission</span><span>Status</span></div>
+<ul id="entries" aria-label="Submissions"></ul>
+</main>
+<script>
+const submissions=[
+ {id:'motion',name:'Motion study',area:'Interaction',art:'motion',evidence:'The panel opens in 180 ms and closes in 140 ms. In the reduced-motion recording, the panel appears immediately and keyboard focus moves to its heading.'},
+ {id:'mobile',name:'Mobile navigation',area:'Navigation',art:'navigation',evidence:'At 390 px the menu lists all five destinations in one column. Closing it with Escape returns focus to the trigger. The last destination wraps onto two lines at 200% text size.'}
+];
+const key='starlight.review-ledger.v1', entries=document.querySelector('#entries'), notice=document.querySelector('#notice');
+let decisions={},selected=null,filter='all';
+function read(){
+ const data=JSON.parse(localStorage.getItem(key)||'{}')||{}, valid={};
+ for(const {id} of submissions){const d=data[id];if(d?.status==='Accepted'||(d?.status==='Rejected'&&typeof d.reason==='string'&&d.reason.trim()))valid[id]=d}
+ return valid;
+}
+try{decisions=read()}catch{notice.textContent='Saved decisions could not be read.'}
+function draw(){
+ const count=Object.keys(decisions).length;
+ document.querySelector('#pending').textContent=submissions.length-count;
+ document.querySelector('#reviewed').textContent=count;
+ entries.replaceChildren();
+ for(const item of submissions){
+  const d=decisions[item.id];
+  if((filter==='pending'&&d)||(filter==='reviewed'&&!d))continue;
+  const status=d?.status||'Pending',open=selected===item.id,li=document.createElement('li');
+  li.className='entry';li.dataset.id=item.id;
+  li.innerHTML='<button class="row" id="row-'+item.id+'" aria-controls="detail-'+item.id+'" aria-expanded="'+open+'"><span class="subject"><span aria-hidden="true" class="thumb '+item.art+'"><i></i></span><span><span class="category">'+item.area+'</span><span class="title">'+item.name+'</span></span></span><span class="tag '+status.toLowerCase()+'">'+status+'</span><span class="toggle" aria-hidden="true">'+(open?'−':'+')+'</span></button><div class="details" id="detail-'+item.id+'"'+(open?'':' hidden')+'><h2>Review evidence</h2><p>'+item.evidence+'</p></div>';
+  const detail=li.lastElementChild;
+  if(!d){detail.insertAdjacentHTML('beforeend','<div class="actions choices"><button class="action primary" data-act="accept">Accept</button><button class="action" data-act="reject">Reject</button></div><form hidden><label for="reason-'+item.id+'">Reason for rejection (required)</label><textarea id="reason-'+item.id+'" required></textarea><div class="actions"><button class="action primary" type="submit">Confirm rejection</button><button class="action" type="button" data-act="cancel">Cancel</button></div></form>')}
+  else if(d.status==='Rejected'){detail.insertAdjacentHTML('beforeend','<h3>Reason for rejection</h3><p class="reason"></p>');detail.lastElementChild.textContent=d.reason}
+  entries.append(li);
+ }
+ if(!entries.childElementCount)entries.innerHTML='<li class="empty">No '+filter+' submissions.</li>';
+}
+function focusRow(id){(document.getElementById('row-'+id)||entries.querySelector('.row')||document.querySelector('.filter[aria-pressed=true]')).focus()}
+function decide(id,status,reason=''){
+ try{
+  const latest=read();if(latest[id]){decisions=latest;notice.textContent='A decision has already been recorded.'}
+  else{latest[id]={status,reason};localStorage.setItem(key,JSON.stringify(latest));decisions=latest;notice.textContent=submissions.find(item=>item.id===id).name+' '+status.toLowerCase()+'.'}
+ }catch{notice.textContent='Your decision could not be saved. Try again.';return}
+ draw();focusRow(id);
+}
+entries.addEventListener('click',event=>{
+ const button=event.target.closest('button');if(!button)return;
+ const li=button.closest('li'),id=li.dataset.id;
+ if(button.classList.contains('row')){selected=selected===id?null:id;draw();focusRow(id);return}
+ const action=button.dataset.act,form=li.querySelector('form'),choices=li.querySelector('.choices');
+ if(action==='accept')decide(id,'Accepted');
+ if(action==='reject'||action==='cancel'){form.hidden=action==='cancel';choices.hidden=!form.hidden;(form.hidden?choices.lastElementChild:form.querySelector('textarea')).focus()}
+});
+entries.addEventListener('submit',event=>{
+ event.preventDefault();const field=event.target.querySelector('textarea'),reason=field.value.trim();
+ if(!reason){field.setCustomValidity('Enter a reason for rejection.');field.reportValidity();return}decide(event.target.closest('li').dataset.id,'Rejected',reason);
+});
+entries.addEventListener('input',event=>{if(event.target.matches('textarea'))event.target.setCustomValidity('')});
+document.querySelector('.filters').addEventListener('click',event=>{
+ const button=event.target.closest('[data-filter]');if(!button)return;
+ filter=button.dataset.filter;selected=null;notice.textContent='';
+ for(const b of button.parentElement.children)b.setAttribute('aria-pressed',String(b===button));draw();
+});
+window.addEventListener('storage',event=>{if(event.key===key||event.key===null){try{decisions=read();draw()}catch{notice.textContent='Saved decisions could not be read.'}}});
+draw();
+</script>
+</body>
+</html>
