@@ -59,7 +59,8 @@ if (!/^[a-f0-9]{40}$/u.test(sourceRef)) throw new Error("--source-ref must be a 
 const profile = readFileSync(join(kernelRoot, brand.profile), "utf8").trim();
 const sourceUrl = `https://github.com/${KERNEL_REPOSITORY}/blob/${sourceRef}/${brand.profile}`;
 const compactBlock = `## Editorial contract\n\nBrand: **${brand.display_name}** (\`${options.brandId}\`)\n\n- Read \`CREATOR.md\` before changing public or customer-facing copy.\n- Apply the registered brand voice and the shared editorial gate.\n- Reject generated prestige language, rhetorical contrast formulas, invented claims, and abstract labels that hide simple facts.\n- Keep public labels in sentence case.\n- Run the changed-copy editorial audit before release.\n\nPinned source: ${sourceUrl}`;
-const creatorBlock = `# ${brand.display_name} voice\n\nPinned source: ${sourceUrl}\n\n${profile}`;
+const sharedStandard = readFileSync(join(kernelRoot, "editorial/shared-editorial-standard.md"), "utf8").trim();
+const creatorBlock = `# ${brand.display_name} voice\n\nPinned source: ${sourceUrl}\n\n${profile}\n\n${sharedStandard}`;
 
 const managedFiles = [
   "CREATOR.md",

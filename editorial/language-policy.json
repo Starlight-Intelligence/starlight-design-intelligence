@@ -8,12 +8,12 @@
     },
     {
       "id": "negative-parallelism-clause",
-      "pattern": "\\b(?:this|that|it|we|you|they)\\s+(?:is|are|was|were|isn't|aren't|wasn't|weren't)\\s+not\\b.{1,120}\\b(?:but|rather)\\b",
+      "pattern": "\\b(?:this|that|it|we|you|they)\\s+(?:(?:is|are|was|were)\\s+not|(?:isn|aren|wasn|weren)['’]t)\\s+(?:a|an|the)\\s+[^.!?]{1,120}\\b(?:but|rather)\\s+(?:a|an|the)\\b",
       "reason": "Rhetorical negative parallelism"
     },
     {
       "id": "isnt-its",
-      "pattern": "\\b(?:this|that|it)\\s+(?:isn't|is not)\\b.{1,120}\\b(?:it is|it's|this is|that is)\\b",
+      "pattern": "\\b(?:this|that|it)\\s+(?:isn['’]t|is not)\\s+(?:a|an|the)\\s+.{1,120}\\b(?:it is|it['’]s|this is|that is)\\s+(?:a|an|the)\\b",
       "reason": "Formulaic correction construction"
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "id": "generic-marketing-frame",
-      "pattern": "\\b(?:in today's fast-paced world|unlock the power of|take (?:it|your .{1,30}) to the next level|the possibilities are endless|imagine a world where|where .{1,40} meets .{1,40})\\b",
+      "pattern": "\\b(?:in today['’]s fast-paced world|unlock the power of|take (?:it|your .{1,30}) to the next level|the possibilities are endless|imagine a world where|where .{1,40} meets .{1,40})\\b",
       "reason": "Generic marketing frame"
     },
     {
