@@ -25,13 +25,24 @@ function countOf(html, re) {
   return (html.match(re) || []).length;
 }
 
-/** Inline classic scripts only: external and module scripts are someone else's file. */
+/**
+ * Inline classic scripts only.
+ *
+ * Two exclusions matter, and both were learned by running this against live
+ * sites: a `type="application/ld+json"` block is structured data, not
+ * JavaScript, and a module script is someone else's parse target. Judging
+ * either as a classic script produces a false failure on every Next page that
+ * ships JSON-LD.
+ */
 function inlineScripts(html) {
+  const JS_TYPES = new Set(['', 'text/javascript', 'application/javascript', 'text/ecmascript']);
   const out = [];
   for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
     const attrs = m[1] ?? '';
-    if (/type\s*=\s*["']module["']/i.test(attrs)) continue;
     if (/\bsrc\s*=/i.test(attrs)) continue;
+    const typeMatch = attrs.match(/type\s*=\s*["']([^"']*)["']/i);
+    const type = typeMatch ? typeMatch[1].trim().toLowerCase() : '';
+    if (!JS_TYPES.has(type)) continue;
     if (m[2].trim()) out.push(m[2]);
   }
   return out;

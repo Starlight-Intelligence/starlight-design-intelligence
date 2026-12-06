@@ -1,6 +1,6 @@
 # Estate alignment index
 
-Generated 2026-12-01T02:54:49.453Z from five sources. This is an index, not an authority.
+Generated 2026-12-06T04:06:22.151Z from five sources. This is an index, not an authority.
 
 ## State
 

@@ -18,6 +18,11 @@ step.
 **Remaining.** Land the viewport fix in the owning repo. Then take the winner through the real
 integration question: the candidate is a static page and the product is not.
 
+**Status 2026-12-06.** The runtime fix is prepared and pushed: `frankxai/gencreator.ai`,
+branch `agent/opencode/viewport-fit-cover`, commit `6ee586d`, four lines in `app/layout.tsx`
+(`viewportFit: 'cover'` on the existing `viewport` export). Not merged. Merging needs a
+different-harness sign-off and a preview check, so it waits on the gate.
+
 **Acceptance.** Live surface scores 100% on the audit; safe-area padding resolves to a real value at
 390 with a notch.
 

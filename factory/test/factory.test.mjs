@@ -106,6 +106,22 @@ test('an inline script that does not parse blocks the variant', () => {
   assert.deepEqual(audit.blocking, ['script-parses']);
 });
 
+test('structured data and module scripts are not parsed as classic scripts', () => {
+  const page = [
+    '<!doctype html><html lang="en"><head>',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    '<meta name="description" content="A page that ships JSON-LD, which is data and not JavaScript.">',
+    '<title>Structured data</title></head><body><h1>One heading</h1>',
+    '<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite"}</script>',
+    '<script type="module">import x from "y"; export default x;</script>',
+    '<script>var ok = true;</script>',
+    '</body></html>',
+  ].join('');
+  const audit = auditVariant(page, { id: 'jsonld' });
+  const r = audit.results.find((x) => x.id === 'script-parses');
+  assert.equal(r.ok, true, 'JSON-LD must not be parsed as JavaScript');
+});
+
 test('external and module scripts are not judged by the parse check', () => {
   const page = [
     '<!doctype html><html lang="en"><head>',
