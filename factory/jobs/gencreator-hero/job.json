@@ -2,8 +2,8 @@
   "schema": "starlight.design_factory_job.v1",
   "id": "gencreator-hero",
   "created": "2026-12-01T02:56:19.400Z",
-  "updated": "2026-12-01T03:28:25.089Z",
-  "stage": "ship",
+  "updated": "2026-12-06T04:04:45.577Z",
+  "stage": "audit",
   "brief": {
     "job": "Give a creator one reason to sign up in the first viewport, and a second screen that proves it works",
     "audience": "creators who already use AI daily and are tired of prompt dumps",
@@ -46,8 +46,8 @@
       "path": "jobs/gencreator-hero/variants/a.html",
       "sha256": "1289c2058e6a115e110adf91b32c837a48682c84de5279ed347b01a6bfbcf4f7",
       "score": 1,
-      "passed": 17,
-      "total": 17,
+      "passed": 18,
+      "total": 18,
       "blocking": []
     },
     {
@@ -55,8 +55,8 @@
       "path": "jobs/gencreator-hero/variants/b.html",
       "sha256": "551a2d812b12d8d5cb6fcdf687e6d520bdbb43109623fb9b9e09ce8a79c1f27d",
       "score": 1,
-      "passed": 17,
-      "total": 17,
+      "passed": 18,
+      "total": 18,
       "blocking": []
     },
     {
@@ -64,8 +64,8 @@
       "path": "jobs/gencreator-hero/variants/c.html",
       "sha256": "54299d472e9b704a273d107fb0e3d8fea52d15d3a928b7dd4d8f003020a76023",
       "score": 1,
-      "passed": 17,
-      "total": 17,
+      "passed": 18,
+      "total": 18,
       "blocking": []
     }
   ],

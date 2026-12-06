@@ -1,7 +1,7 @@
 {
   "schema": "starlight.design_factory_audit.v1",
   "job": "sis-hub",
-  "at": "2026-12-01T03:36:33.828Z",
+  "at": "2026-12-06T04:04:45.768Z",
   "ranking": [
     "a",
     "b",
@@ -11,8 +11,8 @@
     "a": {
       "id": "a",
       "file": "jobs/sis-hub/variants/a.html",
-      "pass": 17,
-      "total": 17,
+      "pass": 18,
+      "total": 18,
       "score": 1,
       "gate": "pass",
       "blocking": [],
@@ -41,6 +41,12 @@
           "severity": "blocking",
           "ok": true,
           "why": "Anything that moves needs a first-class prefers-reduced-motion path, not a courtesy."
+        },
+        {
+          "id": "script-parses",
+          "severity": "blocking",
+          "ok": true,
+          "why": "An inline script that does not parse leaves every interaction dead. Markup looks complete and nothing works."
         },
         {
           "id": "document-title",
@@ -125,8 +131,8 @@
     "b": {
       "id": "b",
       "file": "jobs/sis-hub/variants/b.html",
-      "pass": 17,
-      "total": 17,
+      "pass": 18,
+      "total": 18,
       "score": 1,
       "gate": "pass",
       "blocking": [],
@@ -155,6 +161,12 @@
           "severity": "blocking",
           "ok": true,
           "why": "Anything that moves needs a first-class prefers-reduced-motion path, not a courtesy."
+        },
+        {
+          "id": "script-parses",
+          "severity": "blocking",
+          "ok": true,
+          "why": "An inline script that does not parse leaves every interaction dead. Markup looks complete and nothing works."
         },
         {
           "id": "document-title",
@@ -239,8 +251,8 @@
     "c": {
       "id": "c",
       "file": "jobs/sis-hub/variants/c.html",
-      "pass": 17,
-      "total": 17,
+      "pass": 18,
+      "total": 18,
       "score": 1,
       "gate": "pass",
       "blocking": [],
@@ -269,6 +281,12 @@
           "severity": "blocking",
           "ok": true,
           "why": "Anything that moves needs a first-class prefers-reduced-motion path, not a courtesy."
+        },
+        {
+          "id": "script-parses",
+          "severity": "blocking",
+          "ok": true,
+          "why": "An inline script that does not parse leaves every interaction dead. Markup looks complete and nothing works."
         },
         {
           "id": "document-title",

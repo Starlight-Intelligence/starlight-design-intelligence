@@ -25,6 +25,28 @@ function countOf(html, re) {
   return (html.match(re) || []).length;
 }
 
+/** Inline classic scripts only: external and module scripts are someone else's file. */
+function inlineScripts(html) {
+  const out = [];
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    const attrs = m[1] ?? '';
+    if (/type\s*=\s*["']module["']/i.test(attrs)) continue;
+    if (/\bsrc\s*=/i.test(attrs)) continue;
+    if (m[2].trim()) out.push(m[2]);
+  }
+  return out;
+}
+
+function parses(code) {
+  try {
+    // Parses without executing: a syntax error here is the same one the browser hits.
+    new Function(code);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function context(html) {
   const low = html.toLowerCase();
   // Prose checks read text, not markup: a class named .nextgen or a placeholder=""
@@ -42,6 +64,7 @@ function context(html) {
     hasHover: /:hover\b/.test(html),
     hasMotion: /(transition|animation)\s*:/.test(html),
     hasMotionTimeline: /@keyframes\b/.test(html),
+    scripts: inlineScripts(html),
   };
 }
 
@@ -69,6 +92,12 @@ export const CHECKS = [
     severity: 'blocking',
     why: 'Anything that moves needs a first-class prefers-reduced-motion path, not a courtesy.',
     test: (c) => !c.hasMotion || /prefers-reduced-motion/.test(c.html),
+  },
+  {
+    id: 'script-parses',
+    severity: 'blocking',
+    why: 'An inline script that does not parse leaves every interaction dead. Markup looks complete and nothing works.',
+    test: (c) => c.scripts.every(parses),
   },
   {
     id: 'document-title',

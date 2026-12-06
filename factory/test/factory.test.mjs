@@ -85,3 +85,38 @@ test('an incomplete job is rejected rather than written', () => {
   assert.ok(errors.length >= 3);
   assert.ok(errors.some((e) => e.includes('brief.surface')));
 });
+
+test('a fixture with working inline script passes the parse check', async () => {
+  const a = auditVariant(await load('a.html'), { id: 'a' });
+  const r = a.results.find((x) => x.id === 'script-parses');
+  assert.equal(r.ok, true);
+});
+
+test('an inline script that does not parse blocks the variant', () => {
+  const broken = [
+    '<!doctype html><html lang="en"><head>',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    '<meta name="description" content="A page whose only defect is a script that cannot parse.">',
+    '<title>Broken script</title></head><body><h1>One heading</h1>',
+    '<script>function broken( {</script>',
+    '</body></html>',
+  ].join('');
+  const audit = auditVariant(broken, { id: 'broken' });
+  assert.equal(audit.gate, 'fail');
+  assert.deepEqual(audit.blocking, ['script-parses']);
+});
+
+test('external and module scripts are not judged by the parse check', () => {
+  const page = [
+    '<!doctype html><html lang="en"><head>',
+    '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
+    '<meta name="description" content="A page that loads both of its scripts from somewhere else.">',
+    '<title>External scripts</title></head><body><h1>One heading</h1>',
+    '<script type="module">import x from "y"; export default x;</script>',
+    '<script src="./app.js"></script>',
+    '</body></html>',
+  ].join('');
+  const audit = auditVariant(page, { id: 'ext' });
+  const r = audit.results.find((x) => x.id === 'script-parses');
+  assert.equal(r.ok, true);
+});

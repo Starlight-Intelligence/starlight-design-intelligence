@@ -2,8 +2,8 @@
   "schema": "starlight.design_factory_job.v1",
   "id": "sis-hub",
   "created": "2026-12-01T03:30:02.291Z",
-  "updated": "2026-12-01T03:36:34.864Z",
-  "stage": "ship",
+  "updated": "2026-12-06T04:04:45.770Z",
+  "stage": "audit",
   "brief": {
     "job": "Let a stranger name what Starlight Intelligence does and reach any of its thirteen products in one step",
     "audience": "operators and technical buyers evaluating an agent platform, arriving cold from search",
@@ -48,8 +48,8 @@
       "path": "jobs/sis-hub/variants/a.html",
       "sha256": "770ed47ceddd59dd656e62989068ab408a494ec3ca5d53127dc9f51c36a1c889",
       "score": 1,
-      "passed": 17,
-      "total": 17,
+      "passed": 18,
+      "total": 18,
       "blocking": []
     },
     {
@@ -57,8 +57,8 @@
       "path": "jobs/sis-hub/variants/b.html",
       "sha256": "bfa9c4a8d7733d878f4dc4b25ae19ae417fceac32731478119c282721d64b7bc",
       "score": 1,
-      "passed": 17,
-      "total": 17,
+      "passed": 18,
+      "total": 18,
       "blocking": []
     },
     {
@@ -66,8 +66,8 @@
       "path": "jobs/sis-hub/variants/c.html",
       "sha256": "2a99282be0dd9bbe63440753ce8e7ec4f05ea03bd960f20447ba23c42ac58d1a",
       "score": 1,
-      "passed": 17,
-      "total": 17,
+      "passed": 18,
+      "total": 18,
       "blocking": []
     }
   ],
