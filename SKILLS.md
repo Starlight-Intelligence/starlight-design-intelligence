@@ -8,6 +8,7 @@ Contract: `starlight.repo_profile.v2` · Team: `frankx-product-revenue-team` · 
 
 - Team profile: `frankx-product-revenue-team`
 - Skills:
+  - `ambition`
   - `world-class-web-release`
   - `brand-strategy-to-identity`
   - `brand-constitution`
