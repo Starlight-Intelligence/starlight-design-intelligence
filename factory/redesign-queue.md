@@ -18,10 +18,14 @@ step.
 **Remaining.** Land the viewport fix in the owning repo. Then take the winner through the real
 integration question: the candidate is a static page and the product is not.
 
-**Status 2026-12-06.** The runtime fix is prepared and pushed: `frankxai/gencreator.ai`,
-branch `agent/opencode/viewport-fit-cover`, commit `6ee586d`, four lines in `app/layout.tsx`
-(`viewportFit: 'cover'` on the existing `viewport` export). Not merged. Merging needs a
-different-harness sign-off and a preview check, so it waits on the gate.
+**Status 2026-12-06 — merged and verified in production.** `frankxai/gencreator.ai#424` merged at
+`8d077c8` after a Claude sign-off bound to that head. The served meta now reads
+`width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes, viewport-fit=cover`.
+
+The estate audit moved with it: `gencreator.ai` from `fail` at 89% to `pass` at 100%, tier-1
+failures 1/3 to 0/3, total gate failures 17 to 16. Two real findings came from the gates on the
+way: Codex caught an E2E assertion that encoded the old policy, and the surface guard refused a
+change to a protected surface until a brief named how each of its jobs survived.
 
 **Acceptance.** Live surface scores 100% on the audit; safe-area padding resolves to a real value at
 390 with a notch.
