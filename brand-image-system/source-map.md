@@ -39,7 +39,7 @@ This map lists the current local sources agents must consult before producing cr
 | Reality Architect | `brand-packs/reality-architect/`, `frankxai/realityarchitect` | Central human/runtime pack aligned to the open engineering method |
 | AI-Architect / AI CoE | `brand-packs/ai-coe/`, `frankxai/ai-architect-academy` | One canonical inherited pack with separate Academy and CoE modes |
 | Agentic Income Network | `brand-packs/agentic-income/`, `frankxai/agenticincome` | Central human/runtime pack aligned to evidence-safe economic claims |
-| Starlight Technology | `brand-packs/starlight-technology/`, `Starlight-Intelligence/starlight-technology` | Central human/runtime buying-intelligence pack aligned |
+| Starlight Technology | `brand-packs/starlight-technology/`, `frankxai/starlight-technology` | Central human/runtime buying-intelligence pack aligned |
 | Rial / Aurevia Energy | `brand-packs/rial-energy/`, `frankxai/pv-lager-agentic`, `frankxai/aurevia-solar` | One canonical parent pack with local-trust, quiz, and proposal modes |
 | Research and Mind Intelligence | `agentic-ops-hub`, research/mind repos | Partial, needs central visual and voice pack |
 | Tooling / OSS Distribution | `agentic-ops-hub`, tooling repos | Partial, needs public OSS visual template pack |

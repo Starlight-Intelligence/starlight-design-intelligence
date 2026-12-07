@@ -56,7 +56,10 @@
   aspect-ratio: 1.04;
   border: 1px solid var(--sl-line);
   border-radius: var(--sl-radius-lg);
-  background: var(--sl-bg);
+  background:
+    radial-gradient(ellipse at 47% 60%, #27464d 0%, transparent 52%),
+    radial-gradient(ellipse at 71% 20%, #283943 0%, transparent 42%),
+    #111d29;
 }
 
 .axis,
@@ -89,9 +92,15 @@
 }
 
 .lens {
-  border: 2px solid var(--sl-accent);
-  border-top-color: #f8e7c3;
-  background: var(--sl-panel);
+  border: 1px solid rgb(187 236 232 / 56%);
+  background:
+    radial-gradient(ellipse at 27% 20%, rgb(253 241 210 / 28%), transparent 33%),
+    radial-gradient(ellipse at 75% 75%, rgb(115 229 224 / 29%), transparent 46%),
+    linear-gradient(143deg, rgb(161 211 222 / 19%), rgb(8 19 35 / 76%) 51%, rgb(61 122 126 / 26%));
+  box-shadow:
+    inset 5px 8px 14px rgb(224 253 249 / 22%),
+    inset -4px -7px 15px rgb(103 214 222 / 26%),
+    0 24px 48px rgb(4 12 20 / 40%);
 }
 
 .light {
@@ -108,49 +117,7 @@
   aspect-ratio: 1;
   border-radius: 50%;
   background: #b7ede6;
-}
-
-.controls {
-  display: none;
-  flex-wrap: wrap;
-  gap: var(--sl-space-2);
-}
-
-.controls [aria-pressed="true"] {
-  color: var(--sl-accent-ink);
-  background: var(--sl-accent);
-}
-
-.axis, .light, .card .replay { display: none; }
-
-/* The optical stack is optional. A browser without preference support
-   still renders the physical profile against an opaque field. */
-@media (prefers-reduced-transparency: no-preference) {
-  .controls { display: flex; }
-  .page[data-transparency="auto"] {
-    .stage {
-      background:
-        radial-gradient(ellipse at 47% 60%, #27464d 0%, transparent 52%),
-        radial-gradient(ellipse at 71% 20%, #283943 0%, transparent 42%),
-        #111d29;
-    }
-    .lens {
-      border: 1px solid rgb(187 236 232 / 56%);
-      background:
-        radial-gradient(ellipse at 27% 20%, rgb(253 241 210 / 28%), transparent 33%),
-        radial-gradient(ellipse at 75% 75%, rgb(115 229 224 / 29%), transparent 46%),
-        linear-gradient(143deg, rgb(161 211 222 / 19%), rgb(8 19 35 / 76%) 51%, rgb(61 122 126 / 26%));
-      box-shadow:
-        inset 5px 8px 14px rgb(224 253 249 / 22%),
-        inset -4px -7px 15px rgb(103 214 222 / 26%),
-        0 24px 48px rgb(4 12 20 / 40%);
-    }
-    .companion {
-      box-shadow: 0 0 1.1rem rgb(162 234 226 / 70%);
-    }
-    .axis, .light { display: block; }
-    .card .replay { display: inline-flex; }
-  }
+  box-shadow: 0 0 1.1rem rgb(162 234 226 / 70%);
 }
 
 .card {
@@ -186,13 +153,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .light[data-replay] { animation: none; }
-  .page[data-transparency] .card .replay { display: none; }
+  .card .replay { display: none; }
 }
 
 @media (forced-colors: active) {
   .stage { background: Canvas; border-color: CanvasText; }
-  .page[data-transparency] :is(.axis, .light, .controls) { display: none; }
-  .page[data-transparency] :is(.stage, .lens) { background: Canvas; box-shadow: none; }
-  .page[data-transparency] :is(.orbit, .lens) { border: 1px solid CanvasText; }
+  .axis, .light, .card .replay { display: none; }
+  .orbit, .lens { border: 1px solid CanvasText; }
   .companion { border: 1px solid CanvasText; }
 }
