@@ -11,7 +11,12 @@ metadata:
 
 26 lifecycle skills. Bodies are **not** in the catalog - read the file for the one you need:
 
-    C:\Users\frank\.claude\skills-vendor\addyosmani-agent-skills\skills\<name>\SKILL.md
+    ${AGENT_SKILLS_HOME:-~/.claude/skills-vendor/addyosmani-agent-skills}/skills/<name>/SKILL.md
+
+On a machine that has no vendored copy, fetch it from the pinned mirror in the
+front matter (`https://github.com/addyosmani/agent-skills`) into that directory
+first; the skill names and paths here are stable, the bodies are not vendored into
+this repository.
 
 Codex, Claude Code and Grok each have this installed as a managed plugin. This router is the
 OpenCode equivalent; it exists so one harness does not carry 26 extra catalog entries.
