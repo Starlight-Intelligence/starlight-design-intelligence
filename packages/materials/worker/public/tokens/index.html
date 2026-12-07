@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>@starlight/materials · reference</title>
+<style>
+  :root { --surface:#070a10; --ink:#fbf6eb; --muted:rgba(251,246,235,.68); --subtle:rgba(251,246,235,.5);
+    --hairline:rgba(251,246,235,.1); --accent:#c9a15c; --bright:#f0c87e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,sans-serif; line-height:1.55; padding-bottom:80px; }
+  .shell { width:min(900px,100% - 48px); margin-inline:auto; }
+  header { border-bottom:1px solid var(--hairline); padding:14px 0; margin-bottom:48px; }
+  header .shell { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .brand b { color:var(--ink); }
+  nav a { font-size:12px; color:var(--muted); text-decoration:none; margin-left:18px; }
+  nav a:hover { color:var(--ink); }
+  h1 { font-family:ui-serif,Iowan Old Style,Georgia,serif; font-weight:500; font-size:clamp(2rem,5vw,3rem);
+    letter-spacing:-.03em; margin:0 0 8px; }
+  h2 { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:56px 0 20px; }
+  p.lede { color:var(--muted); max-width:60ch; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:24px; }
+  .card { border:1px solid var(--hairline); border-radius:14px; padding:16px; background:rgba(251,246,235,.03); }
+  .card a { color:var(--ink); text-decoration:none; font-weight:600; }
+  .card a:hover { color:var(--bright); }
+  .card small { display:block; margin-top:6px; color:var(--subtle); font-size:12px; line-height:1.5; }
+  .swatch { border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
+  .swatch .chip { height:56px; }
+  .swatch .meta { padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); }
+  .swatch .meta b { display:block; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--hairline);
+    font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .row span:last-child { color:var(--subtle); }
+  pre { background:rgba(251,246,235,.04); border:1px solid var(--hairline); border-radius:12px;
+    padding:20px; overflow-x:auto; font-size:12px; line-height:1.6; }
+  pre code { font-family:ui-monospace,Consolas,monospace; }
+  .file { margin-top:40px; }
+  .file h3 { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--accent); margin:0 0 12px; }
+  .demo { border:1px solid var(--hairline); border-radius:14px; padding:20px; margin-top:16px;
+    background:rgba(251,246,235,.03); color:var(--ink); }
+  .demo .demo-name { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle);
+    letter-spacing:.06em; margin-bottom:14px; }
+  .demo .demo-empty { font-size:13px; color:var(--subtle); font-style:italic; }
+  .demo svg { color:var(--ink); }
+  .demo figure { max-width:220px; margin:0; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); letter-spacing:.06em; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--hairline); }
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="brand"><b>@starlight/materials</b> · living reference</div>
+  <nav><a href="/">lab</a><a href="/tokens/">tokens</a><a href="/components/">components</a><a href="/manifest.json">manifest</a></nav>
+</div></header>
+<div class="shell">
+<h1>Tokens</h1>
+<p class="lede">Every <code>--sl-*</code> custom property in <code>tokens.css</code>, generated from the source of truth. Raw file: <a href="/tokens.css" style="color:var(--bright)">tokens.css</a></p>
+<h2>Colour</h2>
+<div class="grid"><div class="swatch"><div class="chip" style="background:#070a10"></div><div class="meta"><b>--sl-color-primary</b>#070a10</div></div>
+<div class="swatch"><div class="chip" style="background:#efede7"></div><div class="meta"><b>--sl-color-secondary</b>#efede7</div></div>
+<div class="swatch"><div class="chip" style="background:#c9a15c"></div><div class="meta"><b>--sl-color-tertiary</b>#c9a15c</div></div>
+<div class="swatch"><div class="chip" style="background:#ede6d8"></div><div class="meta"><b>--sl-color-neutral</b>#ede6d8</div></div>
+<div class="swatch"><div class="chip" style="background:#070a10"></div><div class="meta"><b>--sl-color-surface</b>#070a10</div></div>
+<div class="swatch"><div class="chip" style="background:#efede7"></div><div class="meta"><b>--sl-color-surface-paper</b>#efede7</div></div>
+<div class="swatch"><div class="chip" style="background:#ede6d8"></div><div class="meta"><b>--sl-color-surface-ivory</b>#ede6d8</div></div>
+<div class="swatch"><div class="chip" style="background:#fbf6eb"></div><div class="meta"><b>--sl-color-on-surface</b>#fbf6eb</div></div>
+<div class="swatch"><div class="chip" style="background:#070a10"></div><div class="meta"><b>--sl-color-on-paper</b>#070a10</div></div>
+<div class="swatch"><div class="chip" style="background:#c9a15c"></div><div class="meta"><b>--sl-color-accent</b>#c9a15c</div></div>
+<div class="swatch"><div class="chip" style="background:#f0c87e"></div><div class="meta"><b>--sl-color-accent-bright</b>#f0c87e</div></div>
+<div class="swatch"><div class="chip" style="background:#82d8e6"></div><div class="meta"><b>--sl-color-signal</b>#82d8e6</div></div>
+<div class="swatch"><div class="chip" style="background:#070a109e"></div><div class="meta"><b>--sl-color-glass-tint</b>#070a109e</div></div>
+<div class="swatch"><div class="chip" style="background:#070a104d"></div><div class="meta"><b>--sl-color-glass-tint-webgl</b>#070a104d</div></div>
+<div class="swatch"><div class="chip" style="background:#111113"></div><div class="meta"><b>--sl-color-glass-opaque</b>#111113</div></div>
+<div class="swatch"><div class="chip" style="background:#fbf6eb1a"></div><div class="meta"><b>--sl-color-hairline</b>#fbf6eb1a</div></div>
+<div class="swatch"><div class="chip" style="background:#fbf6eb2e"></div><div class="meta"><b>--sl-color-highlight</b>#fbf6eb2e</div></div>
+<div class="swatch"><div class="chip" style="background:#f0c87e"></div><div class="meta"><b>--sl-color-focus</b>#f0c87e</div></div>
+<div class="swatch"><div class="chip" style="background:#e06c5b"></div><div class="meta"><b>--sl-color-error</b>#e06c5b</div></div></div>
+<h2>Space, radius, type</h2><div class="row"><span>--sl-spacing-base</span><span>16px</span></div>
+<div class="row"><span>--sl-spacing-xs</span><span>4px</span></div>
+<div class="row"><span>--sl-spacing-sm</span><span>8px</span></div>
+<div class="row"><span>--sl-spacing-md</span><span>16px</span></div>
+<div class="row"><span>--sl-spacing-lg</span><span>24px</span></div>
+<div class="row"><span>--sl-spacing-xl</span><span>40px</span></div>
+<div class="row"><span>--sl-spacing-2xl</span><span>64px</span></div>
+<div class="row"><span>--sl-spacing-gutter</span><span>24px</span></div>
+<div class="row"><span>--sl-spacing-margin</span><span>32px</span></div>
+<div class="row"><span>--sl-rounded-sm</span><span>8px</span></div>
+<div class="row"><span>--sl-rounded-md</span><span>14px</span></div>
+<div class="row"><span>--sl-rounded-lg</span><span>24px</span></div>
+<div class="row"><span>--sl-rounded-xl</span><span>40px</span></div>
+<div class="row"><span>--sl-rounded-full</span><span>9999px</span></div></div>
+<footer><div class="shell mono">generated from the package source · @starlight/materials · Apache-2.0</div></footer>
+</body>
+</html>

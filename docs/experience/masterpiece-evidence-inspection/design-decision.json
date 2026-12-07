@@ -1,0 +1,168 @@
+{
+  "schema_version": "starlight.design_decision.v1",
+  "surface": "Starlight assistant · inspect evidence behind a draft claim",
+  "job": "A founder checks the passage supporting a claim, sees its version and limitations, then returns to the same claim to continue editing.",
+  "owner": "Starlight Design Intelligence, engineering direction study",
+  "decided_on": "2026-12-04",
+  "status": "Pre-implementation candidate for this study. Product ownership retains authority over implementation and release.",
+  "contract": {
+    "brand": {
+      "path": "brand-packs/sis/SOURCE_AUTHORITY.md",
+      "sha256": "baaf150350da37516929da46f8b01c8f4efa9c9a0c31e8bec274f6cf186467cf"
+    },
+    "visual": {
+      "path": "docs/experience/starlight-ai-20261113/COMPONENTS.md",
+      "sha256": "f33afa351d190e2ff7dd749e01e9d238839678ecb47da9eed6a689e3361edbc0"
+    },
+    "components": "examples/sis-living-library/contracts/components.json",
+    "motion": "brand-packs/sis/MOTION.md"
+  },
+  "references": [
+    {
+      "kind": "refero",
+      "source": "https://refero.design/flows/11062",
+      "owner": "Mercury product, Refero flow archive",
+      "observed": "The selected payment remains visible in its list while a side panel exposes its details and review actions. Keep the selected claim visible while inspecting its source.",
+      "use": "analysis",
+      "private_witness": true,
+      "evidence": {
+        "path": "docs/experience/masterpiece-evidence-inspection/refero-observation.json",
+        "sha256": "0530ba1ec572c04063849e45cc76dfd7cb621bcafa101e3c13a718a0914905cd"
+      }
+    },
+    {
+      "kind": "figma",
+      "source": "https://www.figma.com/design/SOKZn0OuBdsS2fJXa585LU?node-id=60-80",
+      "owner": "Starlight design team",
+      "observed": "A thin rule connects an item to its source. The narrow composition puts the source directly beneath each decision. Keep that adjacency when the inspector collapses.",
+      "use": "analysis",
+      "private_witness": true,
+      "evidence": {
+        "path": "docs/experience/masterpiece-evidence-inspection/figma-observation.json",
+        "sha256": "0e2cd6c763ccddc3b35f2ea5ad89c386b0015745b23ca2a91c808fd5c49c9fbe"
+      }
+    },
+    {
+      "kind": "screenshot",
+      "source": "https://starlightintelligence.ai/agents/teams",
+      "owner": "Starlight Intelligence",
+      "observed": "A short gold serif line accents the primary heading. The working controls and plan appear beneath a tall introduction. Keep that type accent restrained and bring the first evidence-bearing claim into the opening viewport.",
+      "use": "analysis",
+      "private_witness": true,
+      "evidence": {
+        "path": "docs/experience/masterpiece-evidence-inspection/screenshot-observation.json",
+        "sha256": "5d3b5e67ba2dbc9d1e39d5b85f0cf8473c13f1a58159f919ab5cde3478fbee7f"
+      }
+    },
+    {
+      "kind": "recording",
+      "source": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/58dc76129d0261a749000eda96ddfcb2fcd1c881/examples/sis-living-library/src/App.tsx",
+      "owner": "Starlight Intelligence",
+      "observed": "On the Living Library reference implementation, Enter opens specimen provenance, reveals the role, disconnected runtime and state, then closes the disclosure on a second Enter. Focus stays on its summary. This is a local recording of the existing synthetic specimen.",
+      "use": "analysis",
+      "evidence": {
+        "path": "docs/experience/masterpiece-evidence-inspection/provenance-disclosure.webm",
+        "sha256": "a4218c5218c2db8f9e704fe56cc6b98c49059d07f275c48b41a275a0e134516d"
+      },
+      "method": "Chromium 158.0.8127.0, 960 × 720 desktop. CDP screencast frames encoded at 640 × 480, 12 fps, 2.25 s. Captured from /library.html in an isolated checkout of the source revision."
+    },
+    {
+      "kind": "approved-asset",
+      "source": "https://github.com/Starlight-Intelligence/starlightintelligence.ai/blob/854357b89d6c160df6d7cb51d7bfdf92f96422e9/public/brand/starlight-star.svg",
+      "owner": "Starlight Intelligence",
+      "observed": "The color master contains a four-point gold silhouette, lighter inner star and companion dot in a 48-unit viewBox. Preserve the owned geometry and use the source authority’s minimum size for navigation.",
+      "use": "production",
+      "private_witness": true,
+      "evidence": {
+        "path": "docs/experience/masterpiece-evidence-inspection/approved-asset-observation.json",
+        "sha256": "cc949ce8716473a07d19495c4a10d8b677432cef12a3f8cab4ee5b077b863574"
+      },
+      "approval": {
+        "owner": "Frank Riemer, Starlight Intelligence; existing mark scope from the owning identity brief",
+        "record": {
+          "path": "brand-packs/sis/SOURCE_AUTHORITY.md",
+          "sha256": "baaf150350da37516929da46f8b01c8f4efa9c9a0c31e8bec274f6cf186467cf"
+        }
+      }
+    }
+  ],
+  "criteria": [
+    "Claim and supporting passage remain legible together during inspection",
+    "The operator can resume the work at the selected claim",
+    "The layout has a credible linear reading and focus order on a phone",
+    "Existing component and motion contracts cover the primary interaction"
+  ],
+  "score_anchors": "Equal weights. 1 requires a different primary form. 3 supports the job with a material adaptation. 5 expresses the behavior through the established composition and controls. Scores are comparative design judgment from boards and references.",
+  "directions": [
+    {
+      "id": "instrument",
+      "composition": "The artifact and its selected source share an opaque work surface beside a narrow navigation rail.",
+      "interaction": "A claim anchor opens the inspector while retaining the active draft and selected claim.",
+      "board": {
+        "path": "docs/experience/starlight-ai-20261113/boards/direction-a-instrument.svg",
+        "sha256": "097f0ebf0fd53fcb8e7b56b537b34849619cc207a2955867747f4e27cda9b572"
+      },
+      "scores": [
+        5,
+        5,
+        4,
+        5
+      ],
+      "reasoning": "The board puts sources beside the draft. The narrow-screen layout still needs a verified return path. The disclosure and source-inspector contracts already cover the requested operation."
+    },
+    {
+      "id": "reading-room",
+      "composition": "A porcelain reading spread gives the artifact most of the page and places source notes in its outer margin.",
+      "interaction": "A reader opens a marginal note from a claim and returns to the line of text.",
+      "board": {
+        "path": "docs/experience/starlight-ai-20261113/boards/direction-b-reading-room.svg",
+        "sha256": "71cbb543100113713b8039ba774b9ca3587b8629c81af5261c24e5c3153e40b0"
+      },
+      "scores": [
+        5,
+        3,
+        5,
+        4
+      ],
+      "reasoning": "Footnotes are an excellent reading order. Concurrent editing and resuming the working decision have less visual support."
+    },
+    {
+      "id": "orbit-map",
+      "composition": "A graph places the workflow roles and their relationships around a selected step inspector.",
+      "interaction": "The operator moves through connected nodes to inspect an event and its source.",
+      "board": {
+        "path": "docs/experience/starlight-ai-20261113/boards/direction-c-orbit-map.svg",
+        "sha256": "c10f063c3705911727887d80002856a451720aa27751d834f7ab603154715b88"
+      },
+      "scores": [
+        2,
+        3,
+        2,
+        2
+      ],
+      "reasoning": "The graph foregrounds role topology. A single claim and excerpt require extra navigation and a separate linear phone projection."
+    }
+  ],
+  "selection": {
+    "id": "instrument",
+    "reason": "Instrument scores 19/20. It keeps a founder’s working claim, its provenance and the next edit in one spatial context. On a phone, carry the claim ID into the source route and restore focus and scroll on return.",
+    "rejections": [
+      {
+        "id": "reading-room",
+        "reason": "The reading spread favors reviewing a finished artifact and leaves the draft action secondary.",
+        "reopen_when": "The primary task changes to sustained review or publication of a completed document."
+      },
+      {
+        "id": "orbit-map",
+        "reason": "Node relationships dominate the view while the job concerns one passage and its source.",
+        "reopen_when": "Research shows operators primarily trace dependencies among multiple runs or sources."
+      }
+    ]
+  },
+  "acceptance": [
+    "Show a real claim, locator, excerpt, retrieval date and access state. A missing or inaccessible source must preserve the draft and identify the unresolved evidence.",
+    "Desktop inspection retains the current claim and draft. On phone, Back returns to the selected claim with its scroll position and keyboard focus restored.",
+    "Use the existing evidence disclosure or the owning source-inspector component. Measure the actual flow on the candidate at desktop and on a physical phone, exercise keyboard and reduced motion, and obtain independent review."
+  ],
+  "scope": "The three archived boards were rendered and compared again for this specific job. Their original proposal date remains 2026-11-13. The only live browser interaction in this record is from the existing Living Library specimen. A product implementation, device test and release review remain outstanding."
+}

@@ -1,6 +1,7 @@
 const { test, expect } = require('@playwright/test');
 const { execFileSync } = require('node:child_process');
 const { mkdir } = require('node:fs/promises');
+const { writeFileSync } = require('node:fs');
 const path = require('node:path');
 
 const roots = [process.env.MATERIAL_REFERENCE_DIR, path.resolve(__dirname, '..')];
@@ -40,14 +41,36 @@ for (const width of [375, 768, 1440]) {
         await expect(region.getByTestId('backdrop-filter')).toHaveText(filter);
         await region.evaluate(async element => {
           document.activeElement?.blur();
+          // Fonts are @fontsource webfonts served by Vite. `document.fonts.ready`
+          // resolves on the faces the page has already requested; a face whose
+          // text was painted with a fallback before its file arrived stays out
+          // of that set, and one page can settle a beat later than the other.
+          // Force every declared face to load on THIS page, then re-settle.
+          const faces = [];
+          document.fonts.forEach((face) => faces.push(face.load().catch(() => {})));
+          await Promise.all(faces);
           await document.fonts.ready;
+          // Re-layout with the loaded faces, then two frames so the compositor
+          // presents them before the capture.
+          void document.body.offsetWidth;
           element.scrollIntoView({ block: 'start', behavior: 'instant' });
           await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         });
-        const pixels = await region.screenshot({
-          animations: 'disabled',
-          path: index === 0 ? baseline : info.outputPath(file),
-        });
+        // `fonts.ready` plus two frames is not always enough on a composited
+        // layer: Chromium can present a font swap on a backdrop-filtered
+        // surface frames after the frames have already fired, and a CI runner
+        // under load loses that race more often than it wins. Capture only
+        // once the region has stopped changing: two consecutive identical
+        // captures are the evidence the presentation settled. The comparison
+        // thresholds are not touched.
+        let pixels = await region.screenshot({ animations: 'disabled' });
+        for (let attempt = 0; attempt < 5; attempt++) {
+          await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+          const next = await region.screenshot({ animations: 'disabled' });
+          if (next.equals(pixels)) break;
+          pixels = next;
+        }
+        writeFileSync(index === 0 ? baseline : info.outputPath(file), pixels);
         if (index === 1) {
           expect(pixels).toMatchSnapshot(file, { threshold: 0.1, maxDiffPixelRatio: 0.001 });
         }

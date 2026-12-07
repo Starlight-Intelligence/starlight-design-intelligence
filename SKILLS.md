@@ -8,6 +8,7 @@ Contract: `starlight.repo_profile.v2` · Team: `frankx-product-revenue-team` · 
 
 - Team profile: `frankx-product-revenue-team`
 - Skills:
+  - `ambition`
   - `world-class-web-release`
   - `brand-strategy-to-identity`
   - `brand-constitution`
@@ -71,6 +72,8 @@ paths from the package and verify their package source receipt.
 | `multimedia-production` | [Edit multimedia edition](skills/edit-multimedia-edition/SKILL.md) | Versioned export, playback or crop inspection, rights and destination |
 | `interface-review` | [Browser verification](skills/browser-verify/SKILL.md) | Responsive captures, exercised task, recovery and independent verdict |
 
+For major new experiences, use the existing `ambition` skill to size the journey and the [design decision preflight](playbooks/design-decision.md) to select the direction before implementation.
+
 ## Integrated specialist adapters
 
 - `design-orchestrator`
@@ -83,6 +86,16 @@ paths from the package and verify their package source receipt.
 Read `playbooks/design-skill-integration.md` for source pins, invocation, runtime
 dependencies and candidate-release boundaries. External snapshots remain
 subordinate to the selected brand pack and canonical release contract.
+
+## Skill spine
+
+- `spec-spine`: the only spec entry point; acceptance criteria a stranger can check
+- `outside-judge`: the only authority on done; rung 1 (reading the diff) is not evidence
+- `agent-loop`: PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`
+- `pstack`: router for the vendored `cursor/plugins/pstack` set; bodies read on demand
+- `agent-skills`: router for the vendored `addyosmani/agent-skills` 0.6.19 set; bodies read on demand
+
+`ambition` sizes the work before any work starts. Read these on demand, never inlined.
 
 ## InfoGenius orchestrator
 

@@ -38,6 +38,9 @@ jobs:
       - name: Build independent packaged Next consumer
         working-directory: examples/sis-living-library/agent/examples/next-app
         run: npm ci --ignore-scripts && npm run build
+      - name: Exercise the streamed Next consumer
+        working-directory: examples/sis-living-library/agent
+        run: npx --no-install playwright test --config examples/next-app/tests/playwright.config.ts --output test-results/next-stream
       - uses: actions/upload-artifact@v4
         if: always()
         with:

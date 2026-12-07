@@ -105,3 +105,21 @@ locked canon, use existing approved assets where appropriate, and write the exac
 prompt/model/provider/seed/session sidecar beside each new image plus both required
 ledgers. Verify the exported artifact and required independent/human approval.
 No generator, asset, production font or new identity was approved by this correction.
+
+## The material budget is countable
+
+Arcanea's restraint was a sentence: one gold accent, few glass surfaces. It is now
+`materialBudget()` and `MaterialBudget` in `@starlight/materials`
+(`packages/materials/src/budget`, PR #143), with the cockpit's numbers as the default ceiling:
+**three glass surfaces, one metal accent**.
+
+- `materialBudget({ glass, metal })` returns the used count against the allowed count and a named
+  violation when one is exceeded (`glass 4 > 3`, `metal 2 > 1`);
+- negative and fractional counts are floored to zero, because a half surface is not a surface;
+- a surface may declare its own limits, and the default is the strictest measured example in the
+  estate rather than an invented average.
+
+The component renders the two rows and is `role="status"`, so a violation is announced when a control
+changes it. It belongs in a review or a lab, not on a public marketing page: it is an instrument for the
+maker. Where a cinematic page needs more glass than the ceiling allows, that is a decision to record in
+this pack, not a number to quietly exceed.

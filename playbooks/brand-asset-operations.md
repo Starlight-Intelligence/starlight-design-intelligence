@@ -4,14 +4,14 @@ This playbook turns the existing doctrine (`logo-system`, `brand-strategy-to-ide
 
 ## 1. One home per job
 
-A professional studio does not ask "Figma or Drive?". It assigns each artifact one authority and treats every other copy as a projection.
+For an existing product, start with the serving route, its owning repository and original media. Inspect the specific section at phone and desktop sizes. Give each selected flagship asset a placement, a visitor action and a traceable source. Reuse the strongest existing composition. Make reversible improvements in the product branch and capture the result beside the live baseline.
 
 | Artifact | Authority (the only editable master) | Projections (derived, never hand-edited) |
 |---|---|---|
 | Logo vector masters, lockups, favicons | Git: the owning product repo, `identity/logo/source/` | Figma Identity page (imported), Canva Brand Kit, `public/` exports |
 | Tokens (colour, type, space, radius, motion) | Git: the owning repo's token source (`tailwind.config`, `tokens.json`) | Figma variables, compiled through `scripts/compile-figma-projection.mjs` |
 | Brand rules (voice, design, narrative) | Git: `brand-packs/<brand>/` in this repo | The product repo's `design.md` and `taste.md` cite the pack |
-| Exploration, direction boards, component design, flows | Figma, one file per brand (`00 Start here … 99 Archive`) | Screenshots inside PRs |
+| Existing direction boards, design originals and canonical components | Recover the existing file when it contains the source asset or resolves a specific design question | Link the relevant node from the owning change. Use browser captures for implemented pages |
 | Campaign and social templates | Canva, inside each brand folder | Approved exports |
 | Raw shoots, generated candidates, source PSDs, review packs, signed approvals, licences | Google Drive (registry: evidence storage) | Hashes and links recorded in the manifest |
 | Approved runtime media served to sites (heroes, OG, video) | Vercel Blob, or the site's `public/` below about 1 MB | Vercel Image Optimization |
@@ -22,7 +22,7 @@ Rules:
 - **Git holds anything an agent must reproduce.** Vectors, tokens and manifests are text, diffable and reviewable. Figma and Drive are excellent workspaces and poor sources of truth for agents.
 - **Drive holds anything too heavy or too private for Git.** Raw media, licences and contracts.
 - **Blob holds only what a page requests at runtime.** Never a working file.
-- **A copy without a manifest entry is an orphan.** Orphans get deleted or registered, never left in place.
+- **Retain historical sources.** Trace an unregistered copy to its original. Record superseded versions and their successors in the existing manifest or archive, preserving bytes, attribution and links. Check active placements before moving a dependency.
 
 ### Drive structure (per brand, under one shared drive)
 
@@ -67,7 +67,7 @@ Unknown values stay `null`. Keep private provider IDs out of public repos. This 
 
 ## 2. Building a brand from the ground up
 
-This is the order. Skipping a step is where the estate's current drift came from.
+Use this sequence for a commissioned new identity. Existing products retain their approved identity and take scoped changes through the owning repository.
 
 1. **Recover before you invent.** Run logo-system's Best-of-Brand recovery: every historical mark, with hashes, side by side at real sizes. The best existing artwork is often already in Drive or Git.
 2. **Strategy before shape.** `brand-strategy-to-identity`: the customer, the category codes to avoid, the one memory the brand may own. Write one sentence of what the mark must signal.
@@ -135,7 +135,7 @@ A brand is "organised" when all of the following hold:
 
 - `identity/logo/source/` holds SVG masters that pass 16px and one-colour proof.
 - `identity/brand-manifest.json` lists every copy of every mark.
-- The Figma Identity page imports those masters and does not redraw them.
+- Where a maintained Figma Identity page exists, it imports the Git masters. The owning product can ship directly from those masters.
 - The Drive `01 Identity masters` folder mirrors exports and holds the signed approval.
 - No byte-duplicate or unregistered logo remains in `public/`.
 - The audit in [brand-estate-audit-2026-11.md](brand-estate-audit-2026-11.md) shows the brand as Pass.

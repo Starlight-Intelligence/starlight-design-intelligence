@@ -1,0 +1,69 @@
+.sla-workbench .stream-review {
+  max-width: 72rem;
+  padding: clamp(1.25rem, 5vw, 4.5rem);
+}
+
+.stream-review header {
+  margin-block: clamp(2rem, 5vw, 4rem);
+  max-width: 42rem;
+}
+
+.stream-review h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.stream-review h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.stream-review p {
+  color: var(--sl-muted);
+}
+
+.stream-review__grid {
+  display: grid;
+  gap: clamp(1rem, 3vw, 2.5rem);
+}
+
+.stream-review__control,
+.stream-review__artifact {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--sl-line);
+  border-radius: 1rem;
+  background: var(--sl-panel);
+  overflow-wrap: anywhere;
+}
+
+.stream-review [role="status"]:empty {
+  display: none;
+}
+
+@media (min-width: 52rem) {
+  .stream-review__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}
+
+.stream-example-nav {
+  padding: 1rem clamp(1.25rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--sl-line);
+  background: var(--sl-bg);
+  font-family: var(--sl-font-sans);
+}
+
+.stream-example-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--sl-accent);
+  text-underline-offset: 4px;
+}
