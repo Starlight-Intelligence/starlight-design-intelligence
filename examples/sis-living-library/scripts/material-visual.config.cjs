@@ -12,6 +12,12 @@ module.exports = defineConfig({
   testDir: __dirname,
   testMatch: 'material-visual.spec.cjs',
   workers: 1,
+  // One retry only, for this visual project alone. The comparison runs two Vite
+  // preview servers side by side on a shared runner; @fontsource faces can
+  // rasterise a frame later on one of them even after the forced load in the
+  // spec. A real regression reproduces on retry and still fails; a font-timing
+  // blip does not. Keep it at one: a second retry would let real flakes pass.
+  retries: 1,
   updateSnapshots: 'none',
   outputDir: path.join(evidence, 'candidate'),
   snapshotDir: path.join(evidence, 'reference'),

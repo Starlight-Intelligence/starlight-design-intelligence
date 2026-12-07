@@ -29,6 +29,15 @@ differ from the pinned source. Do not run an upstream installer automatically.
 5. Record console/network errors relevant to the journey and the exact covered
    paths. Retain artifact hashes and viewport/DPR in the product receipt.
 
+On a mobile-critical path record browser, OS and device model, or explicitly
+mark the run as viewport emulation. Test touch, software-keyboard occlusion and
+return from background on a physical target or real-device service before
+mobile sign-off. Keep missing device coverage open. Record a timed primary
+action, sample count, cache and throttling conditions, and compare against
+the budget agreed in the visual contract. Check reading/focus order, contrast,
+keyboard recovery and reduced motion in the state reached after the action.
+Attach a recording and independent observations to the existing release receipt.
+
 Keep browser storage state and cookies private. Do not attach them to public
 pull requests. Review traces/screenshots for sensitive data before sharing.
 Do not submit real payments, send messages or mutate unrelated account data

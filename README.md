@@ -17,6 +17,7 @@ Starlight Design Intelligence turns that judgment into reusable brand packs, ski
 | Area | Purpose |
 | --- | --- |
 | `brand-packs/` | Brand-specific design, copy, product, token, and motion doctrine. |
+| `brand-packs/REFERO-REFERENCES.md` | The shared reference set: named Refero screens and styles, with what was taken and what was left. |
 | `skills/` | Canonical executable design-intelligence skills. Personal/plugin installations are derived snapshots. |
 | `plugins/` | Derived installable packages, supporting contracts and offline design tools. |
 | `evals/` | Rubrics and checklists for anti-slop review, premium brand scoring, and UI quality. |

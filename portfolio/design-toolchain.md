@@ -3,7 +3,7 @@
 Status: canonical policy  
 Original policy verification: 2026-08-10
 
-Scoped Figma/Canva audit: 2026-09-30; other systems were not reverified
+Figma and Canva audit: 2026-09-30. Cloudflare media inventory: 2026-11-29.
 
 Machine-readable companion: portfolio/design-toolchain.json
 
@@ -26,7 +26,8 @@ Figma, Canva, Google Drive, a DAM, and Vercel are execution surfaces. None is al
 | Figma | Per-brand foundations, component design, key flows, design QA | Raw token authority or a cross-brand mega-library |
 | Canva | Brand Kits, locked content templates, decks and campaign variants | Product UI or canonical tokens |
 | Google Drive | Working originals, legal/rights evidence and human operating material | Runtime public delivery or product design authority |
-| Selected DAM | Approved shared media, rights/provenance, derivatives and usage | Unreviewed source drafts or code contracts |
+| VIS | Asset identity, rights, provenance, derivative lineage and usage | Hosting or product release authority |
+| Cloudflare DAM Worker and R2 | Private, public and archive media storage plus delivery of approved derivatives | Brand authority or deployment of Vercel apps |
 | Vercel / Blob | Site delivery, product proof, app-owned uploads and exports | Portfolio-wide asset master library |
 
 ## Current evidence
@@ -35,9 +36,9 @@ Figma, Canva, Google Drive, a DAM, and Vercel are execution surfaces. None is al
 - The existing FrankX workspace now has a validated one-mode foundation: four collections, 60 variables, 14 text styles, and five effect styles. Arcanea remains a separate unmodified overlay; generic vendor kits are references, not a system.
 - Canva has an Arcanea Brand Kit and an organised content folder spine. It is a capable production layer but has not been established as a multi-brand product-design system.
 - Google Drive contains the human Empire operating index and source/evidence material. It is the correct working-source layer, not the production delivery layer.
-- The current asset registry is a control-plane seed. A connected Cloudinary account contains a small FrankX namespace and a mostly sample/pilot inventory, but it has not yet proven an estate-wide metadata, transformation, delivery, or usage-tracking workflow.
+- The Cloudflare account routes `media.starlightintelligence.ai` to `starlight-dam`, bound to private, public and archive R2. The public bucket has no direct custom domain. VIS owns asset identity and rights. This follows the estate decision `architecture_media_fabric_v3`.
 - Vercel is already an active portfolio runtime across multiple brand and product projects. Its role is delivery and release evidence, not cross-portfolio source-media authority.
-- Keep Cloudinary as a controlled pilot. Do not add a second DAM or migrate media until it passes a single-brand metadata, approval, transformation, delivery, and usage-tracking proof.
+- On November 29, Cloudflare Images reported zero hosted capacity and Stream returned no videos. A rights-approved asset still needs an end-to-end placement receipt before bulk migration or publication.
 
 ## Figma boundary
 
@@ -70,11 +71,11 @@ Retain the current single-mode Starter-plan foundation. Select a plan supporting
 
 ## Content and media boundary
 
-Canva begins after a brand pack is approved. It produces locked templates, decks, social variants, and campaign working exports. Google Drive keeps editable originals and rights material. The selected DAM holds approved, publication-ready media and tracks each live use. Vercel serves only the assets a particular application needs.
+Canva begins after a brand pack is approved. It produces locked templates, decks, social variants, and campaign working exports. Google Drive keeps editable originals and rights material. VIS tracks which edition is eligible to publish and where it is used. Route shared derivatives through the Cloudflare DAM Worker. Product repos keep their existing app-owned asset paths. Use click-to-play video with a real poster and captions or transcript as appropriate.
 
 A media asset moves through this path:
 
-Working original and rights record -> review -> DAM plus registry -> approved transformation or site path -> recorded live usage.
+Keep the working original with its rights record. Approve the exact asset in VIS, render the required crops or edits, verify the derivative by hash and inspect the product placement on a preview. Record the live use after release.
 
 ## Agent workflow
 
@@ -86,6 +87,23 @@ Working original and rights record -> review -> DAM plus registry -> approved tr
 6. Publish only after the appropriate human approval for brand identity, external assets, spend, or high-risk release actions.
 7. Record the source commit, Figma reference where relevant, asset IDs, and release evidence.
 
+## Portfolio packages and production team
+
+| Delivery | Existing authority | Acceptance |
+| --- | --- | --- |
+| Brand foundations and shared interaction behavior | Brand packs here, product-owned semantic CSS and [Starlight Materials](../packages/materials/) | Pin the consumer to a reviewed manifest and verify its actual route. Arcanea uses its own design-system package. |
+| Next starter and agent workspace kit | [Living Library](../examples/sis-living-library/) for source installation, plus its [Agent UI](../examples/sis-living-library/agent/) for transcripts, receipts, approvals and artifact renderers | Prove clean install, build, three viewports and recovery with fixtures. A paid source bundle also needs release rights, a maintained version and a real entitlement. |
+| AI interaction | Vercel AI SDK UI for streamed application output. AG-UI for agent lifecycle, tools and shared state. Use the same typed artifact views. | Connect each to its own qualified endpoint. CopilotKit and A2UI remain optional and subject to the existing dependency hold. |
+| Image and video editions | [Brand Image System](../brand-image-system/), VIS and the owning product | Deliver an original plus responsive crops or poster and captions. Inspect final bytes, check rights and record placement. |
+
+Assign one product owner to choose the user task and approve the route. The
+design lead applies the brand pack and chooses the typography, composition and
+motion. The media producer prepares images, edits, captions and a provenance
+sidecar. The frontend engineer implements the reusable source and the product
+consumer on an isolated branch. An independent verifier exercises the real
+interaction, manual recovery, reduced motion and visual evidence across phone,
+tablet and desktop. Record those roles on the existing product issue or PR.
+
 ## Icons and external references
 
 Lucide is the default product UI icon set. Phosphor is optional for editorial use after licensing and stylistic review. Company marks must use approved originals. Reference leading design systems for pattern learning, but do not copy distinctive identity, illustrations, proprietary assets, or publish a third-party kit as ours.
@@ -95,7 +113,7 @@ Lucide is the default product UI icon set. Phosphor is optional for editorial us
 1. Keep Starlight Design Intelligence as the only cross-brand design authority; do not create another canonical repository.
 2. Reconcile each product's local design source with its selected central brand pack.
 3. Turn the verified FrankX Figma bootstrap into a committed generated projection and Code Connect or equivalent code-mapping pipeline.
-4. Select one DAM strategy and wire its registry-to-delivery flow before bulk asset migration.
+4. Verify an approved VIS asset through the existing Cloudflare media Worker and a product preview before migrating assets in bulk.
 5. Enrol the current high-priority brands with the required fields in design-toolchain.json.
 6. Scale Figma, Canva templates, and media delivery one brand and one real flow at a time.
 

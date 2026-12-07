@@ -44,6 +44,21 @@ The default entry exports eight interaction components: AgentTranscript, ToolTim
 
 `./demo` and `./demo.css` expose the reusable acceptance workbench. Its A2UI tab additionally requires the optional renderer. The Next consumer installs both optional adapters explicitly. The demo's model profile is a fixture selector, not a provider integration. Token/cost measurements remain unknown.
 
+### Vercel AI SDK UI
+
+The independent Next.js example at `/agent/ai-sdk` uses `useChat` and
+`DefaultChatTransport` to read a genuine AI SDK UI message stream. The demo
+endpoint sends authored text and a `data-starlight-artifact` part. It accepts no
+user input and calls no provider. The reusable `./ai-sdk` export validates the
+latest matching data part against the same comparison and report contracts as
+the other transports. Other parts remain outside the artifact renderer.
+
+Use each SDK with its own wire format. Attach Vercel AI SDK UI to a compatible
+UI message endpoint and AG-UI to a qualified stateful agent endpoint. Both
+can render the same product-owned artifacts. The host owns authentication,
+durable events, execution, approval and usage. The projection adds no AI SDK
+dependency to the shared package. This sample only adds it to the Next consumer.
+
 ## Host responsibilities
 
 Authenticate and authorize server requests; bind decisions to tenant, user, run, immutable arguments/revision, expiry and idempotency key; persist acknowledgement and effect receipts; enforce spend before execution; revoke entitlements after the appropriate provider events. The UI disables repeated clicks, but the host remains authoritative. On an uncertain acknowledgement, reconcile the run before issuing a new proposal.

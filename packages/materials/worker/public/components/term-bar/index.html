@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>@starlight/materials · reference</title>
+<style>
+  :root { --surface:#070a10; --ink:#fbf6eb; --muted:rgba(251,246,235,.68); --subtle:rgba(251,246,235,.5);
+    --hairline:rgba(251,246,235,.1); --accent:#c9a15c; --bright:#f0c87e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,sans-serif; line-height:1.55; padding-bottom:80px; }
+  .shell { width:min(900px,100% - 48px); margin-inline:auto; }
+  header { border-bottom:1px solid var(--hairline); padding:14px 0; margin-bottom:48px; }
+  header .shell { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .brand b { color:var(--ink); }
+  nav a { font-size:12px; color:var(--muted); text-decoration:none; margin-left:18px; }
+  nav a:hover { color:var(--ink); }
+  h1 { font-family:ui-serif,Iowan Old Style,Georgia,serif; font-weight:500; font-size:clamp(2rem,5vw,3rem);
+    letter-spacing:-.03em; margin:0 0 8px; }
+  h2 { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:56px 0 20px; }
+  p.lede { color:var(--muted); max-width:60ch; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:24px; }
+  .card { border:1px solid var(--hairline); border-radius:14px; padding:16px; background:rgba(251,246,235,.03); }
+  .card a { color:var(--ink); text-decoration:none; font-weight:600; }
+  .card a:hover { color:var(--bright); }
+  .card small { display:block; margin-top:6px; color:var(--subtle); font-size:12px; line-height:1.5; }
+  .swatch { border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
+  .swatch .chip { height:56px; }
+  .swatch .meta { padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); }
+  .swatch .meta b { display:block; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--hairline);
+    font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .row span:last-child { color:var(--subtle); }
+  pre { background:rgba(251,246,235,.04); border:1px solid var(--hairline); border-radius:12px;
+    padding:20px; overflow-x:auto; font-size:12px; line-height:1.6; }
+  pre code { font-family:ui-monospace,Consolas,monospace; }
+  .file { margin-top:40px; }
+  .file h3 { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--accent); margin:0 0 12px; }
+  .demo { border:1px solid var(--hairline); border-radius:14px; padding:20px; margin-top:16px;
+    background:rgba(251,246,235,.03); color:var(--ink); }
+  .demo .demo-name { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle);
+    letter-spacing:.06em; margin-bottom:14px; }
+  .demo .demo-empty { font-size:13px; color:var(--subtle); font-style:italic; }
+  .demo svg { color:var(--ink); }
+  .demo figure { max-width:220px; margin:0; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); letter-spacing:.06em; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--hairline); }
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="brand"><b>@starlight/materials</b> · living reference</div>
+  <nav><a href="/">lab</a><a href="/tokens/">tokens</a><a href="/components/">components</a><a href="/manifest.json">manifest</a></nav>
+</div></header>
+<div class="shell">
+<h1>term-bar</h1>
+<p class="lede">One labelled track for a published term. A settled percentage fills; a range, tier, rate cap, seller-set or default rate draws the hollow rule.</p>
+<h2>Rendered</h2>
+<p class="lede">Server-rendered from the source below at generation time — not a hand-copy. The component's own rules hold: an undeclared state, an unreadable date or an over-budget page shows exactly what the code emits.</p>
+<div class="demo"><div class="demo-name">a settled 30% lifetime share fills its track</div><span aria-hidden="true" style="display:inline-flex;align-items:center;gap:6px"><span style="font-family:ui-monospace, Consolas, monospace;font-size:8.5px;letter-spacing:0.06em;text-transform:uppercase;color:currentColor;opacity:0.7;line-height:1">Partner terms</span><svg viewBox="0 0 120 10" width="120" height="10" focusable="false"><rect x="0" y="3" width="120" height="4" rx="2" fill="currentColor" fill-opacity="0.14"></rect><rect x="0" y="3" width="36" height="4" rx="2" fill="currentColor" fill-opacity="0.9"></rect></svg></span></div>
+<div class="demo"><div class="demo-name">"up to 12%" is a rate cap, drawn hollow</div><span aria-hidden="true" style="display:inline-flex;align-items:center;gap:6px"><span style="font-family:ui-monospace, Consolas, monospace;font-size:8.5px;letter-spacing:0.06em;text-transform:uppercase;color:currentColor;opacity:0.7;line-height:1">Partner terms</span><svg viewBox="0 0 120 10" width="120" height="10" focusable="false"><rect x="0" y="3" width="120" height="4" rx="2" fill="currentColor" fill-opacity="0.14"></rect><rect x="0.5" y="3.5" width="119" height="3" rx="2" fill="none" stroke="currentColor" stroke-opacity="0.5" stroke-width="1" stroke-dasharray="2 3"></rect></svg></span></div>
+
+<h2>Source</h2><div class="file"><h3>src/metrics/parse-rate.ts</h3><pre><code>/**
+ * Reading a published commercial term, so a bar cannot overstate it.
+ *
+ * The partner tables across the estate print rates as prose: "60% lifetime
+ * recurring", "20% for up to 12 months", "Seller-set per product (Whop's default
+ * global rate is 30%)", "$25 flat per new subscription". Only a single plain
+ * percentage is one settled number. Everything else is a range, a tier, a flat
+ * fee, a seller-set term or a platform default, and a track must not draw it as
+ * a firm rate.
+ *
+ * Kept pure and separate from the component so the rule is tested.
+ */
+export type TermReading =
+  | { kind: 'percent'; value: number }
+  | { kind: 'flat' }
+  | { kind: 'unsettled'; reason: string };
+
+export function parseRate(text: string | undefined | null): TermReading {
+  const raw = (text ?? '').trim();
+  if (!raw) return { kind: 'unsettled', reason: 'no text' };
+
+  if (/\bseller[\s-]?set\b/i.test(raw)) return { kind: 'unsettled', reason: 'seller-set' };
+  if (/\bdefault\b/i.test(raw)) return { kind: 'unsettled', reason: 'platform default' };
+
+  const percents = [...raw.matchAll(/(\d+(?:\.\d+)?)\s*%/g)];
+  // "up to 30%" caps the rate; "20-30%" is a range; tiers stack percentages.
+  if (/\bup to\s+\d+(?:\.\d+)?\s*%/i.test(raw)) return { kind: 'unsettled', reason: 'rate cap' };
+  if (/\d\s*[-–]\s*\d/.test(raw)) return { kind: 'unsettled', reason: 'range' };
+  if (/\d+\s+to\s+\d+\s*%/i.test(raw)) return { kind: 'unsettled', reason: 'range' };
+  if (percents.length &gt; 1) return { kind: 'unsettled', reason: 'tiered' };
+  if (percents.length === 0) {
+    return /[$€£]\s*\d/.test(raw) ? { kind: 'flat' } : { kind: 'unsettled', reason: 'no percentage' };
+  }
+
+  const value = Number.parseFloat(percents[0][1]);
+  if (!Number.isFinite(value)) return { kind: 'unsettled', reason: 'unreadable' };
+  return { kind: 'percent', value };
+}
+</code></pre></div><div class="file"><h3>src/metrics/TermBar.tsx</h3><pre><code>import type { TermReading } from './parse-rate.ts';
+
+/**
+ * One labelled track for a published term.
+ *
+ * A settled percentage draws a filled track. A flat fee draws a short solid stub,
+ * because a flat fee has no percentage to scale. Anything unsettled — a range, a
+ * tier, a seller-set or platform-default rate — draws a hollow dashed rule: the
+ * row is telling the truth, and the track must not imply a firmer number.
+ *
+ * `label` is visible text ("sale %", "days"), so the reader never has to guess
+ * which figure a track belongs to. The value itself stays printed beside it, so
+ * the graphic is aria-hidden.
+ */
+export interface TermBarProps {
+  label: string;
+  reading: TermReading;
+  max?: number;
+  /** True when the published value exceeds max; draws an end tick. */
+  capped?: boolean;
+  /** Colour of the settled fill. Defaults to currentColor. */
+  color?: string;
+  className?: string;
+}
+
+const W = 120;
+const H = 10;
+const THICK = 4;
+
+export function TermBar({ label, reading, max = 100, capped, color, className }: TermBarProps) {
+  const filled =
+    reading.kind === 'percent'
+      ? Math.max(3, Math.round((Math.min(reading.value, max) / max) * W))
+      : reading.kind === 'flat'
+        ? Math.round(W * 0.18)
+        : 0;
+
+  return (
+    &lt;span className={className} aria-hidden="true" style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}&gt;
+      &lt;span
+        style={{
+          fontFamily: 'ui-monospace, Consolas, monospace',
+          fontSize: '8.5px',
+          letterSpacing: '0.06em',
+          textTransform: 'uppercase',
+          color: 'currentColor',
+          opacity: 0.7,
+          lineHeight: 1,
+        }}
+      &gt;
+        {label}
+      &lt;/span&gt;
+      &lt;svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} focusable="false"&gt;
+        &lt;rect
+          x="0"
+          y={H / 2 - THICK / 2}
+          width={W}
+          height={THICK}
+          rx="2"
+          fill="currentColor"
+          fillOpacity="0.14"
+        /&gt;
+        {filled &gt; 0 ? (
+          &lt;rect
+            x="0"
+            y={H / 2 - THICK / 2}
+            width={filled}
+            height={THICK}
+            rx="2"
+            fill={color ?? 'currentColor'}
+            fillOpacity={reading.kind === 'flat' ? 0.55 : 0.9}
+          /&gt;
+        ) : (
+          &lt;rect
+            x="0.5"
+            y={H / 2 - THICK / 2 + 0.5}
+            width={W - 1}
+            height={THICK - 1}
+            rx="2"
+            fill="none"
+            stroke="currentColor"
+            strokeOpacity="0.5"
+            strokeWidth="1"
+            strokeDasharray="2 3"
+          /&gt;
+        )}
+        {capped ? &lt;path d={`M${W - 1} ${H / 2 - 4}v8`} stroke={color ?? 'currentColor'} strokeWidth="1.5" /&gt; : null}
+      &lt;/svg&gt;
+    &lt;/span&gt;
+  );
+}
+</code></pre></div></div>
+<footer><div class="shell mono">generated from the package source · @starlight/materials · Apache-2.0</div></footer>
+</body>
+</html>

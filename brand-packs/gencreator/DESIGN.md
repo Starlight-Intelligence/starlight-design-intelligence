@@ -44,3 +44,17 @@ territory; reconcile a palette change through its owner and application QA.
 Correcting this pack does not update a downstream SHA pin, change a page, populate
 Figma or close a release gate. The Territory B application quartet, image-world
 benchmark and product-family scale approval remain pending.
+
+## A proof packet's evidence level has a figure
+
+GenCreator surfaces publish their own evidence scales, and `EvidenceLadder` in
+`@starlight/materials` (`packages/materials/src/evidence`) draws one through its `states`
+prop: the component takes the surface's own ordered levels and marks the declared one. The
+gencreator.community proof receipt, for instance, declares **source, draft, measured, signal**
+and the ladder renders that scale, not the estate's default four.
+
+- the surface owns the vocabulary; the component owns only the drawing;
+- an unmapped or missing level renders nothing, so a record cannot borrow a rung it did not
+  declare;
+- the code and full label stay printed beside it — the figure shows position, never replaces
+  the words.

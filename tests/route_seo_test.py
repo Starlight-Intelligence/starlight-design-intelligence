@@ -58,6 +58,22 @@ class RouteAuditTest(unittest.TestCase):
         self.assertEqual(self.audit()["failed"], 0)
         self.assertCountEqual(self.hits, list(self.pages))
 
+    def test_homepage_allows_bare_origin_in_canonical_and_sitemap(self):
+        manifest = copy.deepcopy(MANIFEST)
+        entry = manifest["routes"][0]
+        entry.update(path="/", canonical="/")
+        self.pages["/"] = (200, {"Content-Type": "text/html"}, HTML.replace(PUBLIC + "/edition", PUBLIC))
+        self.pages["/pages.xml"] = (200, {}, self.pages["/pages.xml"][2].replace(PUBLIC + "/edition", PUBLIC))
+        self.assertEqual(self.audit(manifest=manifest)["failed"], 0)
+        manifest["routes"][0] = {"path": "/", "visibility": "private"}
+        self.pages["/"] = (403, {}, "")
+        row = next(r for r in self.audit(manifest=manifest)["checks"] if r["path"] == "/")
+        self.assertIn("Private route is listed in the public sitemap", row["errors"])
+
+    def test_trailing_slash_on_non_root_canonical_still_matters(self):
+        self.pages["/edition"] = (200, {"Content-Type": "text/html"}, HTML.replace(PUBLIC + "/edition", PUBLIC + "/edition/"))
+        self.assertEqual(self.audit()["failed"], 1)
+
     def test_unlisted_or_disconnected_index_shard(self):
         self.pages["/sitemap.xml"] = (200, {}, f'<sitemapindex xmlns="{NS}"><sitemap><loc>{PUBLIC}/unlisted.xml</loc></sitemap></sitemapindex>')
         report = self.audit()

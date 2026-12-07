@@ -5,6 +5,11 @@ description: "Use Awesome Design's complete pinned SKILL.md and DESIGN.md catalo
 
 # Design reference selector
 
+Start in the product. Inspect the Refero flow, exact Figma node, real product
+capture, interaction recording and approved brand asset for the proposed job.
+Record what each changed in the decision and where the bytes may be used.
+For major experiences use [the source and selection record](../../playbooks/design-decision.md).
+
 Read `../../vendor/awesome/index.json`. The upstream index retains its original
 `skills/` paths; resolve that prefix to `<plugin-root>/vendor/awesome/`.
 For any directory absent from the index, use the actual vendored catalogue;

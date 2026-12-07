@@ -55,6 +55,8 @@ When motion, scroll, generated media, GIF/video, or premium polish matters, use
 `skills/motion-and-interaction/SKILL.md` and verify the exported result visually.
 Optional plugins may accelerate production but are not canonical dependencies.
 
+For major experience changes, resolve the [design decision preflight](playbooks/design-decision.md) before implementation. The same contract feeds the scoped Frontier review.
+
 ## Integrated specialist routing
 
 Use `skills/design-orchestrator/SKILL.md` to route design work through the pinned
@@ -94,3 +96,19 @@ Contract: `starlight.repo_profile.v2` · Team: `frankx-product-revenue-team` · 
 ## InfoGenius (infographics, diagrams, data visuals)
 
 For a sourced infographic, technical diagram, data visual, lesson or deck visual, start at `skills/infogenius/SKILL.md` and load further files only as its table directs. Exact text, labels, numbers and charts are deterministic HTML/SVG. Do not generate or invent characters; casting goes through `skills/infogenius/casting/`. Maker is never the sole reviewer. Scored by `benchmarks/infogenius/RUBRIC.md` (26/30 plus hard gates). Existing skills and workflows are unchanged.
+
+## Skill spine
+
+Four owned skills are canonical. Read on demand, never inlined.
+
+- `ambition` - sizes the work before any work starts.
+- `spec-spine` - the only spec entry point; acceptance criteria a stranger can check.
+- `outside-judge` - the only authority on done; rung 1 (reading the diff) is not evidence.
+- `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
+
+Two routers index the vendored upstream sets: `pstack` for `cursor/plugins/pstack` and
+`agent-skills` for `addyosmani/agent-skills` 0.6.19. Bodies are read on demand from
+`C:\Users\frank\.claude\skills-vendor\` and are not copied into the repo.
+
+Ambition raises the standard, not the permissions. Money, credentials, publish, merge and
+delete stay with Frank.
