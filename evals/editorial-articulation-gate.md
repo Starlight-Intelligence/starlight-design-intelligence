@@ -2,6 +2,8 @@
 
 For FrankX copy, run `node scripts/check-frankx-voice.mjs <file>` first; any error is an automatic failure before scoring.
 
+For a website, use the [web page tests](../editorial/shared-editorial-standard.md#writing-a-web-page) on the rendered candidate. Record the route, the visitor’s purpose and where the primary action led. For a factual page, quote the passage that answers the visitor’s question. Compare the mobile still with the text a search engine or agent can extract. Check that both describe the same offer and availability.
+
 Score each item 0, 1, or 2. Release requires **18/20** and no automatic failure.
 
 | Item | Passing evidence |
