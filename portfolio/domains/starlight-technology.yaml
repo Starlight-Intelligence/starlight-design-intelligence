@@ -10,7 +10,7 @@ domains:
   - starlight.technology
 brand_id: starlight-technology
 canonical_repositories:
-  - Starlight-Intelligence/starlight-technology
+  - frankxai/starlight-technology
 surface_ids:
   - creator-studio-home
 approved_pattern_ids:

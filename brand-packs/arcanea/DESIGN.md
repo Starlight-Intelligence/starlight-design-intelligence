@@ -5,7 +5,7 @@
 
 ## Authority and surface
 
-The owning product is `Arcanea-Labs/arcanea-ai-app`. Its pinned main `79f3fb25`
+The owning product is `frankxai/arcanea-ai-app`. Its pinned main `79f3fb25`
 names `AGENTS.md`, `TASTE.md`, `DESIGN.md` and the product token package as visual
 sources. Those documents contain unresolved conflicts. The shared pack records
 the agreed roles and remaining gaps; it grants no new identity or release approval.

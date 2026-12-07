@@ -10,7 +10,7 @@ domains:
   - arcanea.ai
 brand_id: arcanea
 canonical_repositories:
-  - Arcanea-Labs/arcanea-ai-app
+  - frankxai/arcanea-ai-app
 surface_ids:
   - homepage
 approved_pattern_ids:
