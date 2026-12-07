@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "starlight-design-intelligence",
-  "version": "0.1.0",
+  "version": "0.1.4",
   "description": "Brand-led design execution with pinned Taste, Impeccable, Playwright CLI, Awesome Design and image-to-Three.js source modules. Skills and local tools; browser runtimes are separate dependencies.",
   "author": {"name": "Frank Riemer"},
   "repository": "https://github.com/Starlight-Intelligence/starlight-design-intelligence",

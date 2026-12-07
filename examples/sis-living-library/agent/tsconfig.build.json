@@ -14,6 +14,7 @@
     "src/copilotkit.tsx",
     "src/a2ui.tsx",
     "src/Workbench.tsx",
-    "src/fixtures.ts"
+    "src/fixtures.ts",
+    "src/ai-sdk.ts"
   ]
 }

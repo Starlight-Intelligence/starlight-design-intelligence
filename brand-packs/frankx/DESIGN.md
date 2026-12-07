@@ -88,3 +88,18 @@ A flagship surface cannot ship until:
 - the selected direction has editorial, typography, motion, responsive, accessibility, and performance evidence;
 - a verifier who did not make the work signs the visual result;
 - the production URL, commit, checks, and rollback target are recorded.
+
+## Glass on a FrankX surface is the package's gate, not a local recipe
+
+This pack's sites do not each re-implement glass. `GlassSurface` and `gpuPlan()` in
+`@starlight/materials` (`packages/materials/src/glass`, `src/gate`) are the FrankX glass
+doctrine as code: a poster and a CSS-blurred panel with no script, upgraded to a three.js
+refraction pass only when the gate says `webgl` and a 12-frame `gl.finish()` probe stays under
+8 ms median. Reduced motion, reduced transparency and data saver all fail closed to CSS.
+
+- the gate's thresholds (8 ms budget, 900 px minimum, 4 GB memory) are the same for every
+  FrankX surface; a site may not weaken them locally;
+- a phone gets the CSS tier by rule, not by failure;
+- glass is an information channel: before adding a surface, count it against the material budget
+  (`materialBudget()`, `packages/materials/src/budget`) — three glass surfaces and one metal
+  accent is the ceiling, and exceeding it is a decision recorded in a pack, not a silent number.

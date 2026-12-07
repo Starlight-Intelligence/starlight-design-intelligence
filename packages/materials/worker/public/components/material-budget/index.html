@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>@starlight/materials · reference</title>
+<style>
+  :root { --surface:#070a10; --ink:#fbf6eb; --muted:rgba(251,246,235,.68); --subtle:rgba(251,246,235,.5);
+    --hairline:rgba(251,246,235,.1); --accent:#c9a15c; --bright:#f0c87e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--surface); color:var(--ink);
+    font-family:ui-sans-serif,system-ui,sans-serif; line-height:1.55; padding-bottom:80px; }
+  .shell { width:min(900px,100% - 48px); margin-inline:auto; }
+  header { border-bottom:1px solid var(--hairline); padding:14px 0; margin-bottom:48px; }
+  header .shell { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+  .brand { font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+  .brand b { color:var(--ink); }
+  nav a { font-size:12px; color:var(--muted); text-decoration:none; margin-left:18px; }
+  nav a:hover { color:var(--ink); }
+  h1 { font-family:ui-serif,Iowan Old Style,Georgia,serif; font-weight:500; font-size:clamp(2rem,5vw,3rem);
+    letter-spacing:-.03em; margin:0 0 8px; }
+  h2 { font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent); margin:56px 0 20px; }
+  p.lede { color:var(--muted); max-width:60ch; margin-top:16px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:12px; margin-top:24px; }
+  .card { border:1px solid var(--hairline); border-radius:14px; padding:16px; background:rgba(251,246,235,.03); }
+  .card a { color:var(--ink); text-decoration:none; font-weight:600; }
+  .card a:hover { color:var(--bright); }
+  .card small { display:block; margin-top:6px; color:var(--subtle); font-size:12px; line-height:1.5; }
+  .swatch { border:1px solid var(--hairline); border-radius:14px; overflow:hidden; }
+  .swatch .chip { height:56px; }
+  .swatch .meta { padding:10px 12px; font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); }
+  .swatch .meta b { display:block; color:var(--ink); font-weight:600; margin-bottom:2px; }
+  .row { display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid var(--hairline);
+    font-family:ui-monospace,Consolas,monospace; font-size:12px; }
+  .row span:last-child { color:var(--subtle); }
+  pre { background:rgba(251,246,235,.04); border:1px solid var(--hairline); border-radius:12px;
+    padding:20px; overflow-x:auto; font-size:12px; line-height:1.6; }
+  pre code { font-family:ui-monospace,Consolas,monospace; }
+  .file { margin-top:40px; }
+  .file h3 { font-family:ui-monospace,Consolas,monospace; font-size:13px; color:var(--accent); margin:0 0 12px; }
+  .demo { border:1px solid var(--hairline); border-radius:14px; padding:20px; margin-top:16px;
+    background:rgba(251,246,235,.03); color:var(--ink); }
+  .demo .demo-name { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle);
+    letter-spacing:.06em; margin-bottom:14px; }
+  .demo .demo-empty { font-size:13px; color:var(--subtle); font-style:italic; }
+  .demo svg { color:var(--ink); }
+  .demo figure { max-width:220px; margin:0; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:11px; color:var(--subtle); letter-spacing:.06em; }
+  footer { margin-top:64px; padding-top:20px; border-top:1px solid var(--hairline); }
+</style>
+</head>
+<body>
+<header><div class="shell">
+  <div class="brand"><b>@starlight/materials</b> · living reference</div>
+  <nav><a href="/">lab</a><a href="/tokens/">tokens</a><a href="/components/">components</a><a href="/manifest.json">manifest</a></nav>
+</div></header>
+<div class="shell">
+<h1>material-budget</h1>
+<p class="lede">Glass and metal counted against a ceiling, with named violations. Three glass surfaces and one metal accent is the default.</p>
+<h2>Rendered</h2>
+<p class="lede">Server-rendered from the source below at generation time — not a hand-copy. The component's own rules hold: an undeclared state, an unreadable date or an over-budget page shows exactly what the code emits.</p>
+<div class="demo"><div class="demo-name">two glass surfaces and one metal accent, inside the ceiling</div><div role="status" aria-label="Material budget within limits: glass 2 of 3, metal 1 of 1" data-material-budget="ok" style="display:grid;gap:6px;color:inherit"><span style="display:grid;grid-template-columns:3.5rem 1fr 2.5rem;align-items:center;gap:8px"><span style="font-family:ui-monospace, Consolas, monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7">Glass</span><span style="position:relative;height:6px;border-radius:3px;background:currentColor;display:block"><span style="position:absolute;inset:0;width:100%;border-radius:3px;background:currentColor;opacity:0.15"></span><span style="position:absolute;inset:0;width:67%;border-radius:3px;background:currentColor;opacity:0.55"></span></span><span style="font-family:ui-monospace, Consolas, monospace;font-size:10px;text-align:right;font-variant-numeric:tabular-nums">2/3</span></span><span style="display:grid;grid-template-columns:3.5rem 1fr 2.5rem;align-items:center;gap:8px"><span style="font-family:ui-monospace, Consolas, monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7">Metal</span><span style="position:relative;height:6px;border-radius:3px;background:currentColor;display:block"><span style="position:absolute;inset:0;width:100%;border-radius:3px;background:currentColor;opacity:0.15"></span><span style="position:absolute;inset:0;width:100%;border-radius:3px;background:currentColor;opacity:0.55"></span></span><span style="font-family:ui-monospace, Consolas, monospace;font-size:10px;text-align:right;font-variant-numeric:tabular-nums">1/1</span></span></div></div>
+<div class="demo"><div class="demo-name">five glass and two metal: over budget, violations named</div><div role="status" aria-label="Material budget exceeded: glass 5 &gt; 3, metal 2 &gt; 1" data-material-budget="over" style="display:grid;gap:6px;color:inherit"><span style="display:grid;grid-template-columns:3.5rem 1fr 2.5rem;align-items:center;gap:8px"><span style="font-family:ui-monospace, Consolas, monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7">Glass</span><span style="position:relative;height:6px;border-radius:3px;background:currentColor;display:block"><span style="position:absolute;inset:0;width:100%;border-radius:3px;background:currentColor;opacity:0.15"></span><span style="position:absolute;inset:0;width:100%;border-radius:3px;background:currentColor;opacity:0.95"></span></span><span style="font-family:ui-monospace, Consolas, monospace;font-size:10px;text-align:right;font-variant-numeric:tabular-nums">5/3</span></span><span style="display:grid;grid-template-columns:3.5rem 1fr 2.5rem;align-items:center;gap:8px"><span style="font-family:ui-monospace, Consolas, monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7">Metal</span><span style="position:relative;height:6px;border-radius:3px;background:currentColor;display:block"><span style="position:absolute;inset:0;width:100%;border-radius:3px;background:currentColor;opacity:0.15"></span><span style="position:absolute;inset:0;width:100%;border-radius:3px;background:currentColor;opacity:0.95"></span></span><span style="font-family:ui-monospace, Consolas, monospace;font-size:10px;text-align:right;font-variant-numeric:tabular-nums">2/1</span></span></div></div>
+
+<h2>Source</h2><div class="file"><h3>src/budget/material-budget.ts</h3><pre><code>/**
+ * The estate's material law as arithmetic.
+ *
+ * design.md section 10: glass is an information channel, never a default skin
+ * (a handful of surfaces per view at most, and the live cockpit has exactly
+ * three); metal is a single hero accent. Those numbers sat in prose, so a page
+ * could quietly exceed them. This module makes the count checkable.
+ *
+ * `usage` is what a view actually spends. `limits` is what the surface's own
+ * doctrine allows; the defaults are the cockpit's, which is the strictest
+ * measured example in the estate.
+ */
+export interface MaterialUsage {
+  glass: number;
+  metal: number;
+}
+
+export interface MaterialLimits {
+  glass: number;
+  metal: number;
+}
+
+export interface MaterialBudgetResult {
+  glass: { used: number; max: number; over: number };
+  metal: { used: number; max: number; over: number };
+  ok: boolean;
+  violations: string[];
+}
+
+export const COCKPIT_LIMITS: MaterialLimits = { glass: 3, metal: 1 };
+
+export function materialBudget(
+  usage: MaterialUsage,
+  limits: MaterialLimits = COCKPIT_LIMITS,
+): MaterialBudgetResult {
+  const glassUsed = Math.max(0, Math.floor(usage.glass));
+  const metalUsed = Math.max(0, Math.floor(usage.metal));
+  const glassOver = Math.max(0, glassUsed - limits.glass);
+  const metalOver = Math.max(0, metalUsed - limits.metal);
+
+  const violations: string[] = [];
+  if (glassOver &gt; 0) violations.push(`glass ${glassUsed} &gt; ${limits.glass}`);
+  if (metalOver &gt; 0) violations.push(`metal ${metalUsed} &gt; ${limits.metal}`);
+
+  return {
+    glass: { used: glassUsed, max: limits.glass, over: glassOver },
+    metal: { used: metalUsed, max: limits.metal, over: metalOver },
+    ok: violations.length === 0,
+    violations,
+  };
+}
+</code></pre></div><div class="file"><h3>src/budget/MaterialBudget.tsx</h3><pre><code>import type { MaterialBudgetResult } from './material-budget.ts';
+
+/**
+ * What a view spends on glass and metal, against what its doctrine allows.
+ *
+ * Render it in a design review or a lab, not on a public marketing page: it is
+ * an instrument for the maker, and it is `role="status"` so a violation is
+ * announced when a live control changes it.
+ */
+export interface MaterialBudgetProps {
+  result: MaterialBudgetResult;
+  className?: string;
+}
+
+function Row({ label, used, max, over }: { label: string; used: number; max: number; over: number }) {
+  const width = max === 0 ? 100 : Math.min(100, Math.round((used / max) * 100));
+  return (
+    &lt;span style={{ display: 'grid', gridTemplateColumns: '3.5rem 1fr 2.5rem', alignItems: 'center', gap: 8 }}&gt;
+      &lt;span style={{ fontFamily: 'ui-monospace, Consolas, monospace', fontSize: '9px', letterSpacing: '0.1em', textTransform: 'uppercase', opacity: 0.7 }}&gt;
+        {label}
+      &lt;/span&gt;
+      &lt;span style={{ position: 'relative', height: 6, borderRadius: 3, background: 'currentColor', display: 'block' }}&gt;
+        &lt;span
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: '100%',
+            borderRadius: 3,
+            background: 'currentColor',
+            opacity: 0.15,
+          }}
+        /&gt;
+        &lt;span
+          style={{
+            position: 'absolute',
+            inset: 0,
+            width: `${width}%`,
+            borderRadius: 3,
+            background: 'currentColor',
+            opacity: over &gt; 0 ? 0.95 : 0.55,
+          }}
+        /&gt;
+      &lt;/span&gt;
+      &lt;span style={{ fontFamily: 'ui-monospace, Consolas, monospace', fontSize: '10px', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}&gt;
+        {used}/{max}
+      &lt;/span&gt;
+    &lt;/span&gt;
+  );
+}
+
+export function MaterialBudget({ result, className }: MaterialBudgetProps) {
+  return (
+    &lt;div
+      className={className}
+      role="status"
+      aria-label={
+        result.ok
+          ? `Material budget within limits: glass ${result.glass.used} of ${result.glass.max}, metal ${result.metal.used} of ${result.metal.max}`
+          : `Material budget exceeded: ${result.violations.join(', ')}`
+      }
+      data-material-budget={result.ok ? 'ok' : 'over'}
+      style={{ display: 'grid', gap: 6, color: 'inherit' }}
+    &gt;
+      &lt;Row label="Glass" used={result.glass.used} max={result.glass.max} over={result.glass.over} /&gt;
+      &lt;Row label="Metal" used={result.metal.used} max={result.metal.max} over={result.metal.over} /&gt;
+    &lt;/div&gt;
+  );
+}
+</code></pre></div></div>
+<footer><div class="shell mono">generated from the package source · @starlight/materials · Apache-2.0</div></footer>
+</body>
+</html>

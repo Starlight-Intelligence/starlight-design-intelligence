@@ -79,6 +79,8 @@ Use the sibling reusable workflow `.github/workflows/frontier-scoped-review.yml`
 
 A label can add a review. Removing it cannot exempt a covered path. Protect the caller and its declared paths independently of the candidate before making its emitted Frontier surface verdict a required check. An unconfigured or unavailable runner cannot produce a passing verdict. Keep existing product release and merge-queue policies. Confirm behavior on a real eligible review and dismissal before enabling branch requirements.
 
+For the protected scope of a major experience, set `design-decision` to the product-relative decision path in the scoped caller. Include the implementation and its direct dependencies in `surface-paths`. Validate and land the selection first in a decision-only change, outside those implementation paths. A covered implementation must pass the pinned decision validator against both base and head with the same receipt. To supersede the selection, review and land its replacement before the next implementation change. For an external-evidence caller, reference private artifacts through authorized observation receipts. Follow the [preflight](../playbooks/design-decision.md) and keep both the caller and the required check under owning-repository control.
+
 ## Instruction coverage
 
 Run the audit from a trusted design-kernel checkout. Supply the full constitution commit selected by the owning maintainer and the candidate checkout. The input pin identifies the selected policy. The audit compares references to that pin. Resolve the policy itself from the authority before choosing the pin.

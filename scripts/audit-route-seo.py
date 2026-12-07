@@ -153,7 +153,9 @@ def check_page(status, headers, body, entry, public, mode):
         return errors, "private-noindex"
 
     expected = public + entry["canonical"]
-    if page.canonicals != [expected]:
+    # A bare HTTP origin and the same origin followed by "/" identify the homepage.
+    canonicals = [public + "/" if url == public else url for url in page.canonicals]
+    if canonicals != [expected]:
         errors.append("Expected one absolute canonical in head matching " + expected)
     if not page.title.strip() or len(page.descriptions) != 1 or not page.descriptions[0].strip():
         errors.append("Expected a title and one nonempty meta description")
@@ -175,7 +177,7 @@ def check_page(status, headers, body, entry, public, mode):
         if not any(all(node.get(field) not in (None, "", [], {}) for field in fields) for node in matches):
             errors.append(f"Missing schema.org {kind} with fields {', '.join(fields)}")
     return errors, "preview-noindex" if mode == "preview" else "public-indexing-signals", {
-        "canonical_matches": page.canonicals == [expected], "title_present": bool(page.title.strip()),
+        "canonical_matches": canonicals == [expected], "title_present": bool(page.title.strip()),
         "description_count": len(page.descriptions), "jsonld_blocks": len(page.blocks),
         "required_schema_types": sorted(entry["structured_data"]), "noindex_agents": sorted(excluded)
     }
@@ -269,7 +271,7 @@ def audit(data, candidate, mode):
                 if public + child in locs:
                     visit(child)
         else:
-            locations.update(locs)
+            locations.update(public + "/" if url == public else url for url in locs)
     if maps:
         visit(maps[0])
         for p in sorted(set(maps_seen) - reached):

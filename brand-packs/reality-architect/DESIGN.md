@@ -10,6 +10,20 @@
 - Homepage GSAP atmosphere is decorative, route-scoped, pausable and suspended when hidden or offscreen; it does not load under reduced motion. Studio has no decorative animation. Map movement follows user input and has a list equivalent.
 - Verify keyboard, long text, reflow, loading, empty and recovery states on actual mobile and desktop implementations. Concept pixels do not establish accessibility, performance, font adoption or native-app availability.
 
+## Evidence before enthusiasm is one ladder
+
+"Pair each concept with its real template, assessment, or acceptance test" is this pack's
+second rule, and a concept's evidence level is now drawn, not just described. `EvidenceLadder`
+and `evidenceRank()` in `@starlight/materials` (`packages/materials/src/evidence`) render the
+declared level on a four-state scale: **inferred, source-backed, hands-on, owned-and-tested**.
+
+- only the declared rung is filled — filling the rungs below would read as a history the record
+  does not have, which is the exact failure this pack exists to prevent;
+- an unknown or missing state draws nothing. A record that has not declared a level has no
+  position on the scale;
+- a surface with its own published scale passes it in (`states` prop): the component never
+  forces a page to relabel real data.
+
 ## Source
 
 Synchronized from `frankxai/realityarchitect` at `350137a9908592f86160b4335975ee42f7ab049d`, `DESIGN.md`, `TASTE.md` and `SYSTEM.md`. See `BRAND.md` for the explicit supersession boundary. The older paper/earth references in the runtime pack are historical and are replaced there by the current owning-product palette.

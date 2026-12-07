@@ -11,6 +11,14 @@ runtime limits and evidence boundaries. Run `node <root>/scripts/design-toolkit.
 before using bundled third-party scripts. Use `doctor` to inspect executable
 availability without installing anything.
 
+## Before implementing a major experience
+
+For a new primary user journey or a change to its interaction model, run the
+[design decision preflight](../../playbooks/design-decision.md). Retrieve
+references before drawing boards. Select one of three original directions
+against the same task, data and criteria. Commit the decision before building.
+For a bounded correction, recover the existing selection and record the delta.
+
 ## Route by contribution
 
 | Stage | Read | Required result |

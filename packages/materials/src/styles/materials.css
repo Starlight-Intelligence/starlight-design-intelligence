@@ -180,4 +180,34 @@
     animation: none;
     transition: none;
   }
+
+  /* Liquid-glass stack is static by design — no motion under reduced motion. */
+  .sl-liquid-leaf {
+    transform: none;
+  }
+}
+
+/* Liquid glass stack — the component is self-styled inline (see
+ * LiquidGlassStack.tsx) so a vendored copy needs no stylesheet. Only the two
+ * preference fallbacks live here, because inline styles cannot express them.
+ * !important beats the inline declarations by design. */
+
+/* Reduced transparency: glass becomes the opaque designed still, orbit withdrawn. */
+@media (prefers-reduced-transparency: reduce) {
+  .sl-liquid-leaf {
+    background: var(--sl-color-glass-opaque) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    opacity: 1 !important;
+  }
+  .sl-liquid-orbit {
+    display: none !important;
+  }
+}
+
+/* Fallback for browsers that do not support backdrop-filter. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sl-liquid-leaf {
+    background: var(--sl-color-glass-opaque) !important;
+  }
 }
