@@ -87,6 +87,16 @@ Read `playbooks/design-skill-integration.md` for source pins, invocation, runtim
 dependencies and candidate-release boundaries. External snapshots remain
 subordinate to the selected brand pack and canonical release contract.
 
+## Skill spine
+
+- `spec-spine`: the only spec entry point; acceptance criteria a stranger can check
+- `outside-judge`: the only authority on done; rung 1 (reading the diff) is not evidence
+- `agent-loop`: PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`
+- `pstack`: router for the vendored `cursor/plugins/pstack` set; bodies read on demand
+- `agent-skills`: router for the vendored `addyosmani/agent-skills` 0.6.19 set; bodies read on demand
+
+`ambition` sizes the work before any work starts. Read these on demand, never inlined.
+
 ## InfoGenius orchestrator
 
 - `infogenius`: one orchestration skill for sourced infographics, diagrams, data visuals and lesson visuals (Brief to Receipt, two concept directions, deterministic exact text, casting resolver, independent critique). Overlapping variants stay in place; see `skills/infogenius/references/migration.md`. Benchmarks: `benchmarks/infogenius/`.
