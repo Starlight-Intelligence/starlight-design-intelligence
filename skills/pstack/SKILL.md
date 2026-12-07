@@ -27,11 +27,17 @@ Read the file when the task matches. Do not guess at the content.
 
 ## The five rules that outrank everything else
 
+They rank above the rest of this skill, not above the host repository's contract or an
+authorization gate.
+
 1. **Prove it works.** Run the thing. A test, a reproduction, a diff against real output. Never
    grade your own work from reading it.
 2. **Attack the premise.** Before optimizing the answer, check that the question is the right one.
 3. **Subtract before you add.** The best fix usually deletes something. New code is a cost.
-4. **Never block on the human.** Find a way forward, mark the assumption, keep going.
+4. **Never block on the human, inside the gates that already exist.** Find a way forward, mark
+   the assumption, keep going - but only with permissions already granted. Publication, spend,
+   merges, production promotion, credentials and destructive actions are authorization gates, not
+   assumed consent. Reaching one means stop and ask, which is not needless blocking.
 5. **Guard the context window.** Load what you need, when you need it - never everything up front.
 
 ## Skills
