@@ -1,0 +1,172 @@
+{
+  "lane": "A",
+  "viewport": [
+    390,
+    844
+  ],
+  "source_sha256": "bdc04287a4120db8d2ba13e9fc59566e7768648af28e3136d177c5908fd3a1cb",
+  "browser": "158.0.8127.0",
+  "interaction": "touch tap",
+  "events": [
+    {
+      "state": "initial",
+      "text": "Starlight Intelligence\nDESIGN STUDIO\n\nREVIEW DESK\n\nDesign review ledger\n\nInspect the evidence and record a decision for each submission.\n\nPENDING\n2\nREVIEWED\n0\nAll entries\nPending\nReviewed\nSUBMISSION\nSTATUS\nINTERACTION\nMotion study\nPending\n+\nNAVIGATION\nMobile navigation\nPending\n+",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 390,
+      "viewport": 390,
+      "focus": "<body>\n<header><div class=\"frame nav\"><div class=\"brand\"><span class=\"star\" aria-hidden=\"true\"></span>Starlight Intelligence</div><div class=\"desk\">Design studio</div></div></header>\n<main class=\"fram",
+      "validity": [
+        {
+          "label": "Reason for rejection (required)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        },
+        {
+          "label": "Reason for rejection (required)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        }
+      ]
+    },
+    {
+      "state": "motion evidence",
+      "text": "Starlight Intelligence\nDESIGN STUDIO\n\nREVIEW DESK\n\nDesign review ledger\n\nInspect the evidence and record a decision for each submission.\n\nPENDING\n2\nREVIEWED\n0\nAll entries\nPending\nReviewed\nSUBMISSION\nSTATUS\nINTERACTION\nMotion study\nPending\n\u2212\nReview evidence\n\nThe panel opens in 180 ms and closes in 140 ms. In the reduced-motion recording, the panel appears immediately and keyboard focus moves to its heading.\n\nAccept\nReject\nNAVIGATION\nMobile navigation\nPending\n+",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 390,
+      "viewport": 390,
+      "focus": "<button class=\"row\" id=\"row-motion\" aria-controls=\"detail-motion\" aria-expanded=\"true\"><span class=\"subject\"><span aria-hidden=\"true\" class=\"thumb motion\"><i></i></span><span><span class=\"category\">In",
+      "validity": [
+        {
+          "label": "Reason for rejection (required)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        },
+        {
+          "label": "Reason for rejection (required)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        }
+      ]
+    },
+    {
+      "state": "empty rejection",
+      "text": "Starlight Intelligence\nDESIGN STUDIO\n\nREVIEW DESK\n\nDesign review ledger\n\nInspect the evidence and record a decision for each submission.\n\nPENDING\n2\nREVIEWED\n0\nAll entries\nPending\nReviewed\nSUBMISSION\nSTATUS\nINTERACTION\nMotion study\nPending\n\u2212\nReview evidence\n\nThe panel opens in 180 ms and closes in 140 ms. In the reduced-motion recording, the panel appears immediately and keyboard focus moves to its heading.\n\nReason for rejection (required)\nConfirm rejection\nCancel\nNAVIGATION\nMobile navigation\nPending\n+",
+      "scrollX": 0,
+      "scrollY": 23,
+      "contentWidth": 390,
+      "viewport": 390,
+      "focus": "<textarea id=\"reason-motion\" required=\"\" style=\"\"></textarea>",
+      "validity": [
+        {
+          "label": "Reason for rejection (required)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        },
+        {
+          "label": "Reason for rejection (required)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        }
+      ]
+    },
+    {
+      "state": "rejected",
+      "text": "Starlight Intelligence\nDESIGN STUDIO\n\nREVIEW DESK\n\nDesign review ledger\n\nInspect the evidence and record a decision for each submission.\n\nPENDING\n1\nREVIEWED\n1\nAll entries\nPending\nReviewed\n\nMotion study rejected.\n\nSUBMISSION\nSTATUS\nINTERACTION\nMotion study\nRejected\n\u2212\nReview evidence\n\nThe panel opens in 180 ms and closes in 140 ms. In the reduced-motion recording, the panel appears immediately and keyboard focus moves to its heading.\n\nReason for rejection\n\nFocus returns to the wrong review item.\n\nNAVIGATION\nMobile navigation\nPending\n+",
+      "scrollX": 0,
+      "scrollY": 23,
+      "contentWidth": 390,
+      "viewport": 390,
+      "focus": "<button class=\"row\" id=\"row-motion\" aria-controls=\"detail-motion\" aria-expanded=\"true\"><span class=\"subject\"><span aria-hidden=\"true\" class=\"thumb motion\"><i></i></span><span><span class=\"category\">In",
+      "validity": [
+        {
+          "label": "Reason for rejection (required)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        }
+      ]
+    },
+    {
+      "state": "navigation evidence",
+      "text": "Starlight Intelligence\nDESIGN STUDIO\n\nREVIEW DESK\n\nDesign review ledger\n\nInspect the evidence and record a decision for each submission.\n\nPENDING\n1\nREVIEWED\n1\nAll entries\nPending\nReviewed\n\nMotion study rejected.\n\nSUBMISSION\nSTATUS\nINTERACTION\nMotion study\nRejected\n+\nNAVIGATION\nMobile navigation\nPending\n\u2212\nReview evidence\n\nAt 390 px the menu lists all five destinations in one column. Closing it with Escape returns focus to the trigger. The last destination wraps onto two lines at 200% text size.\n\nAccept\nReject",
+      "scrollX": 0,
+      "scrollY": 77,
+      "contentWidth": 390,
+      "viewport": 390,
+      "focus": "<button class=\"row\" id=\"row-mobile\" aria-controls=\"detail-mobile\" aria-expanded=\"true\"><span class=\"subject\"><span aria-hidden=\"true\" class=\"thumb navigation\"><i></i></span><span><span class=\"category",
+      "validity": [
+        {
+          "label": "Reason for rejection (required)",
+          "required": true,
+          "valid": false,
+          "message": "Please fill out this field."
+        }
+      ]
+    },
+    {
+      "state": "accepted",
+      "text": "Starlight Intelligence\nDESIGN STUDIO\n\nREVIEW DESK\n\nDesign review ledger\n\nInspect the evidence and record a decision for each submission.\n\nPENDING\n0\nREVIEWED\n2\nAll entries\nPending\nReviewed\n\nMobile navigation accepted.\n\nSUBMISSION\nSTATUS\nINTERACTION\nMotion study\nRejected\n+\nNAVIGATION\nMobile navigation\nAccepted\n\u2212\nReview evidence\n\nAt 390 px the menu lists all five destinations in one column. Closing it with Escape returns focus to the trigger. The last destination wraps onto two lines at 200% text size.",
+      "scrollX": 0,
+      "scrollY": 77,
+      "contentWidth": 390,
+      "viewport": 390,
+      "focus": "<button class=\"row\" id=\"row-mobile\" aria-controls=\"detail-mobile\" aria-expanded=\"true\"><span class=\"subject\"><span aria-hidden=\"true\" class=\"thumb navigation\"><i></i></span><span><span class=\"category",
+      "validity": []
+    },
+    {
+      "state": "reload",
+      "text": "Starlight Intelligence\nDESIGN STUDIO\n\nREVIEW DESK\n\nDesign review ledger\n\nInspect the evidence and record a decision for each submission.\n\nPENDING\n0\nREVIEWED\n2\nAll entries\nPending\nReviewed\nSUBMISSION\nSTATUS\nINTERACTION\nMotion study\nRejected\n+\nNAVIGATION\nMobile navigation\nAccepted\n+",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 390,
+      "viewport": 390,
+      "focus": "<body>\n<header><div class=\"frame nav\"><div class=\"brand\"><span class=\"star\" aria-hidden=\"true\"></span>Starlight Intelligence</div><div class=\"desk\">Design studio</div></div></header>\n<main class=\"fram",
+      "validity": []
+    },
+    {
+      "state": "reopened reason",
+      "text": "Starlight Intelligence\nDESIGN STUDIO\n\nREVIEW DESK\n\nDesign review ledger\n\nInspect the evidence and record a decision for each submission.\n\nPENDING\n0\nREVIEWED\n2\nAll entries\nPending\nReviewed\nSUBMISSION\nSTATUS\nINTERACTION\nMotion study\nRejected\n\u2212\nReview evidence\n\nThe panel opens in 180 ms and closes in 140 ms. In the reduced-motion recording, the panel appears immediately and keyboard focus moves to its heading.\n\nReason for rejection\n\nFocus returns to the wrong review item.\n\nNAVIGATION\nMobile navigation\nAccepted\n+",
+      "scrollX": 0,
+      "scrollY": 0,
+      "contentWidth": 390,
+      "viewport": 390,
+      "focus": "<button class=\"row\" id=\"row-motion\" aria-controls=\"detail-motion\" aria-expanded=\"true\"><span class=\"subject\"><span aria-hidden=\"true\" class=\"thumb motion\"><i></i></span><span><span class=\"category\">In",
+      "validity": []
+    }
+  ],
+  "actions": [
+    {
+      "tap": "INTERACTION\nMotion study\nPending\n+"
+    },
+    {
+      "tap": "Reject"
+    },
+    {
+      "tap": "Confirm rejection"
+    },
+    {
+      "tap": "Confirm rejection"
+    },
+    {
+      "tap": "NAVIGATION\nMobile navigation\nPending\n+"
+    },
+    {
+      "tap": "Accept"
+    },
+    {
+      "tap": "INTERACTION\nMotion study\nRejected\n+"
+    }
+  ],
+  "console_errors": [],
+  "domContentLoaded_ms": 11.199999999254942,
+  "recording_frames": 48,
+  "script_completed": true
+}
