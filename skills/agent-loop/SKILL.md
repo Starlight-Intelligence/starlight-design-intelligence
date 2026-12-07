@@ -55,7 +55,11 @@ The loop stops when any of these is true:
    or a product call. Stop, state the exact decision and your recommendation.
 4. **The next action is ambiguous.** Stop. An ambiguous `next:` is a PLAN failure, and continuing
    makes it worse.
-5. **Two consecutive units produced no change in the judge's output.** That is spinning. Stop.
+5. **Two consecutive attempts made no progress toward an unmet acceptance criterion.** That is
+   spinning. Stop. Measure progress against the state file, not the transcript: a judge that passes,
+   or passes silently, is success even when two different units produce identical output. Repeated
+   unsuccessful attempts at the same unit, or units that leave every acceptance criterion untouched,
+   are what count as no progress.
 
 ## Escalation boundary
 
