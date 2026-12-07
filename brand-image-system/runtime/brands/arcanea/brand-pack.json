@@ -4,7 +4,7 @@
   "displayName": "Arcanea",
   "operatingUnit": "arcanea-product-ip",
   "sourceDocs": ["brand-packs/arcanea/NARRATIVE.md", "brand-packs/arcanea/BRAND.md", "brand-packs/arcanea/COPY.md", "brand-packs/arcanea/DESIGN.md", "brand-packs/arcanea/SOURCE_AUTHORITY.md"],
-  "canonicalRepos": ["frankxai/arcanea", "frankxai/arcanea-ai-app"],
+  "canonicalRepos": ["frankxai/arcanea", "Arcanea-Labs/arcanea-ai-app"],
   "surfaceModes": ["mythic-world", "creator-tool", "lore-editorial"],
   "audiences": ["world-builders", "writers", "visual creators", "creative technologists"],
   "positioning": {
