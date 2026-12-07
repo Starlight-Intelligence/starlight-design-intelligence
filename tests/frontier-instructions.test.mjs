@@ -32,7 +32,7 @@ test("tracks exact revision, scoped files, native imports and explicit OpenCode 
   const { repo, revision } = fixture(t, {
     "AGENTS.md": link, "CLAUDE.md": "@./AGENTS.md", "nested/GEMINI.md": "@../CLAUDE.md",
     "opencode.json": '{"instructions":["AGENTS.md"]}', "nested/AGENTS.md": link,
-    ".mcp.json": "{}", ".github/workflows/build.yml": "name: build", "skills/demo/SKILL.md": "demo"
+    "web/.codex/config.toml": `# ${link}`, ".mcp.json": "{}", ".github/workflows/build.yml": "name: build", "skills/demo/SKILL.md": "demo"
   });
   writeFileSync(join(repo, "AGENTS.md"), "modified after commit");
   const report = audit({ repo, ref: revision, pin });
@@ -41,6 +41,8 @@ test("tracks exact revision, scoped files, native imports and explicit OpenCode 
   assert.deepEqual(rows["nested/GEMINI.md"].imports, ["AGENTS.md", "CLAUDE.md"]);
   assert.equal(rows["opencode.json"].status, "pinned");
   assert.equal(rows["skills/demo/SKILL.md"].status, "inventory-only");
+  assert.equal(rows["web/.codex/config.toml"].role, "codex-config");
+  assert.equal(rows["web/.codex/config.toml"].status, "inventory-only");
   assert.equal(rows[".mcp.json"].status, "inventory-only");
   assert.equal(rows[".github/workflows/build.yml"].status, "inventory-only");
 });

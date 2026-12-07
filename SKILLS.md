@@ -67,6 +67,7 @@ paths from the package and verify their package source receipt.
 | Stage | Reusable skill | Required evidence |
 | --- | --- | --- |
 | `visual-design` | [Design orchestrator](skills/design-orchestrator/SKILL.md) | Real user journey, owning design system and rendered result |
+| `product-journey` | [Product UI polish](skills/product-ui-polish/SKILL.md) | Chosen interaction, exercised customer task and observed output, operation and recovery evidence when applicable |
 | `editorial-experience` | [Design editorial experience](skills/design-editorial-experience/SKILL.md) | Source passage, editable draft and reader preview |
 | `character-consistency` | [Review character continuity](skills/review-character-continuity/SKILL.md) | Exact master, scoped decision, verified input bytes and derivative comparison |
 | `multimedia-production` | [Edit multimedia edition](skills/edit-multimedia-edition/SKILL.md) | Versioned export, playback or crop inspection, rights and destination |
