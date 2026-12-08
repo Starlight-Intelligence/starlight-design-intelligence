@@ -21,6 +21,14 @@ Homepage source imports `app/components/home/HomepageClient`; `/workspace` uses
 projection to all routes as though they already share its composition or identity.
 Classify migration scope from the owning product decisions before altering a route.
 
+`portfolio/screen-atlases/arcanea.json` records 239 page templates (62 dynamic)
+from the `Arcanea-Labs/arcanea-ai-app` checkout at `9cb32729d88378e2c2840f83e1bbbebd7a1e3f68`.
+Eight routes are `captured`: they were observed on www.arcanea.ai on 2026-12-08, which then
+served an older preview-branch build, so a capture is evidence about that build, not this
+commit. Sources sit under `apps/web/app/`; the planner's route-entry pattern matches only a
+root `app/` or `src/app/`, so added or removed Arcanea routes are not flagged as inventory
+changes. Refresh this atlas when routes change.
+
 ## Compute affected screens
 
 ```sh

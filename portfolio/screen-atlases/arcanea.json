@@ -1,0 +1,4092 @@
+{
+  "schema_version": "starlight.screen_atlas.v1",
+  "repository": "Arcanea-Labs/arcanea-ai-app",
+  "brand_id": "arcanea",
+  "source_commit": "9cb32729d88378e2c2840f83e1bbbebd7a1e3f68",
+  "source_evidence": "Local checkout of main at source_commit, every apps/web/app page template. Production www.arcanea.ai serves an older preview-branch build (dpl_2JjCWzAb6q5KnTzUH6LWh1qKa8h2, f6a9d745, 2026-11-19); captured screens were observed there on 2026-12-08 through a browser scrape and may differ from this commit. Redirects in apps/web/route-redirects.js, auth states and public/showcase HTML are not inventoried.",
+  "source_tree_complete": true,
+  "shared_sources": [
+    "apps/web/app/layout.tsx",
+    "apps/web/app/globals.css",
+    "apps/web/package.json",
+    "apps/web/next.config.js"
+  ],
+  "shared_prefixes": [
+    "apps/web/components/",
+    "apps/web/lib/",
+    "packages/"
+  ],
+  "screens": [
+    {
+      "id": "screen-home",
+      "route": "/",
+      "route_kind": "static",
+      "status": "captured",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/"
+      ],
+      "source_blob": "5720b88a50f0cac0f1fa8b9f6cc62424ad2da51d",
+      "figma_status": "unmapped",
+      "capture_ref": "capture-2026-12-08-home"
+    },
+    {
+      "id": "screen-locale",
+      "route": "/[locale]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/[locale]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/[locale]/"
+      ],
+      "source_blob": "5ff4e49b1510d9118df00b791defa9706a5c8094",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-locale-about",
+      "route": "/[locale]/about",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/[locale]/about/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/[locale]/about/"
+      ],
+      "source_blob": "d43f10f6fa0f1d2d14b21944bb6b45fb5e5b346e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-locale-books",
+      "route": "/[locale]/books",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/[locale]/books/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/[locale]/books/"
+      ],
+      "source_blob": "c18f932d88ca021d136773074e13a4ddc8172a95",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-about",
+      "route": "/about",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/about/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/about/"
+      ],
+      "source_blob": "d2716327f0dcce78d6005621d4c0e4774f7906b8",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy",
+      "route": "/academy",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/"
+      ],
+      "source_blob": "0f0f982814f1ccd52959ea46e7c0c5341e14dbcb",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-assessment",
+      "route": "/academy/assessment",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/assessment/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/assessment/"
+      ],
+      "source_blob": "e5390242271cdac4ba64f5c42776db2ad0762b6b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-certification",
+      "route": "/academy/certification",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/certification/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/certification/"
+      ],
+      "source_blob": "1322e1dd257e80cc46c6abeeae51f03254d92a33",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-courses",
+      "route": "/academy/courses",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/courses/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/courses/"
+      ],
+      "source_blob": "1209c03f8be3b0df195fca235caa19c7b7bc1cce",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-courses-slug",
+      "route": "/academy/courses/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/courses/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/courses/[slug]/"
+      ],
+      "source_blob": "ce31475f624ce0040d38a886c5daf4d17cdf75e9",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-directors-study",
+      "route": "/academy/directors-study",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/directors-study/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/directors-study/"
+      ],
+      "source_blob": "9019c27b65d5c2db794b13f4f6861796acbc023a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-gate-quiz",
+      "route": "/academy/gate-quiz",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/gate-quiz/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/gate-quiz/"
+      ],
+      "source_blob": "32ea2842ea698bad439b21d831259c536b54c68f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-gates",
+      "route": "/academy/gates",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/gates/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/gates/"
+      ],
+      "source_blob": "a418c6752ea54eb57f85bec2dc267adf86601890",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-gates-id",
+      "route": "/academy/gates/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/gates/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/gates/[id]/"
+      ],
+      "source_blob": "4850b84c40b67a526802ce913120c5ff6f25e45a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-houses",
+      "route": "/academy/houses",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/houses/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/houses/"
+      ],
+      "source_blob": "86853964476cdee346778ff26c852e551c9f7caa",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-music",
+      "route": "/academy/music",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/music/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/music/"
+      ],
+      "source_blob": "5ba46c773a61cc5cfb77df07c914fc2652b53701",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-academy-ranks",
+      "route": "/academy/ranks",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/academy/ranks/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/academy/ranks/"
+      ],
+      "source_blob": "ae0324db15b0d9fca026b9a54666e4084d123d7e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-agents",
+      "route": "/agents",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/agents/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/agents/"
+      ],
+      "source_blob": "1a64bc245fa1abc4503cdd623f28cb4828076355",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-agents-id",
+      "route": "/agents/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/agents/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/agents/[id]/"
+      ],
+      "source_blob": "565c49c43a4928773278d7eb8af5cebfe3f0a12f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-agents-grimoire",
+      "route": "/agents/grimoire",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/agents/grimoire/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/agents/grimoire/"
+      ],
+      "source_blob": "51d788326dfe0453dfaa0a539c84fe6973b055ef",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-agents-grimoire-orderid",
+      "route": "/agents/grimoire/[orderId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/agents/grimoire/[orderId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/agents/grimoire/[orderId]/"
+      ],
+      "source_blob": "972811370c8a3688fd3e16534dcee24bae2b1ea0",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-agents-hub",
+      "route": "/agents/hub",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/agents/hub/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/agents/hub/"
+      ],
+      "source_blob": "e7796fbdf35d04af0a7bcf91e285c3059f555a93",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-apps",
+      "route": "/apps",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/apps/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/apps/"
+      ],
+      "source_blob": "d04c996d074e6e1c2355dac9c16dbe81d0216a0c",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-arcanea-code",
+      "route": "/arcanea-code",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/arcanea-code/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/arcanea-code/"
+      ],
+      "source_blob": "609f5775ff02e004c64ec3964b8346592469be6a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-arcs",
+      "route": "/arcs",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/arcs/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/arcs/"
+      ],
+      "source_blob": "4c6ad01a43631a6274a7f4481aba7867b9cbbeb2",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-atlas",
+      "route": "/atlas",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/atlas/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/atlas/"
+      ],
+      "source_blob": "7ca1d26610a1c484632337648eb751e6fe86abfe",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-auth-forgot-password",
+      "route": "/auth/forgot-password",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/auth/forgot-password/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/auth/forgot-password/"
+      ],
+      "source_blob": "8cd41d0b485f7d4d1dd5a7621f14e5de424e3492",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-auth-login",
+      "route": "/auth/login",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/auth/login/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/auth/login/"
+      ],
+      "source_blob": "f1fe80f8f0c3e85ef468244ef4e42c0a034a8ce1",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-auth-reset-password",
+      "route": "/auth/reset-password",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/auth/reset-password/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/auth/reset-password/"
+      ],
+      "source_blob": "e796c4c07bb57b550a8bf75629e298252b8c46bf",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-auth-signup",
+      "route": "/auth/signup",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/auth/signup/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/auth/signup/"
+      ],
+      "source_blob": "24b3b3e70ec3040b8263cdd83925b54f504fdcfa",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-authors",
+      "route": "/authors",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/authors/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/authors/"
+      ],
+      "source_blob": "9910ff1ec023126d9e64b7ad8c3a73756ec74894",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-authors-slug",
+      "route": "/authors/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/authors/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/authors/[slug]/"
+      ],
+      "source_blob": "1ae2d597341361b43aa8df8020e529101d86dc34",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-bestiary",
+      "route": "/bestiary",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/bestiary/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/bestiary/"
+      ],
+      "source_blob": "05cb18b6bff17345c18244fa513f60f54941dea2",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-bestiary-hollow-root",
+      "route": "/bestiary/hollow-root",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/bestiary/hollow-root/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/bestiary/hollow-root/"
+      ],
+      "source_blob": "51c20d5f98d9a8f5f3433bb4cacef5b251f0488e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog",
+      "route": "/blog",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/"
+      ],
+      "source_blob": "c25ee084a94191e1ff84cbe25943b0574c19102b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-42-tools-for-worldbuilders",
+      "route": "/blog/42-tools-for-worldbuilders",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/42-tools-for-worldbuilders/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/42-tools-for-worldbuilders/"
+      ],
+      "source_blob": "488d9fdc60ab898c7e3c545d65dfe737e61ea3b4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-slug",
+      "route": "/blog/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/[slug]/"
+      ],
+      "source_blob": "5c01eddd73d06abd2961960d35ceb746532b9f5a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-agent-engine-optimization",
+      "route": "/blog/agent-engine-optimization",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/agent-engine-optimization/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/agent-engine-optimization/"
+      ],
+      "source_blob": "0d71de8c056b313b036adbd20a056a254f88976a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-ai-model-arena-free-models-guide",
+      "route": "/blog/ai-model-arena-free-models-guide",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/ai-model-arena-free-models-guide/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/ai-model-arena-free-models-guide/"
+      ],
+      "source_blob": "0a149419706024a4469bbeefc3dc1d05f52633f4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-arcanea-prompt-books",
+      "route": "/blog/arcanea-prompt-books",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/arcanea-prompt-books/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/arcanea-prompt-books/"
+      ],
+      "source_blob": "616a7980717a8e861a80d5014f991dec96eca119",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-arcanea-publishing",
+      "route": "/blog/arcanea-publishing",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/arcanea-publishing/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/arcanea-publishing/"
+      ],
+      "source_blob": "30f53e0e713ab583d7da537686d3885dd4a4aeb9",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-arcanea-skills-system",
+      "route": "/blog/arcanea-skills-system",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/arcanea-skills-system/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/arcanea-skills-system/"
+      ],
+      "source_blob": "af0904c6422c63fcd4069e52420fe45fcdf37d34",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-arcanean-code-agentic-engineering",
+      "route": "/blog/arcanean-code-agentic-engineering",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/arcanean-code-agentic-engineering/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/arcanean-code-agentic-engineering/"
+      ],
+      "source_blob": "c4a1ecc817f5425c7eb32498f7c244c8c2e9cf42",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-arena-of-competition",
+      "route": "/blog/arena-of-competition",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/arena-of-competition/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/arena-of-competition/"
+      ],
+      "source_blob": "3d4fa832d13158b8b041507df4642a66fd5dd471",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-mcp-mythology-engine",
+      "route": "/blog/mcp-mythology-engine",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/mcp-mythology-engine/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/mcp-mythology-engine/"
+      ],
+      "source_blob": "929764b25f725de15897dfd19eef7903010662d4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-blog-world-engine-connected-stories",
+      "route": "/blog/world-engine-connected-stories",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/blog/world-engine-connected-stories/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/blog/world-engine-connected-stories/"
+      ],
+      "source_blob": "ea2a3da4c700664ec79f9f1625f92379d2a31963",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books",
+      "route": "/books",
+      "route_kind": "static",
+      "status": "captured",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/"
+      ],
+      "source_blob": "10cdab06470cb75e9cdbc3001ae59de7513f1c52",
+      "figma_status": "unmapped",
+      "capture_ref": "capture-2026-12-08-books"
+    },
+    {
+      "id": "screen-books-bookid",
+      "route": "/books/[bookId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/[bookId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/[bookId]/"
+      ],
+      "source_blob": "54503daa0fb3513f9e85ae7ae7275e86dddfe5af",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-bookid-chapterid",
+      "route": "/books/[bookId]/[chapterId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/[bookId]/[chapterId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/[bookId]/[chapterId]/"
+      ],
+      "source_blob": "1ed6a43e5f285cf3e92488a601f985a0e40c1f8f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-bookid-about",
+      "route": "/books/[bookId]/about",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/[bookId]/about/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/[bookId]/about/"
+      ],
+      "source_blob": "09e9f695756be997f13b7c925416c54d212dde6b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-das-maedchen-drei-sprachen-print",
+      "route": "/books/das-maedchen-drei-sprachen/print",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/das-maedchen-drei-sprachen/print/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/das-maedchen-drei-sprachen/print/"
+      ],
+      "source_blob": "d673573f97376e57d504734f6120c105660e57eb",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-docs-slug",
+      "route": "/books/docs/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/docs/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/docs/[slug]/"
+      ],
+      "source_blob": "422afc4ed40f4a29ea2849f2d69e59b76217ec2b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-drafts",
+      "route": "/books/drafts",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/drafts/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/drafts/"
+      ],
+      "source_blob": "06e701f15a8ac1937e42a54dc18e01a7710a2171",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-drafts-slug",
+      "route": "/books/drafts/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/drafts/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/drafts/[slug]/"
+      ],
+      "source_blob": "afb286d0a2f008676f0312d51cffbcc69c10f887",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-drafts-slug-map",
+      "route": "/books/drafts/[slug]/map",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/drafts/[slug]/map/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/drafts/[slug]/map/"
+      ],
+      "source_blob": "33017088947e89ca0f84cea864d8caed6961ca8e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-drafts-slug-read",
+      "route": "/books/drafts/[slug]/read",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/drafts/[slug]/read/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/drafts/[slug]/read/"
+      ],
+      "source_blob": "48f11fba0e0c6821fdba97a5154a210a3ad1404e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-lumara-valle-de-los-destellos-print",
+      "route": "/books/lumara-valle-de-los-destellos/print",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/lumara-valle-de-los-destellos/print/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/lumara-valle-de-los-destellos/print/"
+      ],
+      "source_blob": "d959019f69696c2a4c90178f73a60405f8f6db3e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-books-selene-y-brio",
+      "route": "/books/selene-y-brio",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/books/selene-y-brio/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/books/selene-y-brio/"
+      ],
+      "source_blob": "60c95841261ed249a8e7b2e0e823d064c0aec8cb",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-canvas",
+      "route": "/canvas",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/canvas/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/canvas/"
+      ],
+      "source_blob": "282ad82c015190b8bd19ee007f7159341880ddf2",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-challenges",
+      "route": "/challenges",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/challenges/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/challenges/"
+      ],
+      "source_blob": "1167b0bc7708bb2716ff29f138d7ef7256552282",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-challenges-id",
+      "route": "/challenges/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/challenges/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/challenges/[id]/"
+      ],
+      "source_blob": "c365361311da22bf4867e6063cff21a1d567d706",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-changelog",
+      "route": "/changelog",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/changelog/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/changelog/"
+      ],
+      "source_blob": "56a804bbd64c0d8568f70faec82d28ad37a09564",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-chat",
+      "route": "/chat",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/chat/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/chat/"
+      ],
+      "source_blob": "220959db17f6be167bef48e18b00079d9349e189",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-chat-luminorid",
+      "route": "/chat/[luminorId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/chat/[luminorId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/chat/[luminorId]/"
+      ],
+      "source_blob": "d34b15c9d31a72a984212aae1b056fd366f6adae",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-chat-swarm",
+      "route": "/chat/swarm",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/chat/swarm/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/chat/swarm/"
+      ],
+      "source_blob": "90e66df2f1b501b0d1a9cc4ec2a3f8d37290b88e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-chat-traces",
+      "route": "/chat/traces",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/chat/traces/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/chat/traces/"
+      ],
+      "source_blob": "fdcf40aebf02d7291d2a5c0d1264300abe940fc8",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-chat-traces-id",
+      "route": "/chat/traces/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/chat/traces/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/chat/traces/[id]/"
+      ],
+      "source_blob": "9c13507eebe8e7d3fb630f9f12900dadb1297f91",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-cinema-studio",
+      "route": "/cinema-studio",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/cinema-studio/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/cinema-studio/"
+      ],
+      "source_blob": "8cb93a08698611258c193a6337fd0fbd38650685",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-claw",
+      "route": "/claw",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/claw/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/claw/"
+      ],
+      "source_blob": "05aa7b1dc4f96532eee6463189ca06a06974eedf",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-claw-dashboard",
+      "route": "/claw/dashboard",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/claw/dashboard/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/claw/dashboard/"
+      ],
+      "source_blob": "398c0eb9c87238a1cb5aa00876a9b01d307ee80f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-code",
+      "route": "/code",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/code/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/code/"
+      ],
+      "source_blob": "221062766d638c01b6bfe3cecaa66e07f34216d2",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-community",
+      "route": "/community",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/community/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/community/"
+      ],
+      "source_blob": "1203d2f327d2da9646701ee360d4a35182f10d24",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-community-create",
+      "route": "/community/create",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/community/create/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/community/create/"
+      ],
+      "source_blob": "53cd7706a1861f0d32452a2839d883c5ad4d45f1",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-community-strategy",
+      "route": "/community/strategy",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/community/strategy/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/community/strategy/"
+      ],
+      "source_blob": "1c30ea32116da7ffc9bd87da01df50c4123b33aa",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-companions",
+      "route": "/companions",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/companions/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/companions/"
+      ],
+      "source_blob": "1e8143bc048d29502bf964b66b8c802f5ccf3e7b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-companions-forge",
+      "route": "/companions/forge",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/companions/forge/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/companions/forge/"
+      ],
+      "source_blob": "dc0b4b262773043cf52f419eeba4c796b5f4eb15",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-constellation",
+      "route": "/constellation",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/constellation/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/constellation/"
+      ],
+      "source_blob": "d948eaf4ba852f60a261996ebcbdada7d80580f6",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-constellation-id",
+      "route": "/constellation/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/constellation/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/constellation/[id]/"
+      ],
+      "source_blob": "d5081ddfcbb54c9adc0bc01ee1138b36962108ff",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-constellation-characters-id",
+      "route": "/constellation/characters/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/constellation/characters/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/constellation/characters/[id]/"
+      ],
+      "source_blob": "8c52ae05422237e86bf2a139207dd4e4ea1c491e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-constellation-godbeasts-id",
+      "route": "/constellation/godbeasts/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/constellation/godbeasts/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/constellation/godbeasts/[id]/"
+      ],
+      "source_blob": "a1be31782c1539994763d9ccfa36218e297ca35d",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-constellation-guardians-id",
+      "route": "/constellation/guardians/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/constellation/guardians/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/constellation/guardians/[id]/"
+      ],
+      "source_blob": "f7f5f8db6a14c44ba3cc46eed018d32b083bd86f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-constellation-prompts-jobid",
+      "route": "/constellation/prompts/[jobId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/constellation/prompts/[jobId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/constellation/prompts/[jobId]/"
+      ],
+      "source_blob": "e7852cf0dda19d7c8a0ddb75201c75ad6786c82a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-constellation-worlds-id",
+      "route": "/constellation/worlds/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/constellation/worlds/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/constellation/worlds/[id]/"
+      ],
+      "source_blob": "7e9768786563be67a47d58e9b4dc80c97acd42ae",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-contact",
+      "route": "/contact",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/contact/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/contact/"
+      ],
+      "source_blob": "c18f581d57f186c69550d55907f9dd11536c3e58",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-contribute",
+      "route": "/contribute",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/contribute/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/contribute/"
+      ],
+      "source_blob": "7b19b97d691e5250a6646a932772dc3efbd6b2f0",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-create",
+      "route": "/create",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/create/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/create/"
+      ],
+      "source_blob": "27f54a6eeac84b8761e47773de73cb9805e0018d",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-creations",
+      "route": "/creations",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/creations/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/creations/"
+      ],
+      "source_blob": "17b03525d9d7aea5b13abe7c589b71f7f7868e68",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-dashboard",
+      "route": "/dashboard",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/dashboard/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/dashboard/"
+      ],
+      "source_blob": "c4ddf2d89d7ce95e8b2e6fe04d9d05a40e768d70",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-dashboard-analytics",
+      "route": "/dashboard/analytics",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/dashboard/analytics/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/dashboard/analytics/"
+      ],
+      "source_blob": "a68204f9da7fd4bdfce011e694d540765aa81df4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-dashboard-creator",
+      "route": "/dashboard/creator",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/dashboard/creator/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/dashboard/creator/"
+      ],
+      "source_blob": "262403f0b3b33305d4c376f8a0a76c644563ab94",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-developers",
+      "route": "/developers",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/developers/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/developers/"
+      ],
+      "source_blob": "f90cf81d66c362849c397cbe306746fee884edd1",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-developers-api",
+      "route": "/developers/api",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/developers/api/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/developers/api/"
+      ],
+      "source_blob": "8221f587e918b39836b2013b226ee4b9aa4e8b75",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-discover",
+      "route": "/discover",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/discover/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/discover/"
+      ],
+      "source_blob": "8acbb59703363b9e3bacbd4cc2174fe9e25e89c0",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-discover-pages",
+      "route": "/discover/pages",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/discover/pages/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/discover/pages/"
+      ],
+      "source_blob": "095a43781189800853b1ec2e0b3bfaecc2e61cc2",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-distribute",
+      "route": "/distribute",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/distribute/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/distribute/"
+      ],
+      "source_blob": "78bb565b6b20e24edfd18a42a80b6405aae10e97",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-docs",
+      "route": "/docs",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/docs/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/docs/"
+      ],
+      "source_blob": "c01920701a02906514258b56866d2dabe3948e28",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-docs-api",
+      "route": "/docs/api",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/docs/api/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/docs/api/"
+      ],
+      "source_blob": "b2332bf04b2ec9a4eb20cb12a506c2fd4227815c",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-docs-mcp",
+      "route": "/docs/mcp",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/docs/mcp/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/docs/mcp/"
+      ],
+      "source_blob": "36a66da60fa5f5e3de68ecc1ee39dc87af530d36",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-docs-mcp-install",
+      "route": "/docs/mcp/install",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/docs/mcp/install/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/docs/mcp/install/"
+      ],
+      "source_blob": "16a6c67f1d109964f9d39319d9f65c9d94084c0f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-docs-mcp-tools",
+      "route": "/docs/mcp/tools",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/docs/mcp/tools/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/docs/mcp/tools/"
+      ],
+      "source_blob": "fc3bb17ffacbe19758d30e0c125c6bfbe7c21931",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-ecosystem",
+      "route": "/ecosystem",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/ecosystem/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/ecosystem/"
+      ],
+      "source_blob": "2d272c00d7e19c613e89c113891024fbc5311867",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-factions",
+      "route": "/factions",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/factions/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/factions/"
+      ],
+      "source_blob": "a6e56e60bee1f2e5b197c7a6a958b176f53e51ac",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-faq",
+      "route": "/faq",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/faq/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/faq/"
+      ],
+      "source_blob": "b0bb12238ae1b17759c6d1d6337fe128017bc0c0",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-feedback",
+      "route": "/feedback",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/feedback/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/feedback/"
+      ],
+      "source_blob": "5066be469119370d8aa36ea389e20b99126f5840",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-forge",
+      "route": "/forge",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/forge/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/forge/"
+      ],
+      "source_blob": "27dfcbaa4b61f9ab0af8a05102ca24f4e8397363",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-forge-collection",
+      "route": "/forge/collection",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/forge/collection/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/forge/collection/"
+      ],
+      "source_blob": "95989a95657ee5316ce5c5095bd173a4c22410bb",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-forge-collection-feedback",
+      "route": "/forge/collection/feedback",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/forge/collection/feedback/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/forge/collection/feedback/"
+      ],
+      "source_blob": "c1f6340b3a5e442399ee292f87fca5bf501eb1ea",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-forge-companion",
+      "route": "/forge/companion",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/forge/companion/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/forge/companion/"
+      ],
+      "source_blob": "ed5b64cf16a5791fbd3c6c9fa78eeb76b456f55f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-forge-luminor",
+      "route": "/forge/luminor",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/forge/luminor/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/forge/luminor/"
+      ],
+      "source_blob": "b3775a4885bad4fa5c9c2b2ed51a5f3812a41816",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery",
+      "route": "/gallery",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/"
+      ],
+      "source_blob": "4a52a4053eca628b67d909f0d82df5eca01d1431",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-slug",
+      "route": "/gallery/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/[slug]/"
+      ],
+      "source_blob": "33db0a2693568ebf38c55d4ff97ba22a22320c3e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-firstlight-02",
+      "route": "/gallery/firstlight-02",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/firstlight-02/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/firstlight-02/"
+      ],
+      "source_blob": "8a4225465fb986693f8b3875960fb8cd90e73798",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-forge",
+      "route": "/gallery/forge",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/forge/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/forge/"
+      ],
+      "source_blob": "9669d73f72ecdf26524d366222392033bad8fee5",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-gentle-powers",
+      "route": "/gallery/gentle-powers",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/gentle-powers/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/gentle-powers/"
+      ],
+      "source_blob": "811f6bbec5391d2e02f8c8aae3636e74a837d7e5",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-guardians",
+      "route": "/gallery/guardians",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/guardians/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/guardians/"
+      ],
+      "source_blob": "3757f8b4fad2cbbbcad2df117ba33dab1aaab8ba",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-luminors",
+      "route": "/gallery/luminors",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/luminors/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/luminors/"
+      ],
+      "source_blob": "ce8d11ee25e473e205897202eb368e6937b8901c",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-sovereign-depths",
+      "route": "/gallery/sovereign-depths",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/sovereign-depths/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/sovereign-depths/"
+      ],
+      "source_blob": "9d4b4a7219138f247fc1e73c1911bff87a054feb",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-sovereign-depths-entry",
+      "route": "/gallery/sovereign-depths/[entry]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/sovereign-depths/[entry]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/sovereign-depths/[entry]/"
+      ],
+      "source_blob": "5475a7a4a36696606732797a7e2c787f530b421f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-the-ascent",
+      "route": "/gallery/the-ascent",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/the-ascent/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/the-ascent/"
+      ],
+      "source_blob": "dc6a3d968f896b5efb8d6c36f7a81d6f7b201b13",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-the-ascent-slug",
+      "route": "/gallery/the-ascent/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/the-ascent/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/the-ascent/[slug]/"
+      ],
+      "source_blob": "cacf468b77e2fe7675b2b5019dfa8a33b5649295",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-weight-of-wonders",
+      "route": "/gallery/weight-of-wonders",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/weight-of-wonders/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/weight-of-wonders/"
+      ],
+      "source_blob": "12656fc102bc8af0e6d929b4e2d58bb4782b3305",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-gallery-weight-of-wonders-entry",
+      "route": "/gallery/weight-of-wonders/[entry]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/gallery/weight-of-wonders/[entry]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/gallery/weight-of-wonders/[entry]/"
+      ],
+      "source_blob": "43cfd69a4dee7673e409eba99cd79260d7a7bbfd",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-glossary",
+      "route": "/glossary",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/glossary/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/glossary/"
+      ],
+      "source_blob": "7f739666cf34d08d23b4b5738a08c49dfc6caaca",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-imagination-charter",
+      "route": "/imagination-charter",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/imagination-charter/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/imagination-charter/"
+      ],
+      "source_blob": "739e0b32f1a2fefc41b72038d2780358b13b9bd8",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-imagine",
+      "route": "/imagine",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/imagine/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/imagine/"
+      ],
+      "source_blob": "40a307408857b95b833184f7ad6e85c730e7d7c3",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-install",
+      "route": "/install",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/install/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/install/"
+      ],
+      "source_blob": "d9815a92836c2cd0f9c04ca0bbf8963a4e5e9d52",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-integrations",
+      "route": "/integrations",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/integrations/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/integrations/"
+      ],
+      "source_blob": "6baa05c27df07584a9e0bd1d4790dd743f4a6d9a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-kura",
+      "route": "/kura",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/kura/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/kura/"
+      ],
+      "source_blob": "8da2d7e219837e1459eb123e074196cd4def19df",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-library",
+      "route": "/library",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/library/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/library/"
+      ],
+      "source_blob": "becd569f9e81772f0c99b2e6fcf52c5a651c3dbf",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-library-collection",
+      "route": "/library/[collection]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/library/[collection]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/library/[collection]/"
+      ],
+      "source_blob": "2456113c6accce7410c01d2d482384828d83fcb2",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-library-collection-text",
+      "route": "/library/[collection]/[text]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/library/[collection]/[text]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/library/[collection]/[text]/"
+      ],
+      "source_blob": "bd87a76d4eaf7ae08973afd011ae780ae6a8adc0",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-library-book-of-arcanea",
+      "route": "/library/book-of-arcanea",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/library/book-of-arcanea/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/library/book-of-arcanea/"
+      ],
+      "source_blob": "0594dd237766206037ec726d99c9d4d47e0dc1f0",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-library-codex",
+      "route": "/library/codex",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/library/codex/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/library/codex/"
+      ],
+      "source_blob": "b3ce8f942deae0d6b1761eb1892e0b2932293a0c",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-library-graph",
+      "route": "/library/graph",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/library/graph/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/library/graph/"
+      ],
+      "source_blob": "51d0dff809240eb5c64461835b5ae61fa7020eca",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore",
+      "route": "/living-lore",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/"
+      ],
+      "source_blob": "d3112e375d734bc24b2cba0f494d6895424f49d6",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-book",
+      "route": "/living-lore/book",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/book/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/book/"
+      ],
+      "source_blob": "e4ee499434966a07b1f1a1a56d7a4430430b7869",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-book-chapter",
+      "route": "/living-lore/book/[chapter]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/book/[chapter]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/book/[chapter]/"
+      ],
+      "source_blob": "243c9c55d44d5408f33a3b5f8041879217f00bca",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-chronicle",
+      "route": "/living-lore/chronicle",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/chronicle/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/chronicle/"
+      ],
+      "source_blob": "817d01ed900924627599d54259059920ae87372f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-chronicle-episodeslug",
+      "route": "/living-lore/chronicle/[episodeSlug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/chronicle/[episodeSlug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/chronicle/[episodeSlug]/"
+      ],
+      "source_blob": "f005c1e815c9b7f7e20323412b3a3ec80f955a18",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-crew",
+      "route": "/living-lore/crew",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/crew/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/crew/"
+      ],
+      "source_blob": "3e111b758465f6adc0d3e6029c190a4ac9820599",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-crew-memberid",
+      "route": "/living-lore/crew/[memberId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/crew/[memberId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/crew/[memberId]/"
+      ],
+      "source_blob": "add1ae45a4ca37e1392cf6910785f99e9c1c09e3",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-encounter",
+      "route": "/living-lore/encounter",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/encounter/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/encounter/"
+      ],
+      "source_blob": "c1d04b2f3535edd3575ae47516536024382e858f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-encounters-encounterid",
+      "route": "/living-lore/encounters/[encounterId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/encounters/[encounterId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/encounters/[encounterId]/"
+      ],
+      "source_blob": "d1d0ee1660f766b99961edb4ca328d4ab257cc24",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-gallery",
+      "route": "/living-lore/gallery",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/gallery/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/gallery/"
+      ],
+      "source_blob": "1cea408a6473da6cba892d22c647cd268075abb7",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-journal",
+      "route": "/living-lore/journal",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/journal/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/journal/"
+      ],
+      "source_blob": "891515380d8ecc5a70d7595ba859dd4e5db99c38",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-living-lore-meet",
+      "route": "/living-lore/meet",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/living-lore/meet/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/living-lore/meet/"
+      ],
+      "source_blob": "dd358e91e02a10397d2f44159c121bba52aa92bc",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore",
+      "route": "/lore",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/"
+      ],
+      "source_blob": "d36ecb98a81a833f4cfcacf01da96c9e0a89b404",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-elements",
+      "route": "/lore/elements",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/elements/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/elements/"
+      ],
+      "source_blob": "0a977921a8b1371afaa1dbf7a0db23b4cc69bec5",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-gates",
+      "route": "/lore/gates",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/gates/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/gates/"
+      ],
+      "source_blob": "c62049fd4beadb8a701bf4de20aacb8312cbe563",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-godbeasts",
+      "route": "/lore/godbeasts",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/godbeasts/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/godbeasts/"
+      ],
+      "source_blob": "ff7e7cb4331deee9d231bd6abb333cb7c6bdbbb4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-grimoire",
+      "route": "/lore/grimoire",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/grimoire/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/grimoire/"
+      ],
+      "source_blob": "5f9eb1a9708196f3b16ab27c6ae08023ea0066ac",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-grimoire-discipline",
+      "route": "/lore/grimoire/[discipline]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/grimoire/[discipline]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/grimoire/[discipline]/"
+      ],
+      "source_blob": "2cf9f137df65aec604bd94fb7ef6f9588345ed22",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-grimoire-spell-id",
+      "route": "/lore/grimoire/spell/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/grimoire/spell/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/grimoire/spell/[id]/"
+      ],
+      "source_blob": "0a3b71b52540bfe2719250938651832dc570395b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-guardians",
+      "route": "/lore/guardians",
+      "route_kind": "static",
+      "status": "captured",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/guardians/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/guardians/"
+      ],
+      "source_blob": "5703ee8a01615b7623ef20f3fb1d104f68c6853d",
+      "figma_status": "unmapped",
+      "capture_ref": "capture-2026-12-08-lore-guardians"
+    },
+    {
+      "id": "screen-lore-guardians-name",
+      "route": "/lore/guardians/[name]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/guardians/[name]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/guardians/[name]/"
+      ],
+      "source_blob": "1f4e748dec050bc65ff8db683cb31110d5bc46b1",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-library",
+      "route": "/lore/library",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/library/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/library/"
+      ],
+      "source_blob": "c5d3c943b65712282989c777064615aca5a76d54",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-malachar",
+      "route": "/lore/malachar",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/malachar/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/malachar/"
+      ],
+      "source_blob": "8a32c9a8270b8ed7afbb2c998d9c2e0ea73fd243",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-lore-wisdoms",
+      "route": "/lore/wisdoms",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/lore/wisdoms/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/lore/wisdoms/"
+      ],
+      "source_blob": "c1ff328712b48055fcce856ab308bad4d5346f33",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-luminors",
+      "route": "/luminors",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/luminors/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/luminors/"
+      ],
+      "source_blob": "69b7863b148c2f4a10d96ec67b00fd2c6b43469a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-luminors-id",
+      "route": "/luminors/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/luminors/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/luminors/[id]/"
+      ],
+      "source_blob": "bb05ffa1d5bad01c5ea65c6ad13e0841ccad3bc7",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-mcp",
+      "route": "/mcp",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/mcp/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/mcp/"
+      ],
+      "source_blob": "28d39b4517556f965919030f654fc7e7e5afc309",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-models",
+      "route": "/models",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/models/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/models/"
+      ],
+      "source_blob": "109b53ac3aa9e59b108083f4efc3f3424ceea2af",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-models-image",
+      "route": "/models/image",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/models/image/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/models/image/"
+      ],
+      "source_blob": "bdf7fceb0ffa6328b9124f50ac9e1520cbe4ee20",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-music",
+      "route": "/music",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/music/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/music/"
+      ],
+      "source_blob": "952be5477703486b5f47ce49083e0c1c0971e80c",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-music-studio",
+      "route": "/music-studio",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/music-studio/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/music-studio/"
+      ],
+      "source_blob": "c0e2628484e7934786717a050f379be53f8eb917",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-onboarding",
+      "route": "/onboarding",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/onboarding/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/onboarding/"
+      ],
+      "source_blob": "f21b7114841bd653008bedc2d0c77a3dbe84e10a",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-onboarding-creator-type",
+      "route": "/onboarding/creator-type",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/onboarding/creator-type/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/onboarding/creator-type/"
+      ],
+      "source_blob": "337ff24435de4fc0d58778e30733e2f9c8d8bfe4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-onboarding-meet-luminor-luminorid",
+      "route": "/onboarding/meet-luminor/[luminorId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/onboarding/meet-luminor/[luminorId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/onboarding/meet-luminor/[luminorId]/"
+      ],
+      "source_blob": "b40838ac2d5ea993d80af846be3e778829d7e9a4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-p-slug",
+      "route": "/p/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/p/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/p/[slug]/"
+      ],
+      "source_blob": "3f67a6fecc6b22bb12168b7ffebb0957b9227a92",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-p-slug-edit",
+      "route": "/p/[slug]/edit",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/p/[slug]/edit/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/p/[slug]/edit/"
+      ],
+      "source_blob": "9c9258ce3d27b14e7543c7cfb7c9f55db127a525",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-premiere",
+      "route": "/premiere",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/premiere/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/premiere/"
+      ],
+      "source_blob": "4c6275ed7989aeb7c1c64c37b02c749404a2c9e7",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-pricing",
+      "route": "/pricing",
+      "route_kind": "static",
+      "status": "captured",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/pricing/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/pricing/"
+      ],
+      "source_blob": "c388bb4c07614d16a0fb56c44699c32932756fc2",
+      "figma_status": "unmapped",
+      "capture_ref": "capture-2026-12-08-pricing"
+    },
+    {
+      "id": "screen-privacy",
+      "route": "/privacy",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/privacy/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/privacy/"
+      ],
+      "source_blob": "779a3d6d8f3bd6dc7b823e490653df6375758167",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-privacy-kura",
+      "route": "/privacy/kura",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/privacy/kura/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/privacy/kura/"
+      ],
+      "source_blob": "871e4b82d1c75171185f1032c6b5caba72905cbf",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-profile",
+      "route": "/profile",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/profile/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/profile/"
+      ],
+      "source_blob": "f2b72f1e2a69cae7a330aeed4f93400532abbc24",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-profile-username",
+      "route": "/profile/[username]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/profile/[username]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/profile/[username]/"
+      ],
+      "source_blob": "b90126dfbd6da1345ad1592f679e4439a9b3f4c0",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-profile-edit",
+      "route": "/profile/edit",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/profile/edit/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/profile/edit/"
+      ],
+      "source_blob": "2b9d1e00676930d84140c9b48c42418bb36e707b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-projects",
+      "route": "/projects",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/projects/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/projects/"
+      ],
+      "source_blob": "7fe535912a76094b15b35144af189952b3cb920b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-projects-id",
+      "route": "/projects/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/projects/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/projects/[id]/"
+      ],
+      "source_blob": "c7b73071e141ad063823870dc0a6ff7f1677d723",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-projects-id-docs",
+      "route": "/projects/[id]/docs",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/projects/[id]/docs/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/projects/[id]/docs/"
+      ],
+      "source_blob": "0c7b69891db38330ce00a40f73f16768135319cd",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-projects-id-docs-docid",
+      "route": "/projects/[id]/docs/[docId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/projects/[id]/docs/[docId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/projects/[id]/docs/[docId]/"
+      ],
+      "source_blob": "c0fab16d8ec75d25ff406f8e4e26f730cfcd2dc7",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-projects-id-docs-new",
+      "route": "/projects/[id]/docs/new",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/projects/[id]/docs/new/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/projects/[id]/docs/new/"
+      ],
+      "source_blob": "368fe72dc372ddf47a6bb6b2a69355fe94b49ab7",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-prompt-books",
+      "route": "/prompt-books",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/prompt-books/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/prompt-books/"
+      ],
+      "source_blob": "16a37a2c13ecc3e52fabc15497d3ceb00174ffb3",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-prompt-books-collectionid",
+      "route": "/prompt-books/[collectionId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/prompt-books/[collectionId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/prompt-books/[collectionId]/"
+      ],
+      "source_blob": "a38e63c70c56883771ef348e37fba6b00db506c4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-prompt-books-collectionid-promptid",
+      "route": "/prompt-books/[collectionId]/[promptId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/prompt-books/[collectionId]/[promptId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/prompt-books/[collectionId]/[promptId]/"
+      ],
+      "source_blob": "dbc252ba22ac20b73c527f1a33eca2d475e57e3e",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-prompt-books-settings",
+      "route": "/prompt-books/settings",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/prompt-books/settings/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/prompt-books/settings/"
+      ],
+      "source_blob": "ba47b11eb3973f2876d27ef82049de3ce889b013",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-protocol",
+      "route": "/protocol",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/protocol/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/protocol/"
+      ],
+      "source_blob": "d6a01df446b4c286d87ef09f1897275fe2fabfe3",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-quiz",
+      "route": "/quiz",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/quiz/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/quiz/"
+      ],
+      "source_blob": "4f639fb021e4243c1aba551362719cee17263191",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-records",
+      "route": "/records",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/records/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/records/"
+      ],
+      "source_blob": "2989ea4907415dddca2f42b7a4244782ff24fdc3",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-records-vibe-gods",
+      "route": "/records/vibe-gods",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/records/vibe-gods/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/records/vibe-gods/"
+      ],
+      "source_blob": "8a06479d154c799e51eb3b88c4d571a10b8a1f41",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-registry",
+      "route": "/registry",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/registry/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/registry/"
+      ],
+      "source_blob": "ae2701036ef034da323f7022d72e670f9a3fa28d",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-registry-id",
+      "route": "/registry/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/registry/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/registry/[id]/"
+      ],
+      "source_blob": "d45e484ded774ec42ca315004ad75d9ee5e4ea4b",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-renaissance",
+      "route": "/renaissance",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/renaissance/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/renaissance/"
+      ],
+      "source_blob": "e48d413196f378cf768e34a44a217f3d1f790822",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-research",
+      "route": "/research",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/research/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/research/"
+      ],
+      "source_blob": "20753b37b268a6468183be500d0d6966bafeb21c",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-roadmap",
+      "route": "/roadmap",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/roadmap/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/roadmap/"
+      ],
+      "source_blob": "831b6cef7cbb4bc65c56a633a2cbd2f84d10c9cc",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-room",
+      "route": "/room",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/room/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/room/"
+      ],
+      "source_blob": "377f5758d5b4951584917a5c76e50906001ad040",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-room-persona",
+      "route": "/room/[persona]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/room/[persona]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/room/[persona]/"
+      ],
+      "source_blob": "31cab25c2270c97e28ba40b66513f88e710c3ada",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-saga",
+      "route": "/saga",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/saga/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/saga/"
+      ],
+      "source_blob": "a9900e2354038c7519066420ac9c7dee7fadca4c",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-saga-bookid",
+      "route": "/saga/[bookId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/saga/[bookId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/saga/[bookId]/"
+      ],
+      "source_blob": "2f8e772a15755500818ba9426d6b377e5ce3f274",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-saga-bookid-chapterid",
+      "route": "/saga/[bookId]/[chapterId]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/saga/[bookId]/[chapterId]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/saga/[bookId]/[chapterId]/"
+      ],
+      "source_blob": "9edd3d3480874eda2bc6299de942e1499a16fcf4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-saga-docs-slug",
+      "route": "/saga/docs/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/saga/docs/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/saga/docs/[slug]/"
+      ],
+      "source_blob": "fe00df8f258a71d733fc64580e4cb5fff8b24446",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-settings",
+      "route": "/settings",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/settings/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/settings/"
+      ],
+      "source_blob": "6798e4bda818fb47e922f65ceefe755e23344b5f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-settings-billing",
+      "route": "/settings/billing",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/settings/billing/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/settings/billing/"
+      ],
+      "source_blob": "d2c5677e98147f855497bc740666f0a3e3e5395f",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-settings-memory",
+      "route": "/settings/memory",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/settings/memory/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/settings/memory/"
+      ],
+      "source_blob": "591a8521de00d6614c6639197b918d153e9ccc80",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-settings-providers",
+      "route": "/settings/providers",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/settings/providers/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/settings/providers/"
+      ],
+      "source_blob": "c476147740fe0f47f4e03c273fd7fd63eeb4060d",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-shop",
+      "route": "/shop",
+      "route_kind": "static",
+      "status": "captured",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/shop/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/shop/"
+      ],
+      "source_blob": "bfa32894347aa45a548a7d5c11871739dcffd916",
+      "figma_status": "unmapped",
+      "capture_ref": "capture-2026-12-08-shop"
+    },
+    {
+      "id": "screen-shop-slug",
+      "route": "/shop/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/shop/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/shop/[slug]/"
+      ],
+      "source_blob": "92bc8049a4678af7d697f5e6e08501a15edb5981",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-shop-collections-audience",
+      "route": "/shop/collections/[audience]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/shop/collections/[audience]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/shop/collections/[audience]/"
+      ],
+      "source_blob": "b239293f31d686f1fbb5d983ef4d6350fc942b72",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-shop-delivery",
+      "route": "/shop/delivery",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/shop/delivery/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/shop/delivery/"
+      ],
+      "source_blob": "a13af4f18dc56d769cdee1c484be5e774ae94fa2",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-shop-guides-slug",
+      "route": "/shop/guides/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/shop/guides/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/shop/guides/[slug]/"
+      ],
+      "source_blob": "46140425d26dd08f40f893ece3d8e0f9bb9a46cd",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-shop-sample",
+      "route": "/shop/sample",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/shop/sample/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/shop/sample/"
+      ],
+      "source_blob": "9be629fcc7565782caf9d3a892e8be7f35e06387",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-showcase",
+      "route": "/showcase",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/showcase/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/showcase/"
+      ],
+      "source_blob": "351d9ef09dc9585e551790be81b09c4e3ca14ad9",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-skills",
+      "route": "/skills",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/skills/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/skills/"
+      ],
+      "source_blob": "b5b0d9c1978acda4c5c4309c5a067115779264dc",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-skills-slug",
+      "route": "/skills/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/skills/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/skills/[slug]/"
+      ],
+      "source_blob": "908b11b36b47306719e8f2d91f45d2c0dfd04725",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-starlight-intelligence",
+      "route": "/starlight-intelligence",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/starlight-intelligence/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/starlight-intelligence/"
+      ],
+      "source_blob": "eb247352e996baa7ec6f794e87520374c7a58dee",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-starlight-intelligence-vault-category",
+      "route": "/starlight-intelligence/vault/[category]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/starlight-intelligence/vault/[category]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/starlight-intelligence/vault/[category]/"
+      ],
+      "source_blob": "cc5765b78c7f8c302183013211915778a4fafe91",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-storage",
+      "route": "/storage",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/storage/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/storage/"
+      ],
+      "source_blob": "9abc4333b7cec272336b4dcbf78a1e5e3b00e6da",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-stories-the-light-she-could-not-see",
+      "route": "/stories/the-light-she-could-not-see",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/stories/the-light-she-could-not-see/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/stories/the-light-she-could-not-see/"
+      ],
+      "source_blob": "9cbf0816b9b6270fbe959f225c843a668308c4be",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-story",
+      "route": "/story",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/story/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/story/"
+      ],
+      "source_blob": "e5521550c248c8e8296f1ebb91491049f050acb8",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-studio",
+      "route": "/studio",
+      "route_kind": "static",
+      "status": "captured",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/"
+      ],
+      "source_blob": "80a388cb9991897b9901a8c7ca080ecec16d6474",
+      "figma_status": "unmapped",
+      "capture_ref": "capture-2026-12-08-studio-login-wall"
+    },
+    {
+      "id": "screen-studio-audio",
+      "route": "/studio/audio",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/audio/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/audio/"
+      ],
+      "source_blob": "114f30ae2435f9f24bc08790384e3570d16133f8",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-studio-author",
+      "route": "/studio/author",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/author/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/author/"
+      ],
+      "source_blob": "93a9df6875c94d47fa985931dc612a157d7b295d",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-studio-author-bookslug-chapterslug",
+      "route": "/studio/author/[bookSlug]/[chapterSlug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/author/[bookSlug]/[chapterSlug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/author/[bookSlug]/[chapterSlug]/"
+      ],
+      "source_blob": "14ccd2de1e39db43bfdd219ce59aaab02178b3ff",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-studio-image",
+      "route": "/studio/image",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/image/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/image/"
+      ],
+      "source_blob": "77ee194907af5f7bae7d5e2b0e3de1e06dd2bf14",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-studio-store",
+      "route": "/studio/store",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/store/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/store/"
+      ],
+      "source_blob": "3e5fb5017a1b2cbf727d6f4fc133cf1962749fc9",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-studio-vault",
+      "route": "/studio/vault",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/vault/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/vault/"
+      ],
+      "source_blob": "1e2e9ddc2825b34b1114a737295f82f41061f4bb",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-studio-vault-id",
+      "route": "/studio/vault/[id]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/vault/[id]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/vault/[id]/"
+      ],
+      "source_blob": "26758709dc59a49ac28c89d91adac066f470b2b8",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-studio-video",
+      "route": "/studio/video",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/studio/video/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/studio/video/"
+      ],
+      "source_blob": "44339245b2d9e1d7b68ba407e4a4b2c2f67c0f7c",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-teams",
+      "route": "/teams",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/teams/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/teams/"
+      ],
+      "source_blob": "c232d66c76302b183bfa1f4c1b509ad8806092b8",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-templates",
+      "route": "/templates",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/templates/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/templates/"
+      ],
+      "source_blob": "8042ca45e01bb890ae6e30ec09acd1a38843e9fc",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-terms",
+      "route": "/terms",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/terms/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/terms/"
+      ],
+      "source_blob": "cfc7c5f664cce725baabaedd50d01082760c3cd1",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-voice",
+      "route": "/voice",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/voice/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/voice/"
+      ],
+      "source_blob": "b4d2148a9d80b45eb3fb31d8140a56d4b5c85ab8",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-voice-dashboard",
+      "route": "/voice/dashboard",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/voice/dashboard/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/voice/dashboard/"
+      ],
+      "source_blob": "f130ddaa9a8f8843f739d12991bb09945ebdd490",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-voice-frankx",
+      "route": "/voice/frankx",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/voice/frankx/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/voice/frankx/"
+      ],
+      "source_blob": "41e70175e0b95d72650eca84ea6a158f9faa55c4",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-voice-sis",
+      "route": "/voice/sis",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/voice/sis/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/voice/sis/"
+      ],
+      "source_blob": "b3d9e2ccb3e76dbb7412883f2c40e6ff40ab90ea",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-welcome",
+      "route": "/welcome",
+      "route_kind": "static",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/welcome/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/welcome/"
+      ],
+      "source_blob": "4725fef9aafee6e6a7ec5a0d794f2dc7bd4f66e3",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-worlds",
+      "route": "/worlds",
+      "route_kind": "static",
+      "status": "captured",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/worlds/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/worlds/"
+      ],
+      "source_blob": "b67c72b48ac4097a7611dbb5798c149db9baea19",
+      "figma_status": "unmapped",
+      "capture_ref": "capture-2026-12-08-worlds"
+    },
+    {
+      "id": "screen-worlds-slug",
+      "route": "/worlds/[slug]",
+      "route_kind": "dynamic-template",
+      "status": "source-known",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/worlds/[slug]/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/worlds/[slug]/"
+      ],
+      "source_blob": "635f2364263af2272790ca8610fd34815673c4f5",
+      "figma_status": "unmapped"
+    },
+    {
+      "id": "screen-worlds-create",
+      "route": "/worlds/create",
+      "route_kind": "static",
+      "status": "captured",
+      "states": [
+        "default"
+      ],
+      "sources": [
+        "apps/web/app/worlds/create/page.tsx"
+      ],
+      "prefixes": [
+        "apps/web/app/worlds/create/"
+      ],
+      "source_blob": "1f0c887503ed2ac86099b3e6880fe87f177513b2",
+      "figma_status": "unmapped",
+      "capture_ref": "capture-2026-12-08-worlds-create"
+    }
+  ]
+}
