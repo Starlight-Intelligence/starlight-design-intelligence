@@ -1,0 +1,827 @@
+[
+ {
+  "id": "fx-home",
+  "url": "https://www.frankx.ai/",
+  "width": 375,
+  "status": 200,
+  "ms": 4080,
+  "errors": [],
+  "slop": [
+   "leverage"
+  ],
+  "slopCount": 1,
+  "title": "FrankX · Music, books and imagined worlds by Frank Riemer",
+  "h1": [
+   "Build a world you can hear."
+  ],
+  "words": 2155,
+  "hScroll": false,
+  "imgs": 51,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 27,
+  "canvas": 0,
+  "video": 0,
+  "glass": 57,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\"",
+   "\"Playfair Display\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 27392
+ },
+ {
+  "id": "fx-home",
+  "url": "https://www.frankx.ai/",
+  "width": 768,
+  "status": 200,
+  "ms": 3071,
+  "errors": [],
+  "slop": [
+   "leverage"
+  ],
+  "slopCount": 1,
+  "title": "FrankX · Music, books and imagined worlds by Frank Riemer",
+  "h1": [
+   "Build a world you can hear."
+  ],
+  "words": 2155,
+  "hScroll": false,
+  "imgs": 51,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 27,
+  "canvas": 0,
+  "video": 0,
+  "glass": 57,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\"",
+   "\"Playfair Display\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 23208
+ },
+ {
+  "id": "fx-home",
+  "url": "https://www.frankx.ai/",
+  "width": 1440,
+  "status": 200,
+  "ms": 3452,
+  "errors": [],
+  "slop": [
+   "leverage"
+  ],
+  "slopCount": 1,
+  "title": "FrankX · Music, books and imagined worlds by Frank Riemer",
+  "h1": [
+   "Build a world you can hear."
+  ],
+  "words": 2161,
+  "hScroll": false,
+  "imgs": 51,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 27,
+  "canvas": 0,
+  "video": 0,
+  "glass": 57,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\"",
+   "\"Playfair Display\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 17607
+ },
+ {
+  "id": "fx-blog",
+  "url": "https://www.frankx.ai/blog",
+  "width": 375,
+  "status": 200,
+  "ms": 3713,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Blog - AI Architecture, Creative Systems, and What Ships | FrankX",
+  "h1": [
+   "Inside the build."
+  ],
+  "words": 12252,
+  "hScroll": false,
+  "imgs": 302,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 290,
+  "canvas": 0,
+  "video": 0,
+  "glass": 596,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins"
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 133655
+ },
+ {
+  "id": "fx-blog",
+  "url": "https://www.frankx.ai/blog",
+  "width": 768,
+  "status": 200,
+  "ms": 3564,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Blog - AI Architecture, Creative Systems, and What Ships | FrankX",
+  "h1": [
+   "Inside the build."
+  ],
+  "words": 12264,
+  "hScroll": false,
+  "imgs": 302,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 290,
+  "canvas": 0,
+  "video": 0,
+  "glass": 596,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins"
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 72845
+ },
+ {
+  "id": "fx-blog",
+  "url": "https://www.frankx.ai/blog",
+  "width": 1440,
+  "status": 200,
+  "ms": 3750,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Blog - AI Architecture, Creative Systems, and What Ships | FrankX",
+  "h1": [
+   "Inside the build."
+  ],
+  "words": 12273,
+  "hScroll": false,
+  "imgs": 302,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 290,
+  "canvas": 0,
+  "video": 0,
+  "glass": 596,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins"
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 49530
+ },
+ {
+  "id": "fx-products",
+  "url": "https://www.frankx.ai/products",
+  "width": 375,
+  "status": 200,
+  "ms": 2916,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Products | AI-Powered Tools for Creators & Architects | FrankX",
+  "h1": [
+   "Skill packs, prompt libraries, vaults and repo templates."
+  ],
+  "words": 967,
+  "hScroll": false,
+  "imgs": 13,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 0,
+  "canvas": 0,
+  "video": 0,
+  "glass": 15,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 11734
+ },
+ {
+  "id": "fx-products",
+  "url": "https://www.frankx.ai/products",
+  "width": 768,
+  "status": 200,
+  "ms": 3463,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Products | AI-Powered Tools for Creators & Architects | FrankX",
+  "h1": [
+   "Skill packs, prompt libraries, vaults and repo templates."
+  ],
+  "words": 967,
+  "hScroll": false,
+  "imgs": 13,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 0,
+  "canvas": 0,
+  "video": 0,
+  "glass": 15,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 7386
+ },
+ {
+  "id": "fx-products",
+  "url": "https://www.frankx.ai/products",
+  "width": 1440,
+  "status": 200,
+  "ms": 3096,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Products | AI-Powered Tools for Creators & Architects | FrankX",
+  "h1": [
+   "Skill packs, prompt libraries, vaults and repo templates."
+  ],
+  "words": 976,
+  "hScroll": false,
+  "imgs": 13,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 0,
+  "canvas": 0,
+  "video": 0,
+  "glass": 15,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 5475
+ },
+ {
+  "id": "fx-aiarch",
+  "url": "https://www.frankx.ai/ai-architecture",
+  "width": 375,
+  "status": 200,
+  "ms": 2972,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "AI Architecture: Explore the Systems, Inspect the Code, Start a Build | FrankX",
+  "h1": [
+   "Your next idea. Built as a system."
+  ],
+  "words": 3579,
+  "hScroll": false,
+  "imgs": 5,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 3,
+  "canvas": 0,
+  "video": 0,
+  "glass": 6,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 34596
+ },
+ {
+  "id": "fx-aiarch",
+  "url": "https://www.frankx.ai/ai-architecture",
+  "width": 768,
+  "status": 200,
+  "ms": 3363,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "AI Architecture: Explore the Systems, Inspect the Code, Start a Build | FrankX",
+  "h1": [
+   "Your next idea. Built as a system."
+  ],
+  "words": 3566,
+  "hScroll": false,
+  "imgs": 5,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 3,
+  "canvas": 0,
+  "video": 0,
+  "glass": 6,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 25346
+ },
+ {
+  "id": "fx-aiarch",
+  "url": "https://www.frankx.ai/ai-architecture",
+  "width": 1440,
+  "status": 200,
+  "ms": 3054,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "AI Architecture: Explore the Systems, Inspect the Code, Start a Build | FrankX",
+  "h1": [
+   "Your next idea. Built as a system."
+  ],
+  "words": 3575,
+  "hScroll": false,
+  "imgs": 5,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 3,
+  "canvas": 0,
+  "video": 0,
+  "glass": 6,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 21708
+ },
+ {
+  "id": "fx-music",
+  "url": "https://www.frankx.ai/music",
+  "width": 375,
+  "status": 200,
+  "ms": 3360,
+  "errors": [],
+  "slop": [
+   "future of",
+   "magic",
+   "journey"
+  ],
+  "slopCount": 5,
+  "title": "Music | AI-Generated Tracks & Production | FrankX",
+  "h1": [
+   "Architecting Music for AI Worlds"
+  ],
+  "words": 1928,
+  "hScroll": false,
+  "imgs": 28,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 26,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins"
+  ],
+  "buttonsNoName": 15,
+  "docHeight": 22219
+ },
+ {
+  "id": "fx-music",
+  "url": "https://www.frankx.ai/music",
+  "width": 768,
+  "status": 200,
+  "ms": 3243,
+  "errors": [],
+  "slop": [
+   "future of",
+   "magic",
+   "journey"
+  ],
+  "slopCount": 5,
+  "title": "Music | AI-Generated Tracks & Production | FrankX",
+  "h1": [
+   "Architecting Music for AI Worlds"
+  ],
+  "words": 1928,
+  "hScroll": false,
+  "imgs": 28,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 26,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins"
+  ],
+  "buttonsNoName": 15,
+  "docHeight": 16539
+ },
+ {
+  "id": "fx-music",
+  "url": "https://www.frankx.ai/music",
+  "width": 1440,
+  "status": 200,
+  "ms": 3306,
+  "errors": [],
+  "slop": [
+   "future of",
+   "magic",
+   "journey"
+  ],
+  "slopCount": 5,
+  "title": "Music | AI-Generated Tracks & Production | FrankX",
+  "h1": [
+   "Architecting Music for AI Worlds"
+  ],
+  "words": 1937,
+  "hScroll": false,
+  "imgs": 28,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 26,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 2,
+  "fonts": [
+   "Inter",
+   "Poppins"
+  ],
+  "buttonsNoName": 15,
+  "docHeight": 11991
+ },
+ {
+  "id": "fx-prompts",
+  "url": "https://www.frankx.ai/prompt-library",
+  "width": 375,
+  "status": 200,
+  "ms": 4412,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "AI Prompt Library — Reusable Prompts for Claude, GPT and Gemini | FrankX",
+  "h1": [
+   "AI Prompt Library"
+  ],
+  "words": 997,
+  "hScroll": false,
+  "imgs": 2,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 1,
+  "canvas": 0,
+  "video": 0,
+  "glass": 1,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 10328
+ },
+ {
+  "id": "fx-prompts",
+  "url": "https://www.frankx.ai/prompt-library",
+  "width": 768,
+  "status": 200,
+  "ms": 4544,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "AI Prompt Library — Reusable Prompts for Claude, GPT and Gemini | FrankX",
+  "h1": [
+   "AI Prompt Library"
+  ],
+  "words": 997,
+  "hScroll": false,
+  "imgs": 2,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 1,
+  "canvas": 0,
+  "video": 0,
+  "glass": 1,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 6740
+ },
+ {
+  "id": "fx-prompts",
+  "url": "https://www.frankx.ai/prompt-library",
+  "width": 1440,
+  "status": 200,
+  "ms": 4790,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "AI Prompt Library — Reusable Prompts for Claude, GPT and Gemini | FrankX",
+  "h1": [
+   "AI Prompt Library"
+  ],
+  "words": 1006,
+  "hScroll": false,
+  "imgs": 2,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 1,
+  "canvas": 0,
+  "video": 0,
+  "glass": 1,
+  "gradText": 1,
+  "fonts": [
+   "Inter",
+   "Poppins",
+   "\"JetBrains Mono\""
+  ],
+  "buttonsNoName": 0,
+  "docHeight": 4967
+ },
+ {
+  "id": "sis-home",
+  "url": "https://starlightintelligence.ai/",
+  "width": 375,
+  "status": 200,
+  "ms": 3314,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Starlight Intelligence — AI enablement, transformation and agentic systems",
+  "h1": [
+   "Your next idea has company."
+  ],
+  "words": 2158,
+  "hScroll": false,
+  "imgs": 87,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 20,
+  "canvas": 0,
+  "video": 6,
+  "glass": 7,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 34,
+  "docHeight": 20804
+ },
+ {
+  "id": "sis-home",
+  "url": "https://starlightintelligence.ai/",
+  "width": 768,
+  "status": 200,
+  "ms": 2916,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Starlight Intelligence — AI enablement, transformation and agentic systems",
+  "h1": [
+   "Your next idea has company."
+  ],
+  "words": 2158,
+  "hScroll": false,
+  "imgs": 87,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 20,
+  "canvas": 0,
+  "video": 6,
+  "glass": 7,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 34,
+  "docHeight": 20788
+ },
+ {
+  "id": "sis-home",
+  "url": "https://starlightintelligence.ai/",
+  "width": 1440,
+  "status": 200,
+  "ms": 3249,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Starlight Intelligence — AI enablement, transformation and agentic systems",
+  "h1": [
+   "Your next idea has company."
+  ],
+  "words": 2169,
+  "hScroll": false,
+  "imgs": 87,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 20,
+  "canvas": 0,
+  "video": 6,
+  "glass": 7,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 29,
+  "docHeight": 17194
+ },
+ {
+  "id": "sis-platform",
+  "url": "https://starlightintelligence.ai/platform",
+  "width": 375,
+  "status": 200,
+  "ms": 3834,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Memory Studio — keep your project in reach — Starlight Intelligence",
+  "h1": [
+   "Pick up where your best thinking left off."
+  ],
+  "words": 636,
+  "hScroll": false,
+  "imgs": 1,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 1,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 33,
+  "docHeight": 6465
+ },
+ {
+  "id": "sis-platform",
+  "url": "https://starlightintelligence.ai/platform",
+  "width": 768,
+  "status": 200,
+  "ms": 2727,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Memory Studio — keep your project in reach — Starlight Intelligence",
+  "h1": [
+   "Pick up where your best thinking left off."
+  ],
+  "words": 651,
+  "hScroll": false,
+  "imgs": 1,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 1,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 33,
+  "docHeight": 4951
+ },
+ {
+  "id": "sis-platform",
+  "url": "https://starlightintelligence.ai/platform",
+  "width": 1440,
+  "status": 200,
+  "ms": 2909,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Memory Studio — keep your project in reach — Starlight Intelligence",
+  "h1": [
+   "Pick up where your best thinking left off."
+  ],
+  "words": 660,
+  "hScroll": false,
+  "imgs": 1,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 1,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 29,
+  "docHeight": 4299
+ },
+ {
+  "id": "sis-start",
+  "url": "https://starlightintelligence.ai/start",
+  "width": 375,
+  "status": 200,
+  "ms": 2950,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Start with a mission — Starlight Intelligence",
+  "h1": [
+   "See where a mission can lead."
+  ],
+  "words": 659,
+  "hScroll": false,
+  "imgs": 2,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 2,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 33,
+  "docHeight": 5029
+ },
+ {
+  "id": "sis-start",
+  "url": "https://starlightintelligence.ai/start",
+  "width": 768,
+  "status": 200,
+  "ms": 2699,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Start with a mission — Starlight Intelligence",
+  "h1": [
+   "See where a mission can lead."
+  ],
+  "words": 659,
+  "hScroll": false,
+  "imgs": 2,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 2,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 33,
+  "docHeight": 4080
+ },
+ {
+  "id": "sis-start",
+  "url": "https://starlightintelligence.ai/start",
+  "width": 1440,
+  "status": 200,
+  "ms": 2883,
+  "errors": [],
+  "slop": [],
+  "slopCount": 0,
+  "title": "Start with a mission — Starlight Intelligence",
+  "h1": [
+   "See where a mission can lead."
+  ],
+  "words": 668,
+  "hScroll": false,
+  "imgs": 2,
+  "imgsNoAlt": 0,
+  "imgsNoDims": 2,
+  "canvas": 0,
+  "video": 0,
+  "glass": 2,
+  "gradText": 0,
+  "fonts": [
+   "\"Instrument Sans\"",
+   "\"IBM Plex Mono\"",
+   "\"Instrument Serif\""
+  ],
+  "buttonsNoName": 29,
+  "docHeight": 3963
+ }
+]
