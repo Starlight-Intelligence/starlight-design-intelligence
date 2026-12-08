@@ -60,3 +60,10 @@ test('source-derived GenCreator atlas remains explicitly unverified', () => {
   assert.ok(a.screens.length > 50); assert.ok(a.screens.every(s => s.status === 'source-known' && s.figma_status === 'unmapped'));
   assert.ok(a.screens.find(s => s.route === '/workspace')); assert.ok(a.screens.find(s => s.route_kind === 'dynamic-template'));
 });
+test('Arcanea atlas captures carry evidence references and stay Figma-unmapped', () => {
+  const a = validateAtlas(JSON.parse(readFileSync(new URL('../portfolio/screen-atlases/arcanea.json', import.meta.url))));
+  assert.ok(a.screens.length > 200); assert.ok(a.screens.every(s => s.figma_status === 'unmapped'));
+  const captured = a.screens.filter(s => s.status === 'captured');
+  assert.equal(captured.length, 8); assert.ok(captured.every(s => s.capture_ref.startsWith('capture-2026-12-08-')));
+  assert.ok(a.screens.find(s => s.route === '/worlds/[slug]' && s.route_kind === 'dynamic-template'));
+});
