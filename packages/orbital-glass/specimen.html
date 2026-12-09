@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Studio console</title>
+  <meta name="description" content="Orbital Glass v1 specimen: every component composed into one Starlight studio console.">
+  <link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/ibm-plex-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="orbital-glass.css">
+  <link rel="stylesheet" href="specimen.css">
+  <script src="orbital-glass.js" defer></script>
+  <script src="specimen.js" defer></script>
+</head>
+<body>
+  <a class="sp-skip" href="#console">Skip to the console</a>
+
+  <div class="sp-sky" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <ellipse class="sp-orbit-line" cx="1060" cy="520" rx="620" ry="210" transform="rotate(-12 1060 520)"/>
+      <ellipse class="sp-orbit-line" cx="1060" cy="520" rx="420" ry="140" transform="rotate(-12 1060 520)"/>
+      <circle class="sp-star sp-star--a" cx="414" cy="639" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="1432" cy="103" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="281" cy="429" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="1005" cy="317" r="1"/>
+      <circle class="sp-star sp-star--b" cx="936" cy="262" r="1"/>
+      <circle class="sp-star sp-star--c" cx="631" cy="840" r="0.8"/>
+      <circle class="sp-star sp-star--c" cx="785" cy="419" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="1284" cy="561" r="1.2"/>
+      <circle class="sp-star sp-star--c" cx="62" cy="251" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="276" cy="342" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="924" cy="573" r="1.2"/>
+      <circle class="sp-star sp-star--a" cx="1005" cy="488" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="707" cy="25" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="21" cy="484" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="375" cy="609" r="1.2"/>
+      <circle class="sp-star sp-star--a" cx="1352" cy="646" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="665" cy="294" r="0.6"/>
+      <circle class="sp-star sp-star--c" cx="1073" cy="768" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="1039" cy="302" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="550" cy="81" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="527" cy="114" r="1"/>
+      <circle class="sp-star sp-star--c" cx="237" cy="645" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="373" cy="240" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="13" cy="103" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="485" cy="855" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="26" cy="606" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="329" cy="215" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="823" cy="168" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="715" cy="860" r="1.2"/>
+      <circle class="sp-star sp-star--a" cx="634" cy="20" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="873" cy="294" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="764" cy="30" r="0.8"/>
+      <circle class="sp-star sp-star--c" cx="42" cy="7" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="1256" cy="658" r="1.2"/>
+      <circle class="sp-star sp-star--a" cx="114" cy="246" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="79" cy="264" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="450" cy="354" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="818" cy="533" r="0.6"/>
+      <circle class="sp-star sp-star--c" cx="1347" cy="246" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="277" cy="102" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="275" cy="197" r="1"/>
+      <circle class="sp-star sp-star--b" cx="148" cy="662" r="1"/>
+      <circle class="sp-star sp-star--b" cx="1315" cy="649" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="224" cy="449" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="999" cy="836" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="1321" cy="634" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="1376" cy="297" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="1331" cy="225" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="1422" cy="61" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="1250" cy="338" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="518" cy="734" r="0.6"/>
+      <circle class="sp-star sp-star--c" cx="1427" cy="781" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="954" cy="230" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="675" cy="757" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="1077" cy="577" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="770" cy="573" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="988" cy="314" r="0.8"/>
+      <circle class="sp-star sp-star--c" cx="1146" cy="91" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="599" cy="72" r="0.8"/>
+      <circle class="sp-star sp-star--c" cx="940" cy="401" r="1"/>
+      <circle class="sp-star sp-star--a" cx="363" cy="69" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="1434" cy="265" r="1.2"/>
+      <circle class="sp-star sp-star--a" cx="1059" cy="124" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="657" cy="281" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="739" cy="895" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="693" cy="652" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="926" cy="878" r="1.2"/>
+      <circle class="sp-star sp-star--a" cx="639" cy="876" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="770" cy="170" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="139" cy="343" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="892" cy="761" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="840" cy="440" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="1335" cy="147" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="1045" cy="754" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="265" cy="452" r="1.2"/>
+      <circle class="sp-star sp-star--a" cx="252" cy="511" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="1132" cy="654" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="883" cy="283" r="1.2"/>
+      <circle class="sp-star sp-star--a" cx="1038" cy="222" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="314" cy="33" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="1097" cy="695" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="828" cy="315" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="671" cy="769" r="0.6"/>
+      <circle class="sp-star sp-star--c" cx="504" cy="669" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="160" cy="396" r="1"/>
+      <circle class="sp-star sp-star--a" cx="1041" cy="54" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="263" cy="374" r="1"/>
+      <circle class="sp-star sp-star--a" cx="69" cy="292" r="1"/>
+      <circle class="sp-star sp-star--a" cx="1021" cy="807" r="1"/>
+      <circle class="sp-star sp-star--a" cx="1216" cy="585" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="891" cy="92" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="1145" cy="85" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="1313" cy="790" r="1"/>
+      <circle class="sp-star sp-star--b" cx="351" cy="881" r="1.2"/>
+      <circle class="sp-star sp-star--b" cx="360" cy="595" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="798" cy="601" r="0.6"/>
+      <circle class="sp-star sp-star--c" cx="46" cy="720" r="1.2"/>
+      <circle class="sp-star sp-star--c" cx="1427" cy="583" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="1001" cy="188" r="0.8"/>
+      <circle class="sp-star sp-star--b" cx="766" cy="60" r="0.8"/>
+      <circle class="sp-star sp-star--c" cx="964" cy="847" r="1.2"/>
+      <circle class="sp-star sp-star--c" cx="1439" cy="386" r="0.8"/>
+      <circle class="sp-star sp-star--c" cx="1047" cy="288" r="0.6"/>
+      <circle class="sp-star sp-star--c" cx="650" cy="346" r="0.8"/>
+      <circle class="sp-star sp-star--c" cx="478" cy="666" r="0.6"/>
+      <circle class="sp-star sp-star--a" cx="989" cy="392" r="0.8"/>
+      <circle class="sp-star sp-star--a" cx="1203" cy="819" r="1"/>
+      <circle class="sp-star sp-star--c" cx="1042" cy="505" r="0.6"/>
+      <circle class="sp-star sp-star--b" cx="1247" cy="671" r="1"/>
+      <circle class="sp-star sp-star--b" cx="1199" cy="730" r="1.2"/>
+      <circle class="sp-star sp-star--core" cx="1180" cy="140" r="1.8"/>
+      <circle class="sp-star sp-star--core" cx="260" cy="620" r="1.8"/>
+      <circle class="sp-star sp-star--core" cx="980" cy="520" r="1.8"/>
+      <circle class="sp-star sp-star--core" cx="1330" cy="760" r="1.8"/>
+    </svg>
+  </div>
+
+  <div class="sp-wrap sp-top">
+    <header class="sp-header og-glass og-face">
+      <a class="sp-brand" href="#">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(-24 12 12)" stroke="var(--og-starlight)" stroke-width="1.2"/><circle cx="12" cy="12" r="2.6" fill="var(--og-star-core)"/></svg>
+        Starlight
+      </a>
+      <nav class="sp-crumbs" aria-label="Breadcrumb"><span>Studio</span><span aria-hidden="true">/</span><span>Spring brand stills</span><span aria-hidden="true">/</span><span aria-current="page">Run r-0412</span></nav>
+
+      <div class="og-command" data-og-command>
+        <label class="og-visually-hidden" for="cmd-input">Search or run a command</label>
+        <div class="og-command__field">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+          <input id="cmd-input" class="og-command__input" type="text" role="combobox" aria-expanded="false" aria-controls="cmd-list" aria-autocomplete="list" autocomplete="off" placeholder="Search or run a command">
+          <kbd class="og-kbd">Ctrl K</kbd>
+        </div>
+        <div id="cmd-list" class="og-command__list" role="listbox" aria-label="Commands" hidden>
+          <div role="group" aria-labelledby="cmd-g1">
+            <div id="cmd-g1" class="og-command__group">Selected frame</div>
+            <div id="cmd-o1" class="og-command__option" role="option" aria-selected="false" data-command="approve"><span>Approve frame</span><kbd class="og-kbd">A</kbd></div>
+            <div id="cmd-o2" class="og-command__option" role="option" aria-selected="false" data-command="rerender"><span>Re-render with a new seed</span><kbd class="og-kbd">R</kbd></div>
+            <div id="cmd-o3" class="og-command__option" role="option" aria-selected="false" data-command="reject"><span>Reject frame</span><kbd class="og-kbd">X</kbd></div>
+          </div>
+          <div role="group" aria-labelledby="cmd-g2">
+            <div id="cmd-g2" class="og-command__group">Go to</div>
+            <div id="cmd-o4" class="og-command__option" role="option" aria-selected="false" data-command="goto:sheet"><span>Contact sheet</span></div>
+            <div id="cmd-o5" class="og-command__option" role="option" aria-selected="false" data-command="goto:ladder"><span>Cost ladder</span></div>
+            <div id="cmd-o6" class="og-command__option" role="option" aria-selected="false" data-command="goto:ledger"><span>Render ledger</span></div>
+            <div id="cmd-o7" class="og-command__option" role="option" aria-selected="false" data-command="goto:trajectory"><span>Run trajectory</span></div>
+          </div>
+          <p class="og-command__empty" hidden>No command matches. Try a frame number.</p>
+        </div>
+      </div>
+
+      <div class="sp-header__end">
+        <span class="og-pill og-pill--running">Rendering</span>
+      </div>
+    </header>
+
+    <section class="sp-hero" aria-labelledby="hero-title">
+      <div class="og-section-header og-section-header--display">
+        <p class="og-section-header__eyebrow"><b>01</b><span>Run r-0412</span><span>Spring brand stills</span><span>Updated 09:41 UTC</span></p>
+        <h1 id="hero-title" class="og-section-header__title">Forty-two of forty-eight frames, <span class="og-accent">accounted for.</span></h1>
+        <p class="og-section-header__lead">Every frame carries its prompt, seed, model tier and cost. Approve what holds up, send back what does not, and the receipt writes itself.</p>
+      </div>
+      <div class="sp-metrics">
+        <div class="og-metric">
+          <p class="og-metric__label" id="m1">Approved frames</p>
+          <p class="og-metric__value" aria-labelledby="m1">42<small>/ 48</small></p>
+          <div class="og-metric__track" role="img" aria-label="88 percent approved" style="--value: .875"><span></span></div>
+          <p class="og-metric__delta">+6 since 09:10</p>
+        </div>
+        <div class="og-metric">
+          <p class="og-metric__label" id="m2">Spend against budget</p>
+          <p class="og-metric__value" aria-labelledby="m2">$18.40<small>/ $40</small></p>
+          <div class="og-metric__track" role="img" aria-label="46 percent of budget spent" style="--value: .46"><span></span></div>
+          <p class="og-metric__delta">$0.44 per approved frame</p>
+        </div>
+        <div class="og-metric">
+          <p class="og-metric__label" id="m3">Median review time</p>
+          <p class="og-metric__value" aria-labelledby="m3">3m 12s</p>
+          <div class="og-metric__track" role="img" aria-label="Within the five minute review target" style="--value: .64"><span></span></div>
+          <p class="og-metric__delta og-metric__delta--live">2 reviewers online</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main id="console" class="sp-wrap sp-console">
+    <section id="sheet" class="sp-block og-reveal" aria-labelledby="sheet-title">
+      <div class="og-section-header">
+        <p class="og-section-header__eyebrow"><b>02</b><span>Contact sheet</span></p>
+        <h2 id="sheet-title" class="og-section-header__title">Proof round, <span class="og-accent">second pass</span></h2>
+        <div class="og-button-row">
+          <button class="og-button og-button--secondary og-button--sm" type="button" data-action="approve-passing">Approve 8 passing</button>
+        </div>
+      </div>
+      <div class="sp-sheet og-face">
+        <p class="sp-rebate" aria-hidden="true"><span>r-0412 proof</span><span>Frames 01 to 12 of 48</span><span>sRGB</span></p>
+        <div class="sp-frames" data-og-grid role="group" aria-label="Frames 1 to 12. Arrow keys move, Enter selects.">
+          <button class="sp-frame" type="button" data-og-cell="01" aria-pressed="false" aria-label="Frame 01, approved, proof, seed 4402">
+            <span class="sp-frame__art" style="--x:30%;--y:34%;--h:40%;--ring:35%;--glow:16%"><svg class="sp-frame__mark sp-frame__mark--ok" viewBox="0 0 150 100" aria-hidden="true"><path d="M124 12l6 6 12-13"/></svg></span>
+            <span class="sp-frame__meta"><span><b>01</b> s4402</span><span class="sp-v-ok">Approved</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="02" aria-pressed="false" aria-label="Frame 02, approved, proof, seed 4415">
+            <span class="sp-frame__art" style="--x:64%;--y:28%;--h:34%;--ring:45%;--glow:22%"><svg class="sp-frame__mark sp-frame__mark--ok" viewBox="0 0 150 100" aria-hidden="true"><path d="M124 12l6 6 12-13"/></svg></span>
+            <span class="sp-frame__meta"><span><b>02</b> s4415</span><span class="sp-v-ok">Approved</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="03" aria-pressed="false" aria-label="Frame 03, rejected, proof, seed 4419">
+            <span class="sp-frame__art" style="--x:48%;--y:62%;--h:20%;--ring:20%;--glow:8%"><svg class="sp-frame__mark sp-frame__mark--reject" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><line x1="10" y1="90" x2="140" y2="10"/></svg></span>
+            <span class="sp-frame__meta"><span><b>03</b> s4419</span><span class="sp-v-no">Rejected</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="04" aria-pressed="false" aria-label="Frame 04, approved, proof, seed 4431">
+            <span class="sp-frame__art" style="--x:22%;--y:46%;--h:46%;--ring:50%;--glow:26%"><svg class="sp-frame__mark sp-frame__mark--ok" viewBox="0 0 150 100" aria-hidden="true"><path d="M124 12l6 6 12-13"/></svg></span>
+            <span class="sp-frame__meta"><span><b>04</b> s4431</span><span class="sp-v-ok">Approved</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="05" aria-pressed="false" aria-label="Frame 05, approved, proof, seed 4438">
+            <span class="sp-frame__art" style="--x:76%;--y:40%;--h:30%;--ring:30%;--glow:14%"><svg class="sp-frame__mark sp-frame__mark--ok" viewBox="0 0 150 100" aria-hidden="true"><path d="M124 12l6 6 12-13"/></svg></span>
+            <span class="sp-frame__meta"><span><b>05</b> s4438</span><span class="sp-v-ok">Approved</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="06" aria-pressed="false" aria-label="Frame 06, waiting, proof, seed 4450">
+            <span class="sp-frame__art" style="--x:40%;--y:24%;--h:52%;--ring:55%;--glow:30%"></span>
+            <span class="sp-frame__meta"><span><b>06</b> s4450</span><span class="">Waiting</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="07" aria-pressed="true" aria-label="Frame 07, approved, master, seed 4471">
+            <span class="sp-frame__art" style="--x:58%;--y:36%;--h:42%;--ring:48%;--glow:24%"><svg class="sp-frame__mark sp-frame__mark--ok" viewBox="0 0 150 100" aria-hidden="true"><path d="M124 12l6 6 12-13"/></svg></span>
+            <span class="sp-frame__meta"><span><b>07</b> s4471</span><span class="sp-v-ok">Approved</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="08" aria-pressed="false" aria-label="Frame 08, rendering, master, seed 4477">
+            <span class="sp-frame__art" style="--x:36%;--y:50%;--h:36%;--ring:42%;--glow:20%"></span>
+            <span class="sp-frame__meta"><span><b>08</b> s4477</span><span class="sp-v-live">Rendering</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="09" aria-pressed="false" aria-label="Frame 09, approved, proof, seed 4483">
+            <span class="sp-frame__art" style="--x:70%;--y:22%;--h:44%;--ring:38%;--glow:18%"><svg class="sp-frame__mark sp-frame__mark--ok" viewBox="0 0 150 100" aria-hidden="true"><path d="M124 12l6 6 12-13"/></svg></span>
+            <span class="sp-frame__meta"><span><b>09</b> s4483</span><span class="sp-v-ok">Approved</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="10" aria-pressed="false" aria-label="Frame 10, rejected, proof, seed 4490">
+            <span class="sp-frame__art" style="--x:16%;--y:30%;--h:26%;--ring:25%;--glow:10%"><svg class="sp-frame__mark sp-frame__mark--reject" viewBox="0 0 150 100" preserveAspectRatio="none" aria-hidden="true"><line x1="10" y1="90" x2="140" y2="10"/></svg></span>
+            <span class="sp-frame__meta"><span><b>10</b> s4490</span><span class="sp-v-no">Rejected</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="11" aria-pressed="false" aria-label="Frame 11, approved, proof, seed 4496">
+            <span class="sp-frame__art" style="--x:52%;--y:44%;--h:48%;--ring:52%;--glow:28%"><svg class="sp-frame__mark sp-frame__mark--ok" viewBox="0 0 150 100" aria-hidden="true"><path d="M124 12l6 6 12-13"/></svg></span>
+            <span class="sp-frame__meta"><span><b>11</b> s4496</span><span class="sp-v-ok">Approved</span></span>
+          </button>
+          <button class="sp-frame" type="button" data-og-cell="12" aria-pressed="false" aria-label="Frame 12, waiting, proof, seed 4502">
+            <span class="sp-frame__art" style="--x:82%;--y:52%;--h:38%;--ring:34%;--glow:16%"></span>
+            <span class="sp-frame__meta"><span><b>12</b> s4502</span><span class="">Waiting</span></span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div class="sp-inspector-slot">
+      <aside class="og-inspector og-glass og-face" aria-labelledby="insp-title" data-inspector>
+        <div class="og-inspector__head">
+          <h2 id="insp-title" class="og-inspector__title">Frame <span class="og-mono" data-f="n">07</span></h2>
+          <span class="og-pill og-pill--approved" data-f="pill">Approved</span>
+          <button class="og-icon-button" type="button" aria-label="Close inspector"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg></button>
+        </div>
+        <div class="og-inspector__swap">
+          <div class="og-inspector__section">
+            <span class="sp-frame__art sp-preview" data-f="art" role="img" aria-label="Frame 07 preview" style="--x:58%;--y:36%;--h:42%;--ring:48%;--glow:24%"></span>
+            <dl class="og-inspector__kv">
+              <dt>Model tier</dt><dd data-f="tier">master</dd>
+              <dt>Seed</dt><dd data-f="seed">4471</dd>
+              <dt>Output</dt><dd>3000 x 2000</dd>
+              <dt>Render time</dt><dd data-f="time">41.2 s</dd>
+            </dl>
+          </div>
+          <div class="og-inspector__section">
+            <div class="og-field">
+              <label class="og-field__label" for="note">Change note</label>
+              <input id="note" class="og-input" type="text" placeholder="What should change next render" aria-describedby="note-err">
+              <p id="note-err" class="og-field__error">Write a change note before requesting a change.</p>
+            </div>
+            <div class="og-field">
+              <label class="og-field__label" for="seed">Seed</label>
+              <input id="seed" class="og-input og-input--mono" type="text" inputmode="numeric" value="4471" aria-describedby="seed-hint">
+              <p id="seed-hint" class="og-field__hint">Same seed keeps the composition.</p>
+            </div>
+          </div>
+          <div class="og-inspector__section">
+            <article class="og-receipt og-face" aria-label="Receipt for frame 07">
+              <header class="og-receipt__head"><strong>Receipt</strong><span data-f="rid">r-0412-07</span></header>
+              <dl class="og-receipt__body">
+                <div class="og-receipt__row"><dt>Prompt tokens</dt><span class="og-receipt__leader"></span><dd>1,284</dd></div>
+                <div class="og-receipt__row"><dt>Tier</dt><span class="og-receipt__leader"></span><dd data-f="rtier">master</dd></div>
+                <div class="og-receipt__row"><dt>Base render</dt><span class="og-receipt__leader"></span><dd>$1.40</dd></div>
+                <div class="og-receipt__row"><dt>Upscale</dt><span class="og-receipt__leader"></span><dd>$0.22</dd></div>
+                <div class="og-receipt__row"><dt>Review</dt><span class="og-receipt__leader"></span><dd>2m 41s</dd></div>
+                <div class="og-receipt__row og-receipt__total"><dt>Total</dt><span class="og-receipt__leader"></span><dd>$1.62</dd></div>
+                <div class="og-receipt__row"><dt>Verdict</dt><span class="og-receipt__leader"></span><dd class="og-receipt__ok" data-f="verdict">approved 09:38</dd></div>
+              </dl>
+              <p class="og-receipt__hash">sha256 7f3c 91e0 4b2a d6f8 0c17 5e93 a4b1 2d60</p>
+            </article>
+          </div>
+        </div>
+        <div class="og-inspector__section">
+          <div class="og-button-row">
+            <button class="og-button og-button--primary" type="button" data-action="approve">Approve</button>
+            <button class="og-button og-button--secondary" type="button" data-action="change">Request change</button>
+            <button class="og-button og-button--danger" type="button" data-action="reject">Reject</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="ladder" class="sp-block og-reveal" aria-labelledby="ladder-title">
+      <div class="og-section-header">
+        <p class="og-section-header__eyebrow"><b>03</b><span>Cost ladder</span></p>
+        <h2 id="ladder-title" class="og-section-header__title">Where the money <span class="og-accent">went</span></h2>
+      </div>
+      <ol class="sp-ladder" aria-label="Spend by tier, against a $40 budget">
+        <li class="sp-rung"><span class="sp-rung__name">Master</span><span class="sp-rung__unit">$1.40 each</span><div class="sp-rung__bar" role="img" aria-label="$9.80, from $8.16 to $17.96 of budget"><span style="--from: 20.4%; --w: 24.5%"></span></div><span class="sp-rung__sum">$9.80<small>7 frames</small></span></li>
+        <li class="sp-rung"><span class="sp-rung__name">Upscale</span><span class="sp-rung__unit">$0.22 each</span><div class="sp-rung__bar" role="img" aria-label="$0.44, rendering now"><span class="is-live" style="--from: 44.9%; --w: 1.1%"></span></div><span class="sp-rung__sum">$0.44<small>2 frames</small></span></li>
+        <li class="sp-rung"><span class="sp-rung__name">Proof</span><span class="sp-rung__unit">$0.18 each</span><div class="sp-rung__bar" role="img" aria-label="$7.20, from $0.96 to $8.16 of budget"><span style="--from: 2.4%; --w: 18%"></span></div><span class="sp-rung__sum">$7.20<small>40 frames</small></span></li>
+        <li class="sp-rung"><span class="sp-rung__name">Draft</span><span class="sp-rung__unit">$0.02 each</span><div class="sp-rung__bar" role="img" aria-label="$0.96, the first $0.96 of budget"><span style="--from: 0%; --w: 2.4%"></span></div><span class="sp-rung__sum">$0.96<small>48 frames</small></span></li>
+      </ol>
+      <div class="sp-ladder__scale" aria-hidden="true"><span></span><div><span>$0</span><span>$10</span><span>$20</span><span>$30</span><span>$40</span></div><span>$00.00</span></div>
+      <p class="sp-ladder__note">Spent <b>$18.40</b> of <b>$40.00</b>. The last master frame would bring the run to <b>$20.02</b>.</p>
+    </section>
+
+    <section id="ledger" class="sp-block og-reveal" aria-labelledby="ledger-title">
+      <div class="og-section-header">
+        <p class="og-section-header__eyebrow"><b>04</b><span>Render ledger</span></p>
+        <h2 id="ledger-title" class="og-section-header__title">Every render, <span class="og-accent">on the record</span></h2>
+      </div>
+      <div class="og-table-wrap og-face" role="region" aria-labelledby="ledger-title" tabindex="0">
+        <table class="og-table" data-og-sortable>
+          <caption>Eight most recent renders. Sort with the column buttons.</caption>
+          <thead><tr>
+            <th scope="col" aria-sort="descending"><button class="og-sort" type="button">Frame<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2v6M2 5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></th>
+            <th scope="col">Tier</th>
+            <th scope="col" class="og-num"><button class="og-sort" type="button">Seed<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2v6M2 5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></th>
+            <th scope="col" class="og-num"><button class="og-sort" type="button">Render s<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2v6M2 5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></th>
+            <th scope="col" class="og-num"><button class="og-sort" type="button">Cost<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2v6M2 5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button></th>
+            <th scope="col">Status</th>
+          </tr></thead>
+          <tbody>
+            <tr><td class="og-mono" data-value="12">12</td><td>proof</td><td class="og-num">4502</td><td class="og-num">6.1</td><td class="og-num" data-value="0.18">$0.18</td><td><span class="og-pill og-pill--queued">Waiting</span></td></tr>
+            <tr><td class="og-mono" data-value="11">11</td><td>proof</td><td class="og-num">4496</td><td class="og-num">5.8</td><td class="og-num" data-value="0.18">$0.18</td><td><span class="og-pill og-pill--approved">Approved</span></td></tr>
+            <tr><td class="og-mono" data-value="10">10</td><td>proof</td><td class="og-num">4490</td><td class="og-num">6.4</td><td class="og-num" data-value="0.18">$0.18</td><td><span class="og-pill og-pill--failed">Rejected</span></td></tr>
+            <tr><td class="og-mono" data-value="9">09</td><td>proof</td><td class="og-num">4483</td><td class="og-num">5.9</td><td class="og-num" data-value="0.18">$0.18</td><td><span class="og-pill og-pill--approved">Approved</span></td></tr>
+            <tr><td class="og-mono" data-value="8">08</td><td>master</td><td class="og-num">4477</td><td class="og-num">38.7</td><td class="og-num" data-value="1.40">$1.40</td><td><span class="og-pill og-pill--running">Rendering</span></td></tr>
+            <tr aria-selected="true"><td class="og-mono" data-value="7">07</td><td>master</td><td class="og-num">4471</td><td class="og-num">41.2</td><td class="og-num" data-value="1.62">$1.62</td><td><span class="og-pill og-pill--approved">Approved</span></td></tr>
+            <tr><td class="og-mono" data-value="6">06</td><td>proof</td><td class="og-num">4450</td><td class="og-num">6.0</td><td class="og-num" data-value="0.18">$0.18</td><td><span class="og-pill og-pill--queued">Waiting</span></td></tr>
+            <tr><td class="og-mono" data-value="5">05</td><td>proof</td><td class="og-num">4438</td><td class="og-num">5.7</td><td class="og-num" data-value="0.18">$0.18</td><td><span class="og-pill og-pill--approved">Approved</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <section id="trajectory" class="sp-trajectory og-scene" data-og-scroll aria-labelledby="traj-title">
+    <div class="sp-wrap sp-trajectory__stage">
+      <div class="sp-block">
+        <div class="og-section-header">
+          <p class="og-section-header__eyebrow"><b>05</b><span>Run trajectory</span></p>
+          <h2 id="traj-title" class="og-section-header__title">How the run <span class="og-accent">got here</span></h2>
+          <p class="og-section-header__lead">Scrolling moves time forward. The line is the run's path through its four gates, drawn only as far as you have read. Nothing here moves on its own.</p>
+        </div>
+        <ol class="sp-gates">
+          <li class="sp-gate" data-gate="0" data-passed><span class="sp-gate__n">G1</span><span><strong>Brief locked</strong><span class="sp-gate__d">Palette, framing and budget fixed</span></span><span class="sp-gate__t">08:02</span></li>
+          <li class="sp-gate" data-gate="1" data-passed><span class="sp-gate__n">G2</span><span><strong>Drafts</strong><span class="sp-gate__d">48 frames at $0.02</span></span><span class="sp-gate__t">08:20</span></li>
+          <li class="sp-gate" data-gate="2" data-passed><span class="sp-gate__n">G3</span><span><strong>Proofs</strong><span class="sp-gate__d">40 kept, 8 cut at review</span></span><span class="sp-gate__t">08:55</span></li>
+          <li class="sp-gate" data-gate="3" data-passed data-current><span class="sp-gate__n">G4</span><span><strong>Masters</strong><span class="sp-gate__d">7 of 8 rendered, 1 running</span></span><span class="sp-gate__t">09:30</span></li>
+        </ol>
+      </div>
+      <svg class="sp-figure" viewBox="0 0 800 600" role="img" aria-labelledby="traj-fig">
+        <title id="traj-fig">The run's path from brief to masters, with four gates passed and the current position after gate four.</title>
+        <g class="sp-layer-far" aria-hidden="true">
+          <circle class="sp-star sp-star--b" cx="347" cy="42" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="47" cy="339" r="0.8"/>
+          <circle class="sp-star sp-star--a" cx="37" cy="515" r="1"/>
+          <circle class="sp-star sp-star--c" cx="457" cy="113" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="50" cy="36" r="0.8"/>
+          <circle class="sp-star sp-star--b" cx="425" cy="466" r="1.3"/>
+          <circle class="sp-star sp-star--a" cx="289" cy="149" r="0.8"/>
+          <circle class="sp-star sp-star--c" cx="65" cy="180" r="1.3"/>
+          <circle class="sp-star sp-star--b" cx="334" cy="454" r="0.8"/>
+          <circle class="sp-star sp-star--c" cx="31" cy="401" r="1"/>
+          <circle class="sp-star sp-star--c" cx="561" cy="388" r="1.3"/>
+          <circle class="sp-star sp-star--b" cx="309" cy="401" r="0.6"/>
+          <circle class="sp-star sp-star--a" cx="103" cy="149" r="1.3"/>
+          <circle class="sp-star sp-star--c" cx="691" cy="167" r="1.3"/>
+          <circle class="sp-star sp-star--c" cx="121" cy="395" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="146" cy="169" r="0.8"/>
+          <circle class="sp-star sp-star--c" cx="295" cy="340" r="0.8"/>
+          <circle class="sp-star sp-star--c" cx="760" cy="393" r="0.6"/>
+          <circle class="sp-star sp-star--a" cx="638" cy="235" r="1.3"/>
+          <circle class="sp-star sp-star--a" cx="453" cy="322" r="1"/>
+          <circle class="sp-star sp-star--a" cx="202" cy="208" r="1"/>
+          <circle class="sp-star sp-star--b" cx="92" cy="293" r="1.3"/>
+          <circle class="sp-star sp-star--b" cx="249" cy="86" r="1"/>
+          <circle class="sp-star sp-star--b" cx="289" cy="414" r="0.6"/>
+          <circle class="sp-star sp-star--b" cx="783" cy="518" r="1"/>
+          <circle class="sp-star sp-star--c" cx="727" cy="213" r="0.8"/>
+          <circle class="sp-star sp-star--a" cx="623" cy="198" r="0.8"/>
+          <circle class="sp-star sp-star--b" cx="394" cy="439" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="207" cy="416" r="1"/>
+          <circle class="sp-star sp-star--c" cx="499" cy="540" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="275" cy="386" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="600" cy="287" r="0.8"/>
+          <circle class="sp-star sp-star--b" cx="266" cy="480" r="1.3"/>
+          <circle class="sp-star sp-star--a" cx="22" cy="354" r="1.3"/>
+          <circle class="sp-star sp-star--b" cx="489" cy="358" r="1.3"/>
+          <circle class="sp-star sp-star--a" cx="520" cy="316" r="0.8"/>
+          <circle class="sp-star sp-star--c" cx="401" cy="458" r="1"/>
+          <circle class="sp-star sp-star--c" cx="335" cy="79" r="1"/>
+          <circle class="sp-star sp-star--a" cx="467" cy="543" r="1.3"/>
+          <circle class="sp-star sp-star--a" cx="425" cy="314" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="379" cy="435" r="0.6"/>
+          <circle class="sp-star sp-star--a" cx="415" cy="333" r="0.6"/>
+          <circle class="sp-star sp-star--b" cx="199" cy="166" r="0.6"/>
+          <circle class="sp-star sp-star--b" cx="449" cy="456" r="0.6"/>
+          <circle class="sp-star sp-star--b" cx="490" cy="303" r="0.8"/>
+          <circle class="sp-star sp-star--a" cx="362" cy="320" r="1.3"/>
+          <circle class="sp-star sp-star--a" cx="559" cy="526" r="1"/>
+          <circle class="sp-star sp-star--b" cx="672" cy="82" r="0.6"/>
+        </g>
+        <g class="sp-layer-near" aria-hidden="true">
+          <circle class="sp-star sp-star--c" cx="259" cy="91" r="0.6"/>
+          <circle class="sp-star sp-star--a" cx="75" cy="350" r="0.8"/>
+          <circle class="sp-star sp-star--a" cx="466" cy="37" r="1.3"/>
+          <circle class="sp-star sp-star--c" cx="433" cy="343" r="0.8"/>
+          <circle class="sp-star sp-star--c" cx="359" cy="365" r="0.6"/>
+          <circle class="sp-star sp-star--a" cx="280" cy="298" r="1.3"/>
+          <circle class="sp-star sp-star--c" cx="756" cy="284" r="0.6"/>
+          <circle class="sp-star sp-star--b" cx="134" cy="70" r="0.6"/>
+          <circle class="sp-star sp-star--b" cx="133" cy="241" r="1"/>
+          <circle class="sp-star sp-star--a" cx="707" cy="575" r="0.8"/>
+          <circle class="sp-star sp-star--a" cx="385" cy="240" r="0.8"/>
+          <circle class="sp-star sp-star--a" cx="353" cy="66" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="56" cy="125" r="1.3"/>
+          <circle class="sp-star sp-star--c" cx="383" cy="415" r="0.6"/>
+          <circle class="sp-star sp-star--c" cx="645" cy="491" r="0.8"/>
+          <circle class="sp-star sp-star--a" cx="790" cy="573" r="1"/>
+          <circle class="sp-star sp-star--b" cx="82" cy="282" r="1"/>
+          <circle class="sp-star sp-star--a" cx="595" cy="51" r="0.8"/>
+          <circle class="sp-star sp-star--c" cx="125" cy="329" r="0.6"/>
+          <circle class="sp-star sp-star--b" cx="661" cy="127" r="1"/>
+          <circle class="sp-star sp-star--a" cx="487" cy="466" r="0.8"/>
+          <circle class="sp-star sp-star--a" cx="253" cy="403" r="1.3"/>
+        </g>
+        <path class="sp-path-ghost" d="M 60 540 C 200 520, 260 360, 380 340 S 560 300, 600 200 S 700 90, 750 70"/>
+        <path class="sp-path-drawn" pathLength="1" d="M 60 540 C 200 520, 260 360, 380 340 S 560 300, 600 200 S 700 90, 750 70"/>
+        <g data-gates></g>
+        <g class="sp-traveler" data-traveler><circle class="sp-traveler-halo" r="16"/><circle class="sp-traveler-core" r="3.5"/></g>
+      </svg>
+    </div>
+  </section>
+
+  <div class="sp-wrap">
+    <footer class="sp-footer">
+      <p>Orbital Glass v1 specimen. Sample data. Frames are CSS renders drawn from the palette, not generated images.</p>
+      <p class="og-mono">tokens.json / DESIGN.md / docs/design-lock.md</p>
+    </footer>
+  </div>
+
+  <div class="og-toast-region" data-og-toasts aria-live="polite" role="status">
+  </div>
+  <p class="og-visually-hidden" data-og-announce aria-live="polite"></p>
+</body>
+</html>

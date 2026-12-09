@@ -1,0 +1,172 @@
+/* Specimen layout: a studio console built only from Orbital Glass tokens and
+ * components. Layout lives here so orbital-glass.css stays component-only. */
+
+.sp-wrap { width: min(100% - 2 * var(--og-space-4), 1328px); margin-inline: auto; }
+@media (min-width: 760px) { .sp-wrap { width: min(100% - 2 * var(--og-space-12), 1328px); } }
+
+.sp-skip { position: absolute; left: var(--og-space-4); top: -60px; z-index: 100; background: var(--og-action); color: var(--og-on-action); padding: var(--og-space-2) var(--og-space-3); }
+.sp-skip:focus-visible { top: var(--og-space-4); }
+
+/* ---------- Sky: the scene glass sits on ----------
+ * Fixed behind everything. Job of its movement: depth. It shifts at a fifth of scroll
+ * speed, so the console reads as a layer in front of the field. It never moves while
+ * the reader is still. */
+.sp-sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.sp-sky svg { position: absolute; inset: -10% 0 auto 0; width: 100%; height: 120%; translate: 0 calc(var(--sp-sky-shift, 0) * -1px); }
+.sp-star--a { fill: var(--og-paper); opacity: 0.55; }
+.sp-star--b { fill: var(--og-starlight); opacity: 0.5; }
+.sp-star--c { fill: var(--og-cyan); opacity: 0.35; }
+.sp-star--core { fill: var(--og-star-core); }
+.sp-orbit-line { fill: none; stroke: var(--og-starlight); stroke-opacity: 0.1; stroke-width: 1; }
+
+/* ---------- Header (glass surface 1 of 2) ---------- */
+.sp-top { padding-top: var(--og-space-4); }
+.sp-header {
+  display: grid; grid-template-columns: auto 1fr; grid-template-areas: "brand end" "cmd cmd"; align-items: center; gap: var(--og-space-3) var(--og-space-6);
+  padding: var(--og-space-3) var(--og-space-3) var(--og-space-3) var(--og-space-6);
+}
+.sp-brand { display: flex; align-items: center; gap: var(--og-space-3); font-weight: 600; letter-spacing: -0.01em; text-decoration: none; color: var(--og-text); }
+.sp-brand svg { width: 22px; height: 22px; }
+.sp-crumbs { display: none; gap: var(--og-space-2); font-size: var(--og-font-size-label); color: var(--og-text-quiet); }
+.sp-crumbs [aria-current] { color: var(--og-text); }
+.sp-header__end { display: flex; align-items: center; gap: var(--og-space-3); justify-content: flex-end; }
+.sp-brand { grid-area: brand; }
+.sp-header__end { grid-area: end; }
+.sp-header .og-command { grid-area: cmd; max-width: none; }
+@media (min-width: 900px) {
+  .sp-header { grid-template-columns: auto auto 1fr auto; grid-template-areas: "brand crumbs cmd end"; }
+  .sp-crumbs { display: flex; grid-area: crumbs; }
+  .sp-header .og-command { max-width: 440px; justify-self: end; width: 100%; }
+}
+
+/* ---------- Hero line ---------- */
+.sp-hero { display: grid; gap: var(--og-space-8); padding: var(--og-space-12) 0 var(--og-space-12); }
+.sp-hero__pills { display: flex; gap: var(--og-space-2); flex-wrap: wrap; grid-column: 1 / -1; }
+.sp-metrics { display: grid; gap: var(--og-space-6); }
+@media (min-width: 760px) { .sp-metrics { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1100px) {
+  .sp-hero { padding-top: var(--og-space-12); gap: var(--og-space-8); }
+  .sp-hero .og-section-header { max-width: 980px; }
+  .sp-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--og-space-8); }
+}
+
+/* ---------- Console grid ---------- */
+.sp-console { display: grid; gap: var(--og-space-12) var(--og-space-8); padding-bottom: var(--og-space-12); }
+@media (min-width: 1100px) {
+  .sp-console { grid-template-columns: minmax(0, 1fr) 400px; align-items: start; }
+  .sp-console > .sp-inspector-slot { grid-row: 1 / span 3; grid-column: 2; position: sticky; top: var(--og-space-6); }
+}
+.sp-block { display: grid; gap: var(--og-space-6); min-width: 0; }
+
+/* ---------- Contact sheet ---------- */
+.sp-sheet { background: var(--og-panel); padding: var(--og-space-3) var(--og-space-3) var(--og-space-4); }
+.sp-rebate {
+  display: flex; justify-content: space-between; gap: var(--og-space-4); padding: 0 var(--og-space-1) var(--og-space-3);
+  font-family: var(--og-font-data); font-size: var(--og-font-size-micro); color: var(--og-text-quiet); letter-spacing: 0.06em;
+}
+.sp-frames { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--og-space-3) var(--og-space-2); }
+@media (min-width: 600px) { .sp-frames { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1240px) { .sp-frames { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.sp-frame { all: unset; display: grid; gap: 6px; cursor: pointer; min-width: 0; }
+.sp-frame:focus-visible { outline: 2px solid var(--og-focus); outline-offset: 3px; }
+.sp-frame__art {
+  --x: 50%; --y: 40%; --h: 38%; --ring: 40%; --glow: 18%;
+  position: relative; display: block; aspect-ratio: 3 / 2; overflow: hidden;
+  background:
+    radial-gradient(circle at var(--x) var(--y), var(--og-star-core) 0 1.6px, color-mix(in srgb, var(--og-starlight) 55%, transparent) 2.4px, transparent 22px),
+    radial-gradient(ellipse 70% 22% at 50% calc(100% - var(--h) + 6%), transparent 62%, color-mix(in srgb, var(--og-cyan) var(--ring), transparent) 63.5%, transparent 65.5%),
+    radial-gradient(circle at 18% 22%, var(--og-paper) 0 0.8px, transparent 1.4px),
+    radial-gradient(circle at 72% 14%, var(--og-paper) 0 0.6px, transparent 1.2px),
+    radial-gradient(circle at 86% 58%, var(--og-starlight) 0 0.7px, transparent 1.3px),
+    radial-gradient(circle at 34% 68%, var(--og-paper) 0 0.6px, transparent 1.2px),
+    linear-gradient(to top, color-mix(in srgb, var(--og-gold) var(--glow), transparent), transparent var(--h)),
+    var(--og-ink);
+  box-shadow: inset 0 0 0 1px var(--og-glass-hairline);
+  transition: box-shadow var(--og-duration-instant) var(--og-easing-enter);
+}
+.sp-frame[aria-pressed="true"] .sp-frame__art { box-shadow: inset 0 0 0 2px var(--og-gold); }
+@media (hover: hover) and (pointer: fine) { .sp-frame:hover .sp-frame__art { box-shadow: inset 0 0 0 1px var(--og-control-edge); } .sp-frame[aria-pressed="true"]:hover .sp-frame__art { box-shadow: inset 0 0 0 2px var(--og-gold-bright); } }
+/* Grease-pencil marks: the reviewer's verdict drawn on the frame, as on a real sheet. */
+.sp-frame__mark { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sp-frame__mark--reject line { stroke: var(--og-danger); stroke-width: 2; stroke-linecap: square; }
+.sp-frame__mark--ok path { stroke: var(--og-gold); stroke-width: 2; fill: none; }
+.sp-frame__meta { display: flex; justify-content: space-between; gap: var(--og-space-2); font-family: var(--og-font-data); font-size: var(--og-font-size-micro); color: var(--og-text-quiet); }
+.sp-frame__meta b { font-weight: 500; color: var(--og-text); }
+.sp-frame[aria-pressed="true"] .sp-frame__meta b { color: var(--og-gold); }
+.sp-v-ok { color: var(--og-gold); }
+.sp-v-no { color: var(--og-danger); }
+.sp-v-live { color: var(--og-live); }
+
+/* ---------- Inspector (glass surface 2 of 2) ---------- */
+.sp-preview { aspect-ratio: 3 / 2; }
+.sp-inspector-slot .og-receipt { margin-top: var(--og-space-1); }
+
+/* ---------- Cost ladder ---------- */
+.sp-ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--og-glass-hairline); }
+.sp-rung {
+  display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: var(--og-space-2) var(--og-space-4); align-items: center;
+  padding: var(--og-space-3) 0; border-bottom: 1px solid var(--og-glass-hairline);
+}
+.sp-rung__name { font-weight: 500; }
+.sp-rung__unit { grid-column: 1; grid-row: 2; font-family: var(--og-font-data); font-size: var(--og-font-size-micro); color: var(--og-text-quiet); }
+.sp-rung__bar { grid-column: 2; grid-row: 1 / span 2; position: relative; height: 24px; background: color-mix(in srgb, var(--og-paper) 4%, transparent); }
+.sp-rung__bar > span { position: absolute; left: var(--from); width: var(--w); top: 0; bottom: 0; background: var(--og-action); }
+.sp-rung__bar > span.is-live { background: var(--og-cyan-deep); box-shadow: inset 0 0 0 1px var(--og-live); }
+.sp-rung__sum { grid-column: 3; grid-row: 1 / span 2; font-family: var(--og-font-data); font-variant-numeric: tabular-nums; text-align: right; }
+.sp-rung__sum small { display: block; font-size: var(--og-font-size-micro); color: var(--og-text-quiet); }
+.sp-ladder__scale { display: grid; grid-template-columns: 88px minmax(0, 1fr) auto; gap: var(--og-space-4); font-family: var(--og-font-data); font-size: var(--og-font-size-micro); color: var(--og-text-quiet); padding-top: var(--og-space-2); }
+.sp-ladder__scale > div { display: flex; justify-content: space-between; }
+.sp-ladder__scale > span:last-child { visibility: hidden; }
+.sp-ladder__note { font-size: var(--og-font-size-label); color: var(--og-text-quiet); }
+.sp-ladder__note b { color: var(--og-text); font-weight: 500; font-family: var(--og-font-data); }
+@media (max-width: 599px) {
+  .sp-rung, .sp-ladder__scale { grid-template-columns: 72px minmax(0, 1fr) auto; gap: var(--og-space-1) var(--og-space-3); }
+}
+
+/* ---------- Trajectory: the scroll-directed motion demo ---------- */
+.sp-trajectory { margin-top: var(--og-space-12); border-top: 1px solid var(--og-glass-hairline); background: var(--og-ink); }
+.sp-trajectory[data-og-scroll-on] { height: 260vh; }
+.sp-trajectory__stage { display: grid; gap: var(--og-space-8); align-content: center; padding: var(--og-space-12) 0; }
+.sp-trajectory[data-og-scroll-on] .sp-trajectory__stage { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; }
+@media (min-width: 1000px) { .sp-trajectory__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: var(--og-space-12); } }
+.sp-gates { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--og-glass-hairline); }
+.sp-gate { display: grid; grid-template-columns: 28px 1fr auto; gap: var(--og-space-3); align-items: baseline; padding: var(--og-space-3) 0; border-bottom: 1px solid var(--og-glass-hairline); color: var(--og-text-quiet); transition: color var(--og-duration-quick) var(--og-easing-enter); }
+.sp-gate__n { font-family: var(--og-font-data); font-size: var(--og-font-size-micro); }
+.sp-gate__t { font-family: var(--og-font-data); font-size: var(--og-font-size-micro); }
+.sp-gate strong { font-weight: 500; }
+.sp-gate span.sp-gate__d { display: block; font-size: var(--og-font-size-label); }
+.sp-gate[data-passed] { color: var(--og-text); }
+.sp-gate[data-passed] .sp-gate__n { color: var(--og-starlight); }
+.sp-gate[data-current] .sp-gate__n { color: var(--og-live); }
+.sp-figure { width: 100%; height: auto; display: block; }
+.sp-figure .sp-path-ghost { fill: none; stroke: var(--og-paper); stroke-opacity: 0.14; stroke-width: 1; stroke-dasharray: 2 6; }
+.sp-figure .sp-path-drawn { fill: none; stroke: var(--og-starlight); stroke-width: 1.5; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
+.sp-figure .sp-gate-dot { fill: var(--og-ink); stroke: var(--og-paper); stroke-opacity: 0.5; stroke-width: 1; }
+.sp-figure .sp-gate-dot[data-passed] { fill: var(--og-starlight); stroke: var(--og-starlight); stroke-opacity: 1; }
+.sp-figure .sp-gate-label { font-family: var(--og-font-data); font-size: 12px; fill: var(--og-text-quiet); }
+.sp-figure .sp-gate-label[data-passed] { fill: var(--og-starlight); }
+.sp-figure .sp-traveler-halo { fill: var(--og-starlight); opacity: 0.22; }
+.sp-figure .sp-traveler-core { fill: var(--og-star-core); }
+.sp-figure .sp-now { font-family: var(--og-font-data); font-size: 12px; fill: var(--og-live); }
+
+/* Narrow screens: the whole stage must fit one sticky viewport, so the figure leads,
+ * gate descriptions drop to the label line, and padding tightens. */
+@media (max-width: 999px) {
+  .sp-trajectory__stage { gap: var(--og-space-4); padding: var(--og-space-6) 0; }
+  .sp-figure { order: -1; max-height: 38vh; max-height: 38svh; }
+  .sp-trajectory .og-section-header__lead { font-size: var(--og-font-size-body); }
+}
+@media (max-width: 599px) {
+  .sp-gate span.sp-gate__d { display: none; }
+  .sp-gate { padding: var(--og-space-2) 0; }
+}
+
+/* ---------- Footer ---------- */
+.sp-footer { padding: var(--og-space-8) 0 var(--og-space-12); border-top: 1px solid var(--og-glass-hairline); font-size: var(--og-font-size-label); color: var(--og-text-quiet); display: flex; flex-wrap: wrap; gap: var(--og-space-3) var(--og-space-8); justify-content: space-between; }
+
+/* Reduced motion: the sky holds still, the trajectory is a finished static figure
+ * (orbital-glass.js never sets data-og-scroll-on), and gate colours change without fades. */
+@media (prefers-reduced-motion: reduce) {
+  .sp-sky svg { translate: none; }
+  .sp-gate { transition: none; }
+}
