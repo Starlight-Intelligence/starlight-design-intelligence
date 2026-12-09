@@ -1,0 +1,3 @@
+.star { animation: twinkle 1800ms ease-out infinite; }
+@keyframes twinkle { to { opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .star { animation: none; } }
