@@ -1,0 +1,340 @@
+/* Orbital Glass v1
+ *
+ * Import tokens.css first, then this file. Every value comes from a token; this file
+ * types no colour literals (lint enforces it). Class prefix: og-.
+ *
+ * Glass here is tier 1 of @starlight/materials' GlassSurface (packages/materials): CSS
+ * backdrop-filter with a designed solid still. The WebGL refraction tier stays in that
+ * package; a React page that wants it wraps an .og-glass panel in GlassSurface instead
+ * of re-implementing it.
+ */
+
+/* ---------- Fonts (OFL 1.1, latin subset, vendored in ./fonts) ---------- */
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Serif"; font-style: italic; font-weight: 400; font-display: swap; src: url("fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2"); }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--og-ground);
+  color: var(--og-text);
+  font-family: var(--og-font-ui);
+  font-size: var(--og-font-size-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01";
+}
+h1, h2, h3, h4, p, dl, dd, figure { margin: 0; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:where(a) { color: var(--og-gold); text-underline-offset: 3px; }
+.og-mono { font-family: var(--og-font-data); font-variant-numeric: tabular-nums; }
+.og-quiet { color: var(--og-text-quiet); }
+.og-visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* One focus ring for the whole system. Keyboard focus only; always visible. */
+:focus { outline: none; }
+:focus-visible, .og-is-focus {
+  outline: 2px solid var(--og-focus);
+  outline-offset: 2px;
+  transition: outline-offset var(--og-duration-instant) var(--og-easing-enter);
+}
+
+/* ---------- Grain ----------
+ * feTurbulence noise, desaturated. Faces carry it at 0.025, scenes at 0.2.
+ * Applied with ::after so the host keeps ::before for its own use. */
+.og-face, .og-scene { position: relative; isolation: isolate; }
+.og-face::after, .og-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+.og-face::after { opacity: var(--og-grain-face); }
+.og-scene::after { opacity: var(--og-grain-scene); mix-blend-mode: soft-light; }
+.og-face > *, .og-scene > * { position: relative; z-index: 1; }
+
+/* ---------- Glass ----------
+ * The only rule set in the package allowed to declare backdrop-filter (lint).
+ * Rim light on the top edge only: one inset shadow, 1px, no side or bottom border. */
+.og-glass {
+  background: var(--og-glass-fill);
+  -webkit-backdrop-filter: blur(var(--og-glass-blur)) saturate(var(--og-glass-saturate));
+  backdrop-filter: blur(var(--og-glass-blur)) saturate(var(--og-glass-saturate));
+  border-radius: var(--og-radius-glass);
+  box-shadow: inset 0 1px 0 var(--og-glass-rim), 0 24px 64px var(--og-glass-shade);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .og-glass { background: var(--og-panel); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .og-glass {
+    background: var(--og-panel);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+/* Controls that sit on glass take radius 12; everything else stays square. */
+.og-glass :is(.og-button, .og-input, .og-command__field, .og-command__list, .og-pill, .og-icon-button) {
+  border-radius: var(--og-radius-on-glass);
+}
+
+/* ---------- 1. Button set ---------- */
+.og-button {
+  --_bg: transparent; --_fg: var(--og-text); --_edge: var(--og-control-edge);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--og-space-2);
+  min-height: 40px; padding: 0 var(--og-space-4);
+  border: 1px solid var(--_edge); border-radius: var(--og-radius-none);
+  background: var(--_bg); color: var(--_fg);
+  font-size: var(--og-font-size-body); font-weight: 500; line-height: 1; white-space: nowrap;
+  transition:
+    background-color var(--og-duration-quick) var(--og-easing-enter),
+    border-color var(--og-duration-quick) var(--og-easing-enter),
+    color var(--og-duration-quick) var(--og-easing-enter),
+    translate var(--og-duration-instant) var(--og-easing-enter);
+}
+.og-button svg { width: 16px; height: 16px; flex: none; }
+.og-button--primary { --_bg: var(--og-action); --_fg: var(--og-on-action); --_edge: var(--og-action); box-shadow: inset 0 -1px 0 var(--og-gold-deep); }
+.og-button--secondary { --_bg: transparent; }
+.og-button--quiet { --_edge: transparent; padding: 0 var(--og-space-3); }
+.og-button--danger { --_fg: var(--og-danger); --_edge: color-mix(in srgb, var(--og-danger) 60%, transparent); }
+.og-button--sm { min-height: 32px; padding: 0 var(--og-space-3); font-size: var(--og-font-size-label); }
+@media (hover: hover) and (pointer: fine) {
+  .og-button:hover { --_bg: color-mix(in srgb, var(--og-paper) 8%, transparent); }
+  .og-button--primary:hover { --_bg: var(--og-action-hover); --_edge: var(--og-action-hover); }
+  .og-button--danger:hover { --_bg: color-mix(in srgb, var(--og-danger) 12%, transparent); }
+}
+.og-button:active { translate: 0 1px; }
+.og-button--primary:active { --_bg: var(--og-action-hover); box-shadow: none; }
+.og-button:disabled, .og-button[aria-disabled="true"] {
+  --_fg: var(--og-text-quiet); --_bg: transparent; --_edge: var(--og-glass-hairline);
+  cursor: not-allowed; translate: none; box-shadow: none;
+}
+.og-icon-button {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0;
+  border: 1px solid transparent; background: transparent; color: var(--og-text-quiet);
+  transition: color var(--og-duration-quick) var(--og-easing-enter), background-color var(--og-duration-quick) var(--og-easing-enter);
+}
+.og-icon-button svg { width: 16px; height: 16px; }
+@media (hover: hover) and (pointer: fine) {
+  .og-icon-button:hover { color: var(--og-text); background: color-mix(in srgb, var(--og-paper) 8%, transparent); }
+}
+.og-button-row { display: flex; flex-wrap: wrap; gap: var(--og-space-3); align-items: center; }
+
+/* ---------- 2. Input ---------- */
+.og-field { display: grid; gap: var(--og-space-2); }
+.og-field__label { font-size: var(--og-font-size-label); color: var(--og-text-quiet); font-weight: 500; }
+.og-field__hint { font-size: var(--og-font-size-label); color: var(--og-text-quiet); }
+.og-field__error { font-size: var(--og-font-size-label); color: var(--og-danger); display: none; }
+.og-input {
+  width: 100%; min-height: 40px; padding: 0 var(--og-space-3);
+  background: var(--og-panel); color: var(--og-text);
+  border: 1px solid var(--og-control-edge); border-radius: var(--og-radius-none);
+  font-size: 16px; /* never under 16px, or iOS zooms on focus */
+  transition: border-color var(--og-duration-quick) var(--og-easing-enter);
+}
+.og-input--mono { font-family: var(--og-font-data); font-variant-numeric: tabular-nums; font-size: 15px; }
+.og-input::placeholder { color: var(--og-text-quiet); opacity: 1; }
+.og-input:focus-visible, .og-input.og-is-focus { border-color: var(--og-focus); outline-offset: 1px; }
+.og-input[aria-invalid="true"] { border-color: var(--og-danger); }
+.og-input[aria-invalid="true"] ~ .og-field__error { display: block; }
+.og-input:disabled { color: var(--og-text-quiet); border-style: dashed; cursor: not-allowed; }
+
+/* ---------- 3. Status pill ---------- */
+.og-pill {
+  --_tone: var(--og-text-quiet);
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 24px; padding: 0 var(--og-space-2);
+  border: 1px solid color-mix(in srgb, var(--_tone) 45%, transparent);
+  color: var(--_tone);
+  font-size: var(--og-font-size-label); font-weight: 500; line-height: 1; white-space: nowrap;
+  transition: color var(--og-duration-quick) var(--og-easing-enter), border-color var(--og-duration-quick) var(--og-easing-enter);
+}
+.og-pill::before { content: ""; width: 6px; height: 6px; background: currentColor; flex: none; }
+.og-pill--running { --_tone: var(--og-live); }
+.og-pill--approved { --_tone: var(--og-gold); }
+.og-pill--failed { --_tone: var(--og-danger); }
+.og-pill--queued { --_tone: var(--og-text-quiet); }
+.og-pill--queued::before { background: transparent; border: 1px solid currentColor; }
+
+/* ---------- 4. Section header with serif accent ---------- */
+.og-section-header { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: var(--og-space-4); }
+.og-section-header__eyebrow {
+  grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 2px var(--og-space-3); align-items: baseline;
+  font-family: var(--og-font-data); font-size: var(--og-font-size-micro); color: var(--og-text-quiet); letter-spacing: 0.04em;
+}
+.og-section-header__eyebrow > * { white-space: nowrap; }
+.og-section-header__eyebrow b { color: var(--og-gold); font-weight: 500; }
+.og-section-header__title { font-size: var(--og-font-size-title); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; text-wrap: balance; }
+.og-accent { font-family: var(--og-font-accent); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--og-starlight); }
+.og-section-header--display .og-section-header__title {
+  font-size: clamp(40px, 4.4vw + 8px, var(--og-font-size-display));
+  line-height: 1.02; letter-spacing: -0.025em; color: var(--og-star-core); font-weight: 500;
+}
+.og-section-header--display .og-accent { font-size: 1.08em; }
+.og-section-header__lead { grid-column: 1 / -1; max-width: 60ch; font-size: var(--og-font-size-lead); color: var(--og-text-quiet); line-height: 1.45; }
+
+/* ---------- 5. Metric figure ---------- */
+.og-metric { display: grid; gap: var(--og-space-2); align-content: start; padding-top: var(--og-space-3); border-top: 1px solid var(--og-glass-hairline); }
+.og-metric__label { font-size: var(--og-font-size-label); color: var(--og-text-quiet); }
+.og-metric__value {
+  font-family: var(--og-font-data); font-variant-numeric: tabular-nums;
+  font-size: var(--og-font-size-figure); line-height: 1; letter-spacing: -0.03em; color: var(--og-text);
+}
+.og-metric__value small { font-size: 0.45em; letter-spacing: 0; color: var(--og-text-quiet); margin-left: 4px; }
+.og-metric__track { height: 2px; background: var(--og-glass-hairline); }
+.og-metric__track > span { display: block; height: 100%; width: calc(var(--value, 0) * 100%); background: var(--og-action); }
+.og-metric__delta { font-family: var(--og-font-data); font-size: var(--og-font-size-micro); color: var(--og-gold-bright); }
+.og-metric__delta--live { color: var(--og-live); }
+
+/* ---------- 6. Receipt card (mono) ---------- */
+.og-receipt {
+  --_perf: 6px;
+  background: var(--og-face); color: var(--og-on-face);
+  font-family: var(--og-font-data); font-size: 12.5px; line-height: 1.55; font-variant-numeric: tabular-nums;
+  /* A perforated bottom edge, cut with a mask so no colour is typed. */
+  -webkit-mask: radial-gradient(circle at 50% 100%, transparent var(--_perf), black calc(var(--_perf) + 0.5px)) bottom / 16px 100% repeat-x;
+  mask: radial-gradient(circle at 50% 100%, transparent var(--_perf), black calc(var(--_perf) + 0.5px)) bottom / 16px 100% repeat-x;
+  padding-bottom: var(--og-space-4);
+}
+.og-receipt__head {
+  display: flex; justify-content: space-between; gap: var(--og-space-3);
+  padding: var(--og-space-3) var(--og-space-4); background: var(--og-ivory);
+  border-bottom: 1px dashed color-mix(in srgb, var(--og-ink) 35%, transparent);
+}
+.og-receipt__head strong { font-weight: 500; }
+.og-receipt__body { padding: var(--og-space-3) var(--og-space-4) 0; display: grid; gap: 2px; }
+.og-receipt__row { display: flex; align-items: baseline; gap: var(--og-space-2); }
+.og-receipt__row dt { flex: none; }
+.og-receipt__row::after { content: none; }
+.og-receipt__row dd { margin-left: auto; text-align: right; }
+.og-receipt__row .og-receipt__leader { flex: 1; border-bottom: 1px dotted color-mix(in srgb, var(--og-ink) 40%, transparent); translate: 0 -4px; min-width: 12px; }
+.og-receipt__total { margin-top: var(--og-space-2); padding-top: var(--og-space-2); border-top: 1px solid var(--og-on-face); font-weight: 500; }
+.og-receipt__accent { color: var(--og-on-face-accent); }
+.og-receipt__ok { color: var(--og-cyan-deep); }
+.og-receipt__hash { padding: var(--og-space-3) var(--og-space-4) var(--og-space-2); font-size: var(--og-font-size-micro); color: var(--og-on-face-accent); word-break: break-all; }
+
+/* ---------- 7. Data table ---------- */
+.og-table-wrap { overflow-x: auto; border-top: 1px solid var(--og-glass-hairline); background: var(--og-panel); }
+.og-table { width: 100%; border-collapse: collapse; font-size: var(--og-font-size-body); }
+.og-table caption { text-align: left; padding: var(--og-space-3) var(--og-space-4); color: var(--og-text-quiet); font-size: var(--og-font-size-label); caption-side: bottom; }
+.og-table th, .og-table td { padding: 10px var(--og-space-4); text-align: left; border-bottom: 1px solid var(--og-glass-hairline); white-space: nowrap; }
+.og-table thead th { font-size: var(--og-font-size-label); font-weight: 500; color: var(--og-text-quiet); position: sticky; top: 0; background: var(--og-panel); }
+.og-table .og-num { text-align: right; font-family: var(--og-font-data); font-variant-numeric: tabular-nums; }
+.og-table tbody tr { transition: background-color var(--og-duration-quick) var(--og-easing-enter); }
+@media (hover: hover) and (pointer: fine) { .og-table tbody tr:hover { background: color-mix(in srgb, var(--og-paper) 4%, transparent); } }
+.og-table tbody tr[aria-selected="true"] { background: color-mix(in srgb, var(--og-gold) 10%, transparent); }
+.og-table tbody tr[aria-selected="true"] td:first-child { box-shadow: inset 2px 0 0 var(--og-gold); }
+.og-sort {
+  all: unset; display: inline-flex; gap: 6px; align-items: center; cursor: pointer; color: inherit;
+}
+.og-sort:focus-visible { outline: 2px solid var(--og-focus); outline-offset: 2px; }
+.og-sort svg { width: 10px; height: 10px; opacity: 0.4; transition: rotate var(--og-duration-quick) var(--og-easing-enter), opacity var(--og-duration-quick) var(--og-easing-enter); }
+th[aria-sort] .og-sort { color: var(--og-text); }
+th[aria-sort] .og-sort svg { opacity: 1; }
+/* The glyph points down (descending); ascending turns it up. */
+th[aria-sort="ascending"] .og-sort svg { rotate: 180deg; }
+
+/* ---------- 8. Toast ---------- */
+.og-toast-region { position: fixed; right: var(--og-space-6); bottom: var(--og-space-6); z-index: 50; display: grid; gap: var(--og-space-3); width: min(380px, calc(100vw - 2 * var(--og-space-4))); }
+.og-toast {
+  display: grid; grid-template-columns: auto 1fr auto; gap: var(--og-space-3); align-items: start;
+  padding: var(--og-space-3) var(--og-space-3) var(--og-space-3) var(--og-space-4);
+  background: var(--og-panel); border: 1px solid var(--og-glass-hairline); border-top-color: var(--og-control-edge);
+  box-shadow: 0 16px 40px var(--og-glass-shade);
+  font-size: var(--og-font-size-label);
+}
+.og-toast__icon { width: 16px; height: 16px; color: var(--og-live); margin-top: 2px; }
+.og-toast--danger .og-toast__icon { color: var(--og-danger); }
+.og-toast__title { font-weight: 500; font-size: var(--og-font-size-body); }
+.og-toast__meta { color: var(--og-text-quiet); font-family: var(--og-font-data); font-size: var(--og-font-size-micro); margin-top: 2px; }
+.og-toast__actions { display: flex; gap: var(--og-space-1); align-items: center; }
+/* Job: tells the reader where the confirmation came from (it rises from the edge it lives on). */
+.og-toast[data-state="entering"] { animation: og-toast-in var(--og-duration-settle) var(--og-easing-enter) both; }
+.og-toast[data-state="leaving"] { animation: og-toast-out var(--og-duration-quick) var(--og-easing-exit) both; }
+@keyframes og-toast-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes og-toast-out { from { opacity: 1; } to { opacity: 0; translate: 0 4px; } }
+
+/* ---------- 9. Command bar ---------- */
+.og-command { position: relative; width: 100%; max-width: 520px; }
+.og-command__field {
+  display: flex; align-items: center; gap: var(--og-space-2);
+  min-height: 40px; padding: 0 var(--og-space-2) 0 var(--og-space-3);
+  background: var(--og-panel); border: 1px solid var(--og-control-edge);
+  transition: border-color var(--og-duration-quick) var(--og-easing-enter);
+}
+.og-command__field:focus-within { border-color: var(--og-focus); outline: 2px solid var(--og-focus); outline-offset: 2px; }
+.og-command__field svg { width: 16px; height: 16px; color: var(--og-text-quiet); flex: none; }
+.og-command__input { flex: 1; min-width: 0; border: 0; background: transparent; font-size: 16px; padding: 0; height: 38px; }
+.og-command__input:focus-visible { outline: none; }
+.og-command__input::placeholder { color: var(--og-text-quiet); opacity: 1; }
+.og-kbd {
+  font-family: var(--og-font-data); font-size: var(--og-font-size-micro); color: var(--og-text-quiet);
+  padding: 2px 6px; border: 1px solid var(--og-glass-hairline); line-height: 1.4;
+}
+/* A shortcut hint means nothing without a keyboard. */
+@media (pointer: coarse), (hover: none) { .og-command__field .og-kbd { display: none; } }
+.og-command__list {
+  position: absolute; left: 0; right: 0; top: calc(100% + var(--og-space-2)); z-index: 40;
+  margin: 0; padding: var(--og-space-2); list-style: none;
+  background: var(--og-panel); border: 1px solid var(--og-glass-hairline);
+  box-shadow: 0 24px 48px var(--og-glass-shade);
+  max-height: 340px; overflow: auto;
+}
+.og-command__list[hidden] { display: none; }
+/* Job: shows the list came from the field above it, not from nowhere. */
+.og-command__list:not([hidden]) { animation: og-drop var(--og-duration-settle) var(--og-easing-enter) both; }
+@keyframes og-drop { from { opacity: 0; translate: 0 -4px; } to { opacity: 1; translate: 0 0; } }
+.og-command__group { padding: var(--og-space-2) var(--og-space-2) var(--og-space-1); font-family: var(--og-font-data); font-size: var(--og-font-size-micro); color: var(--og-text-quiet); }
+.og-command__option {
+  display: flex; align-items: center; gap: var(--og-space-3); justify-content: space-between;
+  padding: var(--og-space-2); min-height: 36px; cursor: pointer;
+}
+.og-command__option[aria-selected="true"] { background: color-mix(in srgb, var(--og-gold) 16%, transparent); box-shadow: inset 2px 0 0 var(--og-gold); }
+.og-command__option[hidden] { display: none; }
+.og-command__empty { padding: var(--og-space-3) var(--og-space-2); color: var(--og-text-quiet); }
+
+/* ---------- 10. Glass inspector panel ---------- */
+.og-inspector { display: grid; gap: 0; overflow: hidden; }
+.og-inspector__head { display: flex; align-items: center; gap: var(--og-space-3); padding: var(--og-space-4) var(--og-space-4) var(--og-space-4) var(--og-space-6); }
+.og-inspector__title { font-size: var(--og-font-size-body); font-weight: 600; margin-right: auto; }
+.og-inspector__section { padding: var(--og-space-4) var(--og-space-6); border-top: 1px solid var(--og-glass-hairline); display: grid; gap: var(--og-space-4); }
+.og-inspector__kv { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--og-space-4); font-size: var(--og-font-size-label); }
+.og-inspector__kv dt { color: var(--og-text-quiet); }
+.og-inspector__kv dd { font-family: var(--og-font-data); text-align: right; }
+/* Job: confirms the panel now describes a different frame. Content only, the panel stays put. */
+.og-inspector[data-swap] .og-inspector__swap { animation: og-swap var(--og-duration-settle) var(--og-easing-enter) both; }
+@keyframes og-swap { from { opacity: 0.4; translate: 0 4px; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- Reveal on scroll (opt-in, once) ----------
+ * Job: marks a section as newly in view. Only hidden when script is running and motion
+ * is allowed, so the page is whole without either. */
+.og-js .og-reveal { opacity: 0; translate: 0 12px; transition: opacity var(--og-duration-reveal) var(--og-easing-enter), translate var(--og-duration-reveal) var(--og-easing-enter); }
+.og-js .og-reveal.is-in { opacity: 1; translate: 0 0; }
+
+/* ---------- Reduced motion: the full path ----------
+ * Every move above becomes a cut. State changes (colour, outline) stay, because they
+ * carry information; position and opacity animation goes. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .og-button:active { translate: none; }
+  .og-js .og-reveal { opacity: 1; translate: none; }
+}
