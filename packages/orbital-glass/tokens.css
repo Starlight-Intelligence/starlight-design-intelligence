@@ -1,0 +1,78 @@
+/* Orbital Glass v1 tokens. GENERATED from tokens.json by scripts/build-tokens.mjs.
+ * Do not edit by hand: change tokens.json and run `npm run build`. */
+:root {
+  /* color.palette */
+  --og-ink: #070a10;
+  --og-panel: #0d1119;
+  --og-paper: #efede7;
+  --og-ivory: #ede6d8;
+  --og-gold: #c9a15c;
+  --og-gold-bright: #f0c87e;
+  --og-gold-deep: #765a31;
+  --og-cyan: #82d8e6;
+  --og-cyan-deep: #1f6a77;
+  --og-signal-red: #d86b63;
+  --og-star-core: #fbf6eb;
+  --og-starlight: #e8c98c;
+  /* color.role */
+  --og-ground: var(--og-ink);
+  --og-surface: var(--og-panel);
+  --og-text: var(--og-paper);
+  --og-text-quiet: rgba(237, 230, 216, 0.72);
+  --og-control-edge: rgba(237, 230, 216, 0.42);
+  --og-action: var(--og-gold);
+  --og-action-hover: var(--og-gold-bright);
+  --og-on-action: var(--og-ink);
+  --og-focus: var(--og-gold-bright);
+  --og-live: var(--og-cyan);
+  --og-danger: var(--og-signal-red);
+  --og-face: var(--og-paper);
+  --og-on-face: var(--og-ink);
+  --og-on-face-accent: var(--og-gold-deep);
+  /* color.glass */
+  --og-glass-fill: rgba(13, 17, 25, 0.72);
+  --og-glass-rim: rgba(251, 246, 235, 0.34);
+  --og-glass-shade: rgba(7, 10, 16, 0.5);
+  --og-glass-hairline: rgba(237, 230, 216, 0.12);
+  /* font */
+  --og-font-ui: "Instrument Sans", system-ui, sans-serif;
+  --og-font-accent: "Instrument Serif", serif;
+  --og-font-data: "IBM Plex Mono", ui-monospace, monospace;
+  /* font-size */
+  --og-font-size-micro: 11px;
+  --og-font-size-label: 13px;
+  --og-font-size-body: 15px;
+  --og-font-size-lead: 18px;
+  --og-font-size-title: 24px;
+  --og-font-size-figure: 40px;
+  --og-font-size-display: 64px;
+  /* space */
+  --og-space-1: 4px;
+  --og-space-2: 8px;
+  --og-space-3: 12px;
+  --og-space-4: 16px;
+  --og-space-6: 24px;
+  --og-space-8: 32px;
+  --og-space-12: 48px;
+  --og-space-20: 80px;
+  /* radius */
+  --og-radius-none: 0px;
+  --og-radius-glass: 24px;
+  --og-radius-on-glass: 12px;
+  /* glass */
+  --og-glass-blur: 18px;
+  --og-glass-saturate: 1.15;
+  --og-glass-max-per-screen: 2;
+  /* grain */
+  --og-grain-face: 0.025;
+  --og-grain-scene: 0.2;
+  /* duration */
+  --og-duration-instant: 120ms;
+  --og-duration-quick: 220ms;
+  --og-duration-settle: 360ms;
+  --og-duration-reveal: 640ms;
+  --og-duration-orbit: 1800ms;
+  /* easing */
+  --og-easing-enter: cubic-bezier(0.2, 0, 0, 1);
+  --og-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+}
