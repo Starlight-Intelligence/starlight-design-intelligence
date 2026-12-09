@@ -1,0 +1,141 @@
+{
+  "schema": "starlight.publication_systems.v1",
+  "version": "0.1.0",
+  "status": "candidate",
+  "authority": "Tokens come from the pinned brand packs listed per system. A role marked derived is computed from pack tokens by a stated rule. Nothing here replaces a brand pack, approves an identity, or registers a surface; identity decisions stay with the founder.",
+  "fonts": {
+    "instrument-sans": { "family": "Instrument Sans", "license": "OFL-1.1", "source": "npm:@fontsource/instrument-sans@5.3.1", "weights": [400, 500, 600, 700], "italic": [400] },
+    "instrument-serif": { "family": "Instrument Serif", "license": "OFL-1.1", "source": "npm:@fontsource/instrument-serif@5.3.1", "weights": [400], "italic": [400] },
+    "ibm-plex-mono": { "family": "IBM Plex Mono", "license": "OFL-1.1", "source": "npm:@fontsource/ibm-plex-mono@5.3.2", "weights": [400, 500], "italic": [] },
+    "geist": { "family": "Geist", "license": "OFL-1.1", "source": "npm:@fontsource/geist@5.3.1", "weights": [400, 500, 600, 700], "italic": [] },
+    "geist-mono": { "family": "Geist Mono", "license": "OFL-1.1", "source": "npm:@fontsource/geist-mono@5.3.1", "weights": [400, 500], "italic": [] },
+    "inter": { "family": "Inter", "license": "OFL-1.1", "source": "system-or-npm:@fontsource/inter@5.3.1", "weights": [400, 500, 600, 700], "italic": [] },
+    "jetbrains-mono": { "family": "JetBrains Mono", "license": "OFL-1.1", "source": "system-or-npm:@fontsource/jetbrains-mono", "weights": [400, 500], "italic": [] }
+  },
+  "ratios": {
+    "dark": { "muted": 0.68, "rule": 0.14, "raised_from_bg": null },
+    "light": { "muted": 0.64, "rule": 0.12, "raised": 0.04 }
+  },
+  "systems": {
+    "starlight-private-office": {
+      "display": "Starlight Private Office",
+      "owner_company": "Starlight Intelligence Systems",
+      "brand_pack": "brand-packs/sis",
+      "pack_files": ["brand-packs/sis/DESIGN.md", "brand-packs/sis/COPY.md", "brand-packs/sis/site-tokens/starlightintelligence-home.tokens.css"],
+      "surfaces": { "document": "light", "slides": "dark" },
+      "palettes": {
+        "dark": { "bg": "#070a10", "raised": "#0d1118", "text": "#ede6d8", "accent": "#c9a15c", "accent2": "#82d8e6", "emphasis": "#f0c87e", "provenance": "sis site tokens (pinned identity manifest read 2026-11-10)" },
+        "light": { "bg": "#efede7", "text": "#070a10", "accent": "#c9a15c", "accent2": "#82d8e6", "emphasis": "#070a10", "provenance": "sis site tokens, paper and ink roles" }
+      },
+      "type": { "display": "instrument-serif", "sans": "instrument-sans", "mono": "ibm-plex-mono" },
+      "voice": "Discreet, exact, first-person plural only for commitments. No urgency, no scarcity claims.",
+      "required_elements": ["confidentiality_label"],
+      "confidentiality_label": "Private brief. Not for onward distribution.",
+      "forbidden_terms": ["Guardian", "Gatekeeper", "Luminor", "Realm", "Academy Houses"],
+      "claim_policy": "Offer scope is stated as commitment-by-agreement and labelled offer-scope. Capability readiness, pricing and capacity are never asserted without an approval reference.",
+      "status": "candidate",
+      "open_decisions": [
+        "Founder-held Drive design notes name Geist, Fraunces and a peacock accent for this offer. The pinned SIS pack names Instrument Sans and Instrument Serif with gold and cyan. This system follows the pack; the founder decides whether the offer gets its own pack."
+      ]
+    },
+    "starlight-research-institute": {
+      "display": "Starlight Research Institute",
+      "owner_company": "Starlight Intelligence Systems",
+      "brand_pack": "brand-packs/sis",
+      "pack_files": ["brand-packs/sis/DESIGN.md", "brand-packs/sis/COPY.md", "brand-packs/sis/site-tokens/starlightintelligence-home.tokens.css"],
+      "surfaces": { "document": "light", "slides": "light" },
+      "palettes": {
+        "dark": { "bg": "#070a10", "raised": "#0d1118", "text": "#ede6d8", "accent": "#c9a15c", "accent2": "#82d8e6", "emphasis": "#f0c87e", "provenance": "sis site tokens" },
+        "light": { "bg": "#efede7", "text": "#070a10", "accent": "#c9a15c", "accent2": "#82d8e6", "emphasis": "#070a10", "provenance": "sis site tokens, paper and ink roles; SIS DESIGN.md asks light surfaces to read as laboratory or institution" }
+      },
+      "type": { "display": "instrument-serif", "sans": "instrument-sans", "mono": "ibm-plex-mono" },
+      "voice": "Plain, dated, hedged to the evidence. Every number has a source beside it.",
+      "required_elements": ["publication_status", "limitations", "references"],
+      "publication_statuses": ["internal draft", "working paper", "preprint", "technical report", "protocol", "essay"],
+      "forbidden_terms": ["Guardian", "Gatekeeper", "Luminor", "peer-reviewed", "accredited"],
+      "claim_policy": "Follows the Institute charter: an essay is a signed argument, a working paper is circulated for critique, a preprint states its review status, peer-reviewed needs venue verification for the exact version. A DOI identifies a version and does not attest review.",
+      "status": "candidate",
+      "open_decisions": [
+        "The founding charter is titled Starlight Institute. This system uses the name Starlight Research Institute from the commission; the founder confirms the public name."
+      ]
+    },
+    "starlight-intelligence-systems": {
+      "display": "Starlight Intelligence Systems",
+      "owner_company": "Starlight Intelligence Systems",
+      "brand_pack": "brand-packs/sis",
+      "pack_files": ["brand-packs/sis/DESIGN.md", "brand-packs/sis/COPY.md", "brand-packs/sis/site-tokens/starlightintelligence-home.tokens.css"],
+      "surfaces": { "document": "light", "slides": "dark" },
+      "palettes": {
+        "dark": { "bg": "#070a10", "raised": "#0d1118", "text": "#ede6d8", "accent": "#c9a15c", "accent2": "#82d8e6", "emphasis": "#f0c87e", "provenance": "sis site tokens" },
+        "light": { "bg": "#efede7", "text": "#070a10", "accent": "#c9a15c", "accent2": "#82d8e6", "emphasis": "#070a10", "provenance": "sis site tokens" }
+      },
+      "type": { "display": "instrument-serif", "sans": "instrument-sans", "mono": "ibm-plex-mono" },
+      "voice": "Curious, confident, warm, playful. Controls, costs, permissions and recovery stay literal.",
+      "required_elements": [],
+      "forbidden_terms": ["Guardian", "Gatekeeper", "Luminor", "Realm"],
+      "claim_policy": "Every capability claim names its evidence state: vision, proposal, preview or live. Counts carry a verification date from metrics/current.json.",
+      "status": "candidate",
+      "open_decisions": []
+    },
+    "starlight-academy": {
+      "display": "Starlight Academy",
+      "owner_company": "Starlight Intelligence Systems",
+      "brand_pack": "brand-packs/sis",
+      "pack_files": ["brand-packs/sis/DESIGN.md", "brand-packs/sis/COPY.md"],
+      "surfaces": { "document": "light", "slides": "light" },
+      "palettes": {
+        "dark": { "bg": "#070a10", "raised": "#0d1118", "text": "#ede6d8", "accent": "#c9a15c", "accent2": "#82d8e6", "emphasis": "#f0c87e", "provenance": "sis site tokens" },
+        "light": { "bg": "#efede7", "text": "#070a10", "accent": "#c9a15c", "accent2": "#82d8e6", "emphasis": "#070a10", "provenance": "sis site tokens; SIS Academy mode asks for brighter surfaces and visible progress" }
+      },
+      "type": { "display": "instrument-serif", "sans": "instrument-sans", "mono": "ibm-plex-mono" },
+      "voice": "Mentor tone: concrete next step, worked example, visible progress. No certification or outcome claims without records.",
+      "required_elements": ["learning_outcome"],
+      "forbidden_terms": ["Guardian", "Gatekeeper", "Luminor", "certified", "guaranteed"],
+      "claim_policy": "No certification, placement or income claim unless a source record exists. Progress is shown as work completed, not as a grade.",
+      "status": "candidate",
+      "open_decisions": [
+        "The SIS pack describes Academy mode in prose and has no Academy token file. This system reuses SIS light tokens; the founder decides whether Academy gets its own palette."
+      ]
+    },
+    "frankx-editorial": {
+      "display": "FrankX Editorial",
+      "owner_company": "FrankX",
+      "brand_pack": "brand-packs/frankx",
+      "pack_files": ["brand-packs/frankx/TOKENS.md", "brand-packs/frankx/DESIGN.md", "brand-packs/frankx/COPY.md"],
+      "surfaces": { "document": "light", "slides": "dark" },
+      "palettes": {
+        "dark": { "bg": "#0b0f14", "raised": "#111827", "text": "#f8fafc", "accent": "#14b8a6", "accent2": "#f59e0b", "emphasis": "#f8fafc", "provenance": "frankx TOKENS.md: color.bg, surface, text, accent, signal" },
+        "light": { "bg": "#f8fafc", "text": "#0b0f14", "accent": "#14b8a6", "accent2": "#f59e0b", "emphasis": "#0b0f14", "provenance": "frankx TOKENS.md values inverted; the pack allows lighter product pages. Derived, unsigned." }
+      },
+      "type": { "display": "inter", "sans": "inter", "mono": "jetbrains-mono" },
+      "voice": "Founder voice. Results first, understated, no guru authority, no emoji. Title stays AI Architect.",
+      "required_elements": [],
+      "forbidden_terms": ["Guardian", "Gatekeeper", "Luminor", "Realm", "Seeker", "AI Systems Architect", "Senior AI Architect"],
+      "claim_policy": "No Arcanea mythology. No unlabeled metaphysics. Independent project, not affiliated with any employer.",
+      "status": "candidate",
+      "open_decisions": [
+        "FrankX DESIGN.md allows Poppins as a compatibility display face. This system uses Inter for all text and omits Poppins."
+      ]
+    },
+    "arcanea-publishing": {
+      "display": "Arcanea Publishing",
+      "owner_company": "Arcanea",
+      "brand_pack": "brand-packs/arcanea",
+      "pack_files": ["brand-packs/arcanea/DESIGN.md", "brand-packs/arcanea/COPY.md", "brand-packs/arcanea/SOURCE_AUTHORITY.md"],
+      "surfaces": { "document": "dark", "slides": "dark" },
+      "palettes": {
+        "dark": { "bg": "#09090b", "raised": "#131316", "text": "#f4f1ea", "accent": "#00bcd4", "accent2": "#ffd700", "emphasis": "#ffd700", "provenance": "arcanea DESIGN.md colors: atlanteanTeal, arcaneanGold; bg from product TASTE.md; text and raised derived" }
+      },
+      "type": { "display": "instrument-serif", "sans": "geist", "mono": "geist-mono" },
+      "voice": "Mythic and exact. Canon names only as written in the locked canon; lore claims reference a canon file.",
+      "required_elements": ["canon_reference"],
+      "forbidden_terms": [],
+      "claim_policy": "Lore is cited to the canon file it comes from. The pack lists unresolved background-color conflicts; this system uses the product TASTE.md value and records the conflict.",
+      "status": "candidate",
+      "open_decisions": [
+        "Arcanea background references conflict (#09090b, #0b0e14, #05070f). This system uses #09090b until the owner reconciles them.",
+        "No light surface is defined in the pack; documents render on the dark surface."
+      ]
+    }
+  }
+}
