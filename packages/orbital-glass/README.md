@@ -33,7 +33,7 @@ npm run verify     # build check, lint, contrast, tests
 npm run screens    # headless Chromium screenshots into docs/screens/
 ```
 
-Lint rules: banned fonts, any other font family, hex or rgb outside the palette, more than two glass surfaces, nested glass, backdrop-filter outside `.og-glass`, motion without a reduced-motion path, infinite animations, emoji. Every rule has a fixture that must make it fail (`tests/fixtures/`).
+Lint rules (14): banned fonts, any other font family, hex or rgb outside the palette, other colour functions and named colours, more than two glass surfaces, nested glass, backdrop-filter outside `.og-glass`, radius other than 0, 24 or 12 tokens, uppercase text, motion without a reduced-motion path, motion without a named job, looping animations, emoji. It does not parse script behaviour: a self-scheduling animation loop or script-injected glass is not caught. Every rule has a fixture that must make it fail (`tests/fixtures/`).
 
 The specimen needs HTTP to load fonts (browsers block fonts over `file://`). `scripts/screens.mjs` serves the package on loopback; for a manual look, run `python3 -m http.server` in this folder.
 

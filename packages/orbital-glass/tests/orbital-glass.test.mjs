@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { mkdtempSync, cpSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { lintFile, lint, RULES } from '../scripts/lint.mjs';
@@ -15,7 +17,15 @@ const cases = {
   'banned-font': 'banned-font.css', 'font-family': 'font-family.css', 'hex-palette': 'hex-palette.css',
   'rgb-palette': 'rgb-palette.css', 'glass-count': 'glass-count.html', 'glass-nested': 'glass-nested.html',
   'glass-outside': 'glass-outside.css', 'reduced-motion': 'reduced-motion.css', 'idle-loop': 'idle-loop.css', emoji: 'emoji.html',
+  'colour-function': 'colour-function.css', radius: 'radius.css', uppercase: 'uppercase.css', 'motion-job': 'motion-job.css',
 };
+// Regressions found by the independent verifier: each slipped through the first lint.
+const regressions = [
+  ['colour-function', 'colour-named-mix.css'], ['colour-function', 'colour-named.css'],
+  ['font-family', 'font-shorthand.css'], ['glass-count', 'glass-single-quote.html'], ['glass-nested', 'glass-single-quote.html'],
+  ['glass-outside', 'glass-lookalike.css'], ['reduced-motion', 'reduced-comment-only.css'],
+  ['idle-loop', 'idle-count.css'], ['idle-loop', 'idle-smil.svg'],
+];
 
 test('every lint rule has a failing fixture', () => {
   assert.deepEqual(Object.keys(cases).sort(), Object.keys(RULES).sort());
@@ -26,6 +36,26 @@ for (const [rule, file] of Object.entries(cases)) {
     assert.ok(rules.includes(rule), `expected ${rule}, got ${JSON.stringify(rules)}`);
   });
 }
+for (const [rule, file] of regressions) {
+  test(`regression: ${rule} fires on ${file}`, () => {
+    assert.ok(lintFile(join(FX, file)).map(p => p.rule).includes(rule));
+  });
+}
+test('a plain check mark is typography, not emoji', () => {
+  assert.deepEqual(lintFile(join(FX, 'check-mark-ok.html')), []);
+});
+test('lint CLI runs from a path containing a space', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'og lint '));
+  const script = join(dir, 'scripts with space');
+  cpSync(join(PKG, 'scripts'), script, { recursive: true });
+  cpSync(join(PKG, 'tokens.json'), join(dir, 'tokens.json'));
+  let code = 0;
+  try { execFileSync(process.execPath, [join(script, 'lint.mjs'), join(FX, 'banned-font.css')], { encoding: 'utf8' }); } catch (e) { code = e.status; }
+  assert.equal(code, 1, 'lint must fail, not silently exit 0');
+});
+test('every shipped script parses', () => {
+  for (const f of ['orbital-glass.js', 'specimen.js']) execFileSync(process.execPath, ['--check', join(PKG, f)]);
+});
 test('clean fixture passes (palette colours, id links, two glass surfaces)', () => {
   assert.deepEqual(lintFile(join(FX, 'clean.html')), []);
 });

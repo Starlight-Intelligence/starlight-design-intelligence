@@ -82,6 +82,7 @@
     linear-gradient(to top, color-mix(in srgb, var(--og-gold) var(--glow), transparent), transparent var(--h)),
     var(--og-ink);
   box-shadow: inset 0 0 0 1px var(--og-glass-hairline);
+  /* Job: the gold outline confirms which frame the inspector now describes. */
   transition: box-shadow var(--og-duration-instant) var(--og-easing-enter);
 }
 .sp-frame[aria-pressed="true"] .sp-frame__art { box-shadow: inset 0 0 0 2px var(--og-gold); }
@@ -130,6 +131,7 @@
 .sp-trajectory[data-og-scroll-on] .sp-trajectory__stage { position: sticky; top: 0; min-height: 100vh; min-height: 100svh; }
 @media (min-width: 1000px) { .sp-trajectory__stage { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; column-gap: var(--og-space-12); } }
 .sp-gates { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--og-glass-hairline); }
+/* Job: a gate brightens as the trajectory line passes it, tying the list to the figure. */
 .sp-gate { display: grid; grid-template-columns: 28px 1fr auto; gap: var(--og-space-3); align-items: baseline; padding: var(--og-space-3) 0; border-bottom: 1px solid var(--og-glass-hairline); color: var(--og-text-quiet); transition: color var(--og-duration-quick) var(--og-easing-enter); }
 .sp-gate__n { font-family: var(--og-font-data); font-size: var(--og-font-size-micro); }
 .sp-gate__t { font-family: var(--og-font-data); font-size: var(--og-font-size-micro); }

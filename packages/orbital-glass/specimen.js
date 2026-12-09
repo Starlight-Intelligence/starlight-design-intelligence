@@ -146,4 +146,6 @@
   // Reduced motion or no scroll track: the finished figure, painted once.
   if (reduced() || !sec.hasAttribute('data-og-scroll-on')) { target = shown = 1; paint(1); }
   else { shown = target = parseFloat(sec.style.getPropertyValue('--og-progress')) || 0; paint(shown); }
+  // Reduced motion switched on mid-session: show the finished figure, not a frozen frame.
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', e => { if (e.matches) { cancelAnimationFrame(raf); raf = 0; target = shown = 1; paint(1); } });
 })();

@@ -42,10 +42,14 @@
     close.addEventListener('click', dismiss);
     actions.append(close);
     region.append(el);
-    let timer = timeout ? setTimeout(dismiss, timeout) : 0;
-    // Hovering or focusing a toast holds it, so nobody loses an Undo mid-reach.
+    let timer = 0;
+    const arm = () => { clearTimeout(timer); if (timeout) timer = setTimeout(dismiss, timeout); };
+    arm();
+    // Hovering or focusing a toast holds it, so nobody loses an Undo mid-reach; leaving re-arms it.
     el.addEventListener('pointerenter', () => clearTimeout(timer));
     el.addEventListener('focusin', () => clearTimeout(timer));
+    el.addEventListener('pointerleave', () => { if (!el.contains(doc.activeElement)) arm(); });
+    el.addEventListener('focusout', e => { if (!el.contains(e.relatedTarget)) arm(); });
     function dismiss() {
       clearTimeout(timer);
       if (reduced()) { el.remove(); return; }
@@ -100,8 +104,6 @@
       const opts = options();
       if (e.key === 'ArrowDown') { e.preventDefault(); open(); setActive(active + 1 >= opts.length ? 0 : active + 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); open(); setActive(active <= 0 ? opts.length - 1 : active - 1); }
-      else if (e.key === 'Home') { e.preventDefault(); setActive(0); }
-      else if (e.key === 'End') { e.preventDefault(); setActive(opts.length - 1); }
       else if (e.key === 'Enter') { e.preventDefault(); run(opts[active]); }
       else if (e.key === 'Escape') { if (!list.hidden) { e.preventDefault(); close(); } else { input.value = ''; input.blur(); } }
       else if (e.key === 'Tab') close();
@@ -133,10 +135,11 @@
         const body = table.tBodies[0];
         const rows = [...body.rows];
         const key = r => { const c = r.cells[idx]; return c.dataset.value ?? c.textContent.trim(); };
-        const numeric = rows.every(r => !isNaN(parseFloat(key(r))));
+        // Numeric only when every cell is a plain number (use data-value for formatted cells).
+        const numeric = rows.every(r => key(r) !== '' && Number.isFinite(Number(key(r))));
         rows.sort((a, b) => {
           const x = key(a), y = key(b);
-          const d = numeric ? parseFloat(x) - parseFloat(y) : x.localeCompare(y);
+          const d = numeric ? Number(x) - Number(y) : x.localeCompare(y, undefined, { numeric: true });
           return dir === 'ascending' ? d : -d;
         });
         body.append(...rows);

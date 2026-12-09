@@ -1,0 +1,1 @@
+<svg><circle r="2"><animate attributeName="r" values="1;2" dur="2s" repeatCount="indefinite"/></circle></svg>

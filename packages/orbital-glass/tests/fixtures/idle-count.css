@@ -1,0 +1,2 @@
+/* Job: x */ .s { animation: spin 2s 999; }
+@media (prefers-reduced-motion: reduce) { .s { animation: none; } }

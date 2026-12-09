@@ -1,0 +1,4 @@
+/* Job: */
+.ok { transition: color 120ms ease-out; }
+.x { transition: opacity 220ms ease-out; }
+@media (prefers-reduced-motion: reduce) { .x, .ok { transition: none; } }

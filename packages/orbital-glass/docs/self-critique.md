@@ -38,3 +38,21 @@ Three render rounds (the maximum allowed). Each round: `node scripts/screens.mjs
 | Open: SVG labels on mobile | **Known issue** | Gate labels in the trajectory figure are 12 px in a 800-wide viewBox, so they render near 6 px at 390 wide. The gate list carries the same information as text, but the labels should scale. Not fixed (round limit). |
 | Open: gate state at a boundary | **Known issue** | When the traveler sits exactly on a gate, the list can still mark the previous gate as current for one settle period, because the displayed progress approaches the threshold from below. Cosmetic. |
 | Open: 260vh track in full-page shots | **Known issue** | Full-page screenshots show the sticky stage at progress 0 followed by empty scroll track. That is how a scroll-driven section prints; the mid-scroll shots are the real evidence. |
+
+## Independent verifier (after round 3)
+
+A separate reviewer agent, which had not seen this critique, read the package and attacked the lint with fixtures in a scratch directory. It confirmed `npm run verify` exit 0 and found:
+
+| Finding | Action |
+|---|---|
+| Lint CLI silently exited 0 when its path contained a space (main-module check compared raw paths) | Fixed with `pathToFileURL`; test runs the CLI from a path with a space and expects exit 1. |
+| Lint missed hsl, oklch, named colours and `color-mix(purple)`; `font:` shorthand; numeric iteration counts; reduced-motion satisfied by a comment; `.og-glass-alt` matching `.og-glass`; single-quoted class attributes; SMIL `repeatCount="indefinite"`; `.svg` files; JS `iterations: Infinity` | Fixed. Four new rules (`colour-function`, `radius`, `uppercase`, `motion-job`) and a regression fixture for each reproduced miss. |
+| U+2713 check mark flagged as emoji | Fixed: emoji range narrowed to pictographs; test asserts a check mark passes. |
+| Home and End hijacked in the command field | Fixed: they move the caret again, per the APG combobox pattern. |
+| Shortcut hints A, R, X had no handler | Removed the hints rather than adding single-key shortcuts (WCAG 2.1.4). The round 3 `command-open` screenshot predates this and still shows them. |
+| Hovered or focused toast never re-armed its timer | Fixed: leaving re-arms it. |
+| Most transitions had no stated job | Fixed: every transition and animation now carries a `Job:` comment, enforced by the new `motion-job` rule, which immediately caught the toast exit. |
+| Sort treated "1.2k" as numeric | Fixed: numeric only when every key is a plain number; text sort is numeric-aware. |
+| Reduced motion enabled mid-session froze the trajectory | Fixed: it jumps to the finished figure. |
+
+Not fixed, stated as limits of a static lint: self-scheduling `requestAnimationFrame` or recursive `setTimeout` loops, and glass injected by script, are not detected. A syntax error introduced while applying these fixes was caught by a browser smoke check; a `node --check` test now guards both scripts.
