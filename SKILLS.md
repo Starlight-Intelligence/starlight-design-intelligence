@@ -56,7 +56,7 @@ Actual skills live under `skills/<name>/SKILL.md`. This file is an inventory; do
 
 | Task | Skill | Required evidence |
 | --- | --- | --- |
-| Executive brief, research report, executive deck or handout in PDF, PPTX, DOCX and HTML | [Editorial Foundry](skills/editorial-foundry/SKILL.md) | Clean `foundry check`, `receipt.json`, every page opened, independent review or a stated gap ([gate](evals/editorial-foundry-gate.md)) |
+| Executive brief, research report, executive deck or handout in PDF, PPTX, DOCX and HTML | `editorial-foundry` ([skill](skills/editorial-foundry/SKILL.md)) | Clean `foundry check`, `receipt.json`, every page opened, independent review or a stated gap ([gate](evals/editorial-foundry-gate.md)) |
 
 ## Frontier experience routing
 
