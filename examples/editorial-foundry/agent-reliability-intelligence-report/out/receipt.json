@@ -1,0 +1,163 @@
+{
+  "schema": "starlight.foundry_receipt.v1",
+  "publication": {
+    "id": "agent-reliability-intelligence-report",
+    "system": "starlight-research-institute",
+    "kind": "report",
+    "version": "0.1.0",
+    "date": "2026-12-09",
+    "pages": 8
+  },
+  "inputs": {
+    "spec": "publication.json",
+    "spec_sha256": "50cf6ff1167532d931a1bb5da7b682a64f319f8b6aeb354c639a59f7ccd29219",
+    "systems_sha256": "d4fef71c68fd6eb7cfd1c36b33689411aff3d27e7e2ef3419733c10e02721979",
+    "schema": "starlight.publication.v1"
+  },
+  "outputs": [
+    {
+      "path": "agent-reliability-intelligence-report.pdf",
+      "bytes": 111187,
+      "sha256": "fd8adf64096b48d15eba4e37dd36405ac8fc34f68a3593a1df14557b16133e31"
+    },
+    {
+      "path": "edition.html",
+      "bytes": 67355,
+      "sha256": "d0e74b792c9da5ceedaa76064724f1ead9792b2c6c5edc9f79113535633af9d4"
+    },
+    {
+      "path": "agent-reliability-intelligence-report.docx",
+      "bytes": 515829,
+      "sha256": "f9d3174548c32a999aad7f53f4035a9c3354ea0eb1a77788636d1cb307ea53bb"
+    }
+  ],
+  "gates": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "contrast": [
+    {
+      "pair": "text on bg",
+      "fg": "#070a10",
+      "bg": "#efede7",
+      "ratio": 16.92,
+      "need": 7.0,
+      "pass": true
+    },
+    {
+      "pair": "muted on bg",
+      "fg": "#5b5c5d",
+      "bg": "#efede7",
+      "ratio": 5.72,
+      "need": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "accent_text on bg",
+      "fg": "#7f683f",
+      "bg": "#efede7",
+      "ratio": 4.54,
+      "need": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "text on raised",
+      "fg": "#070a10",
+      "bg": "#e6e4de",
+      "ratio": 15.58,
+      "need": 7.0,
+      "pass": true
+    },
+    {
+      "pair": "on_accent on accent",
+      "fg": "#070a10",
+      "bg": "#c9a15c",
+      "ratio": 8.24,
+      "need": 4.5,
+      "pass": true
+    }
+  ],
+  "post": {
+    "pdf": {
+      "pages": 8,
+      "fonts": [
+        {
+          "name": "IBMPlexMono-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSerif-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSans-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSans-Bold",
+          "embedded": true
+        },
+        {
+          "name": "IBMPlexMono-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSans-Italic",
+          "embedded": true
+        }
+      ],
+      "unexpected_fonts": []
+    },
+    "docx_render": {
+      "pages": 8
+    }
+  },
+  "evidence": {
+    "sources": 18,
+    "claims": 23,
+    "claims_used": 23,
+    "verification": {
+      "verified-quote": 23,
+      "repo-fact": 0,
+      "derived": 0,
+      "owner-statement": 0,
+      "judgment": 0
+    }
+  },
+  "timings_s": {
+    "gates": 0.01,
+    "fonts": 0.0,
+    "html": 0.01,
+    "chromium": 1.9,
+    "pdf_checks": 0.55,
+    "docx": 0.14,
+    "docx_render": 1.02,
+    "total": 3.64
+  },
+  "tools": {
+    "python": "3.13.18",
+    "engine": "0.1.0",
+    "python-pptx": "1.0.2",
+    "python-docx": "1.2.0",
+    "jsonschema": "4.26.0",
+    "Pillow": "13.0.0",
+    "node": "v22.23.5",
+    "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
+    "pdftoppm": "pdftoppm version 24.02.0"
+  },
+  "maker": {
+    "provider": "anthropic",
+    "harness": "claude-code",
+    "role": "maker"
+  },
+  "independent_review": {
+    "provider": "anthropic",
+    "harness": "claude-code",
+    "rounds": 2,
+    "verdict": "Two review rounds on every page. All blockers from round one fixed. Round two re-checked 24 earlier findings: 18 fixed, 6 partly, 0 open. Remaining findings are listed in examples/editorial-foundry/BENCHMARK.md.",
+    "different_provider_from_maker": false,
+    "gap": "Reviewer shares the maker's provider. Not counted as independent sign-off.",
+    "note": "Pages read as rendered PNGs. Deck claim quotes were string-matched against the source repository at the pinned revision."
+  }
+}
