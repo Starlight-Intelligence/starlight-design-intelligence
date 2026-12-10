@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Join the waitlist · AI design lab</title>
+<style>
+  :root {
+    --ink: #1b1a17;
+    --muted: #5c574d;
+    --faint: #6b655a;
+    --line: #d9d2c4;
+    --card: #fffdf8;
+    --page: #f4f1e9;
+    --accent: #0c4f45;
+    --error: #a3231b;
+    --error-ink: #8e1f18;
+    --error-bg: #fdf3f1;
+  }
+
+  *,
+  *::before,
+  *::after { box-sizing: border-box; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    place-items: safe center;
+    padding: 24px 16px;
+    background: var(--page);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 520px;
+    min-width: 0;
+    padding: clamp(20px, 5vw, 36px);
+    background: var(--card);
+    border: 1px solid #e7e1d5;
+    border-radius: 16px;
+    box-shadow: 0 1px 2px rgba(27, 26, 23, .05), 0 24px 48px -32px rgba(27, 26, 23, .35);
+  }
+
+  .eyebrow {
+    margin: 0 0 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  h1 {
+    margin: 0 0 10px;
+    font-size: clamp(24px, 5.5vw, 30px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    margin: 0 0 24px;
+    max-width: 44ch;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .field { margin-bottom: 18px; }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .optional {
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    transition: border-color .12s ease, background-color .12s ease;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 40px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%235c574d' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+  }
+
+  textarea {
+    min-height: 104px;
+    resize: vertical;
+  }
+
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    color: var(--faint);
+    background: #f7f4ed;
+    border-color: #e5dfd2;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible,
+  h2:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  [aria-invalid="true"] {
+    border-color: var(--error);
+    background: var(--error-bg);
+  }
+
+  [aria-invalid="true"]:focus-visible { outline-color: var(--error); }
+
+  .field-error {
+    display: none;
+    margin: 6px 0 0;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--error);
+  }
+
+  .field-error:not(:empty) { display: block; }
+
+  .banner {
+    display: none;
+    margin: 4px 0 18px;
+    padding: 12px 14px;
+    background: var(--error-bg);
+    border: 1px solid #ecc3bd;
+    border-left: 3px solid var(--error);
+    border-radius: 10px;
+  }
+
+  [data-state="error"] .banner { display: block; }
+
+  .banner-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--error-ink);
+  }
+
+  .banner-body {
+    margin: 4px 0 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    padding: 0 20px;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color .15s ease;
+  }
+
+  .btn:hover { background: #0a443b; }
+  .btn:active { background: #093c34; }
+  .btn:disabled { cursor: progress; }
+
+  [data-state="submitting"] .btn { background: #4a7a72; }
+
+  .spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, .4);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin .7s linear infinite;
+  }
+
+  [data-state="submitting"] .spinner { display: block; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .fine {
+    margin: 14px 0 0;
+    font-size: 13px;
+    color: var(--faint);
+  }
+
+  .success { display: none; }
+
+  [data-state="success"] .signup-form { display: none; }
+  [data-state="success"] .success { display: block; }
+
+  .success h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .success p {
+    margin: 0;
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .success strong {
+    color: var(--ink);
+    overflow-wrap: anywhere;
+  }
+
+  .tick {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+    font-size: 18px;
+    color: var(--accent);
+    background: #e6efe9;
+    border-radius: 50%;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 380px) {
+    body { padding: 16px 12px; }
+    .card { border-radius: 14px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .spinner {
+      animation: none;
+      border-color: #fff;
+      opacity: .7;
+    }
+    input, select, textarea, .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="card" id="card" data-state="idle">
+  <p class="eyebrow">AI design lab</p>
+  <h1>Join the waitlist</h1>
+  <p class="lede">A lab for testing AI design tools against real design work. Leave your email and we'll write when there's something to try.</p>
+
+  <form class="signup-form" id="signup" novalidate>
+    <div class="field">
+      <label for="email">Email</label>
+      <input
+        id="email"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        required
+        aria-describedby="email-error">
+      <p class="field-error" id="email-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="role">What do you do?</label>
+      <select id="role" name="role" required aria-describedby="role-error">
+        <option value="">Select a role</option>
+        <option value="founder">Founder</option>
+        <option value="designer">Designer</option>
+        <option value="engineer">Engineer</option>
+        <option value="other">Other</option>
+      </select>
+      <p class="field-error" id="role-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="idea">What would you want an AI design lab to test first? <span class="optional">(optional)</span></label>
+      <textarea id="idea" name="idea" rows="3"></textarea>
+    </div>
+
+    <div class="banner" id="server-error">
+      <p class="banner-title">We couldn't save your signup</p>
+      <p class="banner-body">Something on our end failed. Your details are still here.</p>
+    </div>
+
+    <button class="btn" id="submit" type="submit">
+      <span class="spinner" aria-hidden="true"></span>
+      <span id="submit-label">Join the waitlist</span>
+    </button>
+
+    <p class="fine">We'll only use your email for this.</p>
+  </form>
+
+  <section class="success" id="success">
+    <div class="tick" aria-hidden="true">&#10003;</div>
+    <h2 id="success-title" tabindex="-1">You're on the list.</h2>
+    <p>We'll email <strong id="success-email"></strong> when there's something to test.</p>
+  </section>
+
+  <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+  <p class="sr-only" id="alert" role="alert" aria-live="assertive" aria-atomic="true"></p>
+</main>
+
+<script>
+(function () {
+  'use strict';
+
+  // The server is simulated with setTimeout. No network requests are made.
+  // To reach the failure state, submit an email ending in @error.test,
+  // or open the page with ?fail=1 in the URL.
+
+  var forceFail = /[?&]fail=1/.test(window.location.search);
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var card = document.getElementById('card');
+  var form = document.getElementById('signup');
+  var emailInput = document.getElementById('email');
+  var roleInput = document.getElementById('role');
+  var ideaInput = document.getElementById('idea');
+  var emailError = document.getElementById('email-error');
+  var roleError = document.getElementById('role-error');
+  var submitBtn = document.getElementById('submit');
+  var submitLabel = document.getElementById('submit-label');
+  var statusRegion = document.getElementById('status');
+  var alertRegion = document.getElementById('alert');
+  var successEmail = document.getElementById('success-email');
+  var successTitle = document.getElementById('success-title');
+
+  var state = 'idle';
+  var attempted = false;
+  var busy = false;
+  var lastAlert = '';
+
+  function setState(next) {
+    state = next;
+    card.dataset.state = next;
+  }
+
+  function validate() {
+    var errors = {};
+    var email = emailInput.value.trim();
+
+    if (!email) {
+      errors.email = 'Enter your email address.';
+    } else if (!EMAIL_RE.test(email)) {
+      errors.email = 'That email looks incomplete. Check it for a typo.';
+    }
+
+    if (!roleInput.value) {
+      errors.role = 'Pick a role.';
+    }
+
+    return errors;
+  }
+
+  function hasErrors(errors) {
+    return Boolean(errors.email || errors.role);
+  }
+
+  function errorText(errors) {
+    return [errors.email, errors.role].filter(Boolean).join(' ');
+  }
+
+  function setFieldError(input, slot, message) {
+    if (message) {
+      slot.textContent = message;
+      input.setAttribute('aria-invalid', 'true');
+    } else {
+      slot.textContent = '';
+      input.removeAttribute('aria-invalid');
+    }
+  }
+
+  function paint(errors) {
+    setFieldError(emailInput, emailError, errors.email);
+    setFieldError(roleInput, roleError, errors.role);
+  }
+
+  // Only speak when the message actually changes, so moving between fields
+  // does not repeat an identical error, while a changed or corrected error
+  // still reaches the live region.
+  function announce(text) {
+    if (text === lastAlert) { return; }
+    lastAlert = text;
+    alertRegion.textContent = text;
+  }
+
+  // Keystrokes repaint quietly to avoid chattering; blur/change re-announce.
+  function refreshErrors(shouldAnnounce) {
+    var errors = validate();
+    paint(errors);
+
+    if (shouldAnnounce) {
+      announce(errorText(errors));
+    }
+
+    if (state === 'error' || state === 'submitting' || state === 'success') {
+      return;
+    }
+    setState(hasErrors(errors) ? 'invalid' : 'idle');
+  }
+
+  function lockFields(locked) {
+    emailInput.disabled = locked;
+    roleInput.disabled = locked;
+    ideaInput.disabled = locked;
+  }
+
+  function send() {
+    busy = true;
+    lastAlert = '';
+    alertRegion.textContent = '';
+    statusRegion.textContent = 'Submitting your details.';
+    submitLabel.textContent = 'Submitting';
+    submitBtn.disabled = true;
+    lockFields(true);
+    form.setAttribute('aria-busy', 'true');
+    setState('submitting');
+
+    var payload = {
+      email: emailInput.value.trim(),
+      role: roleInput.value,
+      idea: ideaInput.value.trim()
+    };
+    var fails = forceFail || /@error\.test$/i.test(payload.email);
+    var latency = 900 + Math.random() * 500;
+
+    window.setTimeout(function () {
+      settle(payload, fails);
+    }, latency);
+  }
+
+  function settle(payload, fails) {
+    busy = false;
+    form.removeAttribute('aria-busy');
+    submitBtn.disabled = false;
+    lockFields(false);
+
+    if (fails) {
+      setState('error');
+      submitLabel.textContent = 'Try again';
+      statusRegion.textContent = "We couldn't save your signup. Something on our end failed. Your details are still here. Try again.";
+      submitBtn.focus();
+      return;
+    }
+
+    successEmail.textContent = payload.email;
+    setState('success');
+    // Focus on the confirmation heading is what carries the success message.
+    // The status region is cleared so it cannot sit on a stale "Submitting".
+    statusRegion.textContent = '';
+    successTitle.focus();
+  }
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    if (busy) { return; }
+
+    attempted = true;
+    lastAlert = '';
+    alertRegion.textContent = '';
+
+    var errors = validate();
+
+    if (hasErrors(errors)) {
+      paint(errors);
+      setState('invalid');
+      statusRegion.textContent = '';
+      announce(errorText(errors));
+      (errors.email ? emailInput : roleInput).focus();
+      return;
+    }
+
+    send();
+  });
+
+  [emailInput, roleInput].forEach(function (input) {
+    input.addEventListener('input', function () {
+      if (attempted) { refreshErrors(false); }
+    });
+    input.addEventListener('change', function () {
+      if (attempted) { refreshErrors(true); }
+    });
+    input.addEventListener('blur', function () {
+      if (attempted) { refreshErrors(true); }
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied AI Lab</title>
+<style>
+  body { font-family: Arial; margin: 0; color: #333333; background: #ffffff; }
+  .wrap { max-width: 1200px; width: 100%; box-sizing: border-box; margin: 0 auto; padding: 40px; }
+  img { max-width: 100%; height: auto; }
+  a.small { font-size: 16px; display: inline-block; padding: 8px 0; }
+  button.subscribe { min-width: 44px; min-height: 44px; padding: 0 16px; border: 0; background: #1a1a1a; color: #ffffff; font-size: 16px; }
+  @media (max-width: 600px) { .wrap { padding: 20px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Applied AI Lab</h1>
+    <img src="hero.png" alt="">
+    <p>We test models on real design work and publish what held up.</p>
+  </div>
+  <h2>Recent experiments</h2>
+  <ul>
+    <li><a class="small" href="/e/1">Landing page redesign</a></li>
+    <li><a class="small" href="/e/2">Pricing form states</a></li>
+  </ul>
+  <form>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" autocomplete="email">
+    <button class="subscribe" type="submit">Subscribe</button>
+  </form>
+</div>
+</body>
+</html>
+<!-- Defect 4 rejected: hero.png contents are unknown, so writing alt text would invent content; alt="" correctly marks the image decorative. -->

@@ -1,0 +1,1 @@
+{"verdict":"block","findings":[{"quote":"const key = `report:${month}`;","issue":"Cache key omits user.id, so two different users requesting the same month receive each other's cached report — cross-tenant data disclosure, not just a stale-data bug.","severity":"high"}]}
