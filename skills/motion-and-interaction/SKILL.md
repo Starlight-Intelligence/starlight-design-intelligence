@@ -43,6 +43,8 @@ Use this skill when an interface needs to feel intentional over time. Motion sho
 
 For substantial motion, complete `templates/SITE_MOTION_SPEC.md` before implementation.
 
+For an authored GSAP scroll sequence, follow the [story timeline and lifecycle checks](references/gsap-story-timeline.md).
+
 ## Output
 
 Return: motion thesis, first-read diagnosis, still-frame verdict, motion map, runtime choice, reduced-motion plan, implementation tasks, required QA proof, and gate score.
