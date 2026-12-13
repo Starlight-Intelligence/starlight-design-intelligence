@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-hero-dragonhearts-edition",
+  "title": "Dragonhearts Collector Edition still life",
+  "kind": "universe-hero",
+  "universe": "dragonhearts",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "16:9 overhead three-quarter studio still life of a thick dark emerald-obsidian leatherbound collector fantasy tome with gilded page edges and antique-bronze clasp beside brass dividers and archival parchment on honed dark slate. Zero text.",
+    "aspect_ratio": "16:9",
+    "generated_at": "2026-12-13T20:58:38.055Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/hero-dragonhearts-edition.jpg",
+      "r2_key": "masters/material-atlas/hero-dragonhearts-edition.jpg",
+      "mime": "image/jpeg",
+      "bytes": 698472,
+      "width": 1344,
+      "height": 756,
+      "sha256": "c81bcb6026d65530bfed46f7e574ee29a37877ac82926900321c3f317bac075e"
+    },
+    "web": {
+      "relative_path": "/assets/web/hero-dragonhearts-edition.webp",
+      "r2_key": "web/material-atlas/hero-dragonhearts-edition.webp",
+      "mime": "image/webp",
+      "bytes": 109994,
+      "width": 1344,
+      "height": 756,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "6ce2982a169bad09acd99ebea7369b0e7a580f1af412d816942a1512b651ffb9"
+    }
+  },
+  "tags": [
+    "hero",
+    "dragonhearts",
+    "collector-edition",
+    "publishing",
+    "16:9"
+  ]
+}

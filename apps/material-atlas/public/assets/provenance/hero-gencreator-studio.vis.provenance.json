@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-hero-gencreator-studio",
+  "title": "GenCreator Studio specimen surface",
+  "kind": "universe-hero",
+  "universe": "gencreator",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "16:9 luxury minimalist studio desk surface in warm archival limestone paper and ivory tones with heavy uncoated cotton specimen sheets, a faceted dark obsidian glass prism paperweight, and crisp architectural window shadow lines. Zero text.",
+    "aspect_ratio": "16:9",
+    "generated_at": "2026-12-13T20:58:38.055Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/hero-gencreator-studio.jpg",
+      "r2_key": "masters/material-atlas/hero-gencreator-studio.jpg",
+      "mime": "image/jpeg",
+      "bytes": 569028,
+      "width": 1344,
+      "height": 756,
+      "sha256": "b5c377e9c7911d0e6706110836ece234f2d86b7f08fcd2dd93e5c76b134b2f69"
+    },
+    "web": {
+      "relative_path": "/assets/web/hero-gencreator-studio.webp",
+      "r2_key": "web/material-atlas/hero-gencreator-studio.webp",
+      "mime": "image/webp",
+      "bytes": 47108,
+      "width": 1344,
+      "height": 756,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "b084278f960a5e1f0745d2797bcd5bb91459ccbbc42bcf5081b44694dde1426f"
+    }
+  },
+  "tags": [
+    "hero",
+    "gencreator",
+    "editorial",
+    "paper",
+    "16:9"
+  ]
+}

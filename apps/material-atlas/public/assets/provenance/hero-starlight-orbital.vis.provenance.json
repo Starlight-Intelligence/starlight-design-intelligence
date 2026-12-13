@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-hero-starlight-orbital",
+  "title": "Starlight Orbital Glass observatory scene",
+  "kind": "universe-hero",
+  "universe": "starlight",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "16:9 Leica architectural photograph of a floating precision optical glass torus refracting a single warm-gold and faint cyan light beam inside a vast nocturnal obsidian observatory hall with quiet negative space on the left. Zero text.",
+    "aspect_ratio": "16:9",
+    "generated_at": "2026-12-13T20:58:38.055Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/hero-starlight-orbital.jpg",
+      "r2_key": "masters/material-atlas/hero-starlight-orbital.jpg",
+      "mime": "image/jpeg",
+      "bytes": 561618,
+      "width": 1344,
+      "height": 756,
+      "sha256": "0504354602672ac1a60c294be3fb5a8814433086272a33727e7d93f6c7d26542"
+    },
+    "web": {
+      "relative_path": "/assets/web/hero-starlight-orbital.webp",
+      "r2_key": "web/material-atlas/hero-starlight-orbital.webp",
+      "mime": "image/webp",
+      "bytes": 44884,
+      "width": 1344,
+      "height": 756,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "c6f9d343ef1dab2fb2cc6c37b4a19c401e4978b0b7ca806a78f7df5631ec4d7d"
+    }
+  },
+  "tags": [
+    "hero",
+    "starlight",
+    "orbital-glass",
+    "observatory",
+    "16:9"
+  ]
+}

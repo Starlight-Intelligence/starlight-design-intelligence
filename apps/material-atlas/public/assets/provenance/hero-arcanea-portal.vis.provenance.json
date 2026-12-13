@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-hero-arcanea-portal",
+  "title": "Arcanea World Portal citadel scene",
+  "kind": "universe-hero",
+  "universe": "arcanea",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "16:9 widescreen cinematic matte painting of a monumental carved dark-slate and luminous azure-cyan crystal observatory citadel rising above a mirror-still twilight mana reservoir with restrained low mist. Zero text.",
+    "aspect_ratio": "16:9",
+    "generated_at": "2026-12-13T20:58:38.055Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/hero-arcanea-portal.jpg",
+      "r2_key": "masters/material-atlas/hero-arcanea-portal.jpg",
+      "mime": "image/jpeg",
+      "bytes": 591533,
+      "width": 1344,
+      "height": 756,
+      "sha256": "9b4339676c38074c161d212d85cf837294a34d1665812c362ad1a0fdbaf036c0"
+    },
+    "web": {
+      "relative_path": "/assets/web/hero-arcanea-portal.webp",
+      "r2_key": "web/material-atlas/hero-arcanea-portal.webp",
+      "mime": "image/webp",
+      "bytes": 51680,
+      "width": 1344,
+      "height": 756,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "3efa24d6c9d53840e1bb203ff97987e09d5f12d750e764990b82abfe63208e8b"
+    }
+  },
+  "tags": [
+    "hero",
+    "arcanea",
+    "world-portal",
+    "citadel",
+    "16:9"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-optical-glass",
+  "title": "Optical Glass prism macro",
+  "kind": "material-macro",
+  "universe": "starlight",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 Leica studio macro photograph of a solid precision-cut optical crown glass prism with brushed platinum bevel resting on dark honed volcanic obsidian, refracting a champagne-gold and faint cyan caustic arc onto stone below. Zero text or watermarks.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-13T20:58:38.055Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/optical-glass.jpg",
+      "r2_key": "masters/material-atlas/optical-glass.jpg",
+      "mime": "image/jpeg",
+      "bytes": 509304,
+      "width": 1152,
+      "height": 864,
+      "sha256": "9defe74731c8f7da1066bafe710a648bf737d59d03bc60b8555efb865d7743f4"
+    },
+    "web": {
+      "relative_path": "/assets/web/optical-glass.webp",
+      "r2_key": "web/material-atlas/optical-glass.webp",
+      "mime": "image/webp",
+      "bytes": 43514,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "8c7f890d19d993d25ceb71fc8ff448a8990b94090c2f1a1b056bc9ee292b4d6f"
+    }
+  },
+  "tags": [
+    "optical-glass",
+    "starlight",
+    "prism",
+    "refraction",
+    "macro"
+  ]
+}

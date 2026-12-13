@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-embossed-leather",
+  "title": "Embossed Collector Leather macro",
+  "kind": "material-macro",
+  "universe": "dragonhearts",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme macro studio photograph of collector-edition deep obsidian-emerald full-grain calfskin bookbinding leather with blind-debossed double border lines and 24k gold-foil stamped geometric corner ornament under raking light. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-13T20:58:38.055Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/embossed-leather.jpg",
+      "r2_key": "masters/material-atlas/embossed-leather.jpg",
+      "mime": "image/jpeg",
+      "bytes": 865456,
+      "width": 1152,
+      "height": 864,
+      "sha256": "94a7a85f2596ec2abbd246298b86289757b5d263f467238ad4c670d3a1320d9f"
+    },
+    "web": {
+      "relative_path": "/assets/web/embossed-leather.webp",
+      "r2_key": "web/material-atlas/embossed-leather.webp",
+      "mime": "image/webp",
+      "bytes": 195570,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "3bbf5e3d8d578f7463c0f6572ba85a67b44e458361f932f2c9c2e006d2b3275d"
+    }
+  },
+  "tags": [
+    "embossed-leather",
+    "dragonhearts",
+    "bookbinding",
+    "gold-foil",
+    "macro"
+  ]
+}

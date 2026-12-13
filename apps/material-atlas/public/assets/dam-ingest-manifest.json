@@ -1,0 +1,208 @@
+{
+  "schema": "starlight-dam.ingest-manifest.v1",
+  "generated_at": "2026-12-13T20:58:38.055Z",
+  "target_service": "repos/starlight-dam (POST /ingest)",
+  "bucket_archival": "starlight-masters",
+  "bucket_public_web": "starlight-public-assets",
+  "items": [
+    {
+      "asset_id": "sl-mat-optical-glass",
+      "brand": "starlight",
+      "kind": "material-macro",
+      "r2_key_master": "masters/material-atlas/optical-glass.jpg",
+      "r2_key_web": "web/material-atlas/optical-glass.webp",
+      "sha256_master": "9defe74731c8f7da1066bafe710a648bf737d59d03bc60b8555efb865d7743f4",
+      "sha256_web": "8c7f890d19d993d25ceb71fc8ff448a8990b94090c2f1a1b056bc9ee292b4d6f",
+      "web_bytes": 43514,
+      "web_dimensions": "1152x864",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/optical-glass.vis.provenance.json",
+      "tags": [
+        "optical-glass",
+        "starlight",
+        "prism",
+        "refraction",
+        "macro"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-obsidian",
+      "brand": "starlight",
+      "kind": "material-macro",
+      "r2_key_master": "masters/material-atlas/obsidian.jpg",
+      "r2_key_web": "web/material-atlas/obsidian.webp",
+      "sha256_master": "8f221751484b1e363598d515219990c7adf4abf79f9ed24cdf76dbd87cc3e1aa",
+      "sha256_web": "8bdbc3b44acd86d0d53b4a06693822e71b4138dedb01c511a9c71e5fa068bd0a",
+      "web_bytes": 35782,
+      "web_dimensions": "1152x864",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/obsidian.vis.provenance.json",
+      "tags": [
+        "obsidian",
+        "starlight",
+        "stone",
+        "macro"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-satin-titanium",
+      "brand": "starlight",
+      "kind": "material-macro",
+      "r2_key_master": "masters/material-atlas/satin-titanium.jpg",
+      "r2_key_web": "web/material-atlas/satin-titanium.webp",
+      "sha256_master": "1c63d8654e970165900ecda0491cc45e30fca8c6f1dc2a5546dbe2cdbd58ec52",
+      "sha256_web": "f9678515ee6fe58e587df112423de8615cac8ae3e1a3e77e58f4a78673c0f0b1",
+      "web_bytes": 116646,
+      "web_dimensions": "1152x864",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/satin-titanium.vis.provenance.json",
+      "tags": [
+        "satin-titanium",
+        "starlight",
+        "metal",
+        "cnc",
+        "macro"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-dragonsteel",
+      "brand": "arcanea",
+      "kind": "material-macro",
+      "r2_key_master": "masters/material-atlas/dragonsteel.jpg",
+      "r2_key_web": "web/material-atlas/dragonsteel.webp",
+      "sha256_master": "b726de39d4364de63eac523fb35d811ccfc62e2b2e52a60a635a855dd86edd2f",
+      "sha256_web": "230f84cea9329d6fed7777ed5ce806c528444719e713347d021038cf71173e33",
+      "web_bytes": 292424,
+      "web_dimensions": "1152x864",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/dragonsteel.vis.provenance.json",
+      "tags": [
+        "dragonsteel",
+        "arcanea",
+        "damascus",
+        "forge",
+        "macro"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-mana-crystal",
+      "brand": "arcanea",
+      "kind": "material-macro",
+      "r2_key_master": "masters/material-atlas/mana-crystal.jpg",
+      "r2_key_web": "web/material-atlas/mana-crystal.webp",
+      "sha256_master": "d45c5b18867b76718ce7bfa774f5ad4bc8be5c60877eb17eb83e973f054122fc",
+      "sha256_web": "208c8277013da1e07cb09ba76beea640d282721ff93ddb60018ea0ff41cd8fa5",
+      "web_bytes": 95902,
+      "web_dimensions": "1152x864",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/mana-crystal.vis.provenance.json",
+      "tags": [
+        "mana-crystal",
+        "arcanea",
+        "crystal",
+        "mineral",
+        "macro"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-embossed-leather",
+      "brand": "dragonhearts",
+      "kind": "material-macro",
+      "r2_key_master": "masters/material-atlas/embossed-leather.jpg",
+      "r2_key_web": "web/material-atlas/embossed-leather.webp",
+      "sha256_master": "94a7a85f2596ec2abbd246298b86289757b5d263f467238ad4c670d3a1320d9f",
+      "sha256_web": "3bbf5e3d8d578f7463c0f6572ba85a67b44e458361f932f2c9c2e006d2b3275d",
+      "web_bytes": 195570,
+      "web_dimensions": "1152x864",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/embossed-leather.vis.provenance.json",
+      "tags": [
+        "embossed-leather",
+        "dragonhearts",
+        "bookbinding",
+        "gold-foil",
+        "macro"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-hero-starlight-orbital",
+      "brand": "starlight",
+      "kind": "universe-hero",
+      "r2_key_master": "masters/material-atlas/hero-starlight-orbital.jpg",
+      "r2_key_web": "web/material-atlas/hero-starlight-orbital.webp",
+      "sha256_master": "0504354602672ac1a60c294be3fb5a8814433086272a33727e7d93f6c7d26542",
+      "sha256_web": "c6f9d343ef1dab2fb2cc6c37b4a19c401e4978b0b7ca806a78f7df5631ec4d7d",
+      "web_bytes": 44884,
+      "web_dimensions": "1344x756",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/hero-starlight-orbital.vis.provenance.json",
+      "tags": [
+        "hero",
+        "starlight",
+        "orbital-glass",
+        "observatory",
+        "16:9"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-hero-arcanea-portal",
+      "brand": "arcanea",
+      "kind": "universe-hero",
+      "r2_key_master": "masters/material-atlas/hero-arcanea-portal.jpg",
+      "r2_key_web": "web/material-atlas/hero-arcanea-portal.webp",
+      "sha256_master": "9b4339676c38074c161d212d85cf837294a34d1665812c362ad1a0fdbaf036c0",
+      "sha256_web": "3efa24d6c9d53840e1bb203ff97987e09d5f12d750e764990b82abfe63208e8b",
+      "web_bytes": 51680,
+      "web_dimensions": "1344x756",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/hero-arcanea-portal.vis.provenance.json",
+      "tags": [
+        "hero",
+        "arcanea",
+        "world-portal",
+        "citadel",
+        "16:9"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-hero-dragonhearts-edition",
+      "brand": "dragonhearts",
+      "kind": "universe-hero",
+      "r2_key_master": "masters/material-atlas/hero-dragonhearts-edition.jpg",
+      "r2_key_web": "web/material-atlas/hero-dragonhearts-edition.webp",
+      "sha256_master": "c81bcb6026d65530bfed46f7e574ee29a37877ac82926900321c3f317bac075e",
+      "sha256_web": "6ce2982a169bad09acd99ebea7369b0e7a580f1af412d816942a1512b651ffb9",
+      "web_bytes": 109994,
+      "web_dimensions": "1344x756",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/hero-dragonhearts-edition.vis.provenance.json",
+      "tags": [
+        "hero",
+        "dragonhearts",
+        "collector-edition",
+        "publishing",
+        "16:9"
+      ]
+    },
+    {
+      "asset_id": "sl-mat-hero-gencreator-studio",
+      "brand": "gencreator",
+      "kind": "universe-hero",
+      "r2_key_master": "masters/material-atlas/hero-gencreator-studio.jpg",
+      "r2_key_web": "web/material-atlas/hero-gencreator-studio.webp",
+      "sha256_master": "b5c377e9c7911d0e6706110836ece234f2d86b7f08fcd2dd93e5c76b134b2f69",
+      "sha256_web": "b084278f960a5e1f0745d2797bcd5bb91459ccbbc42bcf5081b44694dde1426f",
+      "web_bytes": 47108,
+      "web_dimensions": "1344x756",
+      "rights_status": "owned-generated",
+      "provenance_sidecar": "/assets/provenance/hero-gencreator-studio.vis.provenance.json",
+      "tags": [
+        "hero",
+        "gencreator",
+        "editorial",
+        "paper",
+        "16:9"
+      ]
+    }
+  ]
+}

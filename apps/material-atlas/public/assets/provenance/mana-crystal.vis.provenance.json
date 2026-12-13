@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-mana-crystal",
+  "title": "Mana Crystal mineral macro",
+  "kind": "material-macro",
+  "universe": "arcanea",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 macro museum mineral photograph of faceted translucent azure-cyan and pale champagne-gold crystalline mana quartz emerging from dark carved basalt matrix stone under dark showcase spotlighting. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-13T20:58:38.055Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/mana-crystal.jpg",
+      "r2_key": "masters/material-atlas/mana-crystal.jpg",
+      "mime": "image/jpeg",
+      "bytes": 663594,
+      "width": 1152,
+      "height": 864,
+      "sha256": "d45c5b18867b76718ce7bfa774f5ad4bc8be5c60877eb17eb83e973f054122fc"
+    },
+    "web": {
+      "relative_path": "/assets/web/mana-crystal.webp",
+      "r2_key": "web/material-atlas/mana-crystal.webp",
+      "mime": "image/webp",
+      "bytes": 95902,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "208c8277013da1e07cb09ba76beea640d282721ff93ddb60018ea0ff41cd8fa5"
+    }
+  },
+  "tags": [
+    "mana-crystal",
+    "arcanea",
+    "crystal",
+    "mineral",
+    "macro"
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-obsidian",
+  "title": "Honed Obsidian bevel macro",
+  "kind": "material-macro",
+  "universe": "starlight",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme studio macro photograph of a hand-honed volcanic black obsidian architectural slab transitioning from matte conchoidal slate to mirror-dark glass facet with warm champagne-gold rim light along a 45-degree bevel edge. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-13T20:58:38.055Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/obsidian.jpg",
+      "r2_key": "masters/material-atlas/obsidian.jpg",
+      "mime": "image/jpeg",
+      "bytes": 475970,
+      "width": 1152,
+      "height": 864,
+      "sha256": "8f221751484b1e363598d515219990c7adf4abf79f9ed24cdf76dbd87cc3e1aa"
+    },
+    "web": {
+      "relative_path": "/assets/web/obsidian.webp",
+      "r2_key": "web/material-atlas/obsidian.webp",
+      "mime": "image/webp",
+      "bytes": 35782,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "8bdbc3b44acd86d0d53b4a06693822e71b4138dedb01c511a9c71e5fa068bd0a"
+    }
+  },
+  "tags": [
+    "obsidian",
+    "starlight",
+    "stone",
+    "macro"
+  ]
+}

@@ -40,3 +40,14 @@ pack, the owning product repository, rights evidence, or the release contract.
 
 Actual skills live under `skills/<name>/SKILL.md`. This file is an inventory; do not create a root `skill.md`.
 <!-- STARLIGHT-REPO-CONTRACT:END -->
+
+## Cinematic Web & Material Intelligence Skills
+
+- `cinematic-art-direction`
+- `pbr-material-authoring`
+- `optical-and-fantasy-materials`
+- `cinematic-asset-production`
+- `cinematic-web-choreography`
+- `fantasy-world-portals`
+- `collector-edition-commerce`
+- `v0-art-directed-generation`

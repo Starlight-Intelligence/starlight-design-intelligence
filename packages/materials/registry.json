@@ -166,6 +166,34 @@
           "target": "~/components/starlight-materials/primitives/ui/sheet.tsx"
         }
       ]
+    },
+    {
+      "name": "material-catalog",
+      "type": "registry:lib",
+      "title": "Material Atlas catalog & brief compiler",
+      "description": "Typed 15-material catalog across 5 visual universes plus the v0/Codex/Claude Experience Brief Compiler.",
+      "files": [
+        {
+          "path": "src/catalog/types.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/types.ts"
+        },
+        {
+          "path": "src/catalog/materials-catalog.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/materials-catalog.ts"
+        },
+        {
+          "path": "src/catalog/brief-compiler.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/brief-compiler.ts"
+        },
+        {
+          "path": "src/catalog/index.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/index.ts"
+        }
+      ]
     }
   ]
 }
