@@ -232,6 +232,53 @@ for (const width of [375, 768, 1440]) {
   });
   await shot(`material-review-${width}px`, false);
 }
+// Exercise real focus order and hit testing without following external links.
+for (const width of [375, 768, 1440]) {
+  await check(`Material links by keyboard and touch at ${width}px`, async () => {
+    const probe = await browser.newPage({ viewport: { width, height: 900 }, hasTouch: true });
+    try {
+      await probe.goto(report.url, { waitUntil: 'networkidle' });
+      const list = probe.getByRole('list', { name: 'Material sources' });
+      const links = list.getByRole('link');
+      assert.deepEqual(await links.allTextContents(), ['Material rules', 'Token definitions', 'Component styles']);
+      await probe.evaluate(() => {
+        window.linkHits = [];
+        document.addEventListener('click', event => {
+          const anchor = event.target.closest('a');
+          if (!anchor) return;
+          event.preventDefault();
+          window.linkHits.push([anchor.href, event.pointerType || 'keyboard', event.isTrusted]);
+        }, true);
+      });
+      const urls = await links.evaluateAll(nodes => nodes.map(node => node.href));
+      assert.equal(new Set(urls).size, 3);
+      for (const forcedColors of ['none', 'active']) {
+        await probe.emulateMedia({ forcedColors, reducedMotion: 'reduce' });
+        await probe.getByRole('button', { name: 'Preview glass', exact: true }).focus();
+        for (const [i, url] of urls.entries()) {
+          await probe.keyboard.press('Tab');
+          const link = links.nth(i);
+          assert.ok(await link.evaluate(node => node.matches(':focus-visible')));
+          const box = await link.boundingBox();
+          assert.ok(box && box.width >= 44 && box.height >= 44 && box.x >= 0 && box.x + box.width <= width);
+          if (i === 1) {
+            const file = path.join(evidence, `material-links-${width}-forced-${forcedColors}.png`);
+            await list.locator('..').screenshot({ path: file, animations: 'disabled' });
+            report.screenshots.push(file);
+          }
+          await probe.keyboard.press('Enter');
+          assert.deepEqual(await probe.evaluate(() => window.linkHits.splice(0)), [[url, 'keyboard', true]]);
+        }
+        for (const [i, url] of urls.entries()) {
+          await links.nth(i).tap({ timeout: 5000 });
+          assert.deepEqual(await probe.evaluate(() => window.linkHits.splice(0)), [[url, 'touch', true]]);
+        }
+      }
+    } finally {
+      await probe.close();
+    }
+  });
+}
 await check('No browser or network errors in the console', async () => {
   assert.deepEqual(report.pageErrors, []);
   assert.deepEqual(report.consoleErrors, []);
