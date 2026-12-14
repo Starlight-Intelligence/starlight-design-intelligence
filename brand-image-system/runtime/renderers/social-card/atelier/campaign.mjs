@@ -25,7 +25,7 @@ export function resolveCast(role,inventory) {
   return {...items[0],role,characterId:host?'host.frank':members[role],referenceOnly:true}
 }
 
-export function prepare({repo,revision,inventory,bindings,date,version}) {
+export function prepare({repo,revision,inventory,bindings,date,version,sessionRef}) {
   if(!/^[a-f0-9]{40}$/.test(revision)) throw Error('Pin the article revision')
   const git=path=>execFileSync('git',['-C',repo,'show',revision+':'+path],{maxBuffer:8000000})
   const mark='public/images/brand/logo-mark-v2.png'
@@ -58,7 +58,7 @@ export function prepare({repo,revision,inventory,bindings,date,version}) {
     refs[b.id]={
       art: {sha256:digest,version:digest.slice(0,12),record:null},
       logo,rights:'unverified',version,
-      settings:{source,inventory:hash(JSON.stringify(inventory)),assignment:hash(JSON.stringify(b))},
+      settings:{source,sessionRef,inventory:hash(JSON.stringify(inventory)),assignment:hash(JSON.stringify(b))},
       direction:{audience:'FrankX readers choosing an AI workflow',action:b.alt,
         tokens:{display:'poppins',mono:'mono'},medium:'diagram',template:'split'}
     }
@@ -82,11 +82,13 @@ export function assess(item,receipt,reviewer) {
   return review(receipt.scores,{...receipt.evidence,sha256:item.sha256},item.scoreThreshold).holds.length===0
 }
 
-export async function exportRasters(dest,ledger,sharp) {
+export async function exportRasters(dest,ledger,sharp,sessionRef) {
   const assets=[]
   for(const item of json(join(dest,'manifest.json'))) {
     const svg=read(join(dest,item.output))
     if(hash(svg)!==item.sha256) throw Error('Composition drift')
+    const sourceMetadata=read(join(dest,item.output+'.vis.provenance.json'))
+    if(JSON.parse(sourceMetadata).asset?.sha256!==item.sha256) throw Error('Source sidecar drift')
     for(const width of item.channel==='hero'?[640,1280,1920]:[item.width]) {
       const ext=item.channel==='hero'?'webp':'png'
       const output=item.output.replace('.svg','-'+width+'.'+ext)
@@ -96,7 +98,10 @@ export async function exportRasters(dest,ledger,sharp) {
         context:hash(JSON.stringify(item)),encoder:sharp.versions,method:'Atelier raster export',review:'hold'}
       const file=join(dest,output)
       writeFileSync(file,data,{flag:'wx'})
-      write(file+'.vis.provenance.json',provenance(record))
+      const sidecar=provenance(record)
+      sidecar.agent.session_ref=sessionRef || null
+      sidecar.generation.settings.sourceSidecarSha256=hash(sourceMetadata)
+      write(file+'.vis.provenance.json',sidecar)
       const line=JSON.stringify({project:'Atelier',author:item.author,created:item.created,review:'hold',
         output:file,sha256:record.sha256,source:item.sha256,method:record.method,promptHash:item.promptHash})+'\n'
       for(const path of [join(dest,'production-ledger.jsonl'),ledger]) appendFileSync(path,line)
@@ -134,7 +139,7 @@ if(import.meta.main) {
     const sharp=(await import('sharp')).default
     sharp.cache(false)
     sharp.concurrency(1)
-    console.log(await exportRasters(dest,ledger,sharp),'exports')
+    console.log(await exportRasters(dest,ledger,sharp,process.argv[5]),'exports')
   } else {
     const {inventory,bindings,...args}=json(config)
     console.log(build(prepare({...args,inventory:json(inventory),bindings:json(bindings)}),dest,ledger),'compositions')

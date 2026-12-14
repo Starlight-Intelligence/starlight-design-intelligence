@@ -4,6 +4,7 @@ import {readFileSync,writeFileSync,lstatSync} from 'node:fs'
 import {join} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
 import {criteria,review} from './atelier.mjs'
+import {checkAtelierTrace} from './provenance.mjs'
 import {roles} from './flagship.mjs'
 
 const digest=data=>createHash('sha256').update(data).digest('hex')
@@ -79,7 +80,14 @@ export function inspectEdition(dir) {
       mediaJob:master.job,route})
     const meta=json(dir,output+'.vis.provenance.json')
     const gaps=[]
-    if(!meta.generation.model) gaps.push('generation.model absent for deterministic composition')
+    if(meta.generation.provider==='Atelier') {
+      const trace=checkAtelierTrace(output,meta,name=>read(dir,name))
+      const pin=meta.generation.settings.sourceSidecarSha256
+      if(!pin) gaps.push('missing SVG sidecar digest')
+      else required(pin===trace.sidecarDigest,'Source metadata changed')
+      if(!trace.parent.agent?.session_ref && !trace.parent.generation.settings.sessionRef)
+        gaps.push('missing SVG session reference')
+    } else if(!meta.generation.model) gaps.push('missing model')
     if(!meta.agent?.session_ref) gaps.push('agent.session_ref missing')
     if(!/^asset_[a-f0-9]{24}$/.test(meta.asset.asset_id||'')||
        !/^ver_[a-f0-9]{32}$/.test(meta.asset.version_id||'')) gaps.push('VIS output and version IDs unbound')

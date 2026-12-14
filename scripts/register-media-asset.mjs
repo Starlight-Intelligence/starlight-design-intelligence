@@ -1,3 +1,4 @@
+import { checkAtelierRegistration } from "../brand-image-system/runtime/renderers/social-card/atelier/provenance.mjs";
 import { createHash, randomUUID } from "node:crypto";
 import {
   closeSync, existsSync, fstatSync, fsyncSync, lstatSync, openSync,
@@ -128,7 +129,11 @@ export function prepareRegistration({ jobPath, bindingPath, assetRoot }) {
     const sidecar = decode(provenance.bytes);
     check("sidecar", sidecar);
     const generation = sidecar.generation;
-    if (![generation.prompt, generation.model, generation.provider, sidecar.agent?.session_ref].every(value => typeof value === "string" && value.trim()) || !Object.hasOwn(generation, "seed")) {
+    if (generation.provider === "Atelier" || job.sourceMethod === "deterministic SVG composition") {
+      checkAtelierRegistration(job, path, sidecar, bound,
+        name => artifact(jobRoot, name, budget, name.endsWith(".json") ? MAX_JSON : MAX_FILE).bytes,
+        parent => check("sidecar", parent));
+    } else if (![generation.prompt, generation.model, generation.provider, sidecar.agent?.session_ref].every(value => typeof value === "string" && value.trim()) || !Object.hasOwn(generation, "seed")) {
       throw new Error("Sidecar must retain exact prompt, model, provider, seed (null if unavailable) and agent session");
     }
     if (sidecar.asset?.sha256 !== bound.sha256 || sidecar.asset?.asset_id !== bound.assetId || sidecar.asset?.version_id !== bound.versionId) {

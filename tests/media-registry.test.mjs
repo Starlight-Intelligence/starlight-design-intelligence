@@ -230,3 +230,80 @@ test("native CLI performs preview/apply/audit and reports failures with nonzero 
   writeFileSync(join(f.jobRoot, "output.txt"), "modified");
   assert.equal(cli(["--audit", "--asset-root", f.assetRoot, "--registry", f.registryPath]).status, 1);
 });
+
+// Synthetic bytes exercise registration evidence only. No campaign or live VIS mutation.
+function atelierFixture(t) {
+  const f = fixture(t);
+  const output = "plate-01-social-1080.png";
+  const source = "plate-01-social.svg";
+  const svg = Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><title>Fixture</title></svg>');
+  const digest = sha256("fixture inputs");
+  const bound = f.binding.assets[0];
+  f.job.paths.outputs = [output];
+  f.job.sourceMethod = "deterministic SVG composition";
+  bound.outputPath = output;
+  bound.lineage = {kind:"derivative", sourceAssetId:"asset_"+"c".repeat(24),sourceVersionId:"ver_"+"d".repeat(32)};
+  const settings = {channel:"social",width:1080,height:1350,renderer:digest,compositor:digest,
+    source:{sha256:digest},sourceArt:digest,fonts:[digest,digest],logo:digest,assignment:digest};
+  const sidecar = f.sidecar;
+  sidecar.skill = {name:"atelier-editorial-composition"};
+  sidecar.evaluation = {review:"approved",gate:{holds:[],total:95,status:"eligible for owner review",publish:false}};
+  sidecar.rights = {status:"owned"};
+  Object.assign(sidecar.asset,{relative_path:output,media_type:"image"});
+  Object.assign(sidecar.generation,{model:null,provider:"Atelier",output_paths:[output],
+    settings:{...settings,parent:sha256(svg),encoder:{sharp:"test encoder"},method:"Atelier raster export"}});
+  const parent = structuredClone(sidecar);
+  Object.assign(parent.asset,{asset_id:bound.lineage.sourceAssetId, version_id:bound.lineage.sourceVersionId,
+    relative_path:source,sha256:sha256(svg)});
+  Object.assign(parent.generation,{output_paths:[source],
+    settings:{...settings,parent:digest,method:"deterministic SVG composition"}});
+  const parentPath = join(f.jobRoot,source+".vis.provenance.json");
+  json(parentPath,parent);
+  sidecar.generation.settings.sourceSidecarSha256 = sha256(readFileSync(parentPath));
+  f.sidecarPath = join(f.jobRoot,output+".vis.provenance.json");
+  writeFileSync(join(f.jobRoot,output),readFileSync(join(f.jobRoot,"output.txt")));
+  writeFileSync(join(f.jobRoot,source),svg);
+  json(f.jobPath,f.job);
+  json(f.bindingPath,f.binding);
+  json(f.sidecarPath,sidecar);
+  return {...f,parentPath,parent,source};
+}
+
+test("Atelier accepts a fully linked deterministic derivative without a fictional model",t=>{
+  const f=atelierFixture(t);
+  assert.equal(prepareRegistration(f).outputs[0].versionId,f.binding.assets[0].versionId);
+  assert.deepEqual(JSON.parse(readFileSync(f.registryPath)),empty);
+  f.parent.agent.session_ref="another session";
+  json(f.parentPath,f.parent);
+  assert.throws(()=>prepareRegistration(f),/sidecar bytes/);
+});
+
+test("Atelier requires review, session, fonts, source bytes and VIS lineage",t=>{
+  const f=atelierFixture(t);
+  for(const mutate of [
+    s=>{s.agent.session_ref=null;},s=>{s.evaluation.review="hold";},s=>{s.evaluation.gate.holds=["rights"];},
+    s=>{s.evaluation.gate.total=89;},s=>{s.rights.status="unverified";},s=>{s.generation.settings.fonts=[];},
+    s=>{s.generation.settings.renderer=sha256("different");},s=>{s.generation.model="invented";},
+    s=>{delete s.generation.seed;},s=>{delete s.generation.settings.sourceSidecarSha256;}
+  ]) {
+    const changed=structuredClone(f.sidecar);
+    mutate(changed);
+    json(f.sidecarPath,changed);
+    assert.throws(()=>prepareRegistration(f),/Atelier provenance/);
+  }
+  json(f.sidecarPath,f.sidecar);
+  const changed=structuredClone(f.binding);
+  changed.assets[0].lineage={kind:"source"};
+  json(f.bindingPath,changed);
+  assert.throws(()=>prepareRegistration(f),/VIS source version/);
+  json(f.bindingPath,f.binding);
+  writeFileSync(join(f.jobRoot,f.source),"changed");
+  assert.throws(()=>prepareRegistration(f),/composition bytes/);
+});
+
+test("ordinary model-generated assets still require a nonempty model",t=>{
+  const f=fixture(t);
+  f.sidecar.generation.model=null;
+  json(f.sidecarPath,f.sidecar);
+  assert.throws(()=>prepareRegistration(f),/model/);
+});

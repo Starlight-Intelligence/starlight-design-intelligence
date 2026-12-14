@@ -33,12 +33,12 @@ Use [the retrieval protocol](../../../../../playbooks/character-canon-retrieval.
 - **Social.** Lead with the evidence in the top crop. Repeat the test at phone width. Read the social title aloud without the article.
 - **Independent review.** Give the reviewer the exported bytes, article and source sheets without the maker's scores. Require ten marks, the independent craft score, specific defects and receipts tied to the exact export. Pass the reviewer identity from the trusted review workflow to assess. Its structural checks cannot authenticate a person. Keep the approved list empty until VIS and the owner clear the exact placement.
 
-The private config names repo (FrankX checkout), revision (full commit), inventory and bindings (absolute JSON paths from the existing job), date and version. Keep references local. Use a new directory for each run. The optional encoder requires an existing Sharp installation available to Node. A caller may also supply its approved Sharp instance to exportRasters.
+Set sessionRef in the private config to the actual composition run reference. Pass the raster run reference separately. Use non-secret run IDs only. Omitted values leave the edition on hold. The private config names repo (FrankX checkout), revision (full commit), inventory and bindings (absolute JSON paths from the existing job), date and version. Keep references local. Use a new directory for each run. The optional encoder requires an existing Sharp installation available to Node. A caller may also supply its approved Sharp instance to exportRasters.
 
 ```sh
 node --test atelier.test.mjs campaign.test.mjs
 node campaign.mjs /private/config.json /private/edition /private/existing-generation-ledger.jsonl
-node campaign.mjs --raster /private/edition /private/existing-generation-ledger.jsonl
+node campaign.mjs --raster /private/edition /private/existing-generation-ledger.jsonl "$ATELIER_SESSION_REF"
 ```
 
 ## Flagship composition check
@@ -73,7 +73,7 @@ node review.mjs check /private/edition /private/completed.json "Independent revi
 
 Open every file at native resolution and again at 180 pixels wide. Check the figure against the source section, face and hands against the master, logo proportions against the approved file and type against the pinned font. Check the small image without the surrounding article. Record one concrete finding per output. Set reviewer once, then fill scores in the listed order, craft30, fullSize, thumbnail, decision (accept, revise or reject) and notes. Preserve every other field. A changed file, sidecar, source composition, job or placement invalidates the packet. Issue a new worksheet after a correction.
 
-A passing visual score cannot grant rights. The check recomputes local evidence, relies on a separately authenticated reviewer and never publishes or updates approved.json. Keep VIS registration separate. Follow scripts/register-media-asset.mjs in preview mode only after approved job, rights, session, model and VIS lineage evidence exist. A deterministic renderer has no generation model. Preserve null when that is true and escalate the registration contract mismatch. Never fabricate a generation model, session reference, output ID or approval to satisfy it.
+A passing visual score cannot grant rights. The check recomputes local evidence, relies on a separately authenticated reviewer and never publishes or updates approved.json. Keep VIS registration separate. Follow scripts/register-media-asset.mjs in preview mode only after the approved job, rights, review, session and VIS lineage evidence exist. Keep model and seed null for deterministic Atelier exports. The registrar checks the source SVG and its sidecar, the two font digests, renderer and compositor, the encoder, session references and VIS derivative lineage. Generated source artwork retains its own original provenance. Register the source version before freezing a release candidate. Any later metadata correction requires a new review packet. Preserve previous editions. The standard provider path continues to require a named model. Never fabricate a generation model, session reference, output ID or approval to satisfy it.
 
 ### Vendor guest references
 

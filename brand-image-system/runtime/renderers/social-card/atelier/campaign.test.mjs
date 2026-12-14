@@ -125,3 +125,25 @@ test('gallery selects matching evidence and alt text for every export',async t=>
     }
   }
 })
+
+test('all private rasters retain their SVG evidence and blocked jobs stay out of DAM',async t=>{
+  const dir=process.env.ATELIER_EVIDENCE
+  if(!dir) return t.skip('Supply ATELIER_EVIDENCE')
+  const {join,dirname}=await import('node:path')
+  const {checkAtelierTrace}=await import('./provenance.mjs')
+  const {prepareRegistration}=await import('../../../../../scripts/register-media-asset.mjs')
+  const read=name=>readFileSync(join(dir,name))
+  const files=JSON.parse(read('exports.json'))
+  assert.equal(files.length,35)
+  for(const item of files) {
+    const meta=JSON.parse(read(item.output+'.vis.provenance.json'))
+    const {parent}=checkAtelierTrace(item.output,meta,read)
+    assert.equal(parent.asset.sha256,item.composition)
+    assert.equal(parent.generation.model,null)
+    assert.equal(meta.generation.model,null)
+  }
+  for(const item of JSON.parse(read('manifest.json'))) {
+    assert.throws(()=>prepareRegistration({assetRoot:dirname(dir),
+      jobPath:join(dir,item.output+'.job.json')}),/approved media-job assertion/)
+  }
+})
