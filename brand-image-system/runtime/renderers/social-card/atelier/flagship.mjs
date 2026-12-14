@@ -43,7 +43,7 @@ export function flagship(p,art,display,mono,logo,{outline,escape,lines}) {
     const coral='#ff987c', mint='#96efce'
     const measure=s=>[...s].reduce((n,k)=>n+display.chars[k][0],0)/display.em
     const size=w*.86/measure(sample)
-    const edge=w*.07+size*measure(sample.slice(0,-4))
+    const edge=w*.07+size*measure(sample.slice(0,-4))+size*.23
     const marks=Array.from({length:tube?37:41},(_,i)=>rect(w*(.07+i*.0215),height*.12,2,i%5?10:21,paper)).join('')
     const baseline=height*(tube ? .62:.40)
     const clipped=text(sample,w*.07,baseline,size,w*.86,paper)
@@ -92,7 +92,7 @@ export function flagship(p,art,display,mono,logo,{outline,escape,lines}) {
         +rect(50,370,1096,3,paper)+text(p.title,47,575,146,1010,'#ffce79')
     } else if(kind==='label-proof') {
       body+=proof(0,0,1200,480)+rect(0,480,1200,195,color)
-        +text(p.title,48,631,152,960,paper)+mark(1080,26,70)
+        +text(p.title,48,609,129,927,paper)+mark(1080,26,70)
     } else if(p.feature.discovery) {
       // The subject occupies its own aperture. Keep duration badges off the hook.
       const rows=p.feature.discovery
