@@ -41,4 +41,21 @@ node campaign.mjs /private/config.json /private/edition /private/existing-genera
 node campaign.mjs --raster /private/edition /private/existing-generation-ledger.jsonl
 ```
 
+## Flagship composition check
+
+Revision 3 · Codex · 14 December 2026 · candidate
+
+Before rendering, confirm the job's pinned article bytes, section heading and current brand assets. Choose one editorial object or worked example. Write four separate briefs. A new channel size alone never creates a fourth composition.
+
+| Role | Test | Example from the dictation article |
+| --- | --- | --- |
+| Hero | Does the opening scene make the question concrete? | Show a sentence before and after removing a filler word. |
+| Discovery thumbnail | Can a reader see the single change at 180 pixels? | Strike only the word being questioned. Keep the player badge area clear. |
+| Intelligence plate | Can someone check the explanation against a named section? | Compare where four tools process audio, with the original date and optional paths. |
+| Social magazine cover | Does it offer a useful exercise on its own? | Dictate the same message twice and count manual corrections. |
+
+Open Graph adapts the hero. Use placements.json to locate the original image, route, canonical field, source revision, target heading and proposed alt text. A null canonical field means the MDX omitted it. Verify the rendered canonical before integration. Keep established URLs and titles, redirects, links and indexability intact. If the article changes, read the diff and reconcile all claims before updating its digest. Preserve earlier exports.
+
+Set ATELIER_EVIDENCE to the private edition folder for the full campaign test with Python jsonschema. Check the five placements, their role and channel mappings, article digests, exact SVG sources, output sizes and review state. Review the actual pixels independently before releasing. The private gallery switches both visible titles and alt text.
+
 Hero WebPs are 640, 1280 and 1920 pixels wide. Use the PNG exports for Open Graph, YouTube and portrait social. Preserve the SVG and its evidence alongside the derivatives. Never substitute a YouTube crop for the OG card.

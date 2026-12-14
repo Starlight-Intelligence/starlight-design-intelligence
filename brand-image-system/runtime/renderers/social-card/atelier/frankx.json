@@ -8,8 +8,9 @@
     "headlines": {
       "hero": "Pick a coding agent",
       "og": "Choose your first coding agent",
-      "youtube": "Which agent fits?",
-      "social": "Before you install"
+      "youtube": "Which agent?",
+      "social": "Your first coding agent",
+      "plate": "Which agent fits your setup?"
     },
     "panel": {
       "label": "Your starting point",
@@ -28,7 +29,17 @@
         ]
       ]
     },
-    "alt": "Claude plan to Claude Code. ChatGPT plan to Codex CLI. Multiple providers to OpenCode."
+    "alt": "Claude plan — Claude Code. ChatGPT plan — Codex CLI. Multiple providers — OpenCode.",
+    "section": "Coding agents",
+    "sectionTitle": "Which coding agent should a founder start with?",
+    "feature": {
+      "art": "01",
+      "alt": "One prism splits a single beam into several paths.",
+      "kicker": "Claude plan?",
+      "line": "Start with Claude Code.",
+      "advice": "Try the agent your plan includes."
+    },
+    "articleDigest": "de47cad5f29ae5698dc671ff151b2743554b7032e5108b9b9f463f463809ffb5"
   },
   {
     "id": "plate-02",
@@ -39,23 +50,52 @@
     "headlines": {
       "hero": "The handoff test",
       "og": "A test for AI teams",
-      "youtube": "Who checks the work?",
-      "social": "Check the join"
+      "youtube": "Who checks?",
+      "social": "Check the join",
+      "plate": "What to pass between agents"
     },
     "character": "Mini Frank · Architect",
-    "alt": "Mini Frank adjusts a brass comparator over a bridge drawing."
+    "alt": "Context — State the task. Output — Pass the result. Precondition — Check the input.",
+    "panel": {
+      "label": "Handoff checklist",
+      "table": [
+        [
+          "Context",
+          "State the task"
+        ],
+        [
+          "Output",
+          "Pass the result"
+        ],
+        [
+          "Precondition",
+          "Check the input"
+        ]
+      ]
+    },
+    "section": "Working in teams",
+    "sectionTitle": "Pattern 1: The Handoff Strategies",
+    "feature": {
+      "art": "05",
+      "alt": "Mini Frank lines up the brass comparator with the bridge drawing.",
+      "kicker": "Before the handoff",
+      "line": "Name the next check.",
+      "advice": "Give the next agent one test."
+    },
+    "articleDigest": "96fb87cf96d7617f97de0cd99a9f48d86610238172c0fb67539a5d298a7b24c2"
   },
   {
     "id": "plate-03",
     "brand": "frankx",
     "source": "wispr-flow-vs-superwhisper-vs-macwhisper-vs-willow",
     "franchise": "comparison",
-    "thesis": "Check your audio settings first.",
+    "thesis": "Try the same message in two apps.",
     "headlines": {
-      "hero": "Where does your voice go?",
+      "hero": "What did the app change?",
       "og": "Four ways to dictate",
-      "youtube": "Local or cloud?",
-      "social": "Follow the audio"
+      "youtube": "Keep the um?",
+      "social": "The dictation test",
+      "plate": "Where the audio is processed"
     },
     "panel": {
       "label": "Audio processing · Oct 2026",
@@ -78,7 +118,17 @@
         ]
       ]
     },
-    "alt": "Wispr Flow to Cloud. Superwhisper to Local or cloud. MacWhisper to Local. Willow Voice to Cloud."
+    "alt": "Wispr Flow — Cloud. Superwhisper — Local or cloud. MacWhisper — Local. Willow Voice — Cloud.",
+    "section": "Dictation",
+    "sectionTitle": "How do the four tools compare?",
+    "feature": {
+      "art": null,
+      "alt": "An illustrative edit takes the filler word um out of a sentence.",
+      "kicker": "One message",
+      "line": "Try two dictation apps.",
+      "advice": "Count the edits you make by hand."
+    },
+    "articleDigest": "5959e5b53815f92cdd8af959278a8312b3ce15a01861349fb6ab0e64402c1071"
   },
   {
     "id": "plate-04",
@@ -87,10 +137,11 @@
     "franchise": "essay",
     "thesis": "Log each interruption for a week.",
     "headlines": {
-      "hero": "When to upgrade",
+      "hero": "Pay more for Claude Code?",
       "og": "Claude Code plan choices",
       "youtube": "Is Max worth it?",
-      "social": "Upgrade or wait?"
+      "social": "Upgrade or wait?",
+      "plate": "Which plan deserves a trial?"
     },
     "panel": {
       "label": "What does a limit cost?",
@@ -109,7 +160,17 @@
         ]
       ]
     },
-    "alt": "If limits interrupt work repeatedly, compare Max. For variable usage, estimate API cost."
+    "alt": "Room to spare — Stay on Pro. Repeated interruptions — Compare Max. Variable workload — Estimate API cost.",
+    "section": "Subscription costs",
+    "sectionTitle": "The decision table: if you do X, pick Y",
+    "feature": {
+      "art": "03",
+      "alt": "A brass balance weighs markers beside an open ledger.",
+      "kicker": "Claude Code",
+      "line": "Track a week of work.",
+      "advice": "Count interruptions before upgrading."
+    },
+    "articleDigest": "cc8100c174d49861111566083190bc9edc43739830951d2129a3d22143aec3aa"
   },
   {
     "id": "plate-05",
@@ -121,7 +182,8 @@
       "hero": "Before the merge",
       "og": "An independent check",
       "youtube": "Can it merge?",
-      "social": "Who verifies it?"
+      "social": "Proof before merge",
+      "plate": "Who checks the change?"
     },
     "panel": {
       "label": "From change to evidence",
@@ -140,6 +202,16 @@
         ]
       ]
     },
-    "alt": "Builder to Proposes a diff. Tester to Runs the suite. Reviewer to Checks proof."
+    "alt": "Builder — Proposes a diff. Tester — Runs the suite. Reviewer — Checks proof.",
+    "section": "Autonomous agents",
+    "sectionTitle": "1. The Core Architecture of an AI Software Foundry",
+    "feature": {
+      "art": "13",
+      "alt": "A mechanical lever stands at a decision point.",
+      "kicker": "A proposed change",
+      "line": "Find a second reader.",
+      "advice": "Ask for proof before you merge."
+    },
+    "articleDigest": "991f6da36e17bbc5d560bb0132acd3d2596775a580dab22997a98cd5fe080f16"
   }
 ]

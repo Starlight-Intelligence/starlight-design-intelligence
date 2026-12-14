@@ -5,13 +5,14 @@ import { join, resolve, dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
+import {flagship,roles} from './flagship.mjs'
 const here = dirname(fileURLToPath(import.meta.url))
 const json = file => JSON.parse(read(file,'utf8'))
 const hash = data => createHash('sha256').update(data).digest('hex')
 const escape = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const emit = (file, data) => writeFileSync(file, data, {flag:'wx'})
 export const families = json(join(here,'families.json'))
-export const formats = {hero:[1920,1080],youtube:[1280,720],social:[1080,1350],newsletter:[1200,600],og:[1200,630],vertical:[1080,1920]}
+export const formats = {plate:[1920,1080],hero:[1920,1080],youtube:[1280,720],social:[1080,1350],newsletter:[1200,600],og:[1200,630],vertical:[1080,1920]}
 export const criteria = ['originality','relevance','typography','composition','continuity','brand','mobile','craft','emotion','distinction']
 const brands = ['frankx','sis','agentic-income','gencreator','arcanea','animelegends']
 const aliases = {workflow:'benchmark',comparison:'benchmark',launch:'benchmark',research:'essay',feature:'essay',tutorial:'lesson',sponsored:'lesson'}
@@ -68,7 +69,7 @@ export function plan(brief,channel = brief.channel) {
     .replaceAll('{action}',()=>b.action).replaceAll('{character}',()=>b.character || 'the established place')
     .replaceAll('{thesis}',()=>b.thesis)
   const pack = json(join(here,'../../../brands',b.brand,'brand-pack.json'))
-  const workflow = channel==='hero' ? 'website-hero' : channel==='newsletter' ? 'website-header' : 'social-static'
+  const workflow = channel==='plate' ? 'infographic' : channel==='hero' ? 'website-hero' : channel==='newsletter' ? 'website-header' : 'social-static'
   const {scoreThreshold}=json(join(here,'../../../workflows',workflow,'workflow.json'))
   if(!Number.isInteger(scoreThreshold)) throw Error('Missing workflow gate')
   return {...b, title,channel,width,height,template,prompt,paid:!!paid,family:f.name,index:i,
@@ -202,14 +203,34 @@ function input(ref) {
 
 export function render(brief,ref,fonts,channel) {
   if(!/^plate-[0-9]{2}$/.test(brief.id) || Object.hasOwn(ref.direction,'id')) throw Error('Invalid plate')
+  const feature=brief.feature && channel!=='plate'
+  if(brief.feature) {
+    if(!Object.hasOwn(roles,channel)) throw Error('Unsupported article format')
+    if(feature) {
+      ref=ref.cover
+      brief={...brief,panel:null,alt:brief.feature.alt}
+    } else {
+      brief={...brief,character:undefined,...(brief.character?{franchise:'architecture',family:'Starlight Architecture'}:{})}
+    }
+  }
   const p=plan({...brief,...ref.direction,referenceHash:ref.identity?.sha256},channel)
+  if(brief.feature) {
+    p.role=roles[channel]
+    p.template=channel==='og'?'hero':channel
+    p.strategy=feature?(ref.art.path?'existing illustration':'type specimen'):'sourced comparison'
+    p.prompt=p.role+' / '+p.alt
+    p.compositor=hash(read(join(here,'flagship.mjs')))
+  }
   if(p.brand!==brief.brand) throw Error('Brand mismatch')
   if(ref.identity) input(ref.identity)
   if(ref.logo && !ref.logo.ownerReceipt) throw Error('Unconfirmed mark')
   const display=fonts[p.tokens.display], mono=fonts[p.tokens.mono]
   if(!display || !mono) throw Error('Missing local type')
   if(p.panel && (p.character || p.medium!=='diagram' || ref.art.sha256!==hash(JSON.stringify(p.panel)))) throw Error('Panel binding')
-  const svg=compose(p,p.panel?null:input(ref.art),glyphs(display.path,display.sha256),glyphs(mono.path,mono.sha256),ref.logo && input(ref.logo))
+  const art=p.panel || (feature&&!ref.art.path)?null:input(ref.art)
+  const draw=p.feature?flagship:compose
+  const svg=draw(p,art,glyphs(display.path,display.sha256),glyphs(mono.path,mono.sha256),
+    ref.logo && input(ref.logo),{outline,escape,lines})
   const sha256=hash(svg)
   const gate=review(p.scores,{...p.reviewEvidence,sha256},p.scoreThreshold)
   if(!ref.art.record || !['owned','licensed','approved'].includes(ref.rights)) {
@@ -229,7 +250,7 @@ export function provenance(item) {
     asset:{media_type:'image',sha256:item.sha256,relative_path:item.output,version_id:item.version},
     generation:{provider:'Atelier',model:null,prompt:item.prompt,seed:null,output_paths:[item.output],
       settings:{...item.settings,method:item.method,encoder:item.encoder,parent:item.composition||item.parent,
-        sourceArt:item.parent,identity:item.identity,fonts:item.fonts,logo:item.logo,renderer:item.renderer,
+        sourceArt:item.parent,identity:item.identity,fonts:item.fonts,logo:item.logo,renderer:item.renderer,compositor:item.compositor,role:item.role,
         title:item.title,channel:item.channel,width:item.width,height:item.height}},
     agent:{coding_agent:item.author,repo:'starlight-design-intelligence',metadata:{date:item.created,source:item.source}},
     skill:{name:'atelier-editorial-composition'},
@@ -266,12 +287,11 @@ export function build(config,dest,ledger) {
   const blocks=briefs.map(b=>{
     const versions=manifest.filter(r=>r.id===b.id)
     const p=versions[0]
-    return `<article data-family="${p.index}"><a href="${p.output}" target="_blank" rel="noopener"><img src="${p.output}" loading="lazy" alt="${escape(p.alt)}"></a>
+    return `<article data-family="${p.index}"><a href="${p.output}" target="_blank" rel="noopener"><img src="${p.output}" loading="lazy" data-alts="${escape(JSON.stringify(Object.fromEntries(versions.map(v=>[v.channel,v.alt]))))}" alt="${escape(p.alt)}"></a>
     <div><small>${escape(p.publisher)} · ${escape(p.family)}</small><h2 data-titles="${escape(JSON.stringify(Object.fromEntries(versions.map(v=>[v.channel,v.title]))))}">${escape(p.title)}</h2>
     <p>${escape(p.thesis)}</p><details><summary>Inspect source and review</summary>
-    <p>${escape(p.source)} · ${escape(p.strategy)} · ${escape(p.rights)}</p>
-    <p>${escape(p.alt)}</p><p>${escape(p.prompt)}</p>
-    <code>${p.parent}</code>
+    <p>${escape(p.source)} · ${escape(p.rights)}</p>
+    <p data-editions="${escape(JSON.stringify(Object.fromEntries(versions.map(v=>[v.channel,[v.strategy,v.alt,v.parent]]))))}">${escape(p.alt)}</p>
     ${versions.map(v=>'<a href="'+v.output+'.vis.provenance.json">'+v.channel+' record</a>').join(' · ')}</details></div></article>`
   }).join('')
   const face=config.fonts[config.uiFont]

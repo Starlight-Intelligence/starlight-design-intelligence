@@ -9,7 +9,7 @@ const hash=data=>createHash('sha256').update(data).digest('hex')
 const json=file=>JSON.parse(read(file,'utf8'))
 const write=(path,data)=>writeFileSync(path,JSON.stringify(data,null,2),{flag:'wx'})
 const collection=fileURLToPath(new URL('./frankx.json',import.meta.url))
-const channels=['hero','og','youtube','social']
+const channels=['hero','og','youtube','plate','social']
 
 // The inventory is an export of the private atlas. No character files are copied.
 export function resolveCast(role,inventory) {
@@ -41,20 +41,33 @@ export function prepare({repo,revision,inventory,bindings,date,version}) {
     if(!article.includes('title:') || (b.franchise==='comparison' &&
         !article.includes('| Cloud | On device, optional cloud models | On device | Cloud |')))
       throw Error('Article needs editorial reconciliation')
-    const source={path,revision,sha256:hash(article)}
-    const plate=b.panel?null:bindings.bindings['plate-05']
-    if(!b.panel && plate?.art?.sha256!=='719295ae299bbc03024c8df8d09dda9c33cc53a28fe031cea835c8e3a37d0893') throw Error('Lesson art changed')
+    if(!article.toString().split(/\r?\n/).includes('## '+b.sectionTitle)) throw Error('Article section drift')
+    if(hash(article)!==b.articleDigest) throw Error('Review changed article before composing')
+    const field=key=>article.toString().split(/\r?\n/).find(line=>line.startsWith(key+': '))
+      ?.slice(key.length+2).trim().replace(/^["']|["']$/g,'') || null
+    const source={path,revision,sha256:hash(article),section:b.sectionTitle,route:'/blog/'+b.source,
+      originalImage:field('image'),title:field('title'),canonical:field('canonical')}
+    if(!source.originalImage || !source.title) throw Error('Missing original placement')
+    const master=b.feature.art?bindings.bindings['plate-'+b.feature.art]:null
+    if(b.feature.art && !master) throw Error('Missing cover reference')
+    const plate=b.character?master:null
+    if(b.character && plate?.art?.sha256!=='719295ae299bbc03024c8df8d09dda9c33cc53a28fe031cea835c8e3a37d0893') throw Error('Lesson art changed')
     if(plate && (b.character!=='Mini Frank · Architect'||plate.identity.sha256!==resolveCast(b.character,inventory).sha256))
       throw Error('Wrong lesson master')
     const digest=b.panel?hash(JSON.stringify(b.panel)):null
     refs[b.id]={
-      art:plate?.art || {sha256:digest,version:digest.slice(0,12),record:null},
-      identity:plate?.identity,logo,rights:'unverified',version,
-      settings:{...plate?.settings,source,inventory:hash(JSON.stringify(inventory)),assignment:hash(JSON.stringify(b))},
+      art: {sha256:digest,version:digest.slice(0,12),record:null},
+      logo,rights:'unverified',version,
+      settings:{source,inventory:hash(JSON.stringify(inventory)),assignment:hash(JSON.stringify(b))},
       direction:{audience:'FrankX readers choosing an AI workflow',action:b.alt,
-        tokens:{display:'poppins',mono:'mono'},medium:b.panel?'diagram':'illustration',contain:!!plate,
-        template:plate?'scene':'split'}
+        tokens:{display:'poppins',mono:'mono'},medium:'diagram',template:'split'}
     }
+    const evidence=refs[b.id]
+    const specimen=hash(JSON.stringify(b.feature))
+    evidence.cover={...evidence,art:master?.art || {sha256:specimen,version:specimen.slice(0,12),record:null},
+      identity:plate?.identity,
+      settings:{...master?.settings,...evidence.settings,sourcePlate:b.feature.art},
+      direction:{...evidence.direction,action:b.feature.alt,medium:master?'illustration':'diagram'}}
   }
   return {date,version,channels,collection,bindings:refs,fonts:bindings.fonts,uiFont:bindings.uiFont}
 }
@@ -95,12 +108,20 @@ export async function exportRasters(dest,ledger,sharp) {
     write(join(dest,item.output+'.job.json'),{
       jobId:[item.created,'atelier',item.version,item.id,item.channel].join('-'),
       brandId:item.brand,workflowId:item.workflow,surface:item.channel==='og'?'Open Graph':item.channel,audience:item.audience,
-      brief:item.thesis,assetTier:item.panel?'C':'B',sourceMethod:item.method,promptLog:'manifest.json',
+      brief:item.thesis,assetTier:item.panel||!item.feature.art?'C':'B',sourceMethod:item.method,promptLog:'manifest.json',
       paths:{jobRoot:dest,source:[item.settings.source.path],outputs,evidence:'exports.json'},
       qa:{inspected:false,score30:0,notes:'Unscored. Zero is the draft value pending independent review.'},
       decision:'blocked',updatedAt:item.created
     })
   }
+  const placements=assets.filter(a=>a.channel==='plate').map(plate=>{
+    const edition=assets.filter(a=>a.source===plate.source)
+    const files=channel=>edition.filter(a=>a.channel===channel)
+      .map(({output,width,height,alt,sha256,role})=>({output,width,height,alt,sha256,role}))
+    return {article:plate.settings.source,decision:'hold',hero:files('hero'),openGraph:files('og'),
+      afterSection:plate.sectionTitle,inline:files('plate'),youtube:files('youtube'),social:files('social')}
+  })
+  write(join(dest,'placements.json'),placements)
   write(join(dest,'exports.json'),assets)
   write(join(dest,'approved.json'),{author:'Codex',date:assets[0].created,revision:assets[0].version,
     source:'exports.json',digest:hash(read(join(dest,'exports.json'))),approved:[],pending:assets.map(a=>a.output)})

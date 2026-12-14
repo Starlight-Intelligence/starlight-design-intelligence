@@ -5,12 +5,12 @@ import {createHash} from 'node:crypto'
 import {resolveCast,assess} from './campaign.mjs'
 import {plan} from './atelier.mjs'
 const digest=item=>createHash('sha256').update(JSON.stringify(item)).digest('hex')
-test('campaign routes all four formats for each of five articles',()=>{
+test('campaign routes four roles plus Open Graph for each of five articles',()=>{
   const briefs=JSON.parse(readFileSync(new URL('./frankx.json',import.meta.url)))
   assert.equal(new Set(briefs.map(b=>b.source)).size,5)
   for(const b of briefs) {
-    assert.equal(new Set(Object.values(b.headlines)).size,4)
-    for(const channel of ['hero','og','youtube','social']) {
+    assert.equal(new Set(Object.values(b.headlines)).size,5)
+    for(const channel of ['hero','og','youtube','plate','social']) {
       const p=plan({...b,audience:'Developers',action:b.alt,referenceHash:'b'.repeat(64)},channel)
       assert.equal(p.title,b.headlines[channel])
       assert.equal(p.gate.publish,false)
@@ -47,8 +47,18 @@ d,s=map(Path,sys.argv[1:])
 def load(p): return json.loads(p.read_bytes())
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest()
 a,b=load(d/'manifest.json'),load(d/'exports.json')
-assert len(a)==20 and len(b)==30
-assert len({i['output'] for i in a+b})==50
+assert len(a)==25 and len(b)==35
+assert len({i['output'] for i in a+b})==60
+assert len(load(d/'placements.json'))==5
+for placement in load(d/'placements.json'):
+ assert placement['decision']=='hold'
+ assert placement['afterSection']==placement['article']['section']
+ assert placement['article']['route'].startswith('/blog/')
+ assert len(placement['hero'])==3
+ assert all(len(placement[key])==1 for key in ['inline','youtube','social','openGraph'])
+ assert placement['openGraph'][0]['role']==placement['hero'][0]['role']
+ assert len({placement[k][0]['role'] for k in ['hero','inline','youtube','social']})==4
+ assert len({placement[k][0]['sha256'] for k in ['hero','inline','youtube','social']})==4
 assert load(d/'approved.json')['digest']==sha(d/'exports.json')
 assert load(d/'approved.json')['approved']==[]
 def validator(name):
@@ -60,13 +70,58 @@ for i in a+b:
  side=load(d/(p.name+'.vis.provenance.json'))
  vis.validate(side)
  assert sha(p)==i['sha256']==side['asset']['sha256']
+ assert i['compositor']==sha(s.parent/'renderers/social-card/atelier/flagship.mjs')
+ assert i['renderer']==sha(s.parent/'renderers/social-card/atelier/atelier.mjs')
+ assert side['generation']['settings']['role']==i['role']
  assert i['gate']['status']=='hold' and not i['gate']['publish']
 for i in a:
  record=load(d/(i['output']+'.job.json'))
  job.validate(record)
  assert record['decision']=='blocked'
+ if i['channel']=='plate':
+  assert i['workflow']=='infographic' and i.get('identity') is None
+  assert i['sectionTitle'] in (d/i['output']).read_text(encoding='utf8')
+ else: assert not i['panel']
  outputs=[x for x in b if x['composition']==i['sha256']]
  assert set(record['paths']['outputs'])=={x['output'] for x in outputs}
  assert sorted(x['width'] for x in outputs)==([640,1280,1920] if i['channel']=='hero' else [i['width']])
 `,dir,fileURLToPath(new URL('../../../schemas/',import.meta.url))])
+})
+
+test('gallery selects matching evidence and alt text for every export',async t=>{
+  const dir=process.env.ATELIER_EVIDENCE
+  if(!dir) return t.skip('Supply ATELIER_EVIDENCE to check a private edition')
+  const {join}=await import('node:path')
+  const {runInNewContext}=await import('node:vm')
+  const html=readFileSync(join(dir,'index.html'),'utf8')
+  const js=readFileSync(new URL('./gallery.js',import.meta.url),'utf8')
+  assert.ok(html.includes('<script>'+js+'</script>'))
+  const assets=JSON.parse(readFileSync(join(dir,'manifest.json')))
+  const els={'#family':{value:''},'#edition':{value:'hero'},output:{}}
+  const articles=[...html.matchAll(/<article data-family="(\d+)">([\s\S]*?)<\/article>/g)].map(([,family,body])=>{
+    const data=key=>body.split('data-'+key+'="')[1].split('"')[0].replaceAll('&quot;','"')
+      .replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&')
+    const nodes={a:{},img:{src:body.match(/<img src="([^"]+)"/)[1],getAttribute(){return this.src},
+      dataset:{alts:data('alts')}},h2:{dataset:{titles:data('titles')}},
+      '[data-editions]':{dataset:{editions:data('editions')}}}
+    return {dataset:{family},querySelector:k=>nodes[k]}
+  })
+  assert.equal(articles.length,5)
+  runInNewContext(js,{document:{querySelector:k=>els[k],querySelectorAll:()=>articles}})
+  for(const family of ['','0','1','2','3','4','5']) for(const channel of ['plate','social','hero','og','youtube']) {
+    els['#family'].value=family
+    els['#edition'].value=channel
+    els['#edition'].onchange()
+    const visible=articles.filter(a=>!a.hidden)
+    assert.equal(els.output.textContent,visible.length+' studies')
+    for(const a of visible) {
+      const file=a.querySelector('a').href
+      const item=assets.find(r=>r.output===file)
+      assert.equal(item.channel,channel)
+      assert.equal(a.querySelector('img').src,file)
+      assert.equal(a.querySelector('img').alt,item.alt)
+      assert.equal(a.querySelector('h2').textContent,item.title)
+      assert.ok(a.querySelector('[data-editions]').textContent.includes(item.parent))
+    }
+  }
 })
