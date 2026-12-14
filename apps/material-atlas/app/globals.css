@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "@starlight/materials/styles.css";
+@import "../src/lib/liquid/liquid.css";
 @source "../../../packages/materials/src";
 
 @theme inline {
@@ -24,6 +25,28 @@
   --sl-color-accent: #c59b52;
   --sl-color-accent-bright: #e5c37e;
   --sl-color-signal: #7dd3e4;
+}
+
+/* Museum exhibition inversion for Editorial Showroom mode */
+[data-showroom-edition="editorial"] {
+  --sl-color-surface: #f4f1ea;
+  --sl-color-primary: #f4f1ea;
+  --sl-color-glass-opaque: #ebe6dc;
+  --sl-color-on-surface: #0f1116;
+  --sl-color-accent: #7a5c28;
+  --sl-color-accent-bright: #5c4319;
+  --sl-color-signal: #14586a;
+  --sl-color-hairline: rgba(15, 17, 22, 0.16);
+  --color-surface: #f4f1ea;
+  --color-primary: #f4f1ea;
+  --color-glass-opaque: #ebe6dc;
+  --color-on-surface: #0f1116;
+  --color-accent: #7a5c28;
+  --color-accent-bright: #5c4319;
+  --color-signal: #14586a;
+  --color-hairline: rgba(15, 17, 22, 0.16);
+  background-color: #f4f1ea;
+  color: #0f1116;
 }
 
 body {

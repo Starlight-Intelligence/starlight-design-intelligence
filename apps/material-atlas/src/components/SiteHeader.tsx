@@ -16,14 +16,18 @@ import { Menu } from 'lucide-react';
 import { UniverseGlyph } from './StarlightOrnaments.tsx';
 
 const NAV_ITEMS = [
-  { href: '/', label: 'Studio hub' },
-  { href: '/materials', label: 'Material atlas' },
+  { href: '/', label: 'Showroom' },
+  { href: '/materials', label: 'Materials' },
   { href: '/flagships/optical-intelligence', label: 'Optical' },
   { href: '/flagships/arcanea-worldforge', label: 'Worldforge' },
-  { href: '/assets', label: 'Assets & DAM' },
   { href: '/kits', label: 'Kits' },
-  { href: '/studio', label: 'Briefs' },
-  { href: '/experiments', label: 'Experiments' },
+  { href: '/experiments', label: 'Registry & Lab' },
+] as const;
+
+const DRAWER_EXTRA_ITEMS = [
+  { href: '/assets', label: 'Assets & DAM' },
+  { href: '/overview', label: 'Experience Ledger' },
+  { href: '/studio', label: 'Brief Studio' },
 ] as const;
 
 export function SiteHeader() {
@@ -33,7 +37,8 @@ export function SiteHeader() {
   const isActive = (href: string) =>
     href === '/' ? pathname === '/' || pathname === '/index.html' : pathname.startsWith(href);
 
-  const currentLabel = NAV_ITEMS.find((i) => isActive(i.href))?.label ?? 'Studio hub';
+  const currentLabel =
+    [...NAV_ITEMS, ...DRAWER_EXTRA_ITEMS].find((i) => isActive(i.href))?.label ?? 'Showroom';
 
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-primary/92 backdrop-blur-md">
@@ -95,7 +100,7 @@ export function SiteHeader() {
                 </SheetDescription>
               </SheetHeader>
               <nav aria-label="Mobile sections" className="mt-5 flex flex-col gap-2">
-                {NAV_ITEMS.map((item) => {
+                {[...NAV_ITEMS, ...DRAWER_EXTRA_ITEMS].map((item) => {
                   const active = isActive(item.href);
                   return (
                     <SheetClose key={item.href} asChild>

@@ -1,5 +1,5 @@
-import { StudioHubClient } from '../src/components/StudioHubClient.tsx';
+import { ShowroomHomeClient } from '../src/components/ShowroomHomeClient.tsx';
 
 export default function HomePage() {
-  return <StudioHubClient />;
+  return <ShowroomHomeClient />;
 }
