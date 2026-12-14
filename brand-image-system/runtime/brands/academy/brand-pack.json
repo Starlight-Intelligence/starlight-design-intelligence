@@ -1,0 +1,90 @@
+{
+  "$schema": "../../schemas/brand-pack.schema.json",
+  "brandId": "academy",
+  "displayName": "Starlight Intelligence Academy",
+  "operatingUnit": "starlight-education",
+  "sourceDocs": [
+    "brand-packs/academy/BRAND.md",
+    "brand-packs/academy/COPY.md"
+  ],
+  "canonicalRepos": [
+    "frankxai/starlight-intelligence-academy",
+    "frankxai/starlight-communities"
+  ],
+  "surfaceModes": [
+    "curriculum-lab",
+    "learner-room",
+    "educator-room"
+  ],
+  "audiences": [
+    "software engineers",
+    "ai systems builders",
+    "creative producers",
+    "visiting faculty"
+  ],
+  "positioning": {
+    "oneLine": "Runnable engineering and creative labs grounded in verified failures, code-to-prose parity, and Two-Room pedagogy.",
+    "proof": [
+      "Failing starter workspace and deterministic passing solution tests",
+      "Misconception-routed formative diagnostics isolated from student views",
+      "Inspected visual state diagrams"
+    ],
+    "failureModes": [
+      "VAK learning-style or Dale retention pyramid pseudoscience",
+      "Documentation wearing a course's clothes",
+      "Leaked educator answer keys inside student workspaces"
+    ]
+  },
+  "voice": {
+    "traits": [
+      "clear",
+      "practitioner-led",
+      "evidence-grounded",
+      "candid"
+    ],
+    "bannedPhrases": [
+      "10x AI Architect destiny",
+      "transformative prompt alchemy",
+      "unlock unlimited mastery"
+    ]
+  },
+  "visual": {
+    "principles": [
+      "Show state transitions before prose explanations",
+      "Keep reading contrast >= 4.5:1 WCAG AA",
+      "Label unbuilt media or audio tracks honestly"
+    ],
+    "colors": {
+      "ink": "#070A10",
+      "paper": "#EFEDE7",
+      "gold": "#C9A15C",
+      "companion": "#82D8E6"
+    },
+    "typography": {
+      "displayRole": "Instrument Sans",
+      "readingRole": "Instrument Sans + IBM Plex Mono"
+    },
+    "imageDirection": [
+      "vector architecture and timeout diagrams",
+      "real terminal and test captures",
+      "warm restrained studio scenes"
+    ]
+  },
+  "channels": {
+    "primary": [
+      "academy website",
+      "community access groups",
+      "curricula workspaces"
+    ]
+  },
+  "approvals": {
+    "requiredBeforePublicAction": true,
+    "route": "independent-verifier-and-named-human"
+  },
+  "doNotUse": [
+    "untested code snippets",
+    "glowing brain or purple cyberpunk filler",
+    "fabricated student metrics or fake cohorts"
+  ],
+  "updatedAt": "2026-12-14"
+}
