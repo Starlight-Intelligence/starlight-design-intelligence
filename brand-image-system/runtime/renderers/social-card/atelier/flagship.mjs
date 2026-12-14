@@ -20,7 +20,44 @@ export function flagship(p,art,display,mono,logo,{outline,escape,lines}) {
     const px=Math.min(size,width/Math.max(...rows.map(measure)))
     return rows.map((s,i)=>text(s,x,y+px*(.8+i*1.04),px,width,c)).join('')
   }
+  const kind=p.feature.specimen
+  if(kind && (art || !['monthly-gap','label-proof'].includes(kind))) throw Error('Specimen binding')
+  // Price bars share one origin and scale. The thumbnail states the difference directly.
+  const gap=(x,y,w,height)=>{
+    const {pro,max,checked}=p.feature.pricing
+    const px=w*.84, left=w*.08, amber='#ffce79'
+    const bar=(label,price,t,fill)=>note(label,left,t-height*.045,height*.055,w*.4,paper)
+      +text('$'+price,w*.68,t-height*.045,height*.09,w*.25,paper)
+      +rect(left,t,px*price/max,height*.072,fill)
+    const stamp=note('USD / month     '+checked,left,height*.11,height*.043,px,paper)
+    const bars=bar('Pro',pro,height*.30,paper)+bar('Max',max,height*.56,amber)
+    return '<g transform="translate('+x+' '+y+')">'+rect(0,0,w,height,ink)+stamp+bars
+      +text('+$'+(max-pro),left-5,height*.91,height*.255,px*.62,amber)
+      +note('per month',w*.63,height*.89,height*.053,w*.29,paper)+'</g>'
+  }
+  // An intentional crop of real outlined glyphs. No product UI or test result is implied.
+  const proof=(x,y,w,height)=>{
+    const sample=p.feature.sample
+    if(!/^[A-Za-z ]{9,16}$/.test(sample) || !p.feature.alt.includes('“'+sample+'”'))
+      throw Error('Type exercise copy drift')
+    const coral='#ff987c', mint='#96efce'
+    const measure=s=>[...s].reduce((n,k)=>n+display.chars[k][0],0)/display.em
+    const size=w*.86/measure(sample)
+    const edge=w*.07+size*measure(sample.slice(0,-4))
+    const marks=Array.from({length:tube?37:41},(_,i)=>rect(w*(.07+i*.0215),height*.12,2,i%5?10:21,paper)).join('')
+    const baseline=height*(tube ? .62:.40)
+    const clipped=text(sample,w*.07,baseline,size,w*.86,paper)
+      +rect(edge,baseline-size,w-edge,size*1.35,ink)
+      +rect(edge,baseline-size,5,size*1.35,coral)
+    const full=note('Full width',w*.07,height*.66,height*.047,w*.83,mint)
+      +text(sample,w*.07,height*.86,size,w*.86,paper)
+    return '<g transform="translate('+x+' '+y+')">'+rect(0,0,w,height,ink)+marks
+      +note(tube?'Narrow view':'Narrow view   /   exercise',w*.07,height*(tube ? .31:.23),height*(tube ? .078 : .047),w*.86,coral)
+      +clipped+(tube?'':rect(w*.07,height*.54,w*.86,2,'#59727b')+full)+'</g>'
+  }
   const scene=(x,y,w,height)=>{
+    if(kind==='monthly-gap') return gap(x,y,w,height)
+    if(kind==='label-proof') return proof(x,y,w,height)
     if(art) return '<image href="'+art+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+height+
       '" preserveAspectRatio="xMidYMid '+(p.character || (p.feature.discovery && !tube && (!social || p.franchise==='architecture'))?'meet':'slice')+'"/>'
     // A copy-editing specimen, never presented as a measured app result.
@@ -47,7 +84,16 @@ export function flagship(p,art,display,mono,logo,{outline,escape,lines}) {
     body+=rect(52,590,1096,2,color)+note('FrankX / '+p.sectionTitle,52,642,24,1096)
   } else if(tube) {
     // Keep the bottom right free for the player's duration badge.
-    if(p.feature.discovery) {
+    if(kind==='monthly-gap') {
+      const {max,pro}=p.feature.pricing
+      body+=rect(0,0,1200,h,ink)+mark(50,45,75)
+        +note('USD / month',150,103,44,540,paper)
+        +text('Pro $'+pro,50,311,128,440,paper)+text('Max $'+max,563,311,128,588,'#ffce79')
+        +rect(50,370,1096,3,paper)+text(p.title,47,575,146,1010,'#ffce79')
+    } else if(kind==='label-proof') {
+      body+=proof(0,0,1200,480)+rect(0,480,1200,195,color)
+        +text(p.title,48,631,152,960,paper)+mark(1080,26,70)
+    } else if(p.feature.discovery) {
       // The subject occupies its own aperture. Keep duration badges off the hook.
       const rows=p.feature.discovery
       if(!art || rows.length!==3 || rows.join(' ')!==p.title) throw Error('Discovery copy drift')

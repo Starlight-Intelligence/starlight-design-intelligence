@@ -84,3 +84,9 @@ A passing visual score cannot grant rights. The check recomputes local evidence,
 ### Checking a plate against the article
 
 Pin the article revision and section. Give each row a short, unique source excerpt in rowSources. For a comparison matrix use the exact column, field and value. Keep the table and alt text in the same order. Check the line numbers in placements.json against that article revision. The check locates evidence. The reviewer must still establish that the caption follows from it and that commercial terms are current. If a thumbnail needs a taller subject, use feature.discovery with three lines that read back as the exact YouTube headline. Inspect at 180 pixels with the duration badge area covered.
+
+### Evidence in the illustration
+
+Use monthly-gap for an individual US monthly list-price comparison. Reopen the publisher's article and the vendor's pricing page before a fresh edition. Record the date, currency, billing interval and exact URL in feature.pricing. Keep the date fixed for a replay. Use the same basis for both bars. Check the headline and caption against the calculated difference. A price gap alone cannot establish value. Hold conflicting plan names for editorial review.
+
+Use label-proof for a typesetting exercise. Show the clipped example in discovery and give the full answer in the article. Set feature.sample to the label and quote it in the description. Keep the crop boundary visible. Never attribute a constructed example to a real application or call it a test result. Both treatments use outlined brand fonts and require the usual source and rights review.

@@ -57,6 +57,22 @@ export function locateRows(article,{sectionTitle,panel,alt,rowSources}) {
   })
 }
 
+export function priceEvidence(article,rows,{feature,headlines},date) {
+  const pricing=feature.pricing
+  const {pro,max,period,currency,source,checked}=pricing
+  const lines=article.toString().split(/\r?\n/)
+  if(period!=='monthly' || currency!=='USD' || source!=='https://claude.com/pricing?currency=USD' ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(checked) || !Number.isSafeInteger(pro) || !Number.isSafeInteger(max) ||
+    pro<=0 || max<=pro || !lines[rows[0].line-1]?.includes('**Pro ($'+pro+')**') ||
+    !lines[rows[1].line-1]?.includes('**Max 5x ($'+max+')**')) throw Error('Reconcile monthly pricing')
+  if(date!==checked || new Date(checked).toISOString().slice(0,10)!==checked)
+    throw Error('Refresh the pricing reference for this edition')
+  const when=new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(checked))
+  const alt='US monthly prices on '+when+'. Max costs $'+max+' and Pro costs $'+pro+', a difference of $'+(max-pro)+'.'
+  if(feature.alt!==alt || headlines.youtube!=='Worth $'+(max-pro)+' more?') throw Error('Price copy drift')
+  return {...pricing,difference:max-pro,scope:'Individual US list prices. Recheck before release.'}
+}
+
 export function prepare({repo,revision,inventory,bindings,date,version,sessionRef}) {
   if(!/^[a-f0-9]{40}$/.test(revision)) throw Error('Pin the article revision')
   const git=path=>execFileSync('git',['-C',repo,'show',revision+':'+path],{maxBuffer:8000000})
@@ -79,6 +95,9 @@ export function prepare({repo,revision,inventory,bindings,date,version,sessionRe
       ?.slice(key.length+2).trim().replace(/^["']|["']$/g,'') || null
     const source={path,revision,rows:locateRows(article,b),sha256:hash(article),section:b.sectionTitle,route:'/blog/'+b.source,
       originalImage:field('image'),title:field('title'),canonical:field('canonical')}
+    if(b.feature.specimen==='monthly-gap') {
+      source.pricing=priceEvidence(article,source.rows,b,date)
+    }
     if(!source.originalImage || !source.title) throw Error('Missing original placement')
     const master=b.feature.art?bindings.bindings['plate-'+b.feature.art]:null
     if(b.feature.art && !master) throw Error('Missing cover reference')

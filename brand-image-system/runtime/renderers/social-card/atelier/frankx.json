@@ -175,9 +175,9 @@
     "thesis": "Log each interruption for a week.",
     "headlines": {
       "hero": "Pay more for Claude Code?",
-      "og": "Claude Code plan choices",
-      "youtube": "Is Max worth it?",
-      "social": "Upgrade or wait?",
+      "og": "Claude Pro or Max?",
+      "youtube": "Worth $80 more?",
+      "social": "The cost of Max",
       "plate": "Which plan deserves a trial?"
     },
     "panel": {
@@ -189,7 +189,7 @@
         ],
         [
           "Daily coding",
-          "Compare Max 5x"
+          "Compare Max"
         ],
         [
           "Scheduled jobs",
@@ -197,12 +197,21 @@
         ]
       ]
     },
-    "alt": "A few times a week — Consider Pro. Daily coding — Compare Max 5x. Scheduled jobs — Estimate API cost.",
+    "alt": "A few times a week — Consider Pro. Daily coding — Compare Max. Scheduled jobs — Estimate API cost.",
     "section": "Subscription costs",
     "sectionTitle": "The decision table: if you do X, pick Y",
     "feature": {
-      "art": "03",
-      "alt": "A brass balance weighs markers beside an open ledger.",
+      "art": null,
+      "specimen": "monthly-gap",
+      "pricing": {
+        "source": "https://claude.com/pricing?currency=USD",
+        "checked": "2026-12-14",
+        "period": "monthly",
+        "currency": "USD",
+        "pro": 20,
+        "max": 100
+      },
+      "alt": "US monthly prices on 14 December 2026. Max costs $100 and Pro costs $20, a difference of $80.",
       "kicker": "Claude Code",
       "line": "Track a week of work.",
       "advice": "Count interruptions before upgrading."
@@ -219,12 +228,12 @@
     "brand": "frankx",
     "source": "autonomous-agentic-product-dev-ai-foundry-2026",
     "franchise": "architecture",
-    "thesis": "Split the work at the API contract.",
+    "thesis": "Give visual review to a separate agent.",
     "headlines": {
-      "hero": "One spec, two agents",
-      "og": "How AI agents split the work",
-      "youtube": "Who checks the UI?",
-      "social": "The AI handoff",
+      "hero": "Can AI catch this?",
+      "og": "A visual test for AI agents",
+      "youtube": "Spot the flaw",
+      "social": "Check the narrow view",
       "plate": "Who builds what?"
     },
     "panel": {
@@ -252,16 +261,13 @@
     "section": "Autonomous agents",
     "sectionTitle": "1. The Core Architecture of an AI Software Foundry",
     "feature": {
-      "art": "13",
-      "alt": "A mechanical lever stands at a decision point.",
+      "art": null,
+      "specimen": "label-proof",
+      "sample": "Save changes",
+      "alt": "Type exercise. A narrow measure cuts off “Save changes”. A second proof shows the whole label.",
       "kicker": "After the build",
       "line": "Inspect the screenshot.",
-      "advice": "Give visual review to a separate agent.",
-      "discovery": [
-        "Who",
-        "checks",
-        "the UI?"
-      ]
+      "advice": "Check the narrowest layout first."
     },
     "articleDigest": "991f6da36e17bbc5d560bb0132acd3d2596775a580dab22997a98cd5fe080f16",
     "rowSources": [

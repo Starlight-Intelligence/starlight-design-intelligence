@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {resolveCast,assess,locateRows} from './campaign.mjs'
+import {resolveCast,assess,locateRows,priceEvidence} from './campaign.mjs'
 import {plan} from './atelier.mjs'
 const digest=item=>createHash('sha256').update(JSON.stringify(item)).digest('hex')
 test('campaign routes four roles plus Open Graph for each of five articles',()=>{
@@ -73,6 +73,15 @@ for i in a+b:
  assert i['compositor']==sha(s.parent/'renderers/social-card/atelier/flagship.mjs')
  assert i['renderer']==sha(s.parent/'renderers/social-card/atelier/atelier.mjs')
  assert i['alt'].startswith(i['title'])
+ if i['id'] in ['plate-04','plate-05'] and i['channel']!='plate':
+  assert i['strategy']=='type specimen' and i['feature']['art'] is None
+  if i['id']=='plate-04':
+   price=i['settings']['source']['pricing']
+   assert price['difference']==price['max']-price['pro']
+   assert '$'+str(price['difference']) in i['alt']
+  else:
+   assert i['feature']['sample'] in i['alt']
+   assert ('second proof' in i['alt'])==(i['channel']!='youtube')
  if i['channel']=='social': assert i['feature']['advice'] in i['alt']
  rows=i['settings']['source']['rows']
  assert all(r['line']>0 for r in rows)
@@ -170,9 +179,24 @@ test('plate evidence stays inside one cited section and matches the accessible r
 test('the discovery hook preserves its title across three lines',()=>{
   const issues=JSON.parse(readFileSync(new URL('./frankx.json',import.meta.url)))
   const hooks=issues.filter(b=>b.feature.discovery)
-  assert.equal(hooks.length,2)
+  assert.deepEqual(hooks.map(b=>b.id),['plate-01'])
   for(const b of hooks) {
     assert.equal(b.feature.discovery.length,3)
     assert.equal(b.feature.discovery.join(' '),b.headlines.youtube)
   }
+})
+
+test('monthly upgrade math, captions and primary reference must agree with the source snapshot',()=>{
+  const b=JSON.parse(readFileSync(new URL('./frankx.json',import.meta.url)))[3]
+  const article='**Pro ($20)**\n**Max 5x ($100)**'
+  const check=(brief=b,day=b.feature.pricing.checked)=>priceEvidence(article,[{line:1},{line:2}],brief,day)
+  assert.equal(check().difference,80)
+  for(const change of [{max:200},{pro:17},{currency:'EUR'},{period:'annual'},{source:'unknown'}]) {
+    const other=structuredClone(b)
+    Object.assign(other.feature.pricing,change)
+    assert.throws(()=>check(other),/monthly pricing/)
+  }
+  assert.throws(()=>check({...b,headlines:{youtube:'Worth $50 more?'}}),/copy drift/)
+  assert.throws(()=>check({...b,feature:{...b.feature,alt:'Stale price'}}),/copy drift/)
+  assert.throws(()=>check(b,'2026-12-15'),/Refresh/)
 })

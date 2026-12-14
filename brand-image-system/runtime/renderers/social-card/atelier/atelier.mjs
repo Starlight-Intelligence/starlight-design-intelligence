@@ -221,9 +221,10 @@ export function render(brief,ref,fonts,channel) {
     if(channel==='social') caption.push(p.feature.kicker.replace(/([^.!?])$/, '$1.'),p.feature.line,p.feature.advice)
     if((channel==='hero'||channel==='og') && !p.character) caption.push(p.thesis)
     if(channel==='plate' && p.franchise==='comparison') caption.push(p.panel.label+'.')
-    if(channel==='youtube' && !ref.art.path) caption.push('Example sentence with the filler crossed out. “Send it, um, today.”')
+    if(channel==='youtube' && p.feature.specimen==='label-proof') caption.push('Type exercise. A narrow measure cuts off “'+p.feature.sample+'”.')
+    else if(channel==='youtube' && !ref.art.path && !p.feature.specimen) caption.push('Example sentence with the filler crossed out. “Send it, um, today.”')
     else caption.push(p.alt)
-    p.alt=caption.join(' ')
+    p.alt=caption.join(' ').replaceAll(' — ', ', ')
     p.template=channel==='og'?'hero':channel
     p.strategy=feature?(ref.art.path?'existing illustration':'type specimen'):'sourced comparison'
     p.prompt=p.role+' / '+p.alt
