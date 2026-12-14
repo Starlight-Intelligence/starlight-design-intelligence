@@ -1,0 +1,379 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "starlight-materials",
+  "homepage": "https://github.com/frankxai/starlight-design-intelligence/tree/main/packages/materials",
+  "items": [
+    {
+      "name": "materials-styles",
+      "type": "registry:style",
+      "title": "Starlight materials styles",
+      "description": "DESIGN.md tokens as CSS custom properties and a Tailwind 4 theme, plus the glass tiers and the state contract's preference rules. Import materials.css from your global stylesheet after Tailwind.",
+      "dependencies": [
+        "tw-animate-css"
+      ],
+      "files": [
+        {
+          "path": "src/tokens/tokens.css",
+          "type": "registry:file",
+          "target": "~/components/starlight-materials/tokens/tokens.css"
+        },
+        {
+          "path": "src/tokens/theme.css",
+          "type": "registry:file",
+          "target": "~/components/starlight-materials/tokens/theme.css"
+        },
+        {
+          "path": "src/styles/materials.css",
+          "type": "registry:file",
+          "target": "~/components/starlight-materials/styles/materials.css"
+        }
+      ],
+      "docs": "Add to your global CSS, after @import \"tailwindcss\": @import \"@/components/starlight-materials/styles/materials.css\";"
+    },
+    {
+      "name": "material",
+      "type": "registry:lib",
+      "title": "Material contract",
+      "description": "The material prop type and the one shared state contract (press depth, visible focus ring, hover only inside hover: hover and pointer: fine).",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/materials-styles"
+      ],
+      "files": [
+        {
+          "path": "src/primitives/material.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/primitives/material.ts"
+        }
+      ]
+    },
+    {
+      "name": "glass-gate",
+      "type": "registry:hook",
+      "title": "Glass gate",
+      "description": "gpuPlan(), the 8 ms frame budget, and the SSR-safe useGlassPlan() hook that decides CSS or WebGL on the reader's device and preferences.",
+      "files": [
+        {
+          "path": "src/gate/glass-gate.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/gate/glass-gate.ts"
+        },
+        {
+          "path": "src/gate/use-glass-plan.ts",
+          "type": "registry:hook",
+          "target": "~/components/starlight-materials/gate/use-glass-plan.ts"
+        },
+        {
+          "path": "src/gate/index.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/gate/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "glass-surface",
+      "type": "registry:component",
+      "title": "Glass surface",
+      "description": "The glass material: a poster and a CSS-blurred panel with no script, upgraded to a three.js refraction pass only when the gate says webgl and a 12-frame probe stays under 8 ms. Pauses off screen; one teardown.",
+      "dependencies": [
+        "cn",
+        "three",
+        "@types/three"
+      ],
+      "registryDependencies": [
+        "@starlight/glass-gate",
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/glass/mount-glass.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/glass/mount-glass.ts"
+        },
+        {
+          "path": "src/glass/GlassSurface.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/glass/GlassSurface.tsx"
+        },
+        {
+          "path": "src/glass/index.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/glass/index.ts"
+        }
+      ],
+      "docs": "Relative imports between the installed files use .ts extensions; set allowImportingTsExtensions: true in tsconfig (Next.js has noEmit, so it is allowed). Needs the @starlight namespace in components.json registries, which resolves glass-gate, material and materials-styles."
+    },
+    {
+      "name": "material-button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "shadcn button with a material prop (glass, paper, ink) and the shared state contract. 44px pill by default.",
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/primitives/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "~/components/starlight-materials/primitives/ui/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "material-card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "shadcn card with a material prop and an interactive flag that opts a card into the state contract.",
+      "dependencies": [
+        "cn",
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/primitives/ui/card.tsx",
+          "type": "registry:ui",
+          "target": "~/components/starlight-materials/primitives/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "material-sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "shadcn sheet with a material prop, 100dvh side sheets, safe-area padding on the edge it touches, and touch-action on its own axis only.",
+      "dependencies": [
+        "cn",
+        "radix-ui",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/primitives/ui/sheet.tsx",
+          "type": "registry:ui",
+          "target": "~/components/starlight-materials/primitives/ui/sheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "material-catalog",
+      "type": "registry:lib",
+      "title": "Material Atlas catalog & brief compiler",
+      "description": "Typed 15-material catalog across 5 visual universes plus the v0/Codex/Claude Experience Brief Compiler.",
+      "files": [
+        {
+          "path": "src/catalog/types.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/types.ts"
+        },
+        {
+          "path": "src/catalog/materials-catalog.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/materials-catalog.ts"
+        },
+        {
+          "path": "src/catalog/brief-compiler.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/brief-compiler.ts"
+        },
+        {
+          "path": "src/catalog/kit-blueprints.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/kit-blueprints.ts"
+        },
+        {
+          "path": "src/catalog/tech-recipes.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/tech-recipes.ts"
+        },
+        {
+          "path": "src/catalog/index.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "material-ornaments",
+      "type": "registry:lib",
+      "title": "Vector icons, marks & ornamental glyphs",
+      "description": "24 monochrome and gilded SVG brand marks, pattern glyphs, PBR channel icons, and collector ornaments.",
+      "files": [
+        {
+          "path": "src/icons/ornaments-data.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/icons/ornaments-data.ts"
+        },
+        {
+          "path": "src/icons/index.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/icons/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "cinematic-hero-stage",
+      "type": "registry:component",
+      "title": "Cinematic hero stage",
+      "description": "Static-first WebP poster hero with optional reduced-motion-safe ambient video, contrast scrim, telemetry pill, and CTA frame.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/CinematicHeroStage.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/CinematicHeroStage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "material-specimen-viewer",
+      "type": "registry:component",
+      "title": "Material specimen viewer",
+      "description": "Interactive four-rig lighting stage and optical telemetry viewer with reduced-transparency preview toggle.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/MaterialSpecimenViewer.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/MaterialSpecimenViewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-chapter-reveal",
+      "type": "registry:component",
+      "title": "Scroll chapter reveal",
+      "description": "IntersectionObserver chapter entrance that settles immediately when prefers-reduced-motion is active.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/materials-styles"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/ScrollChapterReveal.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/ScrollChapterReveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "living-demo-frame",
+      "type": "registry:component",
+      "title": "Living demo frame",
+      "description": "WAI-ARIA keyboard-navigable multi-tab product demo window displaying real artifacts and metrics without form walls.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/LivingDemoFrame.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/LivingDemoFrame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "world-portal-header",
+      "type": "registry:component",
+      "title": "World portal header",
+      "description": "Layered worldbuilding portal header with crest slot, depth scrim, canon note, and chapter jump navigation.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/materials-styles"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/WorldPortalHeader.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/WorldPortalHeader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collector-edition-showcase",
+      "type": "registry:component",
+      "title": "Collector edition showcase",
+      "description": "Dragonsteel-grade collector macro plate switcher, binding specs, and Doctrine 0 checkout boundary panel.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/CollectorEditionShowcase.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/CollectorEditionShowcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "provenance-ribbon",
+      "type": "registry:component",
+      "title": "Provenance ribbon",
+      "description": "Compact SHA-256 digest, Cloudflare R2 bucket key, rights status, and tier verification bar.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/materials-styles"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/ProvenanceRibbon.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/ProvenanceRibbon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brand-atmosphere-rail",
+      "type": "registry:component",
+      "title": "Brand atmosphere rail",
+      "description": "Accessible toolbar switcher for universes, themes, and multi-view workspace lenses.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/BrandAtmosphereRail.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/BrandAtmosphereRail.tsx"
+        }
+      ]
+    }
+  ]
+}

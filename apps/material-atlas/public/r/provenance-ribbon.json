@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "provenance-ribbon",
+  "title": "Provenance ribbon",
+  "description": "Compact SHA-256 digest, Cloudflare R2 bucket key, rights status, and tier verification bar.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@starlight/materials-styles"
+  ],
+  "files": [
+    {
+      "path": "src/cinematic/ProvenanceRibbon.tsx",
+      "content": "import * as React from 'react';\nimport { cn } from 'cn';\n\nexport interface ProvenanceRibbonProps {\n  assetId: string;\n  r2Bucket: string;\n  r2Key: string;\n  sha256: string;\n  rightsStatus: string;\n  tier?: string;\n  className?: string;\n}\n\nexport function ProvenanceRibbon({\n  assetId,\n  r2Bucket,\n  r2Key,\n  sha256,\n  rightsStatus,\n  tier = 'Tier B',\n  className,\n}: ProvenanceRibbonProps) {\n  return (\n    <aside\n      aria-label={`Provenance metadata for ${assetId}`}\n      className={cn(\n        'flex flex-wrap items-center justify-between gap-3 rounded-lg border border-hairline bg-glass-opaque/80 px-4 py-2.5 font-mono text-xs text-on-surface/80',\n        className\n      )}\n    >\n      <div className=\"flex flex-wrap items-center gap-3\">\n        <span className=\"text-accent-bright\">{assetId}</span>\n        <span className=\"text-on-surface/50\">{tier}</span>\n        <span className=\"break-all text-signal\">{r2Bucket}/{r2Key}</span>\n      </div>\n      <div className=\"flex flex-wrap items-center gap-3\">\n        <span className=\"text-on-surface/70\">sha256: {sha256.slice(0, 12)}...</span>\n        <span className=\"rounded-full border border-hairline px-2 py-0.5 text-[11px] text-on-surface/85\">\n          {rightsStatus}\n        </span>\n      </div>\n    </aside>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/components/starlight-materials/cinematic/ProvenanceRibbon.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

@@ -23,6 +23,7 @@ const NAV_ITEMS = [
   { href: '/assets', label: 'Assets & DAM' },
   { href: '/kits', label: 'Kits' },
   { href: '/studio', label: 'Briefs' },
+  { href: '/experiments', label: 'Experiments' },
 ] as const;
 
 export function SiteHeader() {
@@ -50,7 +51,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary sections" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary sections" className="hidden items-center gap-1 lg:flex">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
             return (
@@ -70,7 +71,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <span className="rounded-full border border-hairline bg-glass-opaque px-2.5 py-1 font-mono text-[11px] text-accent-bright">
             {currentLabel}
           </span>

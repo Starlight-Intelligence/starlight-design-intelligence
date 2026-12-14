@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "brand-atmosphere-rail",
+  "title": "Brand atmosphere rail",
+  "description": "Accessible toolbar switcher for universes, themes, and multi-view workspace lenses.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@starlight/material"
+  ],
+  "files": [
+    {
+      "path": "src/cinematic/BrandAtmosphereRail.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from 'cn';\nimport { materialClasses } from '../primitives/material.ts';\n\nexport interface AtmosphereOption {\n  id: string;\n  label: string;\n  detail?: string;\n}\n\nexport interface BrandAtmosphereRailProps {\n  label: string;\n  options: readonly AtmosphereOption[];\n  value: string;\n  onChange: (id: string) => void;\n  className?: string;\n}\n\nexport function BrandAtmosphereRail({\n  label,\n  options,\n  value,\n  onChange,\n  className,\n}: BrandAtmosphereRailProps) {\n  return (\n    <div\n      role=\"toolbar\"\n      aria-label={label}\n      className={cn(\n        'flex flex-wrap items-center gap-2 rounded-xl border border-hairline bg-primary/90 p-2',\n        className\n      )}\n    >\n      <span className=\"px-2 font-mono text-xs text-on-surface/65\">{label}</span>\n      {options.map((opt) => {\n        const active = opt.id === value;\n        return (\n          <button\n            key={opt.id}\n            type=\"button\"\n            aria-pressed={active}\n            title={opt.detail}\n            onClick={() => onChange(opt.id)}\n            className={cn(\n              'min-h-11 rounded-full px-3.5 py-1.5 text-label-sm font-medium md:min-h-9',\n              active ? materialClasses('paper', true) : materialClasses('ink', true)\n            )}\n          >\n            {opt.label}\n          </button>\n        );\n      })}\n    </div>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/components/starlight-materials/cinematic/BrandAtmosphereRail.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

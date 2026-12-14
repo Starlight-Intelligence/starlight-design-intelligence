@@ -71,6 +71,12 @@ export function StudioHubClient() {
             <Link href="/kits" className="hover:text-accent-bright hover:underline">
               Kits &amp; Polar Contracts
             </Link>
+            <Link href="/experiments" className="hover:text-accent-bright hover:underline">
+              Public Experiments
+            </Link>
+            <a href="/experiments-blueprint.html" target="_blank" rel="noreferrer" className="hover:text-accent-bright hover:underline">
+              Experiments Blueprint HTML
+            </a>
             <a href="/portal-offline.html" target="_blank" rel="noreferrer" className="hover:text-accent-bright hover:underline">
               Offline HTML Portal
             </a>
