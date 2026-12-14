@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-gilded-paper",
+  "title": "Burnished Gilded Paper edges macro",
+  "kind": "material-macro",
+  "universe": "dragonhearts",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme macro studio photograph of tightly stacked collector-edition book pages with burnished 24k gold gilded edges showing fine paper striations beside a deep emerald-obsidian leather spine. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/gilded-paper.jpg",
+      "r2_key": "masters/material-atlas/gilded-paper.jpg",
+      "mime": "image/jpeg",
+      "bytes": 855939,
+      "width": 1152,
+      "height": 864,
+      "sha256": "afa61511fe60812f791a1851dd4e072ef3c881ea789a6a678745d680bc1bbf53"
+    },
+    "web": {
+      "relative_path": "/assets/web/gilded-paper.webp",
+      "r2_key": "web/material-atlas/gilded-paper.webp",
+      "mime": "image/webp",
+      "bytes": 177412,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "ad43b25982a6fb02e73186875b6413fbbc60587582e88c83ca433c96ad473048"
+    }
+  },
+  "tags": [
+    "gilded-paper",
+    "dragonhearts",
+    "gold-leaf",
+    "book-block",
+    "macro"
+  ]
+}

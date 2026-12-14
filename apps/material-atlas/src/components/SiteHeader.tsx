@@ -8,7 +8,8 @@ const NAV_ITEMS = [
   { href: '/', label: 'Studio hub' },
   { href: '/materials', label: 'Material atlas' },
   { href: '/assets', label: 'Assets & DAM' },
-  { href: '/studio', label: 'Briefs & kits' },
+  { href: '/kits', label: 'Kits & products' },
+  { href: '/studio', label: 'Briefs & skills' },
 ] as const;
 
 export function SiteHeader() {
@@ -26,7 +27,7 @@ export function SiteHeader() {
           </span>
           <span>Starlight Experience Studio</span>
           <span className="hidden rounded-full border border-hairline px-2 py-0.5 font-mono text-xs text-signal sm:inline-block">
-            Atlas v1
+            Atlas v2
           </span>
         </Link>
 
@@ -43,8 +44,8 @@ export function SiteHeader() {
                 aria-current={active ? 'page' : undefined}
                 className={
                   active
-                    ? 'inline-flex min-h-11 items-center rounded-full border border-accent/60 bg-glass-opaque px-4 text-label-md font-medium text-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
-                    : 'inline-flex min-h-11 items-center rounded-full border border-transparent px-4 text-label-md text-on-surface/75 transition-[background-color,color,border-color] duration-120 hover:border-hairline hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
+                    ? 'inline-flex min-h-11 items-center rounded-full border border-accent/60 bg-glass-opaque px-3.5 text-label-md font-medium text-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
+                    : 'inline-flex min-h-11 items-center rounded-full border border-transparent px-3.5 text-label-md text-on-surface/75 transition-[background-color,color,border-color] duration-120 hover:border-hairline hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
                 }
               >
                 {item.label}

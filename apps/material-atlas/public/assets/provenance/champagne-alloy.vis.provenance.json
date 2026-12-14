@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-champagne-alloy",
+  "title": "Brushed Champagne Alloy macro",
+  "kind": "material-macro",
+  "universe": "frankx",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme macro studio photograph of brushed desaturated champagne-gold anodized architectural aluminum bar with fine linear grain and subtle knurled chamfer resting on matte dark graphite slate. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/champagne-alloy.jpg",
+      "r2_key": "masters/material-atlas/champagne-alloy.jpg",
+      "mime": "image/jpeg",
+      "bytes": 512141,
+      "width": 1152,
+      "height": 864,
+      "sha256": "d478088592c5e6cb8bd3e3a0881fc03f6b33e93e151ebcadfccf7b52ba78a1ac"
+    },
+    "web": {
+      "relative_path": "/assets/web/champagne-alloy.webp",
+      "r2_key": "web/material-atlas/champagne-alloy.webp",
+      "mime": "image/webp",
+      "bytes": 47974,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "04c570ba6704faf2efa2a276f95f53dfdeb357eb5d23aabb7768757f76e9f4c1"
+    }
+  },
+  "tags": [
+    "champagne-alloy",
+    "frankx",
+    "metal",
+    "anodized",
+    "macro"
+  ]
+}

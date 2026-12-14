@@ -189,9 +189,37 @@
           "target": "~/components/starlight-materials/catalog/brief-compiler.ts"
         },
         {
+          "path": "src/catalog/kit-blueprints.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/kit-blueprints.ts"
+        },
+        {
+          "path": "src/catalog/tech-recipes.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/catalog/tech-recipes.ts"
+        },
+        {
           "path": "src/catalog/index.ts",
           "type": "registry:lib",
           "target": "~/components/starlight-materials/catalog/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "material-ornaments",
+      "type": "registry:lib",
+      "title": "Vector icons, marks & ornamental glyphs",
+      "description": "24 monochrome and gilded SVG brand marks, pattern glyphs, PBR channel icons, and collector ornaments.",
+      "files": [
+        {
+          "path": "src/icons/ornaments-data.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/icons/ornaments-data.ts"
+        },
+        {
+          "path": "src/icons/index.ts",
+          "type": "registry:lib",
+          "target": "~/components/starlight-materials/icons/index.ts"
         }
       ]
     }

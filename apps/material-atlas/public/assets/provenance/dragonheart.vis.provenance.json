@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-dragonheart",
+  "title": "Dragonheart Geode Core macro",
+  "kind": "material-macro",
+  "universe": "arcanea",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme studio macro specimen photograph of dark volcanic basalt and glassy obsidian geode fractured open to reveal a translucent amber-gold crystalline mineral core under low-key spotlighting. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/dragonheart.jpg",
+      "r2_key": "masters/material-atlas/dragonheart.jpg",
+      "mime": "image/jpeg",
+      "bytes": 778847,
+      "width": 1152,
+      "height": 864,
+      "sha256": "c8e5304e8d9c71b35660343ad005605c1b6772cc32fd6bd06bf58c1f90ce345c"
+    },
+    "web": {
+      "relative_path": "/assets/web/dragonheart.webp",
+      "r2_key": "web/material-atlas/dragonheart.webp",
+      "mime": "image/webp",
+      "bytes": 142506,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "d063cdd7e8ed91e582b1dfa01d262d47e32efa5151afc74ee1bc483860f2d61d"
+    }
+  },
+  "tags": [
+    "dragonheart",
+    "arcanea",
+    "geode",
+    "amber-crystal",
+    "macro"
+  ]
+}

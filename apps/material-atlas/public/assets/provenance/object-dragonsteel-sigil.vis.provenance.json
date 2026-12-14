@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-object-dragonsteel-sigil",
+  "title": "Dragonsteel Relic Medallion object",
+  "kind": "studio-object",
+  "universe": "arcanea",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 studio photograph of an isolated hand-forged Damascus steel octagonal medallion resting on dark honed slate with geometric 22k antique-gold wire inlay and recessed faceted azure crystal core. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/object-dragonsteel-sigil.jpg",
+      "r2_key": "masters/material-atlas/object-dragonsteel-sigil.jpg",
+      "mime": "image/jpeg",
+      "bytes": 763301,
+      "width": 1152,
+      "height": 864,
+      "sha256": "f21644108156c4adfd156068d22488173874344f5e53424e9e8276c66458ba67"
+    },
+    "web": {
+      "relative_path": "/assets/web/object-dragonsteel-sigil.webp",
+      "r2_key": "web/material-atlas/object-dragonsteel-sigil.webp",
+      "mime": "image/webp",
+      "bytes": 148742,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "b909cd6f23deec8fb9168a4141121fab5bd01588d626b7cc767da855cc9695ab"
+    }
+  },
+  "tags": [
+    "object",
+    "arcanea",
+    "dragonsteel",
+    "medallion",
+    "3d-sculpture"
+  ]
+}

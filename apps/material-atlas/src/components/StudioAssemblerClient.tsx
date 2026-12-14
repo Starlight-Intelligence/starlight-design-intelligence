@@ -1,9 +1,11 @@
 'use client';
 
 import * as React from 'react';
+import Link from 'next/link';
 import {
   COMMERCIAL_KITS,
   EXPERIENCE_PATTERNS,
+  FLAGSHIP_SPRINT_EXPERIENCES,
   MATERIAL_CATALOG,
   VISUAL_UNIVERSES,
   compileExperienceBrief,
@@ -55,6 +57,17 @@ export function StudioAssemblerClient() {
     }
   }, []);
 
+  function applyFlagshipPreset(flagshipId: string) {
+    const preset = FLAGSHIP_SPRINT_EXPERIENCES.find((f) => f.id === flagshipId);
+    if (!preset) return;
+    setUniverseId(preset.universe);
+    setPatternId(preset.patternId);
+    setSelectedMaterials([...preset.materialIds]);
+    setProjectName(preset.name);
+    setTargetRoute(preset.targetRoute.split(' ')[0] ?? '/');
+    setProductGoal(preset.summary);
+  }
+
   function toggleMaterial(id: string) {
     setSelectedMaterials((prev) => {
       if (prev.includes(id)) {
@@ -96,8 +109,22 @@ export function StudioAssemblerClient() {
           Supply v0, Codex, and Claude with <em className="font-serif font-normal text-accent-bright">art-directed precision.</em>
         </h1>
         <p className="max-w-[65ch] text-body-md text-on-surface/75">
-          Compile a complete experience brief from your universe brand contract, material optics, pinned WebP assets, and performance gates. Export directly into v0 Git Import, starlight-v0 MCP, Codex, or Claude Code.
+          Load a flagship preset or configure your universe, pattern, and materials below. Export directly into v0 Git Import, starlight-v0 MCP, Codex, or Claude Code.
         </p>
+        <div className="flex flex-wrap items-center gap-2 pt-2">
+          <span className="font-mono text-xs text-on-surface/60">Quick presets:</span>
+          {FLAGSHIP_SPRINT_EXPERIENCES.map((f) => (
+            <Button
+              key={f.id}
+              type="button"
+              size="sm"
+              material="ink"
+              onClick={() => applyFlagshipPreset(f.id)}
+            >
+              {f.name}
+            </Button>
+          ))}
+        </div>
       </header>
 
       <section aria-labelledby="brief-assembler-heading" className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
@@ -343,13 +370,18 @@ export function StudioAssemblerClient() {
       </section>
 
       <section aria-labelledby="commercial-ladder-heading" className="space-y-5">
-        <div className="border-b border-hairline pb-4">
-          <h2 id="commercial-ladder-heading" className="text-headline-md font-semibold tracking-headline-md">
-            Commercial kits & Starlight Experience Studio ladder
-          </h2>
-          <p className="mt-1 text-body-sm text-on-surface/70">
-            All paid offerings remain in draft-proposed staging with demo boundaries until you approve live Stripe or Whop checkout links.
-          </p>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
+          <div>
+            <h2 id="commercial-ladder-heading" className="text-headline-md font-semibold tracking-headline-md">
+              Commercial kits & Starlight Experience Studio ladder
+            </h2>
+            <p className="mt-1 text-body-sm text-on-surface/70">
+              All paid offerings remain in draft-proposed staging with demo boundaries until you approve live Stripe or Whop checkout links.
+            </p>
+          </div>
+          <Button material="paper" size="sm" asChild>
+            <Link href="/kits">Open full kit blueprints</Link>
+          </Button>
         </div>
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">

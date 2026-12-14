@@ -1,14 +1,25 @@
 'use client';
 
 import * as React from 'react';
-import { TECH_STACK_MATRIX, type TechStackTool } from '@starlight/materials/catalog';
+import {
+  TECH_INTEGRATION_RECIPES,
+  TECH_STACK_MATRIX,
+  type TechStackTool,
+} from '@starlight/materials/catalog';
+import {
+  VECTOR_ORNAMENTS,
+  renderOrnamentSvg,
+  renderOrnamentTsx,
+  type OrnamentCategory,
+} from '@starlight/materials/icons';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@starlight/materials/primitives';
 import { CopyButton, DownloadTextButton } from './CopyButton.tsx';
-import { STARLIGHT_ORNAMENTS } from './StarlightOrnaments.tsx';
+import { RenderOrnamentSvg } from './StarlightOrnaments.tsx';
 import { GENERATED_ASSETS } from '../data/atlas-runtime.ts';
 
-type AssetKindFilter = 'all' | 'material-macro' | 'universe-hero';
+type AssetKindFilter = 'all' | 'material-macro' | 'universe-hero' | 'studio-object';
 type StackLayerFilter = 'all' | TechStackTool['layer'];
+type OrnamentFilter = 'all' | OrnamentCategory;
 
 const LAYER_LABELS: Record<StackLayerFilter, string> = {
   all: 'All software & layers',
@@ -16,25 +27,29 @@ const LAYER_LABELS: Record<StackLayerFilter, string> = {
   'realtime-3d': 'Realtime 3D & gates',
   'shaders-vector': 'Shaders & vector',
   'asset-pipeline': 'Asset & PBR studio',
-  'fabric-governance': 'DAM & v0 governance',
+  'fabric-governance': 'DAM & Cloudflare',
 };
 
-const DAM_INGEST_COMMAND = `curl -X POST https://dam.starlight.local/ingest \\
-  -H "Authorization: Bearer $STARLIGHT_DAM_TOKEN" \\
-  -H "Content-Type: application/json" \\
-  --data-binary @apps/material-atlas/public/assets/dam-ingest-manifest.json`;
+const ORNAMENT_CATEGORY_LABELS: Record<OrnamentFilter, string> = {
+  all: 'All marks (24)',
+  'universe-mark': 'Universes (5)',
+  'pattern-glyph': 'Patterns (6)',
+  'pbr-channel': 'PBR & DAM (7)',
+  'collector-ornament': 'Ornaments (6)',
+};
 
-const DAM_ADOPT_COMMAND = `curl -X POST https://dam.starlight.local/admin/adopt \\
-  -H "Authorization: Bearer $STARLIGHT_DAM_TOKEN" \\
-  -H "Content-Type: application/json" \\
-  -d '{"prefix":"masters/","dryRun":true}'`;
+const DAM_VERIFY_COMMAND = 'node apps/material-atlas/scripts/dam-ingest.mjs --verify-only';
+const DAM_PUSH_COMMAND = `STARLIGHT_DAM_TOKEN=$env:STARLIGHT_DAM_TOKEN node apps/material-atlas/scripts/dam-ingest.mjs --push --endpoint https://dam.starlight.local/ingest`;
 
 export function AssetsDamClient() {
   const [assetFilter, setAssetFilter] = React.useState<AssetKindFilter>('all');
+  const [ornamentFilter, setOrnamentFilter] = React.useState<OrnamentFilter>('all');
   const [stackFilter, setStackFilter] = React.useState<StackLayerFilter>('all');
-  const [iconSize, setIconSize] = React.useState<16 | 32 | 64>(32);
-  const [iconMode, setIconMode] = React.useState<'monochrome' | 'gilded'>('monochrome');
+  const [iconSize, setIconSize] = React.useState<16 | 24 | 32 | 64>(32);
+  const [iconMode, setIconMode] = React.useState<'monochrome' | 'gilded' | 'signal'>('monochrome');
+  const [iconSurface, setIconSurface] = React.useState<'ink' | 'paper'>('ink');
   const [expandedSlug, setExpandedSlug] = React.useState<string | null>(null);
+  const [expandedToolId, setExpandedToolId] = React.useState<string | null>('starlight-materials');
   const [manifestPreview, setManifestPreview] = React.useState<string>('');
 
   React.useEffect(() => {
@@ -51,6 +66,11 @@ export function AssetsDamClient() {
     return GENERATED_ASSETS.filter((a) => a.kind === assetFilter);
   }, [assetFilter]);
 
+  const visibleOrnaments = React.useMemo(() => {
+    if (ornamentFilter === 'all') return VECTOR_ORNAMENTS;
+    return VECTOR_ORNAMENTS.filter((o) => o.category === ornamentFilter);
+  }, [ornamentFilter]);
+
   const visibleStack = React.useMemo(() => {
     if (stackFilter === 'all') return TECH_STACK_MATRIX;
     return TECH_STACK_MATRIX.filter((t) => t.layer === stackFilter);
@@ -58,32 +78,42 @@ export function AssetsDamClient() {
 
   return (
     <main className="mx-auto max-w-[1280px] space-y-16 px-4 py-10 md:px-8 md:py-12">
-      <header className="space-y-3 border-b border-hairline pb-6">
-        <p className="font-mono text-xs text-signal">Visual asset library, vector marks & DAM fabric</p>
-        <h1 className="text-headline-lg font-semibold tracking-headline-lg text-balance">
-          Generated masters, vector ornaments, and <em className="font-serif font-normal text-accent-bright">Cloudflare R2 delivery.</em>
-        </h1>
-        <p className="max-w-[65ch] text-body-md text-on-surface/75">
-          Every visual asset is generated through Antigravity Native / Nano Banana, compressed to a web WebP derivative under 350 KB, hashed with SHA-256 into a VIS provenance sidecar, and indexed for starlight-dam.
-        </p>
+      <header className="flex flex-col gap-4 border-b border-hairline pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-3">
+          <p className="font-mono text-xs text-signal">Visual asset library, 24 vector marks & DAM fabric</p>
+          <h1 className="text-headline-lg font-semibold tracking-headline-lg text-balance">
+            Twenty-two masters, vector ornaments, and <em className="font-serif font-normal text-accent-bright">Cloudflare R2 delivery.</em>
+          </h1>
+          <p className="max-w-[65ch] text-body-md text-on-surface/75">
+            Every material macro, 16:9 hero scene, and studio 3D object is encoded into a WebP derivative under 350 KB, verified via SHA-256 into a VIS sidecar, and indexed for starlight-dam.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button material="paper" size="sm" asChild>
+            <a href="/portal-offline.html" target="_blank" rel="noreferrer">
+              Open standalone HTML portal
+            </a>
+          </Button>
+        </div>
       </header>
 
       <section aria-labelledby="generated-gallery-heading" className="space-y-5">
         <div className="flex flex-col gap-4 border-b border-hairline pb-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 id="generated-gallery-heading" className="text-headline-md font-semibold tracking-headline-md">
-              Generated visual masters & web derivatives (10/10 verified)
+              Generated visual masters & web derivatives (22/22 verified)
             </h2>
             <p className="mt-1 text-body-sm text-on-surface/70">
-              All 10 assets have been visually inspected for zero text artifacts and zero watermark slop.
+              All 22 generated masters inspected cleanly with zero text gibberish or watermarks.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {(
               [
-                ['all', 'All (10)'],
-                ['material-macro', 'Material macros (6)'],
-                ['universe-hero', 'Universe heroes (4)'],
+                ['all', 'All (22)'],
+                ['material-macro', 'Material macros (15)'],
+                ['universe-hero', 'Universe heroes (5)'],
+                ['studio-object', '3D objects (2)'],
               ] as const
             ).map(([val, label]) => (
               <Button
@@ -133,13 +163,15 @@ export function AssetsDamClient() {
                       onClick={() => setExpandedSlug(expanded ? null : asset.slug)}
                       className="min-h-8 rounded-md px-2 font-mono text-xs text-accent-bright hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus"
                     >
-                      {expanded ? 'Hide prompt' : 'Inspect prompt'}
+                      {expanded ? 'Hide provenance' : 'Inspect SHA & R2'}
                     </button>
                   </div>
                   {expanded && (
-                    <div className="space-y-2 rounded-md border border-hairline bg-primary p-3 font-mono text-[11px] text-on-surface/80">
-                      <p>{asset.prompt}</p>
-                      <p className="text-signal">Sidecar: {asset.provenancePath}</p>
+                    <div className="space-y-1.5 rounded-md border border-hairline bg-primary p-3 font-mono text-[11px] text-on-surface/80">
+                      <p>R2 web: {asset.r2KeyWeb}</p>
+                      <p>R2 master: {asset.r2KeyMaster}</p>
+                      <p className="text-signal">SHA-256: {asset.sha256Web.slice(0, 24)}...</p>
+                      <p>Sidecar: {asset.provenancePath}</p>
                     </div>
                   )}
                 </div>
@@ -150,69 +182,105 @@ export function AssetsDamClient() {
       </section>
 
       <section aria-labelledby="vector-bench-heading" className="space-y-5">
-        <div className="flex flex-col gap-4 border-b border-hairline pb-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <h2 id="vector-bench-heading" className="text-headline-md font-semibold tracking-headline-md">
-              Vector icons, marks & ornamental dividers
-            </h2>
-            <p className="mt-1 text-body-sm text-on-surface/70">
-              Every brand mark and UI ornament must remain crisp in single-color monochrome at 16px and 32px before 3D or gold-foil extrusion.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            {([16, 32, 64] as const).map((sz) => (
+        <div className="flex flex-col gap-4 border-b border-hairline pb-4">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
+            <div>
+              <h2 id="vector-bench-heading" className="text-headline-md font-semibold tracking-headline-md">
+                Vector icons, marks & ornamental library (24 glyphs)
+              </h2>
+              <p className="mt-1 text-body-sm text-on-surface/70">
+                Canonical SVG specs exported by @starlight/materials/icons. Copy raw SVG or TSX directly into any product surface.
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2">
+              {([16, 24, 32, 64] as const).map((sz) => (
+                <Button
+                  key={sz}
+                  type="button"
+                  size="sm"
+                  material={iconSize === sz ? 'paper' : 'ink'}
+                  onClick={() => setIconSize(sz)}
+                >
+                  {sz}px
+                </Button>
+              ))}
+              {(['monochrome', 'gilded', 'signal'] as const).map((mode) => (
+                <Button
+                  key={mode}
+                  type="button"
+                  size="sm"
+                  material={iconMode === mode ? 'paper' : 'ink'}
+                  onClick={() => setIconMode(mode)}
+                >
+                  {mode === 'monochrome' ? 'Monochrome' : mode === 'gilded' ? 'Gilded' : 'Signal'}
+                </Button>
+              ))}
               <Button
-                key={sz}
                 type="button"
                 size="sm"
-                material={iconSize === sz ? 'paper' : 'ink'}
-                onClick={() => setIconSize(sz)}
+                material={iconSurface === 'paper' ? 'paper' : 'ink'}
+                onClick={() => setIconSurface((s) => (s === 'ink' ? 'paper' : 'ink'))}
               >
-                {sz}px
+                {iconSurface === 'ink' ? 'Surface: Dark ink' : 'Surface: Paper'}
+              </Button>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(Object.keys(ORNAMENT_CATEGORY_LABELS) as OrnamentFilter[]).map((cat) => (
+              <Button
+                key={cat}
+                type="button"
+                size="sm"
+                material={ornamentFilter === cat ? 'paper' : 'ink'}
+                onClick={() => setOrnamentFilter(cat)}
+              >
+                {ORNAMENT_CATEGORY_LABELS[cat]}
               </Button>
             ))}
-            <Button
-              type="button"
-              size="sm"
-              material={iconMode === 'monochrome' ? 'paper' : 'ink'}
-              onClick={() => setIconMode('monochrome')}
-            >
-              Monochrome
-            </Button>
-            <Button
-              type="button"
-              size="sm"
-              material={iconMode === 'gilded' ? 'paper' : 'ink'}
-              onClick={() => setIconMode('gilded')}
-            >
-              Gilded accent
-            </Button>
           </div>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {STARLIGHT_ORNAMENTS.map((ornament) => (
-            <Card key={ornament.id} material="ink" className="gap-3">
-              <CardHeader className="flex-row items-center gap-4">
-                <div
-                  className={
-                    iconMode === 'gilded'
-                      ? 'flex size-20 shrink-0 items-center justify-center rounded-md border border-accent/40 bg-primary text-accent-bright'
-                      : 'flex size-20 shrink-0 items-center justify-center rounded-md border border-hairline bg-primary text-on-surface'
-                  }
-                >
-                  <div style={{ width: iconSize, height: iconSize }} className="flex items-center justify-center">
-                    {ornament.render('size-full')}
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleOrnaments.map((ornament) => {
+            const boxSurface =
+              iconSurface === 'paper'
+                ? 'bg-surface-paper text-on-paper border-on-paper/20'
+                : 'bg-primary text-on-surface border-hairline';
+            const colorClass =
+              iconMode === 'gilded'
+                ? 'text-accent-bright'
+                : iconMode === 'signal'
+                  ? 'text-signal'
+                  : '';
+
+            return (
+              <Card key={ornament.id} material="ink" className="gap-3">
+                <CardHeader className="flex-row items-center gap-4">
+                  <div
+                    className={`flex size-20 shrink-0 items-center justify-center rounded-md border ${boxSurface} ${colorClass}`}
+                  >
+                    <div style={{ width: iconSize, height: iconSize }} className="flex items-center justify-center">
+                      <RenderOrnamentSvg spec={ornament} className="size-full" />
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <CardTitle className="text-body-sm font-semibold">{ornament.name}</CardTitle>
-                  <CardDescription className="mt-1 font-mono text-[11px]">{ornament.universe}</CardDescription>
-                </div>
-              </CardHeader>
-              <CardContent className="pt-0 text-xs text-on-surface/75">{ornament.purpose}</CardContent>
-            </Card>
-          ))}
+                  <div className="min-w-0">
+                    <CardTitle className="truncate text-body-sm font-semibold">{ornament.name}</CardTitle>
+                    <CardDescription className="mt-1 font-mono text-[11px]">
+                      {ornament.category} · {ornament.universe}
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3 pt-0 text-xs text-on-surface/75">
+                  <p>{ornament.purpose}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <CopyButton value={renderOrnamentSvg(ornament, iconSize)} label="Copy SVG" />
+                    <CopyButton value={renderOrnamentTsx(ornament)} label="Copy TSX" />
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </section>
 
@@ -220,10 +288,10 @@ export function AssetsDamClient() {
         <div className="flex flex-col gap-4 border-b border-hairline pb-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 id="stack-heading" className="text-headline-md font-semibold tracking-headline-md">
-              Software, shader, 3D & governance architecture
+              Software, shader, 3D & Cloudflare architecture
             </h2>
             <p className="mt-1 text-body-sm text-on-surface/70">
-              Complete production toolchain from Blender and Nano Banana through Next.js 16, GSAP, R3F, Paper Shaders, Rive, and Cloudflare R2.
+              Inspect integration recipes and hard GPU/performance guardrails across every library in the Starlight stack.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -242,50 +310,77 @@ export function AssetsDamClient() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {visibleStack.map((tool) => (
-            <Card key={tool.id} material="ink" className="gap-3">
-              <CardHeader>
-                <span className="font-mono text-[11px] text-accent-bright">{LAYER_LABELS[tool.layer]}</span>
-                <CardTitle className="text-body-md">{tool.name}</CardTitle>
-                <CardDescription>{tool.role}</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-2 text-xs text-on-surface/75">
-                <p>
-                  <strong className="font-medium text-on-surface">When to use:</strong> {tool.whenToUse}
-                </p>
-                <p className="rounded-md border border-hairline bg-primary/70 p-2 font-mono text-[11px] text-signal">
-                  {tool.budgetRule}
-                </p>
-              </CardContent>
-            </Card>
-          ))}
+          {visibleStack.map((tool) => {
+            const recipe = TECH_INTEGRATION_RECIPES.find((r) => r.toolId === tool.id);
+            const open = expandedToolId === tool.id;
+            return (
+              <Card key={tool.id} material="ink" className="gap-3">
+                <CardHeader>
+                  <span className="font-mono text-[11px] text-accent-bright">{LAYER_LABELS[tool.layer]}</span>
+                  <CardTitle className="text-body-md">{tool.name}</CardTitle>
+                  <CardDescription>{tool.role}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-3 text-xs text-on-surface/75">
+                  <p>
+                    <strong className="font-medium text-on-surface">When to use:</strong> {tool.whenToUse}
+                  </p>
+                  <p className="rounded-md border border-hairline bg-primary/70 p-2 font-mono text-[11px] text-signal">
+                    {tool.budgetRule}
+                  </p>
+                  {recipe && (
+                    <div className="space-y-2 pt-1">
+                      <Button
+                        type="button"
+                        size="sm"
+                        material="ink"
+                        onClick={() => setExpandedToolId(open ? null : tool.id)}
+                      >
+                        {open ? 'Hide recipe' : 'View integration recipe'}
+                      </Button>
+                      {open && (
+                        <div className="space-y-2 rounded-md border border-hairline bg-primary p-3">
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="font-mono text-[11px] text-accent-bright">{recipe.installCmd}</span>
+                            <CopyButton value={recipe.snippet} label="Copy snippet" />
+                          </div>
+                          <pre className="overflow-x-auto font-mono text-[11px] text-on-surface/85">
+                            {recipe.snippet}
+                          </pre>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            );
+          })}
         </div>
       </section>
 
       <section aria-labelledby="dam-heading" className="space-y-5">
         <div className="border-b border-hairline pb-4">
           <h2 id="dam-heading" className="text-headline-md font-semibold tracking-headline-md">
-            Cloudflare R2 & starlight-dam readiness
+            Cloudflare R2 & starlight-dam verification CLI
           </h2>
           <p className="mt-1 text-body-sm text-on-surface/70">
-            Ingest manifest generated and ready for your human-approved Cloudflare Worker deployment in repos/starlight-dam.
+            Run local SHA-256 verification anytime or push to your deployed starlight-dam Worker once credentials and DNS are approved.
           </p>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-2">
           <Card material="ink" className="gap-4">
             <CardHeader>
-              <CardTitle className="text-body-lg">Ingest Atlas assets into R2 + D1</CardTitle>
+              <CardTitle className="text-body-lg">Verify 22/22 assets locally (dry check)</CardTitle>
               <CardDescription>
-                Runs SHA-256 deduplication, registers provenance sidecars, and activates Vectorize search.
+                Confirms master JPGs, &lt;=350 KB WebP derivatives, SHA-256 hashes, and cleared rights in every sidecar.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <pre className="overflow-x-auto rounded-md border border-hairline bg-primary p-3 font-mono text-xs text-signal">
-                {DAM_INGEST_COMMAND}
+                {DAM_VERIFY_COMMAND}
               </pre>
               <div className="flex flex-wrap gap-2">
-                <CopyButton value={DAM_INGEST_COMMAND} label="Copy ingest command" />
+                <CopyButton value={DAM_VERIFY_COMMAND} label="Copy verify command" />
                 {manifestPreview && (
                   <DownloadTextButton
                     filename="dam-ingest-manifest.json"
@@ -300,18 +395,18 @@ export function AssetsDamClient() {
 
           <Card material="ink" className="gap-4">
             <CardHeader>
-              <CardTitle className="text-body-lg">Adopt 780 existing R2 objects safely</CardTitle>
+              <CardTitle className="text-body-lg">Push manifest to deployed starlight-dam</CardTitle>
               <CardDescription>
-                Dry-run default walks existing buckets without moving, renaming, or deleting objects.
+                Reads STARLIGHT_DAM_TOKEN from your environment and posts to POST /ingest (plus 780 existing objects via /admin/adopt).
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
               <pre className="overflow-x-auto rounded-md border border-hairline bg-primary p-3 font-mono text-xs text-accent-bright">
-                {DAM_ADOPT_COMMAND}
+                {DAM_PUSH_COMMAND}
               </pre>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface/70">
-                <span>Status: 81 local tests passing · Pending Cloudflare deploy gate</span>
-                <CopyButton value={DAM_ADOPT_COMMAND} label="Copy dry-run adopt" />
+                <span>Status: 81 DAM tests passing · 22/22 Atlas assets verified</span>
+                <CopyButton value={DAM_PUSH_COMMAND} label="Copy push command" />
               </div>
             </CardContent>
           </Card>

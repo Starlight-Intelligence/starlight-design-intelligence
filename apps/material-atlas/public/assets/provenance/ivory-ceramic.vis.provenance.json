@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-ivory-ceramic",
+  "title": "Ivory Stoneware Ceramic macro",
+  "kind": "material-macro",
+  "universe": "gencreator",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme macro architectural photograph of a matte unglazed warm ivory stoneware ceramic block resting on heavy blank archival limestone cotton paper under soft north-window daylight. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/ivory-ceramic.jpg",
+      "r2_key": "masters/material-atlas/ivory-ceramic.jpg",
+      "mime": "image/jpeg",
+      "bytes": 510133,
+      "width": 1152,
+      "height": 864,
+      "sha256": "edbef3ef8707300e7bd8a8d0dddc537a227484a5ea7ec76e3b006bb778bcfbca"
+    },
+    "web": {
+      "relative_path": "/assets/web/ivory-ceramic.webp",
+      "r2_key": "web/material-atlas/ivory-ceramic.webp",
+      "mime": "image/webp",
+      "bytes": 38798,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "2208023df38b26f51a17bd6f812cb8658c3327b20a0c3e23f2ab1ba1dce34b19"
+    }
+  },
+  "tags": [
+    "ivory-ceramic",
+    "gencreator",
+    "ceramic",
+    "paper",
+    "macro"
+  ]
+}

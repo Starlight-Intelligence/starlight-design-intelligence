@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-hero-frankx-editorial",
+  "title": "FrankX Editorial Intelligence workspace",
+  "kind": "universe-hero",
+  "universe": "frankx",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "16:9 Leica architectural photograph of a honed matte graphite stone studio table with precision brushed champagne-gold aluminum trim, faceted black glass geometric object on right, and clean dark negative space on left. Zero text.",
+    "aspect_ratio": "16:9",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/hero-frankx-editorial.jpg",
+      "r2_key": "masters/material-atlas/hero-frankx-editorial.jpg",
+      "mime": "image/jpeg",
+      "bytes": 544223,
+      "width": 1344,
+      "height": 756,
+      "sha256": "c533995150f2ce0ed19ceef2b405c22449241cb7d8656c3443fa3c1389050969"
+    },
+    "web": {
+      "relative_path": "/assets/web/hero-frankx-editorial.webp",
+      "r2_key": "web/material-atlas/hero-frankx-editorial.webp",
+      "mime": "image/webp",
+      "bytes": 47428,
+      "width": 1344,
+      "height": 756,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "a77cd6cec7372c09c4eda944270d94d2c0218a4dc9b0b49cd5964b4307624c6c"
+    }
+  },
+  "tags": [
+    "hero",
+    "frankx",
+    "editorial",
+    "graphite",
+    "16:9"
+  ]
+}

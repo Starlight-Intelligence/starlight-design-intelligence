@@ -1,0 +1,48 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-object-orbital-prism",
+  "title": "Orbital Astrolabe 3D sculpture",
+  "kind": "studio-object",
+  "universe": "starlight",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 museum studio product render of a precision multi-ring brushed satin titanium and optical crown glass orbital astrolabe gyroscope suspended over a deep matte volcanic obsidian plinth with champagne-gold rim lighting. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/object-orbital-prism.jpg",
+      "r2_key": "masters/material-atlas/object-orbital-prism.jpg",
+      "mime": "image/jpeg",
+      "bytes": 498180,
+      "width": 1152,
+      "height": 864,
+      "sha256": "e79fa9896baf2dd862be6423a6450808241c384d4a0effd851c63d63232a6068"
+    },
+    "web": {
+      "relative_path": "/assets/web/object-orbital-prism.webp",
+      "r2_key": "web/material-atlas/object-orbital-prism.webp",
+      "mime": "image/webp",
+      "bytes": 44584,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "34b093cbd97f12b191cc3c4a2024b63e42036b6410797425e1909781544f3d3c"
+    }
+  },
+  "tags": [
+    "object",
+    "starlight",
+    "astrolabe",
+    "3d-sculpture"
+  ]
+}

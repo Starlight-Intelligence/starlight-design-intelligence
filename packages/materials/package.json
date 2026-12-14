@@ -21,6 +21,7 @@
     "./primitives/*": "./src/primitives/ui/*.tsx",
     "./tokens": "./src/tokens/index.ts",
     "./catalog": "./src/catalog/index.ts",
+    "./icons": "./src/icons/index.ts",
     "./styles.css": "./src/styles/materials.css",
     "./tokens.css": "./src/tokens/tokens.css",
     "./package.json": "./package.json",

@@ -14,9 +14,11 @@ import {
 import { GlassSurface, type GlassState } from '@starlight/materials/glass';
 import { Button, Card, CardContent, CardHeader, CardTitle } from '@starlight/materials/primitives';
 import { CopyButton } from './CopyButton.tsx';
+import { InteractivePbrStage } from './InteractivePbrStage.tsx';
 import { UniverseGlyph } from './StarlightOrnaments.tsx';
 
 type DegradationSim = 'auto' | 'css-lite' | 'reduced-motion' | 'reduced-transparency';
+type StageViewMode = 'macro-optical' | 'live-3d-pbr';
 type InspectorTab = 'optics' | 'prompts' | 'code' | 'provenance';
 
 const CATEGORY_LABELS: Record<MaterialCategory | 'all', string> = {
@@ -38,9 +40,15 @@ export function MaterialAtlasClient() {
   const [universeFilter, setUniverseFilter] = React.useState<UniverseId | 'all'>('all');
   const [categoryFilter, setCategoryFilter] = React.useState<MaterialCategory | 'all'>('all');
   const [lightingRig, setLightingRig] = React.useState<LightingRigId>('observatory');
+  const [stageMode, setStageMode] = React.useState<StageViewMode>('macro-optical');
   const [degradationSim, setDegradationSim] = React.useState<DegradationSim>('auto');
   const [inspectorTab, setInspectorTab] = React.useState<InspectorTab>('optics');
   const [glassState, setGlassState] = React.useState<GlassState>({ mode: 'css', reason: 'server' });
+
+  const [tunedRoughness, setTunedRoughness] = React.useState<number>(0.04);
+  const [tunedMetalness, setTunedMetalness] = React.useState<number>(0.0);
+  const [tunedIor, setTunedIor] = React.useState<number>(1.52);
+  const [keyAngleDeg, setKeyAngleDeg] = React.useState<number>(38);
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -66,30 +74,30 @@ export function MaterialAtlasClient() {
     );
   }, [selectedId, filteredMaterials]);
 
+  // Reset live 3D tuning sliders to the selected material baseline whenever selection changes.
+  React.useEffect(() => {
+    setTunedRoughness(activeMaterial.optics.roughness);
+    setTunedMetalness(activeMaterial.optics.metalness);
+    setTunedIor(activeMaterial.optics.ior);
+  }, [activeMaterial]);
+
   const activeUniverse = VISUAL_UNIVERSES.find((u) => u.id === activeMaterial.universe);
   const activeRig = LIGHTING_RIGS.find((r) => r.id === lightingRig) ?? LIGHTING_RIGS[0]!;
+  const stagePoster = activeMaterial.asset.webSrc ?? '/assets/web/optical-glass.webp';
 
-  const stagePoster =
-    activeMaterial.asset.webSrc ??
-    (activeMaterial.category === 'arcanea-fantasy'
-      ? '/assets/web/dragonsteel.webp'
-      : activeMaterial.category === 'literary-collector'
-        ? '/assets/web/embossed-leather.webp'
-        : '/assets/web/optical-glass.webp');
-
-  const showWebglStage =
-    degradationSim === 'auto' && activeMaterial.usesWebglRefraction;
+  const showWebglGlass =
+    stageMode === 'macro-optical' && degradationSim === 'auto' && activeMaterial.usesWebglRefraction;
 
   return (
     <main className="mx-auto max-w-[1280px] space-y-10 px-4 py-10 md:px-8 md:py-12">
       <header className="flex flex-col gap-4 border-b border-hairline pb-6 lg:flex-row lg:items-end lg:justify-between">
         <div className="space-y-2">
-          <p className="font-mono text-xs text-accent-bright">Starlight Material Atlas v1</p>
+          <p className="font-mono text-xs text-accent-bright">Starlight Material Atlas v2 (15/15 master-ready)</p>
           <h1 className="text-headline-lg font-semibold tracking-headline-lg text-balance">
             Fifteen digital materials across <em className="font-serif font-normal text-accent-bright">optics, metal, crystal, and leather.</em>
           </h1>
-          <p className="max-w-[62ch] text-body-md text-on-surface/75">
-            Inspect physical parameters under four studio lighting rigs, test reduced-motion and reduced-transparency fallbacks, and copy prompts or install snippets directly.
+          <p className="max-w-[64ch] text-body-md text-on-surface/75">
+            Inspect every material with its studio macro photograph, toggle the gated Live 3D PBR specimen lab, test reduced-motion and reduced-transparency fallbacks, and copy prompts or install snippets.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -97,6 +105,9 @@ export function MaterialAtlasClient() {
             <Link href={`/studio?universe=${activeMaterial.universe}&material=${activeMaterial.id}`}>
               Use in brief assembler
             </Link>
+          </Button>
+          <Button material="ink" size="sm" asChild>
+            <Link href="/kits">View kits & packages</Link>
           </Button>
         </div>
       </header>
@@ -152,27 +163,30 @@ export function MaterialAtlasClient() {
                 onClick={() => setSelectedId(item.id)}
                 className={
                   selected
-                    ? 'flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border border-accent bg-glass-opaque px-4 py-3 text-left transition-[border-color,background-color] duration-120 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
-                    : 'flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border border-hairline bg-primary/80 px-4 py-3 text-left transition-[border-color,background-color] duration-120 hover:border-highlight focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
+                    ? 'flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border border-accent bg-glass-opaque px-3 py-2.5 text-left transition-[border-color,background-color] duration-120 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
+                    : 'flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border border-hairline bg-primary/80 px-3 py-2.5 text-left transition-[border-color,background-color] duration-120 hover:border-highlight focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
                 }
               >
-                <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate text-body-sm font-medium text-on-surface">{item.name}</span>
-                  </div>
-                  <div className="mt-0.5 flex items-center gap-2 font-mono text-[11px] text-on-surface/60">
-                    <span>IOR {item.optics.ior}</span>
-                    <span>R {item.optics.roughness}</span>
+                <div className="flex min-w-0 items-center gap-3">
+                  {item.asset.webSrc && (
+                    <img
+                      src={item.asset.webSrc}
+                      alt=""
+                      width={44}
+                      height={33}
+                      className="h-9 w-12 shrink-0 rounded border border-hairline object-cover"
+                    />
+                  )}
+                  <div className="min-w-0">
+                    <div className="truncate text-body-sm font-medium text-on-surface">{item.name}</div>
+                    <div className="mt-0.5 flex items-center gap-2 font-mono text-[11px] text-on-surface/60">
+                      <span>IOR {item.optics.ior}</span>
+                      <span>R {item.optics.roughness}</span>
+                    </div>
                   </div>
                 </div>
-                <span
-                  className={
-                    item.maturity === 'master-ready'
-                      ? 'shrink-0 rounded-full border border-signal/40 px-2 py-0.5 font-mono text-[11px] text-signal'
-                      : 'shrink-0 rounded-full border border-hairline px-2 py-0.5 font-mono text-[11px] text-on-surface/60'
-                  }
-                >
-                  {item.maturity === 'master-ready' ? 'Master' : 'Spec'}
+                <span className="shrink-0 rounded-full border border-signal/40 px-2 py-0.5 font-mono text-[11px] text-signal">
+                  Master
                 </span>
               </button>
             );
@@ -182,6 +196,27 @@ export function MaterialAtlasClient() {
         <section aria-label="Material inspection stage" className="space-y-6">
           <div className="flex flex-col gap-4 rounded-lg border border-hairline bg-glass-opaque p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Stage view mode">
+                <Button
+                  type="button"
+                  size="sm"
+                  material={stageMode === 'macro-optical' ? 'paper' : 'ink'}
+                  aria-pressed={stageMode === 'macro-optical'}
+                  onClick={() => setStageMode('macro-optical')}
+                >
+                  Optical glass & macro
+                </Button>
+                <Button
+                  type="button"
+                  size="sm"
+                  material={stageMode === 'live-3d-pbr' ? 'paper' : 'ink'}
+                  aria-pressed={stageMode === 'live-3d-pbr'}
+                  onClick={() => setStageMode('live-3d-pbr')}
+                >
+                  Live 3D PBR lab
+                </Button>
+              </div>
+
               <div className="flex flex-wrap items-center gap-2">
                 {LIGHTING_RIGS.map((rig) => (
                   <Button
@@ -196,84 +231,153 @@ export function MaterialAtlasClient() {
                   </Button>
                 ))}
               </div>
-
-              <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Degradation mode simulator">
-                {(
-                  [
-                    ['auto', 'Auto GPU gate'],
-                    ['css-lite', 'CSS tier'],
-                    ['reduced-motion', 'Reduced motion'],
-                    ['reduced-transparency', 'Reduced transparency'],
-                  ] as const
-                ).map(([mode, label]) => (
-                  <button
-                    key={mode}
-                    type="button"
-                    onClick={() => setDegradationSim(mode)}
-                    aria-pressed={degradationSim === mode}
-                    className={
-                      degradationSim === mode
-                        ? 'min-h-9 rounded-full border border-signal bg-primary px-3 font-mono text-xs text-signal focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
-                        : 'min-h-9 rounded-full border border-hairline bg-primary/60 px-3 font-mono text-xs text-on-surface/70 hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
-                    }
-                  >
-                    {label}
-                  </button>
-                ))}
-              </div>
             </div>
 
-            {/* Strictly ONE active GPU inspection surface on this route */}
-            {showWebglStage ? (
-              <GlassSurface
-                poster={stagePoster}
-                posterAlt={`${activeMaterial.name} studio macro specimen`}
-                posterWidth={1152}
-                posterHeight={864}
-                onPlan={setGlassState}
-                className="relative flex min-h-[380px] items-end rounded-lg border border-hairline p-5 md:min-h-[430px]"
-                panelClassName="max-w-[540px]"
-              >
-                <div className={`pointer-events-none absolute inset-0 -z-10 ${RIG_STAGE_BACKDROP[lightingRig]}`} />
-                <div className="space-y-3">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-signal">
-                    <span>Tier: {glassState.mode}</span>
-                    <span>Probe: {glassState.frameMs ? `${glassState.frameMs.toFixed(2)} ms` : glassState.reason}</span>
-                  </div>
-                  <h2 className="text-headline-md font-semibold">{activeMaterial.name}</h2>
-                  <p className="text-body-sm text-on-surface/85">{activeMaterial.summary}</p>
+            {stageMode === 'macro-optical' ? (
+              <>
+                <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Degradation mode simulator">
+                  {(
+                    [
+                      ['auto', 'Auto GPU gate'],
+                      ['css-lite', 'CSS tier'],
+                      ['reduced-motion', 'Reduced motion'],
+                      ['reduced-transparency', 'Reduced transparency'],
+                    ] as const
+                  ).map(([mode, label]) => (
+                    <button
+                      key={mode}
+                      type="button"
+                      onClick={() => setDegradationSim(mode)}
+                      aria-pressed={degradationSim === mode}
+                      className={
+                        degradationSim === mode
+                          ? 'min-h-9 rounded-full border border-signal bg-primary px-3 font-mono text-xs text-signal focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
+                          : 'min-h-9 rounded-full border border-hairline bg-primary/60 px-3 font-mono text-xs text-on-surface/70 hover:text-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
+                      }
+                    >
+                      {label}
+                    </button>
+                  ))}
                 </div>
-              </GlassSurface>
-            ) : (
-              <div
-                className="relative flex min-h-[380px] items-end overflow-hidden rounded-lg border border-hairline bg-primary p-5 md:min-h-[430px]"
-              >
-                <img
-                  src={stagePoster}
-                  alt={`${activeMaterial.name} studio macro specimen`}
-                  width={1152}
-                  height={864}
-                  className="absolute inset-0 size-full object-cover"
-                />
-                <div className={`pointer-events-none absolute inset-0 ${RIG_STAGE_BACKDROP[lightingRig]}`} />
-                {activeMaterial.asset.webSrc === null && (
-                  <div className="absolute top-4 right-4 rounded-full border border-accent/60 bg-primary/90 px-3 py-1 font-mono text-xs text-accent-bright">
-                    Spec-ready preview (fallback macro backdrop shown)
+
+                {showWebglGlass ? (
+                  <GlassSurface
+                    poster={stagePoster}
+                    posterAlt={`${activeMaterial.name} studio macro specimen`}
+                    posterWidth={1152}
+                    posterHeight={864}
+                    onPlan={setGlassState}
+                    className="relative flex min-h-[380px] items-end rounded-lg border border-hairline p-5 md:min-h-[430px]"
+                    panelClassName="max-w-[540px]"
+                  >
+                    <div className={`pointer-events-none absolute inset-0 -z-10 ${RIG_STAGE_BACKDROP[lightingRig]}`} />
+                    <div className="space-y-3">
+                      <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-signal">
+                        <span>Tier: {glassState.mode}</span>
+                        <span>Probe: {glassState.frameMs ? `${glassState.frameMs.toFixed(2)} ms` : glassState.reason}</span>
+                      </div>
+                      <h2 className="text-headline-md font-semibold">{activeMaterial.name}</h2>
+                      <p className="text-body-sm text-on-surface/85">{activeMaterial.summary}</p>
+                    </div>
+                  </GlassSurface>
+                ) : (
+                  <div className="relative flex min-h-[380px] items-end overflow-hidden rounded-lg border border-hairline bg-primary p-5 md:min-h-[430px]">
+                    <img
+                      src={stagePoster}
+                      alt={`${activeMaterial.name} studio macro specimen`}
+                      width={1152}
+                      height={864}
+                      className="absolute inset-0 size-full object-cover"
+                    />
+                    <div className={`pointer-events-none absolute inset-0 ${RIG_STAGE_BACKDROP[lightingRig]}`} />
+                    <div
+                      className={
+                        degradationSim === 'reduced-transparency'
+                          ? 'relative z-10 max-w-[540px] rounded-lg border border-hairline bg-glass-opaque p-6 shadow-[inset_0_1px_0_var(--color-highlight)]'
+                          : 'sl-glass relative z-10 max-w-[540px] rounded-lg border border-hairline bg-glass-tint p-6 shadow-[inset_0_1px_0_var(--color-highlight)]'
+                      }
+                    >
+                      <div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-xs text-accent-bright">
+                        <span>Mode: {degradationSim}</span>
+                        <span>Rig: {activeRig.label}</span>
+                      </div>
+                      <h2 className="text-headline-md font-semibold">{activeMaterial.name}</h2>
+                      <p className="mt-2 text-body-sm text-on-surface/85">{activeMaterial.summary}</p>
+                    </div>
                   </div>
                 )}
-                <div
-                  className={
-                    degradationSim === 'reduced-transparency'
-                      ? 'relative z-10 max-w-[540px] rounded-lg border border-hairline bg-glass-opaque p-6 shadow-[inset_0_1px_0_var(--color-highlight)]'
-                      : 'sl-glass relative z-10 max-w-[540px] rounded-lg border border-hairline bg-glass-tint p-6 shadow-[inset_0_1px_0_var(--color-highlight)]'
-                  }
-                >
-                  <div className="mb-2 flex flex-wrap items-center gap-2 font-mono text-xs text-accent-bright">
-                    <span>Simulated mode: {degradationSim}</span>
-                    <span>Rig: {activeRig.label}</span>
-                  </div>
-                  <h2 className="text-headline-md font-semibold">{activeMaterial.name}</h2>
-                  <p className="mt-2 text-body-sm text-on-surface/85">{activeMaterial.summary}</p>
+              </>
+            ) : (
+              <div className="space-y-4">
+                <InteractivePbrStage
+                  material={activeMaterial}
+                  lightingRig={lightingRig}
+                  roughness={tunedRoughness}
+                  metalness={tunedMetalness}
+                  ior={tunedIor}
+                  keyAngleDeg={keyAngleDeg}
+                />
+                <div className="grid gap-4 rounded-md border border-hairline bg-primary/80 p-4 sm:grid-cols-4">
+                  <label className="space-y-1.5 text-xs">
+                    <span className="flex justify-between font-mono text-on-surface/75">
+                      <span>Roughness</span>
+                      <span className="text-signal">{tunedRoughness.toFixed(2)}</span>
+                    </span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.02"
+                      value={tunedRoughness}
+                      onChange={(e) => setTunedRoughness(Number(e.target.value))}
+                      className="w-full accent-accent"
+                    />
+                  </label>
+                  <label className="space-y-1.5 text-xs">
+                    <span className="flex justify-between font-mono text-on-surface/75">
+                      <span>Metalness</span>
+                      <span className="text-signal">{tunedMetalness.toFixed(2)}</span>
+                    </span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="1"
+                      step="0.02"
+                      value={tunedMetalness}
+                      onChange={(e) => setTunedMetalness(Number(e.target.value))}
+                      className="w-full accent-accent"
+                    />
+                  </label>
+                  <label className="space-y-1.5 text-xs">
+                    <span className="flex justify-between font-mono text-on-surface/75">
+                      <span>IOR</span>
+                      <span className="text-signal">{tunedIor.toFixed(2)}</span>
+                    </span>
+                    <input
+                      type="range"
+                      min="1"
+                      max="2.6"
+                      step="0.02"
+                      value={tunedIor}
+                      onChange={(e) => setTunedIor(Number(e.target.value))}
+                      className="w-full accent-accent"
+                    />
+                  </label>
+                  <label className="space-y-1.5 text-xs">
+                    <span className="flex justify-between font-mono text-on-surface/75">
+                      <span>Key angle</span>
+                      <span className="text-signal">{keyAngleDeg} deg</span>
+                    </span>
+                    <input
+                      type="range"
+                      min="0"
+                      max="360"
+                      step="5"
+                      value={keyAngleDeg}
+                      onChange={(e) => setKeyAngleDeg(Number(e.target.value))}
+                      className="w-full accent-accent"
+                    />
+                  </label>
                 </div>
               </div>
             )}
@@ -324,9 +428,9 @@ export function MaterialAtlasClient() {
               <div className="mt-5 space-y-6">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                   {[
-                    ['IOR', String(activeMaterial.optics.ior)],
-                    ['Roughness', String(activeMaterial.optics.roughness)],
-                    ['Metalness', String(activeMaterial.optics.metalness)],
+                    ['IOR', String(tunedIor.toFixed(2))],
+                    ['Roughness', String(tunedRoughness.toFixed(2))],
+                    ['Metalness', String(tunedMetalness.toFixed(2))],
                     ['Transmission', String(activeMaterial.optics.transmission)],
                     ['Thickness', `${activeMaterial.optics.thickness} mm`],
                   ].map(([k, v]) => (
@@ -368,7 +472,7 @@ export function MaterialAtlasClient() {
                   [
                     ['Antigravity Native / Nano Banana (macro & texture base)', activeMaterial.prompts.image],
                     ['Blender Cycles shader graph', activeMaterial.prompts.blender],
-                    ['Veo seamless motion loop (4 to 8 seconds)', activeMaterial.prompts.video],
+                    ['Veo continuous motion loop (4 to 8 seconds)', activeMaterial.prompts.video],
                   ] as const
                 ).map(([title, body]) => (
                   <Card key={title} material="ink" className="gap-2 bg-primary/80">
@@ -389,7 +493,10 @@ export function MaterialAtlasClient() {
                 {[
                   ['Install via shadcn registry', activeMaterial.install.shadcnCommand],
                   ['Next.js / React component usage', activeMaterial.install.reactSnippet],
-                  ['React Three Fiber MeshPhysicalMaterial', activeMaterial.install.r3fSnippet],
+                  [
+                    'Tuned React Three Fiber MeshPhysicalMaterial',
+                    `<meshPhysicalMaterial roughness={${tunedRoughness.toFixed(2)}} metalness={${tunedMetalness.toFixed(2)}} ior={${tunedIor.toFixed(2)}} transmission={${activeMaterial.optics.transmission}} thickness={${activeMaterial.optics.thickness}} />`,
+                  ],
                 ].map(([label, snippet]) => (
                   <div key={label} className="rounded-md border border-hairline bg-primary/85 p-4">
                     <div className="mb-2 flex items-center justify-between gap-3">
@@ -415,7 +522,7 @@ export function MaterialAtlasClient() {
                 <div className="space-y-2 rounded-md border border-hairline bg-primary/80 p-4 text-body-sm">
                   <div className="font-mono text-xs text-on-surface/60">Provenance sidecar</div>
                   <div className="font-mono text-xs text-on-surface">
-                    {activeMaterial.asset.provenancePath ?? 'Pending native master generation (spec-ready)'}
+                    {activeMaterial.asset.provenancePath}
                   </div>
                   <div className="pt-2">
                     <Button material="ink" size="sm" asChild>

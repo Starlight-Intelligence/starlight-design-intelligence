@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@starlight/materials": "file:../../packages/materials",
+    "@starlight/materials": "file:..\\..\\packages\\materials",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.0",
     "lucide-react": "1.53.0",

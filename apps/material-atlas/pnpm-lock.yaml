@@ -9,7 +9,7 @@ importers:
   .:
     dependencies:
       '@starlight/materials':
-        specifier: file:../../packages/materials
+        specifier: file:..\..\packages\materials
         version: file:../../packages/materials(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(next@16.4.2(@types/node@22.20.8)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(tailwindcss@4.3.3)(three@0.186.1)
       class-variance-authority:
         specifier: ^0.7.1

@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-runic-gold",
+  "title": "Inlaid Runic Gold basalt macro",
+  "kind": "material-macro",
+  "universe": "arcanea",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme macro museum photograph of precision 22k antique-gold geometric filigree wire inlaid flush into dark honed volcanic basalt under warm architectural raking light. Zero readable letters.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/runic-gold.jpg",
+      "r2_key": "masters/material-atlas/runic-gold.jpg",
+      "mime": "image/jpeg",
+      "bytes": 795638,
+      "width": 1152,
+      "height": 864,
+      "sha256": "07c8af0f32c7f00bae8c3ff5fa921167905e3d191bb2f8802d349764f44908d1"
+    },
+    "web": {
+      "relative_path": "/assets/web/runic-gold.webp",
+      "r2_key": "web/material-atlas/runic-gold.webp",
+      "mime": "image/webp",
+      "bytes": 156132,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "26c49342a95d703aa345814b80ae6ab3275d22ac74c3418cf8b8e52910f9d974"
+    }
+  },
+  "tags": [
+    "runic-gold",
+    "arcanea",
+    "gold-inlay",
+    "basalt",
+    "macro"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-celestial-stone",
+  "title": "Celestial Travertine Stone macro",
+  "kind": "material-macro",
+  "universe": "arcanea",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme macro architectural photograph of finely carved pale travertine alabaster block with minute dark pyrite mineral flecks and stepped classical cornice relief under cool twilight grazing light. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/celestial-stone.jpg",
+      "r2_key": "masters/material-atlas/celestial-stone.jpg",
+      "mime": "image/jpeg",
+      "bytes": 595572,
+      "width": 1152,
+      "height": 864,
+      "sha256": "a22cb1fbbd8115799889dc8a981f0eb45e0aff69fc3d82ae748c7561d0645d7e"
+    },
+    "web": {
+      "relative_path": "/assets/web/celestial-stone.webp",
+      "r2_key": "web/material-atlas/celestial-stone.webp",
+      "mime": "image/webp",
+      "bytes": 66052,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "78f7710e3fb176e6a791510ca1823f493dc0f48a88fa1a3746d10061980c3237"
+    }
+  },
+  "tags": [
+    "celestial-stone",
+    "arcanea",
+    "travertine",
+    "architecture",
+    "macro"
+  ]
+}

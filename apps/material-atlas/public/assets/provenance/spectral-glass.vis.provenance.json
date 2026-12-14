@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-spectral-glass",
+  "title": "Spectral Dichroic Glass macro",
+  "kind": "material-macro",
+  "universe": "starlight",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme macro studio photograph of a precision-cut architectural dichroic glass fin standing on matte black volcanic obsidian slate, splitting cleanly between cool azure-cyan edge reflections and warm champagne-amber internal refraction. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/spectral-glass.jpg",
+      "r2_key": "masters/material-atlas/spectral-glass.jpg",
+      "mime": "image/jpeg",
+      "bytes": 488877,
+      "width": 1152,
+      "height": 864,
+      "sha256": "1bf5a0c50f14c96a7c93a7c4b8e43c1e053997e4d5452c38067dd34c93d56acc"
+    },
+    "web": {
+      "relative_path": "/assets/web/spectral-glass.webp",
+      "r2_key": "web/material-atlas/spectral-glass.webp",
+      "mime": "image/webp",
+      "bytes": 41878,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "9212ce24337650a4089d02764a539652928e60f9f02475dc73fd64cf88d1cc71"
+    }
+  },
+  "tags": [
+    "spectral-glass",
+    "starlight",
+    "dichroic",
+    "refraction",
+    "macro"
+  ]
+}

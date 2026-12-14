@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-dragonscale",
+  "title": "Mineral Dragonscale armor macro",
+  "kind": "material-macro",
+  "universe": "arcanea",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 extreme macro specimen photograph of tightly overlapping dark volcanic slate and muted bronze mineral-keratin scales with crisp beveled ridges and deep crevice shadows. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/dragonscale.jpg",
+      "r2_key": "masters/material-atlas/dragonscale.jpg",
+      "mime": "image/jpeg",
+      "bytes": 879000,
+      "width": 1152,
+      "height": 864,
+      "sha256": "50864b61664544a5cacde3e519bd1030bf18d9b2e8d75522212fe6d89dae155d"
+    },
+    "web": {
+      "relative_path": "/assets/web/dragonscale.webp",
+      "r2_key": "web/material-atlas/dragonscale.webp",
+      "mime": "image/webp",
+      "bytes": 194056,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "0659812eba82b397fea6f209d75445b5175962faaafc51dc9b76377f92cd678f"
+    }
+  },
+  "tags": [
+    "dragonscale",
+    "arcanea",
+    "scales",
+    "armor",
+    "macro"
+  ]
+}

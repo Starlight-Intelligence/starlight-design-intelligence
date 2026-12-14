@@ -1,0 +1,954 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Starlight Experience Studio &amp; Material Atlas: Portable Command Portal</title>
+  <style>
+    :root {
+      --ink: #070A10;
+      --panel: #111113;
+      --paper: #EFEDE7;
+      --star: #FBF6EB;
+      --gold: #C9A15C;
+      --gold-bright: #F0C87E;
+      --cyan: #82D8E6;
+      --hairline: rgba(251, 246, 235, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--star);
+      font-family: "Instrument Sans", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(7, 10, 16, 0.92);
+      border-bottom: 1px solid var(--hairline);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      backdrop-filter: blur(16px);
+    }
+    .brand { font-weight: 600; display: flex; align-items: center; gap: 10px; }
+    .pill { border: 1px solid var(--hairline); border-radius: 999px; padding: 3px 10px; font-size: 12px; color: var(--cyan); font-family: ui-monospace, monospace; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--panel);
+      color: var(--star);
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .tab-btn[aria-selected="true"] {
+      background: var(--paper);
+      color: var(--ink);
+      border-color: var(--paper);
+      font-weight: 600;
+    }
+    .tab-btn:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; }
+    main { max-width: 1240px; margin: 0 auto; padding: 32px 24px 64px; }
+    h1 { font-size: clamp(28px, 4vw, 46px); line-height: 1.08; margin: 0 0 12px; }
+    h2 { font-size: 24px; margin: 0 0 16px; }
+    h3 { font-size: 17px; margin: 6px 0; }
+    .lead { max-width: 68ch; color: rgba(251, 246, 235, 0.78); margin: 0 0 28px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 28px; }
+    .stat { border: 1px solid var(--hairline); border-radius: 14px; padding: 16px; background: var(--panel); }
+    .stat strong { display: block; font-size: 26px; color: var(--gold-bright); font-family: ui-monospace, monospace; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { border: 1px solid var(--hairline); border-radius: 16px; padding: 18px; background: var(--panel); }
+    .icon-card { display: flex; gap: 14px; align-items: flex-start; }
+    .icon-box { width: 48px; height: 48px; border: 1px solid var(--hairline); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--gold-bright); background: var(--ink); }
+    .meta { font-family: ui-monospace, monospace; font-size: 12px; color: var(--cyan); }
+    .mono { font-family: ui-monospace, monospace; }
+    .small { font-size: 12px; }
+    .muted { color: rgba(251, 246, 235, 0.65); }
+    table { width: 100%; border-collapse: collapse; border: 1px solid var(--hairline); background: var(--panel); border-radius: 14px; overflow: hidden; }
+    th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--hairline); font-size: 14px; vertical-align: top; }
+    th { background: rgba(251, 246, 235, 0.04); font-weight: 600; font-size: 12px; color: rgba(251, 246, 235, 0.8); }
+    .panel-section { display: none; }
+    .panel-section.active { display: block; }
+    ul { padding-left: 18px; margin: 10px 0; }
+    .table-wrap { overflow-x: auto; margin-bottom: 28px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>Starlight Experience Studio</span>
+      <span class="pill">Portable HTML Portal</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Portal views">
+      <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Overview & Flagships</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="materials">Materials (15)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="assets">Assets & Icons (22 / 24)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="kits">Kits & Tech Stack</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Starlight Cinematic Web & Material Intelligence</h1>
+    <p class="lead">Self-contained executive portal compiled directly from @starlight/materials and verified DAM asset manifests. Zero external CDN dependencies.</p>
+
+    <div class="stats">
+      <div class="stat"><strong>15/15</strong>Master-ready materials</div>
+      <div class="stat"><strong>22/22</strong>Verified WebP + SHA-256 assets</div>
+      <div class="stat"><strong>24</strong>Vector marks & ornaments</div>
+      <div class="stat"><strong>5</strong>Flagship brand websites</div>
+      <div class="stat"><strong>8</strong>Kit & product blueprints</div>
+    </div>
+
+    <section id="tab-overview" class="panel-section active">
+      <h2>Five Visual Universes</h2>
+      <div class="grid" style="margin-bottom:32px">
+  <article class="card">
+    <div class="meta">Optical intelligence · frankxai/starlight-intelligence-web</div>
+    <h3>Starlight Intelligence</h3>
+    <p>Precision-engineered optical glass, honed obsidian, satin titanium, and orbital geometry for AI products and governed systems.</p>
+    <div class="mono small">Materials: optical-glass, obsidian, satin-titanium, spectral-glass</div>
+  </article>
+  <article class="card">
+    <div class="meta">Creative intelligence · frankxai/gencreator.ai</div>
+    <h3>GenCreator</h3>
+    <p>Warm archival paper editions, crisp ink typography, faceted obsidian weights, and tactile studio artifacts that show real creative output.</p>
+    <div class="mono small">Materials: ivory-ceramic, obsidian, champagne-alloy</div>
+  </article>
+  <article class="card">
+    <div class="meta">Mythic realism · frankxai/arcanea-ai-app</div>
+    <h3>Arcanea</h3>
+    <p>Monumental carved stone citadels, layered Damascus dragonsteel, internal-caustic mana crystals, and living Academies grounded in physical craft.</p>
+    <div class="mono small">Materials: dragonsteel, mana-crystal, runic-gold, dragonscale, celestial-stone, dragonheart</div>
+  </article>
+  <article class="card">
+    <div class="meta">Literary &amp; collector mode · frankxai/publishing-house</div>
+    <h3>Dragonhearts</h3>
+    <p>Museum-grade collector bookbinding: blind-debossed calfskin leather, 24k gold-foil cornerwork, gilded deckle edges, and heirloom manuscripts.</p>
+    <div class="mono small">Materials: embossed-leather, archival-parchment, gilded-paper, runic-gold</div>
+  </article>
+  <article class="card">
+    <div class="meta">Editorial intelligence · frankxai/frankx.ai-vercel-website</div>
+    <h3>FrankX</h3>
+    <p>Executive architecture, human craft, restrained chiaroscuro, and verifiable engineering systems presented with zero hype.</p>
+    <div class="mono small">Materials: obsidian, champagne-alloy, satin-titanium, archival-parchment</div>
+  </article></div>
+      <h2>Five Flagship Websites</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Flagship</th><th>Owning repo</th><th>Pattern</th><th>Materials</th><th>Status</th></tr></thead>
+          <tbody>
+  <tr>
+    <td><strong>Starlight Orbital Glass</strong></td>
+    <td class="mono small">frankxai/starlight-intelligence-web</td>
+    <td>01-cinematic-product-reveal</td>
+    <td class="mono small">optical-glass, obsidian, satin-titanium</td>
+    <td class="mono small">atlas-ready</td>
+  </tr>
+  <tr>
+    <td><strong>Arcanea World Portal</strong></td>
+    <td class="mono small">frankxai/arcanea-ai-app</td>
+    <td>03-world-portal</td>
+    <td class="mono small">mana-crystal, dragonsteel, celestial-stone</td>
+    <td class="mono small">atlas-ready</td>
+  </tr>
+  <tr>
+    <td><strong>Dragonhearts Collector Edition</strong></td>
+    <td class="mono small">frankxai/publishing-house</td>
+    <td>04-collector-edition-reveal</td>
+    <td class="mono small">embossed-leather, gilded-paper, archival-parchment</td>
+    <td class="mono small">brief-ready</td>
+  </tr>
+  <tr>
+    <td><strong>GenCreator Studio Edition</strong></td>
+    <td class="mono small">frankxai/gencreator.ai</td>
+    <td>02-living-product-demo</td>
+    <td class="mono small">ivory-ceramic, obsidian, champagne-alloy</td>
+    <td class="mono small">brief-ready</td>
+  </tr>
+  <tr>
+    <td><strong>FrankX Editorial Intelligence</strong></td>
+    <td class="mono small">frankxai/frankx.ai-vercel-website</td>
+    <td>05-academy-experience</td>
+    <td class="mono small">obsidian, champagne-alloy, satin-titanium</td>
+    <td class="mono small">atlas-ready</td>
+  </tr></tbody>
+        </table>
+      </div>
+      <h2>Six Reusable Experience Patterns</h2>
+      <div class="grid">
+        <article class="card"><div class="meta">Pattern 01</div><h3>Cinematic Product Reveal</h3><p class="small">Hero film / optical sculpture -&gt; scroll-driven mechanism reveal -&gt; interactive proof -&gt; conversion</p><div class="mono small muted">One GPU canvas max; instant &lt;=350 KB WebP poster first</div></article><article class="card"><div class="meta">Pattern 02</div><h3>Living Product Demo</h3><p class="small">Working interactive artifact -&gt; real state transition -&gt; editable prompt/run -&gt; export</p><div class="mono small muted">Prefer CSS/DOM precision; Paper Shaders optional on large desktop</div></article><article class="card"><div class="meta">Pattern 03</div><h3>World Portal</h3><p class="small">Environmental vista -&gt; 2.5D depth / portal threshold -&gt; characters &amp; lore index -&gt; world action</p><div class="mono small muted">Progressive enhancement over 16:9 matte-painted WebP</div></article><article class="card"><div class="meta">Pattern 04</div><h3>Collector Edition Reveal</h3><p class="small">Macro tactile still life -&gt; edition binding inspection -&gt; illustrations &amp; slipcase -&gt; checkout handoff</p><div class="mono small muted">Macro photography + optional Draco GLB book viewer &lt;=1.5 MB</div></article><article class="card"><div class="meta">Pattern 05</div><h3>Academy Experience</h3><p class="small">Aspirational artifact outcome -&gt; curriculum architecture -&gt; lab checkpoint -&gt; enrollment</p><div class="mono small muted">Zero heavy WebGL on reading/curriculum routes</div></article><article class="card"><div class="meta">Pattern 06</div><h3>Living Gallery</h3><p class="small">Curated material/artwork filter -&gt; full-bleed stage inspection -&gt; provenance drawer -&gt; acquisition</p><div class="mono small muted">Strictly one mounted GPU stage shared across gallery selections</div></article>
+      </div>
+    </section>
+
+    <section id="tab-materials" class="panel-section">
+      <h2>Fifteen Physical & Mythic Materials</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Material</th><th>Category</th><th>IOR</th><th>Roughness</th><th>Metalness</th><th>Transmission</th><th>Install</th></tr></thead>
+          <tbody>
+  <tr>
+    <td><strong>Optical Glass</strong><div class="small muted">starlight</div></td>
+    <td>optical-tech</td>
+    <td class="mono">1.52</td>
+    <td class="mono">0.04</td>
+    <td class="mono">0</td>
+    <td class="mono">0.96</td>
+    <td class="mono small">npx shadcn@latest add @starlight/glass-surface</td>
+  </tr>
+  <tr>
+    <td><strong>Obsidian</strong><div class="small muted">starlight</div></td>
+    <td>optical-tech</td>
+    <td class="mono">1.49</td>
+    <td class="mono">0.24</td>
+    <td class="mono">0.05</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-card</td>
+  </tr>
+  <tr>
+    <td><strong>Satin Titanium</strong><div class="small muted">starlight</div></td>
+    <td>optical-tech</td>
+    <td class="mono">2.15</td>
+    <td class="mono">0.28</td>
+    <td class="mono">0.94</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-button</td>
+  </tr>
+  <tr>
+    <td><strong>Spectral Glass</strong><div class="small muted">starlight</div></td>
+    <td>optical-tech</td>
+    <td class="mono">1.56</td>
+    <td class="mono">0.05</td>
+    <td class="mono">0</td>
+    <td class="mono">0.92</td>
+    <td class="mono small">npx shadcn@latest add @starlight/glass-surface</td>
+  </tr>
+  <tr>
+    <td><strong>Ivory Ceramic</strong><div class="small muted">gencreator</div></td>
+    <td>optical-tech</td>
+    <td class="mono">1.54</td>
+    <td class="mono">0.62</td>
+    <td class="mono">0</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-card</td>
+  </tr>
+  <tr>
+    <td><strong>Champagne Alloy</strong><div class="small muted">frankx</div></td>
+    <td>optical-tech</td>
+    <td class="mono">1.9</td>
+    <td class="mono">0.31</td>
+    <td class="mono">0.88</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-button</td>
+  </tr>
+  <tr>
+    <td><strong>Dragonsteel</strong><div class="small muted">arcanea</div></td>
+    <td>arcanea-fantasy</td>
+    <td class="mono">2.4</td>
+    <td class="mono">0.34</td>
+    <td class="mono">0.96</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-card</td>
+  </tr>
+  <tr>
+    <td><strong>Mana Crystal</strong><div class="small muted">arcanea</div></td>
+    <td>arcanea-fantasy</td>
+    <td class="mono">1.55</td>
+    <td class="mono">0.08</td>
+    <td class="mono">0</td>
+    <td class="mono">0.88</td>
+    <td class="mono small">npx shadcn@latest add @starlight/glass-surface</td>
+  </tr>
+  <tr>
+    <td><strong>Runic Gold</strong><div class="small muted">arcanea</div></td>
+    <td>arcanea-fantasy</td>
+    <td class="mono">2.3</td>
+    <td class="mono">0.22</td>
+    <td class="mono">0.98</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-card</td>
+  </tr>
+  <tr>
+    <td><strong>Dragonscale</strong><div class="small muted">arcanea</div></td>
+    <td>arcanea-fantasy</td>
+    <td class="mono">1.62</td>
+    <td class="mono">0.36</td>
+    <td class="mono">0.42</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-card</td>
+  </tr>
+  <tr>
+    <td><strong>Celestial Stone</strong><div class="small muted">arcanea</div></td>
+    <td>arcanea-fantasy</td>
+    <td class="mono">1.52</td>
+    <td class="mono">0.68</td>
+    <td class="mono">0.04</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-card</td>
+  </tr>
+  <tr>
+    <td><strong>Dragonheart</strong><div class="small muted">arcanea</div></td>
+    <td>arcanea-fantasy</td>
+    <td class="mono">1.72</td>
+    <td class="mono">0.22</td>
+    <td class="mono">0.12</td>
+    <td class="mono">0.45</td>
+    <td class="mono small">npx shadcn@latest add @starlight/glass-surface</td>
+  </tr>
+  <tr>
+    <td><strong>Embossed Leather</strong><div class="small muted">dragonhearts</div></td>
+    <td>literary-collector</td>
+    <td class="mono">1.48</td>
+    <td class="mono">0.54</td>
+    <td class="mono">0</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-card</td>
+  </tr>
+  <tr>
+    <td><strong>Archival Parchment</strong><div class="small muted">dragonhearts</div></td>
+    <td>literary-collector</td>
+    <td class="mono">1.46</td>
+    <td class="mono">0.84</td>
+    <td class="mono">0</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-card</td>
+  </tr>
+  <tr>
+    <td><strong>Gilded Paper</strong><div class="small muted">dragonhearts</div></td>
+    <td>literary-collector</td>
+    <td class="mono">2.25</td>
+    <td class="mono">0.18</td>
+    <td class="mono">0.99</td>
+    <td class="mono">0</td>
+    <td class="mono small">npx shadcn@latest add @starlight/material-button</td>
+  </tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-assets" class="panel-section">
+      <h2>Verified Master & WebP Assets (22)</h2>
+      <div class="grid" style="margin-bottom:32px">
+  <article class="card">
+    <div class="meta">material-macro · 42.5 KB WebP</div>
+    <h3>Optical Glass prism macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/optical-glass.webp</div>
+    <div class="mono small muted">sha256: 8c7f890d19d993d2...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 34.9 KB WebP</div>
+    <h3>Honed Obsidian bevel macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/obsidian.webp</div>
+    <div class="mono small muted">sha256: 8bdbc3b44acd86d0...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 113.9 KB WebP</div>
+    <h3>CNC Satin Titanium macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/satin-titanium.webp</div>
+    <div class="mono small muted">sha256: f9678515ee6fe58e...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 40.9 KB WebP</div>
+    <h3>Spectral Dichroic Glass macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/spectral-glass.webp</div>
+    <div class="mono small muted">sha256: 9212ce24337650a4...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 37.9 KB WebP</div>
+    <h3>Ivory Stoneware Ceramic macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/ivory-ceramic.webp</div>
+    <div class="mono small muted">sha256: 2208023df38b26f5...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 46.8 KB WebP</div>
+    <h3>Brushed Champagne Alloy macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/champagne-alloy.webp</div>
+    <div class="mono small muted">sha256: 04c570ba6704faf2...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 285.6 KB WebP</div>
+    <h3>Forged Dragonsteel Damascus macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/dragonsteel.webp</div>
+    <div class="mono small muted">sha256: 230f84cea9329d6f...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 93.7 KB WebP</div>
+    <h3>Mana Crystal mineral macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/mana-crystal.webp</div>
+    <div class="mono small muted">sha256: 208c8277013da1e0...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 152.5 KB WebP</div>
+    <h3>Inlaid Runic Gold basalt macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/runic-gold.webp</div>
+    <div class="mono small muted">sha256: 26c49342a95d703a...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 189.5 KB WebP</div>
+    <h3>Mineral Dragonscale armor macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/dragonscale.webp</div>
+    <div class="mono small muted">sha256: 0659812eba82b397...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 64.5 KB WebP</div>
+    <h3>Celestial Travertine Stone macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/celestial-stone.webp</div>
+    <div class="mono small muted">sha256: 78f7710e3fb176e6...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 139.2 KB WebP</div>
+    <h3>Dragonheart Geode Core macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/dragonheart.webp</div>
+    <div class="mono small muted">sha256: d063cdd7e8ed91e5...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 191.0 KB WebP</div>
+    <h3>Embossed Collector Leather macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/embossed-leather.webp</div>
+    <div class="mono small muted">sha256: 3bbf5e3d8d578f74...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 81.4 KB WebP</div>
+    <h3>Archival Deckle Parchment macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/archival-parchment.webp</div>
+    <div class="mono small muted">sha256: 41b72b28ef434850...</div>
+  </article>
+  <article class="card">
+    <div class="meta">material-macro · 173.3 KB WebP</div>
+    <h3>Burnished Gilded Paper edges macro</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/gilded-paper.webp</div>
+    <div class="mono small muted">sha256: ad43b25982a6fb02...</div>
+  </article>
+  <article class="card">
+    <div class="meta">universe-hero · 43.8 KB WebP</div>
+    <h3>Starlight Orbital Glass observatory scene</h3>
+    <div class="mono small">1344x756 · R2: web/material-atlas/hero-starlight-orbital.webp</div>
+    <div class="mono small muted">sha256: c6f9d343ef1dab2f...</div>
+  </article>
+  <article class="card">
+    <div class="meta">universe-hero · 50.5 KB WebP</div>
+    <h3>Arcanea World Portal citadel scene</h3>
+    <div class="mono small">1344x756 · R2: web/material-atlas/hero-arcanea-portal.webp</div>
+    <div class="mono small muted">sha256: 3efa24d6c9d53840...</div>
+  </article>
+  <article class="card">
+    <div class="meta">universe-hero · 107.4 KB WebP</div>
+    <h3>Dragonhearts Collector Edition still life</h3>
+    <div class="mono small">1344x756 · R2: web/material-atlas/hero-dragonhearts-edition.webp</div>
+    <div class="mono small muted">sha256: 6ce2982a169bad09...</div>
+  </article>
+  <article class="card">
+    <div class="meta">universe-hero · 46.0 KB WebP</div>
+    <h3>GenCreator Studio specimen surface</h3>
+    <div class="mono small">1344x756 · R2: web/material-atlas/hero-gencreator-studio.webp</div>
+    <div class="mono small muted">sha256: b084278f960a5e1f...</div>
+  </article>
+  <article class="card">
+    <div class="meta">universe-hero · 46.3 KB WebP</div>
+    <h3>FrankX Editorial Intelligence workspace</h3>
+    <div class="mono small">1344x756 · R2: web/material-atlas/hero-frankx-editorial.webp</div>
+    <div class="mono small muted">sha256: a77cd6cec7372c09...</div>
+  </article>
+  <article class="card">
+    <div class="meta">studio-object · 43.5 KB WebP</div>
+    <h3>Orbital Astrolabe 3D sculpture</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/object-orbital-prism.webp</div>
+    <div class="mono small muted">sha256: 34b093cbd97f12b1...</div>
+  </article>
+  <article class="card">
+    <div class="meta">studio-object · 145.3 KB WebP</div>
+    <h3>Dragonsteel Relic Medallion object</h3>
+    <div class="mono small">1152x864 · R2: web/material-atlas/object-dragonsteel-sigil.webp</div>
+    <div class="mono small muted">sha256: b909cd6f23deec8f...</div>
+  </article></div>
+      <h2>Vector Icon & Ornament Library (24)</h2>
+      <div class="grid">
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4.8 15.2a9 3.6 -24 1 0 14.4 -6.4a9 3.6 -24 1 0 -14.4 6.4" />
+  <circle cx="12" cy="12" r="8.5" />
+  <circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none" />
+</svg></div>
+    <div>
+      <div class="meta">universe-mark</div>
+      <h3>Orbital prism mark</h3>
+      <p class="small">Primary Starlight Intelligence geometric emblem tested monochrome at 16px and 32px.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5Z" />
+  <path d="M9 4v16" />
+  <path d="M4 9h16" />
+  <circle cx="14.5" cy="14.5" r="2.2" />
+</svg></div>
+    <div>
+      <div class="meta">universe-mark</div>
+      <h3>Edition folio grid</h3>
+      <p class="small">Print-inspired grid seal for authored GenCreator releases and editorial kits.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 2.5 19.5 12 12 21.5 4.5 12Z" />
+  <path d="M12 6.5 16 12 12 17.5 8 12Z" />
+  <path d="M12 2.5v4" />
+  <path d="M12 17.5v4" />
+</svg></div>
+    <div>
+      <div class="meta">universe-mark</div>
+      <h3>Citadel facet sigil</h3>
+      <p class="small">Crystal cleavage diamond marker for Arcanea world portals and canon chapters.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5.5 4.5h11a2 2 0 0 1 2 2v13h-11a2 2 0 0 0-2 2V4.5Z" />
+  <path d="M5.5 19.5a2 2 0 0 1 2-2h11" />
+  <path d="M12 8.5l2.2 2.5L12 13.5 9.8 11Z" />
+</svg></div>
+    <div>
+      <div class="meta">universe-mark</div>
+      <h3>Collector tome clasp</h3>
+      <p class="small">Heirloom binding and embossed cover mark for Dragonhearts collector editions.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 18V6l8 5 8-5v12" />
+  <path d="M12 11v7" />
+  <path d="M4 18h16" />
+</svg></div>
+    <div>
+      <div class="meta">universe-mark</div>
+      <h3>Architect structural mark</h3>
+      <p class="small">Executive architecture proof badge and telemetry rail anchor for FrankX.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 12h4" />
+  <path d="M16 12h4" />
+  <path d="M12 4v4" />
+  <path d="M12 16v4" />
+  <circle cx="12" cy="12" r="8" />
+  <circle cx="12" cy="12" r="3" />
+</svg></div>
+    <div>
+      <div class="meta">pattern-glyph</div>
+      <h3>Reveal aperture</h3>
+      <p class="small">Pattern 01 sculptural product reveal and scroll-driven focal iris.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" />
+  <path d="M4 9h16" />
+  <path d="M9 14l2 2 4-4" />
+</svg></div>
+    <div>
+      <div class="meta">pattern-glyph</div>
+      <h3>Live artifact frame</h3>
+      <p class="small">Pattern 02 interactive product canvas and real-state proof container.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M5 20V11a7 7 0 0 1 14 0v9" />
+  <path d="M8.5 20v-8.5a3.5 3.5 0 0 1 7 0V20" />
+  <path d="M3 20h18" />
+</svg></div>
+    <div>
+      <div class="meta">pattern-glyph</div>
+      <h3>Threshold arch</h3>
+      <p class="small">Pattern 03 monumental threshold arch leading into living world hubs.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M6 3h10l3 3v15H6Z" />
+  <path d="M6 7h10" />
+  <path d="M6 17h10" />
+  <path d="M16 3v18" />
+</svg></div>
+    <div>
+      <div class="meta">pattern-glyph</div>
+      <h3>Gilded slipcase</h3>
+      <p class="small">Pattern 04 slipcase, spine rib, and gilded fore-edge edition symbol.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 20h16" />
+  <path d="M6 17h12" />
+  <path d="M8 14V7l4-3 4 3v7" />
+</svg></div>
+    <div>
+      <div class="meta">pattern-glyph</div>
+      <h3>Curriculum keystone</h3>
+      <p class="small">Pattern 05 Academy cohort milestone and verified checkpoint glyph.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 4h16v16H4Z" />
+  <path d="M8 8h8v8H8Z" />
+  <path d="M16 16l4 4" />
+</svg></div>
+    <div>
+      <div class="meta">pattern-glyph</div>
+      <h3>Curated exhibition frame</h3>
+      <p class="small">Pattern 06 museum specimen frame with corner provenance tick.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3l7.5 4.3v9.4L12 21l-7.5-4.3V7.3Z" />
+  <path d="M12 12l7.5-4.3" />
+  <path d="M12 12v9" />
+  <path d="M12 12L4.5 7.7" />
+</svg></div>
+    <div>
+      <div class="meta">pbr-channel</div>
+      <h3>PBR shader node</h3>
+      <p class="small">Represents full albedo, normal, roughness, metalness, and AO map sets.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3l3.2 9L12 21" />
+  <path d="M3 12l9-3.2L21 12" />
+  <circle cx="12" cy="12" r="9" />
+</svg></div>
+    <div>
+      <div class="meta">pbr-channel</div>
+      <h3>Optical caustic refraction</h3>
+      <p class="small">Indicates live WebGL refraction probe and Snell IOR dispersion.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 2v3" />
+  <path d="M12 19v3" />
+  <path d="M4.9 4.9l2.1 2.1" />
+  <path d="M17 17l2.1 2.1" />
+  <path d="M2 12h3" />
+  <path d="M19 12h3" />
+  <circle cx="12" cy="12" r="4" />
+</svg></div>
+    <div>
+      <div class="meta">pbr-channel</div>
+      <h3>Studio key light</h3>
+      <p class="small">Indicates HDRI studio lighting rig angle and color temperature.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 18l8-4 8 4" />
+  <path d="M12 14V4" />
+  <path d="M9 7l3-3 3 3" />
+</svg></div>
+    <div>
+      <div class="meta">pbr-channel</div>
+      <h3>Normal tangent vector</h3>
+      <p class="small">Indicates 16-bit OpenGL normal and displacement height maps.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4 7c0-1.7 3.6-3 8-3s8 1.3 8 3v10c0 1.7-3.6 3-8 3s-8-1.3-8-3Z" />
+  <path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+  <path d="M4 7c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+</svg></div>
+    <div>
+      <div class="meta">pbr-channel</div>
+      <h3>R2 archival fabric</h3>
+      <p class="small">Represents Cloudflare R2 + D1 + Vectorize starlight-dam storage.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6Z" />
+  <path d="M9 12l2 2 4-4" />
+</svg></div>
+    <div>
+      <div class="meta">pbr-channel</div>
+      <h3>VIS SHA-256 provenance</h3>
+      <p class="small">Marks assets verified with .vis.provenance.json and cleared rights.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M4.5 16.5a8.5 8.5 0 1 1 15 0" />
+  <path d="M12 13l4-4" />
+  <path d="M4 19h16" />
+  <circle cx="12" cy="13" r="1.4" fill="currentColor" stroke="none" />
+</svg></div>
+    <div>
+      <div class="meta">pbr-channel</div>
+      <h3>Frame budget gauge</h3>
+      <p class="small">Signals the 8 ms 12-frame gl.finish() probe and 1-GPU-surface limit.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 21V5a2 2 0 0 1 2-2h16" />
+  <path d="M7 21V9a2 2 0 0 1 2-2h12" />
+  <path d="M7 11l4-4" />
+  <circle cx="11.5" cy="11.5" r="1.5" />
+</svg></div>
+    <div>
+      <div class="meta">collector-ornament</div>
+      <h3>Folio corner filigree</h3>
+      <p class="small">Precision hairline SVG corner ornament for collector spreads and leather frames.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 12h6" />
+  <path d="M15 12h6" />
+  <path d="M12 7l3 5-3 5-3-5Z" />
+</svg></div>
+    <div>
+      <div class="meta">collector-ornament</div>
+      <h3>Editorial section fleuron</h3>
+      <p class="small">Chapter break and collector colophon divider calibrated for serif prose.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M3 9c3-3 6-3 9 0s6 3 9 0" />
+  <path d="M3 15c3-3 6-3 9 0s6 3 9 0" />
+</svg></div>
+    <div>
+      <div class="meta">collector-ornament</div>
+      <h3>Damascus fold crest</h3>
+      <p class="small">Repeating forged-steel wave border inspired by Dragonsteel lamination.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3l6.5 3.8v7.4L12 18l-6.5-3.8V6.8Z" />
+  <path d="M12 3v15" />
+  <path d="M5.5 6.8L18.5 14.2" />
+  <path d="M18.5 6.8L5.5 14.2" />
+</svg></div>
+    <div>
+      <div class="meta">collector-ornament</div>
+      <h3>Crystal lattice divider</h3>
+      <p class="small">Hexagonal mineral cleavage ornament for Arcanea Academy cards.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 3L6 20" />
+  <path d="M12 3l6 17" />
+  <path d="M7.5 14h9" />
+  <circle cx="12" cy="4.5" r="1.5" />
+</svg></div>
+    <div>
+      <div class="meta">collector-ornament</div>
+      <h3>Worldbuilder divider</h3>
+      <p class="small">Brass architectural divider emblem for fantasy maps and collector endpapers.</p>
+    </div>
+  </article>
+  <article class="card icon-card">
+    <div class="icon-box"><svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M12 2v5" />
+  <path d="M12 17v5" />
+  <path d="M2 12h5" />
+  <path d="M17 12h5" />
+  <circle cx="12" cy="12" r="6.5" />
+</svg></div>
+    <div>
+      <div class="meta">collector-ornament</div>
+      <h3>Observatory reticle</h3>
+      <p class="small">Fine-hairline optical alignment mark for dark observatory hero stages.</p>
+    </div>
+  </article></div>
+    </section>
+
+    <section id="tab-kits" class="panel-section">
+      <h2>Commercial Kits & Product Ladder (Draft Proposed)</h2>
+      <div class="grid" style="margin-bottom:32px">
+  <article class="card">
+    <div class="meta">Free (MIT / Apache-2.0)</div>
+    <h3>Open cinematic web skills</h3>
+    <p>Design engineers, v0 builders, Codex &amp; Claude Code teams</p>
+    <ul class="small"><li>8 canonical skills covering art direction, PBR materials, choreography, and v0 briefs</li><li>@starlight/materials shadcn registry + 8 ms glass gate tests</li><li>Anti-slop &amp; materials-gate verification scripts</li></ul>
+    <div class="mono small muted">Packages: @starlight/materials, lucide-react, tailwindcss@^4</div>
+    <div class="small muted">Open GitHub &amp; skills.sh distribution (no payment gate)</div>
+  </article>
+  <article class="card">
+    <div class="meta">EUR 29 (draft proposed)</div>
+    <h3>Cinematic Hero Asset Pack</h3>
+    <p>Indie founders &amp; AI product builders</p>
+    <ul class="small"><li>12 art-directed 4K editorial hero masters + &lt;=350 KB WebP derivatives</li><li>Matched 16-bit depth maps and .vis.provenance.json rights manifests</li><li>v0 &amp; Next.js responsive HeroShell starter</li></ul>
+    <div class="mono small muted">Packages: next@^16, @starlight/materials, motion</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+  </article>
+  <article class="card">
+    <div class="meta">EUR 49 (draft proposed)</div>
+    <h3>Optical Material Collection</h3>
+    <p>SaaS, AI hardware, and design engineering studios</p>
+    <ul class="small"><li>Optical Glass, Satin Titanium, Obsidian, Spectral Glass, Ivory Ceramic, Champagne Alloy</li><li>4K seamless PBR map bundles + CC0 studio EXR lighting rigs</li><li>React Three Fiber + CSS fallback shaders under the 8 ms gate</li></ul>
+    <div class="mono small muted">Packages: three@^0.186, @react-three/fiber, @react-three/drei, @starlight/materials</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+  </article>
+  <article class="card">
+    <div class="meta">EUR 79 (draft proposed)</div>
+    <h3>Fantasy Material Collection</h3>
+    <p>Fantasy authors, worldbuilders, indie game studios</p>
+    <ul class="small"><li>Dragonsteel, Mana Crystal, Runic Gold, Dragonscale, Celestial Stone, Dragonheart</li><li>4K Damascus/mineral PBR maps + Blender shader node files + R3F presets</li><li>Arcanea-grade world portal vignette assets</li></ul>
+    <div class="mono small muted">Packages: three@^0.186, @react-three/fiber, gsap, @starlight/materials</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+  </article>
+  <article class="card">
+    <div class="meta">EUR 149 (draft proposed)</div>
+    <h3>Author &amp; Worldbuilder Website Kit</h3>
+    <p>Speculative fiction authors &amp; collector imprints</p>
+    <ul class="small"><li>Full Next.js 16 Dragonhearts-grade collector edition &amp; world portal boilerplate</li><li>Embossed leather, gilded paper &amp; archival parchment asset packs</li><li>v0 Git Import brief packet + edition comparison + safe checkout routes</li></ul>
+    <div class="mono small muted">Packages: next@^16, react@^19, gsap, @starlight/materials, lucide-react</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+  </article>
+  <article class="card">
+    <div class="meta">EUR 197 (draft proposed)</div>
+    <h3>Cinematic AI Product Launch Kit</h3>
+    <p>AI startups shipping flagship product reveals</p>
+    <ul class="small"><li>Orbital Glass Next.js 16 + GSAP + R3F launch template</li><li>Interactive Living Product Demo pattern + optical material bundle</li><li>Full Lighthouse / Core Web Vitals &amp; anti-slop CI check suite</li></ul>
+    <div class="mono small muted">Packages: next@^16, three@^0.186, gsap, @starlight/materials, @paper-design/shaders-react</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+  </article>
+  <article class="card">
+    <div class="meta">EUR 49 / month (draft proposed)</div>
+    <h3>Complete Experience Studio Membership</h3>
+    <p>Studios and multi-product builders</p>
+    <ul class="small"><li>Monthly new material masters, seamless loops, and Blender/R3F scenes</li><li>Full access to Optical, Fantasy, and Collector kits</li><li>Private Cloudflare R2 DAM mirror templates + v0 brief compiler updates</li></ul>
+    <div class="mono small muted">Packages: next@^16, @starlight/materials, gsap, motion, @react-three/fiber</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live recurring billing</div>
+  </article>
+  <article class="card">
+    <div class="meta">EUR 2,500 to 10,000 (draft proposed)</div>
+    <h3>Bespoke Cinematic Website Sprint</h3>
+    <p>Funded AI companies, publishers, and flagship games</p>
+    <ul class="small"><li>Custom art direction, bespoke hero films/3D objects, and custom materials</li><li>Production Next.js 16 implementation with &lt;=2.5s LCP guarantee</li><li>Full Figma design master + Cloudflare / Vercel deployment handover</li></ul>
+    <div class="mono small muted">Packages: next@^16, three@^0.186, gsap, rive-react, @starlight/materials</div>
+    <div class="small muted">Proposal / intake boundary only; human contract signature required</div>
+  </article></div>
+      <h2>Production Tech Stack Matrix</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Technology</th><th>Layer</th><th>Role</th><th>Budget rule</th></tr></thead>
+          <tbody>
+  <tr>
+    <td><strong>Next.js 16 + App Router</strong></td>
+    <td>choreography</td>
+    <td>Primary production web framework &amp; Cloudflare static export shell</td>
+    <td class="mono small">Server Components by default; small client islands strictly for interactive stages.</td>
+  </tr>
+  <tr>
+    <td><strong>GSAP + ScrollTrigger</strong></td>
+    <td>choreography</td>
+    <td>Pinned cinematic timelines and scroll-driven story choreography</td>
+    <td class="mono small">Animate transform/opacity/stroke only; revert in gsap.context() on unmount.</td>
+  </tr>
+  <tr>
+    <td><strong>Motion (Framer Motion)</strong></td>
+    <td>choreography</td>
+    <td>Shared layout geometry, drawer springs, and micro-state UI transitions</td>
+    <td class="mono small">Respect MotionConfig reducedMotion=&quot;user&quot;.</td>
+  </tr>
+  <tr>
+    <td><strong>React Three Fiber + Drei</strong></td>
+    <td>realtime-3d</td>
+    <td>Declarative Three.js scene graph for sculptural objects and PBR previews</td>
+    <td class="mono small">Dynamically imported after @starlight/materials gpuPlan() passes &lt;=8 ms.</td>
+  </tr>
+  <tr>
+    <td><strong>@starlight/materials</strong></td>
+    <td>realtime-3d</td>
+    <td>Estate-native glass/paper/ink primitives, 8 ms WebGL probe, and shadcn registry</td>
+    <td class="mono small">Max 1 GPU surface per route; desktop &gt;=900px only.</td>
+  </tr>
+  <tr>
+    <td><strong>starlight-liquid</strong></td>
+    <td>shaders-vector</td>
+    <td>Dependency-free WebGL2 metaball liquid glass with full/lite/static tiers</td>
+    <td class="mono small">Never co-mount on the same route as GlassSurface (1-GPU-surface rule).</td>
+  </tr>
+  <tr>
+    <td><strong>Paper Shaders &amp; ShaderGradient</strong></td>
+    <td>shaders-vector</td>
+    <td>Procedural atmospheric backdrops and soft optical caustics</td>
+    <td class="mono small">Must yield to static image fallback under Save-Data or reduced motion.</td>
+  </tr>
+  <tr>
+    <td><strong>Rive</strong></td>
+    <td>shaders-vector</td>
+    <td>Lightweight stateful vector animations and interactive product diagrams</td>
+    <td class="mono small">Binary .riv &lt;=150 KB; provide static SVG fallback.</td>
+  </tr>
+  <tr>
+    <td><strong>Theatre.js</strong></td>
+    <td>choreography</td>
+    <td>Keyframed visual timeline studio for complex 3D camera choreography</td>
+    <td class="mono small">Export compiled keyframe JSON in production; strip studio editor UI.</td>
+  </tr>
+  <tr>
+    <td><strong>Blender + Poly Haven CC0</strong></td>
+    <td>asset-pipeline</td>
+    <td>True 3D PBR shader baking, 4K HDRI EXR rigs, and Draco GLB export</td>
+    <td class="mono small">Draco + KTX2 web GLB &lt;=1.5 MB; keep .blend masters in R2.</td>
+  </tr>
+  <tr>
+    <td><strong>Antigravity Native / Nano Banana + Veo</strong></td>
+    <td>asset-pipeline</td>
+    <td>Default art-directed macro image and seamless hero video generation</td>
+    <td class="mono small">Every output requires .vis.provenance.json and &lt;=350 KB WebP derivative.</td>
+  </tr>
+  <tr>
+    <td><strong>starlight-dam + VIS 3.0</strong></td>
+    <td>fabric-governance</td>
+    <td>Cloudflare R2 + D1 FTS5 + Vectorize DAM paired with local SQLite provenance</td>
+    <td class="mono small">Refuse public delivery of assets with unknown or unapproved rights.</td>
+  </tr>
+  <tr>
+    <td><strong>starlight-v0 MCP + v0 Git Import</strong></td>
+    <td>fabric-governance</td>
+    <td>Art-directed visual invention fed by Experience Brief packets</td>
+    <td class="mono small">Never prompt v0 blindly; always attach universe manifest + pinned asset URLs.</td>
+  </tr>
+  <tr>
+    <td><strong>Cloudflare Workers + Static Assets</strong></td>
+    <td>fabric-governance</td>
+    <td>Global edge hosting with Wrangler Static Assets, Logs, and Traces observability</td>
+    <td class="mono small">Keep live wrangler deploy human-gated under Doctrine 0; verify with --dry-run.</td>
+  </tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.panel-section');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab');
+        buttons.forEach((b) => b.setAttribute('aria-selected', b === btn ? 'true' : 'false'));
+        sections.forEach((sec) => {
+          sec.classList.toggle('active', sec.id === 'tab-' + target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -9,9 +9,10 @@ import {
   MATERIAL_CATALOG,
   VISUAL_UNIVERSES,
 } from '@starlight/materials/catalog';
+import { VECTOR_ORNAMENTS } from '@starlight/materials/icons';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@starlight/materials/primitives';
 import { ArrowRight, Grid3X3, Layers, Table2 } from 'lucide-react';
-import { ESTATE_PROGRESS_LAYERS } from '../data/atlas-runtime.ts';
+import { ESTATE_PROGRESS_LAYERS, GENERATED_ASSETS } from '../data/atlas-runtime.ts';
 import { UniverseGlyph } from './StarlightOrnaments.tsx';
 
 type ViewMode = 'gallery' | 'canvas' | 'matrix';
@@ -47,7 +48,7 @@ export function StudioHubClient() {
             One material system across <em className="font-serif font-normal text-accent-bright">five visual worlds.</em>
           </h1>
           <p className="max-w-[60ch] text-body-lg text-on-surface/80">
-            Inspect physical materials under studio lighting, verify generated 4K masters with DAM provenance, and compile art-directed briefs for v0, Codex, and Claude Code without shipping template slop.
+            Inspect all 15 master-ready materials in the Live 3D PBR Lab, browse 22 SHA-verified assets and 24 vector marks, and export Next.js kits or briefs for v0, Codex, and Claude Code.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Button material="paper" asChild>
@@ -57,14 +58,19 @@ export function StudioHubClient() {
               </Link>
             </Button>
             <Button material="ink" asChild>
+              <Link href="/kits">
+                <span>Browse kits & blueprints</span>
+              </Link>
+            </Button>
+            <Button material="ink" asChild>
               <Link href="/studio">
                 <span>Assemble v0 / Codex brief</span>
               </Link>
             </Button>
             <Button material="ink" asChild>
-              <Link href="/assets">
-                <span>Inspect assets & DAM</span>
-              </Link>
+              <a href="/portal-offline.html" target="_blank" rel="noreferrer">
+                <span>Portable HTML portal</span>
+              </a>
             </Button>
           </div>
         </div>
@@ -101,7 +107,7 @@ export function StudioHubClient() {
             </p>
           </div>
           <span className="font-mono text-xs text-on-surface/65">
-            {MATERIAL_CATALOG.length} materials · {VISUAL_UNIVERSES.length} universes · {EXPERIENCE_PATTERNS.length} patterns
+            {MATERIAL_CATALOG.length}/15 masters · {GENERATED_ASSETS.length} assets · {VECTOR_ORNAMENTS.length} icons · {COMMERCIAL_KITS.length} kits
           </span>
         </div>
 
@@ -132,7 +138,7 @@ export function StudioHubClient() {
         <div className="flex flex-col gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <h2 id="parallel-views-heading" className="text-headline-md font-semibold tracking-headline-md">
-              Parallel websites, universes, and kits
+              Parallel websites, universes, and kits ({filteredFlagships.length} flagships)
             </h2>
             <p className="mt-1 text-body-sm text-on-surface/70">
               Switch between Gallery, Spatial Canvas, and Matrix views to oversee every flagship sprint and kit together.
@@ -281,7 +287,7 @@ export function StudioHubClient() {
         {viewMode === 'canvas' && (
           <div className="space-y-4">
             <div className="rounded-lg border border-hairline bg-primary/60 p-4 text-body-sm text-on-surface/75">
-              Spatial board across all five visual universes, showing materials, experience patterns, and proposed commercial kits side by side. Scroll horizontally on smaller viewports.
+              Spatial board across all five visual universes, showing hero artwork, signature materials, and owning repos side by side. Scroll horizontally on smaller viewports.
             </div>
             <div className="flex gap-4 overflow-x-auto pb-4">
               {VISUAL_UNIVERSES.map((universe) => {
@@ -341,7 +347,7 @@ export function StudioHubClient() {
 
                     <div className="mt-auto space-y-2 border-t border-hairline pt-3 text-xs text-on-surface/65">
                       <div className="font-mono">{universe.owningRepo}</div>
-                      <div>{universeMaterials.length} cataloged materials</div>
+                      <div>{universeMaterials.length} master-ready materials</div>
                     </div>
                   </div>
                 );
@@ -438,8 +444,8 @@ export function StudioHubClient() {
               Free open skills paired with draft-proposed material packs, website kits, and studio sprints (checkout remains gated for Frank).
             </p>
           </div>
-          <Button material="ink" size="sm" asChild>
-            <Link href="/studio">Open kits & brief studio</Link>
+          <Button material="paper" size="sm" asChild>
+            <Link href="/kits">Inspect full kit blueprints</Link>
           </Button>
         </div>
 

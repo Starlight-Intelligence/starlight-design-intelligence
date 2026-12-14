@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-archival-parchment",
+  "title": "Archival Deckle Parchment macro",
+  "kind": "material-macro",
+  "universe": "dragonhearts",
+  "asset_tier": "Tier B",
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 overhead macro studio photograph of blank heavy 180gsm deckle-edge warm cotton rag and semi-translucent vellum sheets stacked over dark honed slate under raking studio light. Zero text.",
+    "aspect_ratio": "4:3",
+    "generated_at": "2026-12-14T02:48:01.130Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/archival-parchment.jpg",
+      "r2_key": "masters/material-atlas/archival-parchment.jpg",
+      "mime": "image/jpeg",
+      "bytes": 636433,
+      "width": 1152,
+      "height": 864,
+      "sha256": "15de3c0da73d506951edff79c3020f9c94c3a6805ad932029d6f3f89cf6f1237"
+    },
+    "web": {
+      "relative_path": "/assets/web/archival-parchment.webp",
+      "r2_key": "web/material-atlas/archival-parchment.webp",
+      "mime": "image/webp",
+      "bytes": 83398,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "41b72b28ef4348504fb094e293b235a029fb867d3edd944204ef6af7589e14f1"
+    }
+  },
+  "tags": [
+    "archival-parchment",
+    "dragonhearts",
+    "cotton-rag",
+    "paper",
+    "macro"
+  ]
+}
