@@ -102,7 +102,7 @@ export function inspectEdition(dir) {
 export function worksheet(edition) {
   return {packet:edition.packet,version:edition.version,criteria:edition.criteria,reviewer:null,
     items:edition.items.map(({output,sha256,context,channel,role,width,height,alt,article,reference,minimum})=>
-      ({output,sha256,context,channel,role,width,height,alt,article,reference,minimum,
+      ({output,sha256,context,channel,role,width,height,alt,article,reference:reference??null,minimum,
         scores:criteria.map(()=>null),craft30:null,fullSize:false,thumbnail:false,decision:null,notes:''}))}
 }
 
@@ -132,8 +132,37 @@ export function evaluate(edition,sheet,trustedReviewer) {
   return {packet:edition.packet,reviewer:trustedReviewer,receipt:fingerprint(sheet),items,publish:false}
 }
 
+// Produce one private, offline copy of the exact review packet. No maker notes or executable edition HTML.
+export function reviewPage(dir) {
+  const edition=inspectEdition(dir)
+  const sheet=worksheet(edition)
+  const template=name=>readFileSync(new URL(name,import.meta.url),'utf8')
+  const gallery=read(dir,'index.html').toString()
+  const font=gallery.match(/url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\)/)?.[1]
+  required(font && digest(Buffer.from(font,'base64'))===
+    'c940764593d0fe5d596be327ca7558855e018039fb78509aa21921fd3644c3e4','Expected pinned gallery Inter')
+  const images=sheet.items.map(item=>{
+    const bytes=read(dir,item.output)
+    const type=item.output.split('.').at(-1)
+    required(['png','webp'].includes(type)&&digest(bytes)===item.sha256,'Review image drift')
+    return 'data:image/'+type+';base64,'+bytes.toString('base64')
+  })
+  const script=template('review.js').replace(/\r\n?/g,'\n')
+  const date=json(dir,'approved.json').date
+  required(/^\d{4}-\d{2}-\d{2}$/.test(date)&&/^[a-z0-9.-]+$/.test(sheet.version),'Invalid edition metadata')
+  const fields={FONT:font,GALLERY:template('gallery.css'),SCRIPT:script,DATE:date,VERSION:sheet.version,
+    SCRIPT_HASH:createHash('sha256').update(script).digest('base64'),
+    DATA:JSON.stringify({sheet,images}).replaceAll('<','\\u003c')}
+  return template('review.html').replace(/@([A-Z_]+)@/g,(_,name)=>fields[name])
+}
+
 if(import.meta.main) {
   const [mode,dir,path,reviewer]=process.argv.slice(2)
+  if(mode==='page') {
+    writeFileSync(path,reviewPage(dir),{flag:'wx'})
+    console.log('Private review page written')
+    process.exit(0)
+  }
   const edition=inspectEdition(dir)
   if(mode==='prepare') {
     writeFileSync(path,JSON.stringify(worksheet(edition),null,2),{flag:'wx'})
@@ -141,5 +170,5 @@ if(import.meta.main) {
       gaps:[...new Set(edition.items.flatMap(x=>x.gaps))]}))
   } else if(mode==='check') {
     console.log(JSON.stringify(evaluate(edition,JSON.parse(readFileSync(path)),reviewer),null,2))
-  } else fail('Choose prepare or check')
+  } else fail('Choose page, prepare or check')
 }

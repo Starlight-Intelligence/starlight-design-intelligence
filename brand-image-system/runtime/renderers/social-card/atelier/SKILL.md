@@ -68,8 +68,13 @@ Assign a different reviewer in the admitted review channel. Give them the origin
 
 ```sh
 node review.mjs prepare /private/edition /private/blank.json
+node review.mjs page /private/edition /private/Review-Codex-YYYY-MM-DD-v1.html
 node review.mjs check /private/edition /private/completed.json "Independent reviewer"
 ```
+
+The optional HTML worksheet contains the exact raster bytes and blank questions for offline inspection. Keep it private. Give the reviewer the verified reference sheets separately. Use the actual size and 180 px controls before confirming the two inspections. Save a draft to disk before closing. Resume it only in the same edition. Download the completed worksheet and run check on the unchanged edition. The page displays score feedback and cannot authenticate the reviewer. Never use a maker-filled worksheet as independent evidence.
+
+When testing this view set ATELIER_EVIDENCE to a private edition and ATELIER_JSDOM to an existing jsdom package directory. The simulated review exercises save, recovery and grading on synthetic images. Browser and physical-device inspection remain separate.
 
 Open every file at native resolution and again at 180 pixels wide. Check the figure against the source section, face and hands against the master, logo proportions against the approved file and type against the pinned font. Check the small image without the surrounding article. Record one concrete finding per output. Set reviewer once, then fill scores in the listed order, craft30, fullSize, thumbnail, decision (accept, revise or reject) and notes. Preserve every other field. A changed file, sidecar, source composition, job or placement invalidates the packet. Issue a new worksheet after a correction.
 

@@ -5,7 +5,7 @@ import {mkdtempSync,writeFileSync,rmSync,readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {roles} from './flagship.mjs'
-import {inspectEdition,worksheet,evaluate} from './review.mjs'
+import {inspectEdition,worksheet,evaluate,reviewPage} from './review.mjs'
 
 const hash=s=>createHash('sha256').update(s).digest('hex')
 function fixture(t) {
@@ -103,4 +103,92 @@ test('private review packet covers all exports without maker scores',t=>{
   assert.ok(s.items.every(x=>x.scores.length===10&&x.scores.every(v=>v===null)))
   assert.equal(new Set(s.items.map(x=>x.context)).size,35)
   assert.throws(()=>evaluate(e,s,null),/Independent/)
+})
+
+test('private review page embeds the exact worksheet and image bytes without maker grades',t=>{
+  const dir=process.env.ATELIER_EVIDENCE
+  if(!dir)return t.skip('Supply ATELIER_EVIDENCE')
+  const page=reviewPage(dir)
+  const {sheet,images}=JSON.parse(page.split('id="data">')[1].split('</script>')[0])
+  assert.deepEqual(sheet,JSON.parse(JSON.stringify(worksheet(inspectEdition(dir)))))
+  assert.equal(images.length,sheet.items.length)
+  for(const [i,image] of images.entries()){
+    assert.match(image,/^data:image\/(png|webp);base64,/)
+    assert.equal(hash(Buffer.from(image.split(',')[1],'base64')),sheet.items[i].sha256)
+  }
+  const script=page.split('<script>')[1].split('</script>')[0]
+  assert.ok(page.includes("script-src 'sha256-"+createHash('sha256').update(script).digest('base64')+"'"))
+  assert.ok(page.includes("default-src 'none'"))
+  assert.doesNotMatch(page,/Assessment-Codex|<script src=|<iframe/)
+})
+
+test('offline worksheet saves and resumes a draft, rejects drift and returns a checkable answer',async t=>{
+  if(!process.env.ATELIER_JSDOM)return t.skip('Supply path to existing jsdom')
+  const {createRequire}=await import('node:module')
+  const {JSDOM}=createRequire(import.meta.url)(process.env.ATELIER_JSDOM)
+  const edition=inspectEdition(fixture(t))
+  const sheet=worksheet(edition)
+  const html=readFileSync(new URL('./review.html',import.meta.url),'utf8')
+    .replace('@GALLERY@','').replace('@DATA@',()=>JSON.stringify({sheet,images:sheet.items.map(()=> 'data:image/png;base64,AA==')}))
+  const dom=new JSDOM(html,{runScripts:'outside-only'})
+  t.after(()=>dom.window.close())
+  const w=dom.window,doc=w.document,el=id=>doc.getElementById(id)
+  let download
+  w.URL.createObjectURL=blob=>{download=blob;return 'blob:test'}
+  w.URL.revokeObjectURL=()=>{}
+  w.HTMLAnchorElement.prototype.click=()=>{}
+  w.Blob=Blob
+  w.confirm=()=>true
+  w.eval(readFileSync(new URL('./review.js',import.meta.url),'utf8'))
+  const input=(key,value)=>{
+    const f=typeof key==='string'?el(key):key
+    f.value=value
+    f.dispatchEvent(new w.Event('input'))
+  }
+  const load=async draft=>{
+    const text=JSON.stringify(draft)
+    await el('resume').onchange({target:{files:[{size:text.length,text:async()=>text}]}})
+  }
+  assert.equal(el('fullSize').disabled,true)
+  input('name','Verifier')
+  input('notes','Visible image finding')
+  el('save').click()
+  const draft=JSON.parse(await download.text())
+  assert.equal(draft.items[0].notes,'Visible image finding')
+  await load({...draft,packet:'stale'})
+  assert.match(el('notice').textContent,/Incompatible/)
+  assert.equal(el('notes').value,draft.items[0].notes)
+  el('next').click()
+  await load(draft)
+  assert.equal(el('pick').value,'0')
+  for(const [i,r] of sheet.items.entries()){
+    const img=el('frame').firstElementChild
+    assert.equal(el('fullSize').disabled,true)
+    Object.defineProperties(img,{complete:{value:true},naturalWidth:{value:r.width},naturalHeight:{value:r.height}})
+    el('native').click()
+    el('fullSize').click()
+    assert.equal(el('thumbnail').disabled,true)
+    el('small').click()
+    el('thumbnail').click()
+    for(const f of doc.querySelectorAll('#marks input'))input(f,9)
+    input('notes','Fixture '+i)
+    input('craft',28)
+    input('decision','accept')
+    if(i<sheet.items.length-1)el('todo').click()
+  }
+  assert.equal(el('save').textContent,'Save worksheet')
+  el('save').click()
+  const answer=JSON.parse(await download.text())
+  const result=evaluate(edition,answer,'Verifier')
+  assert.ok(result.items.every(x=>x.visualPass&&!x.publish))
+})
+
+
+test('worksheet round trip keeps the optional identity field and rejects deletion',t=>{
+  const e=inspectEdition(fixture(t))
+  const sheet=JSON.parse(JSON.stringify(scored(e)))
+  assert.equal(sheet.items[0].reference,null)
+  assert.equal(evaluate(e,sheet,'Verifier').publish,false)
+  delete sheet.items[0].reference
+  assert.throws(()=>evaluate(e,sheet,'Verifier'),/Changed review prompt/)
 })
