@@ -216,6 +216,14 @@ export function render(brief,ref,fonts,channel) {
   const p=plan({...brief,...ref.direction,referenceHash:ref.identity?.sha256},channel)
   if(brief.feature) {
     p.role=roles[channel]
+    const punctuation=/[.!?]$/.test(p.title)?'':'.'
+    const caption=[p.title+punctuation]
+    if(channel==='social') caption.push(p.feature.kicker.replace(/([^.!?])$/, '$1.'),p.feature.line,p.feature.advice)
+    if((channel==='hero'||channel==='og') && !p.character) caption.push(p.thesis)
+    if(channel==='plate' && p.franchise==='comparison') caption.push(p.panel.label+'.')
+    if(channel==='youtube' && !ref.art.path) caption.push('Example sentence with the filler crossed out. “Send it, um, today.”')
+    else caption.push(p.alt)
+    p.alt=caption.join(' ')
     p.template=channel==='og'?'hero':channel
     p.strategy=feature?(ref.art.path?'existing illustration':'type specimen'):'sourced comparison'
     p.prompt=p.role+' / '+p.alt

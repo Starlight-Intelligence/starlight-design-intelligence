@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
-import {resolveCast,assess} from './campaign.mjs'
+import {resolveCast,assess,locateRows} from './campaign.mjs'
 import {plan} from './atelier.mjs'
 const digest=item=>createHash('sha256').update(JSON.stringify(item)).digest('hex')
 test('campaign routes four roles plus Open Graph for each of five articles',()=>{
@@ -72,6 +72,11 @@ for i in a+b:
  assert sha(p)==i['sha256']==side['asset']['sha256']
  assert i['compositor']==sha(s.parent/'renderers/social-card/atelier/flagship.mjs')
  assert i['renderer']==sha(s.parent/'renderers/social-card/atelier/atelier.mjs')
+ assert i['alt'].startswith(i['title'])
+ if i['channel']=='social': assert i['feature']['advice'] in i['alt']
+ rows=i['settings']['source']['rows']
+ assert all(r['line']>0 for r in rows)
+ if i['channel']=='plate': assert [r['row'] for r in rows]==i['panel']['table']
  assert side['generation']['settings']['role']==i['role']
  assert i['gate']['status']=='hold' and not i['gate']['publish']
 for i in a:
@@ -145,5 +150,29 @@ test('all private rasters retain their SVG evidence and blocked jobs stay out of
   for(const item of JSON.parse(read('manifest.json'))) {
     assert.throws(()=>prepareRegistration({assetRoot:dirname(dir),
       jobPath:join(dir,item.output+'.job.json')}),/approved media-job assertion/)
+  }
+})
+
+test('plate evidence stays inside one cited section and matches the accessible rows',()=>{
+  const b={sectionTitle:'Example',panel:{table:[['App','Local']]},alt:'App — Local.',rowSources:['On device']}
+  const source='## Example\n| | App | Other |\n| --- | --- | --- |\n| Audio | On device | Cloud |'
+  assert.equal(locateRows(source,b)[0].line,4)
+  assert.throws(()=>locateRows('## Example\n## Elsewhere\nOn device',b),/source row/)
+  assert.throws(()=>locateRows(source+'\nOn device',b),/ambiguous/)
+  assert.throws(()=>locateRows(source,{...b,alt:'Other'}),/alt/)
+  assert.throws(()=>locateRows(source,{...b,rowSources:[]}),/coverage/)
+  b.rowSources=[{field:'Audio',column:'App',value:'On device'}]
+  assert.equal(locateRows(source,b)[0].header,2)
+  assert.throws(()=>locateRows(source.replace('App | Other','Other | App'),b),/cell/)
+  assert.throws(()=>locateRows(source.replace('Other','App'),b),/cell/)
+})
+
+test('the discovery hook preserves its title across three lines',()=>{
+  const issues=JSON.parse(readFileSync(new URL('./frankx.json',import.meta.url)))
+  const hooks=issues.filter(b=>b.feature.discovery)
+  assert.equal(hooks.length,2)
+  for(const b of hooks) {
+    assert.equal(b.feature.discovery.length,3)
+    assert.equal(b.feature.discovery.join(' '),b.headlines.youtube)
   }
 })

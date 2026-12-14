@@ -8,7 +8,7 @@
     "headlines": {
       "hero": "Pick a coding agent",
       "og": "Choose your first coding agent",
-      "youtube": "Which agent?",
+      "youtube": "Claude Code or Codex?",
       "social": "Your first coding agent",
       "plate": "Which agent fits your setup?"
     },
@@ -24,12 +24,12 @@
           "Codex CLI"
         ],
         [
-          "Multiple providers",
+          "Bring your own model",
           "OpenCode"
         ]
       ]
     },
-    "alt": "Claude plan — Claude Code. ChatGPT plan — Codex CLI. Multiple providers — OpenCode.",
+    "alt": "Claude plan — Claude Code. ChatGPT plan — Codex CLI. Bring your own model — OpenCode.",
     "section": "Coding agents",
     "sectionTitle": "Which coding agent should a founder start with?",
     "feature": {
@@ -37,9 +37,19 @@
       "alt": "One prism splits a single beam into several paths.",
       "kicker": "Claude plan?",
       "line": "Start with Claude Code.",
-      "advice": "Try the agent your plan includes."
+      "advice": "Try the agent your plan includes.",
+      "discovery": [
+        "Claude",
+        "Code or",
+        "Codex?"
+      ]
     },
-    "articleDigest": "de47cad5f29ae5698dc671ff151b2743554b7032e5108b9b9f463f463809ffb5"
+    "articleDigest": "de47cad5f29ae5698dc671ff151b2743554b7032e5108b9b9f463f463809ffb5",
+    "rowSources": [
+      "**Claude Code** | Claude / Anthropic API",
+      "**Codex CLI** | ChatGPT / OpenAI API",
+      "**OpenCode** | Whatever model you bring"
+    ]
   },
   {
     "id": "plate-02",
@@ -52,24 +62,24 @@
       "og": "A test for AI teams",
       "youtube": "Who checks?",
       "social": "Check the join",
-      "plate": "What to pass between agents"
+      "plate": "Will the handoff work?"
     },
     "character": "Mini Frank · Architect",
-    "alt": "Context — State the task. Output — Pass the result. Precondition — Check the input.",
+    "alt": "Contract — Name the fields. Partial failure — Keep completed work. Checkpoint — Resume mid-task.",
     "panel": {
-      "label": "Handoff checklist",
+      "label": "Sequential handoff",
       "table": [
         [
-          "Context",
-          "State the task"
+          "Contract",
+          "Name the fields"
         ],
         [
-          "Output",
-          "Pass the result"
+          "Partial failure",
+          "Keep completed work"
         ],
         [
-          "Precondition",
-          "Check the input"
+          "Checkpoint",
+          "Resume mid-task"
         ]
       ]
     },
@@ -82,7 +92,12 @@
       "line": "Name the next check.",
       "advice": "Give the next agent one test."
     },
-    "articleDigest": "96fb87cf96d7617f97de0cd99a9f48d86610238172c0fb67539a5d298a7b24c2"
+    "articleDigest": "96fb87cf96d7617f97de0cd99a9f48d86610238172c0fb67539a5d298a7b24c2",
+    "rowSources": [
+      "Define clear contracts between agents",
+      "Handle partial failures",
+      "Consider checkpointing"
+    ]
   },
   {
     "id": "plate-03",
@@ -123,12 +138,34 @@
     "sectionTitle": "How do the four tools compare?",
     "feature": {
       "art": null,
-      "alt": "An illustrative edit takes the filler word um out of a sentence.",
+      "alt": "Editing example. “Send it, um, today.” becomes “Send it today.”",
       "kicker": "One message",
       "line": "Try two dictation apps.",
       "advice": "Count the edits you make by hand."
     },
-    "articleDigest": "5959e5b53815f92cdd8af959278a8312b3ce15a01861349fb6ab0e64402c1071"
+    "articleDigest": "5959e5b53815f92cdd8af959278a8312b3ce15a01861349fb6ab0e64402c1071",
+    "rowSources": [
+      {
+        "column": "Wispr Flow",
+        "field": "Where audio is processed",
+        "value": "Cloud"
+      },
+      {
+        "column": "Superwhisper",
+        "field": "Where audio is processed",
+        "value": "On device, optional cloud models"
+      },
+      {
+        "column": "MacWhisper",
+        "field": "Where audio is processed",
+        "value": "On device"
+      },
+      {
+        "column": "Willow Voice",
+        "field": "Where audio is processed",
+        "value": "Cloud"
+      }
+    ]
   },
   {
     "id": "plate-04",
@@ -144,23 +181,23 @@
       "plate": "Which plan deserves a trial?"
     },
     "panel": {
-      "label": "What does a limit cost?",
+      "label": "Claude Code usage",
       "table": [
         [
-          "Room to spare",
-          "Stay on Pro"
+          "A few times a week",
+          "Consider Pro"
         ],
         [
-          "Repeated interruptions",
-          "Compare Max"
+          "Daily coding",
+          "Compare Max 5x"
         ],
         [
-          "Variable workload",
+          "Scheduled jobs",
           "Estimate API cost"
         ]
       ]
     },
-    "alt": "Room to spare — Stay on Pro. Repeated interruptions — Compare Max. Variable workload — Estimate API cost.",
+    "alt": "A few times a week — Consider Pro. Daily coding — Compare Max 5x. Scheduled jobs — Estimate API cost.",
     "section": "Subscription costs",
     "sectionTitle": "The decision table: if you do X, pick Y",
     "feature": {
@@ -170,48 +207,68 @@
       "line": "Track a week of work.",
       "advice": "Count interruptions before upgrading."
     },
-    "articleDigest": "cc8100c174d49861111566083190bc9edc43739830951d2129a3d22143aec3aa"
+    "articleDigest": "cc8100c174d49861111566083190bc9edc43739830951d2129a3d22143aec3aa",
+    "rowSources": [
+      "Code a few times a week | **Pro",
+      "Use it as your daily primary tool | **Max 5x",
+      "Run it headless in CI or scheduled automation | **Pure API"
+    ]
   },
   {
     "id": "plate-05",
     "brand": "frankx",
     "source": "autonomous-agentic-product-dev-ai-foundry-2026",
     "franchise": "architecture",
-    "thesis": "Give each reviewer a testable change.",
+    "thesis": "Split the work at the API contract.",
     "headlines": {
-      "hero": "Before the merge",
-      "og": "An independent check",
-      "youtube": "Can it merge?",
-      "social": "Proof before merge",
-      "plate": "Who checks the change?"
+      "hero": "One spec, two agents",
+      "og": "How AI agents split the work",
+      "youtube": "Who checks the UI?",
+      "social": "The AI handoff",
+      "plate": "Who builds what?"
     },
     "panel": {
-      "label": "From change to evidence",
+      "label": "Four specialist roles",
       "table": [
         [
-          "Builder",
-          "Proposes a diff"
+          "System architect",
+          "API contracts"
         ],
         [
-          "Tester",
-          "Runs the suite"
+          "Frontend specialist",
+          "UI components"
         ],
         [
-          "Reviewer",
-          "Checks proof"
+          "Backend engineer",
+          "Edge routes"
+        ],
+        [
+          "Visual QA critic",
+          "Screenshot checks"
         ]
       ]
     },
-    "alt": "Builder — Proposes a diff. Tester — Runs the suite. Reviewer — Checks proof.",
+    "alt": "System architect — API contracts. Frontend specialist — UI components. Backend engineer — Edge routes. Visual QA critic — Screenshot checks.",
     "section": "Autonomous agents",
     "sectionTitle": "1. The Core Architecture of an AI Software Foundry",
     "feature": {
       "art": "13",
       "alt": "A mechanical lever stands at a decision point.",
-      "kicker": "A proposed change",
-      "line": "Find a second reader.",
-      "advice": "Ask for proof before you merge."
+      "kicker": "After the build",
+      "line": "Inspect the screenshot.",
+      "advice": "Give visual review to a separate agent.",
+      "discovery": [
+        "Who",
+        "checks",
+        "the UI?"
+      ]
     },
-    "articleDigest": "991f6da36e17bbc5d560bb0132acd3d2596775a580dab22997a98cd5fe080f16"
+    "articleDigest": "991f6da36e17bbc5d560bb0132acd3d2596775a580dab22997a98cd5fe080f16",
+    "rowSources": [
+      "API contracts, and architectural invariants",
+      "Implements responsive, accessible UI components",
+      "Implements serverless edge routes",
+      "Inspects rendered DOM screenshots"
+    ]
   }
 ]

@@ -22,12 +22,12 @@ export function flagship(p,art,display,mono,logo,{outline,escape,lines}) {
   }
   const scene=(x,y,w,height)=>{
     if(art) return '<image href="'+art+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+height+
-      '" preserveAspectRatio="xMidYMid '+(p.character?'meet':'slice')+'"/>'
+      '" preserveAspectRatio="xMidYMid '+(p.character || (p.feature.discovery && !tube && (!social || p.franchise==='architecture'))?'meet':'slice')+'"/>'
     // A copy-editing specimen, never presented as a measured app result.
     if(p.franchise!=='comparison') throw Error('Missing source art')
     const line=(s,dy,c)=>text(s,x+w*.07,y+height*dy,w*.17,w*.86,c)
     return rect(x,y,w,height,color)+note('Dictation exercise',x+w*.07,y+height*.14,w*.047,w*.86,paper)
-      +line('Send it, um,',.37,paper)+line('today.',.55,paper)
+      +line('Send it, um,',social ? .34 : .37,paper)+line('today.',.55,paper)
       +rect(x+w*.07,y+height*.65,w*.86,2,paper)
       +line('Send it today.',.86,'#fff0a8')
   }
@@ -47,7 +47,16 @@ export function flagship(p,art,display,mono,logo,{outline,escape,lines}) {
     body+=rect(52,590,1096,2,color)+note('FrankX / '+p.sectionTitle,52,642,24,1096)
   } else if(tube) {
     // Keep the bottom right free for the player's duration badge.
-    if(!art) {
+    if(p.feature.discovery) {
+      // The subject occupies its own aperture. Keep duration badges off the hook.
+      const rows=p.feature.discovery
+      if(!art || rows.length!==3 || rows.join(' ')!==p.title) throw Error('Discovery copy drift')
+      const width=s=>[...s].reduce((n,k)=>n+display.chars[k][0],0)/display.em
+      const size=Math.min(158,626/Math.max(...rows.map(width)))
+      if(size<110) throw Error('Shorten discovery hook')
+      body+=rect(0,0,1200,h,ink)+scene(702,0,498,h)+mark(46,34,72)
+      rows.forEach((s,i)=>{body+=text(s,40,273+159*i,size,630,i===2?'#ffda8f':paper)})
+    } else if(!art) {
       const advance=s=>[...s].reduce((n,k)=>n+display.chars[k][0],0)
       const unit=Math.min(133/display.em,1096/advance('Send it, um, today.'))
       body+=rect(0,0,1200,h,color)+mark(50,45,75)

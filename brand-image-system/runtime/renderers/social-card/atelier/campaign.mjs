@@ -25,6 +25,38 @@ export function resolveCast(role,inventory) {
   return {...items[0],role,characterId:host?'host.frank':members[role],referenceOnly:true}
 }
 
+// Article lines are evidence locators. A human still checks paraphrases and freshness.
+export function locateRows(article,{sectionTitle,panel,alt,rowSources}) {
+  const lines=article.toString().split(/\r?\n/)
+  const start=lines.indexOf('## '+sectionTitle)
+  if(start<0 || lines.lastIndexOf('## '+sectionTitle)!==start) throw Error('Article section drift')
+  const end=lines.findIndex((s,i)=>i>start && /^#{1,2} /.test(s))
+  const section=lines.slice(start+1,end<0?undefined:end)
+  if(!Array.isArray(rowSources) || rowSources.length!==panel.table.length ||
+     alt!==panel.table.map(r=>r.join(' — ')+'.').join(' ')) throw Error('Row coverage or alt mismatch')
+  const unique=test=>{
+    const i=section.findIndex(test)
+    if(i<0 || section.findLastIndex(test)!==i) throw Error('Missing or ambiguous source row')
+    return i
+  }
+  const cells=s=>s.split('|').slice(1,-1).map(v=>v.trim())
+  return rowSources.map((q,i)=>{
+    const row=panel.table[i]
+    if(typeof q==='string' && q.trim()) {
+      const n=unique(line=>line.includes(q))
+      return {row,line:start+n+2,excerpt:q}
+    }
+    if(!q?.field || !q.value || q.column!==row[0]) throw Error('Column mismatch')
+    const header=unique(s=>cells(s).includes(q.column))
+    const names=cells(section[header]), col=names.indexOf(q.column)
+    const n=unique(s=>cells(s)[0]===q.field)
+    if(col<1 || names.lastIndexOf(q.column)!==col || n<=header ||
+       !section.slice(header,n+1).every(s=>s.startsWith('|') && cells(s).length===names.length) ||
+       cells(section[n])[col]!==q.value) throw Error('Changed comparison cell')
+    return {row,header:start+header+2,line:start+n+2,...q}
+  })
+}
+
 export function prepare({repo,revision,inventory,bindings,date,version,sessionRef}) {
   if(!/^[a-f0-9]{40}$/.test(revision)) throw Error('Pin the article revision')
   const git=path=>execFileSync('git',['-C',repo,'show',revision+':'+path],{maxBuffer:8000000})
@@ -45,7 +77,7 @@ export function prepare({repo,revision,inventory,bindings,date,version,sessionRe
     if(hash(article)!==b.articleDigest) throw Error('Review changed article before composing')
     const field=key=>article.toString().split(/\r?\n/).find(line=>line.startsWith(key+': '))
       ?.slice(key.length+2).trim().replace(/^["']|["']$/g,'') || null
-    const source={path,revision,sha256:hash(article),section:b.sectionTitle,route:'/blog/'+b.source,
+    const source={path,revision,rows:locateRows(article,b),sha256:hash(article),section:b.sectionTitle,route:'/blog/'+b.source,
       originalImage:field('image'),title:field('title'),canonical:field('canonical')}
     if(!source.originalImage || !source.title) throw Error('Missing original placement')
     const master=b.feature.art?bindings.bindings['plate-'+b.feature.art]:null
