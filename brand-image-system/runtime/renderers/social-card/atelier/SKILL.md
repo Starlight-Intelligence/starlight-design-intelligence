@@ -20,3 +20,25 @@ node atelier.mjs /private/job.json /private/new-edition /private/existing-genera
 
 6. Open index.html locally. Switch between hero, YouTube and social. Inspect the SVG at full resolution and thumbnail scale. Compare the physical reference and all three titles. Verify the plan’s evidence and retain the original record. Check the asset sidecar and both ledger entries before handing off to VIS. If interrupted, preserve the partial folder, reconcile its records and start a fresh version.
 7. Record independent scores against final hashes. Run the existing media-job validator and rights checks before any promotion. Review holds are explicit. Gallery filters, local score calculations and successful tests confer no authority.
+
+## FrankX campaign production
+
+Codex · 14 December 2026 · revision 2 · internal review
+
+Use [the retrieval protocol](../../../../../playbooks/character-canon-retrieval.md) and its private atlas. Resolve the host and companions with resolveCast against the exported inventory. Architect checks a join, Creator folds a scene, Composer auditions a change, Founder weighs a choice. They share host.frank. A founder documentary requires a verified photograph. Keep Nilo's ivory camera eyes, Brio's copper antenna and Riff's claws visible when their actions carry the explanation. The shared cast sheet proves the reference only. Confirm the selected row against the frame.
+
+- **Direction.** Match a question in [the article set](frankx.json) to a pinned source. Recheck processing options and plan terms before rendering a new edition. A changed fact requires a new assignment.
+- **Explanation.** Use a decision table for alternatives and numbered steps for dependencies. Retain dates and optional paths. Use a character when a gesture explains more than a table.
+- **Thumbnail.** Use the shortest question that preserves the decision. Check it at 180 px with the metadata covered. Reject an unreadable answer or a clipped hand.
+- **Social.** Lead with the evidence in the top crop. Repeat the test at phone width. Read the social title aloud without the article.
+- **Independent review.** Give the reviewer the exported bytes, article and source sheets without the maker's scores. Require ten marks, the independent craft score, specific defects and receipts tied to the exact export. Pass the reviewer identity from the trusted review workflow to assess. Its structural checks cannot authenticate a person. Keep the approved list empty until VIS and the owner clear the exact placement.
+
+The private config names repo (FrankX checkout), revision (full commit), inventory and bindings (absolute JSON paths from the existing job), date and version. Keep references local. Use a new directory for each run. The optional encoder requires an existing Sharp installation available to Node. A caller may also supply its approved Sharp instance to exportRasters.
+
+```sh
+node --test atelier.test.mjs campaign.test.mjs
+node campaign.mjs /private/config.json /private/edition /private/existing-generation-ledger.jsonl
+node campaign.mjs --raster /private/edition /private/existing-generation-ledger.jsonl
+```
+
+Hero WebPs are 640, 1280 and 1920 pixels wide. Use the PNG exports for Open Graph, YouTube and portrait social. Preserve the SVG and its evidence alongside the derivatives. Never substitute a YouTube crop for the OG card.

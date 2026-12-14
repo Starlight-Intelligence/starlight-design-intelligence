@@ -64,7 +64,7 @@ export function plan(brief,channel = brief.channel) {
   if (typeof title !== 'string' || !title.trim() || title.length > (channel==='youtube'?26:50)) throw Error('Revise the channel headline')
   const template = b.template || f.template
   if (!['scene','plate','drawing','folio','split'].includes(template)) throw Error('Unknown template')
-  const prompt = (i===4 ? f.prompt : b.prompt || f.prompt)
+  const prompt = b.panel?'Compose the cited rows as live type. Preserve order and qualifications.':(i===4 ? f.prompt : b.prompt || f.prompt)
     .replaceAll('{action}',()=>b.action).replaceAll('{character}',()=>b.character || 'the established place')
     .replaceAll('{thesis}',()=>b.thesis)
   const pack = json(join(here,'../../../brands',b.brand,'brand-pack.json'))
@@ -73,7 +73,7 @@ export function plan(brief,channel = brief.channel) {
   if(!Number.isInteger(scoreThreshold)) throw Error('Missing workflow gate')
   return {...b, title,channel,width,height,template,prompt,paid:!!paid,family:f.name,index:i,
     publisher:pack.displayName, criteria, evidenceRequirements:b.evidenceRequirements || ['rights','sources','identity','fonts'],
-    strategy:['concept','locked reference',b.medium==='capture'?'capture':'labelled illustration','technical analogy','documentary','canon study'][i],
+    strategy:b.panel?'decision table':['concept','locked reference',b.medium==='capture'?'capture':'labelled illustration','technical analogy','documentary','canon study'][i],
     workflow,scoreThreshold,gate:review(b.scores,b.reviewEvidence,scoreThreshold)}
 }
 
@@ -148,19 +148,46 @@ export function compose(p,art,display,mono,logo) {
   const label=p.paid?'Sponsored by '+p.sponsor:p.publisher
   const copyY=top+(stacked&&!tall?22:44)+fs*.85+(maxHeight-words.length*1.07*fs)*.45
   const heading=words.map((s,i)=>text(s,tx,copyY+i*fs*1.07,fs)).join('')
-  const detail=deck.map((s,i)=>text(s,tx,copyY+(words.length-1)*fs*1.07+(tall?87:63)+i*(tall?45:31),tall?36:25)).join('')
+  const detail=deck.map((s,i)=>text(s,tx,copyY+(words.length-1)*fs*1.07+(tall?87:63)+i*(tall?45:31),tall?42:29)).join('')
   const fit=p.contain || folio || p.medium==='capture'?'meet':'slice'
-  const marker=logo ? '<image x="'+tx+'" y="'+(top-24)+'" width="72" height="32" href="'+logo+'"/>' : ''
+  // Use real glyph advances for decision tables. Keep rows in the source order.
+  let panel=''
+  if(p.panel) {
+    const {label,table}=p.panel
+    const steps=p.franchise==='architecture', bill=p.franchise==='essay'
+    const inset=steps?(tall?174:100):0
+    if(!Array.isArray(table)||table.length<2||table.length>4) throw Error('Panel length')
+    const ink=paper, field=fg
+    const pad=tall?62:36, leading=(h-pad*2-56)/table.length
+    const col=w-2*pad
+    const type=(str,base,size,font=display,offset=0)=>{
+      if(typeof str!=='string'||!str.trim()||str.length>28) throw Error('Panel copy')
+      return outline(font,str,x+pad+offset,base,size,ink,col-offset)
+    }
+    const base=y+pad+20
+    panel='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+field+'"/>'
+      +type(label,base,tall?42:25,mono)
+    table.forEach((row,i)=>{
+      if(!Array.isArray(row)||row.length!==2) throw Error('Panel row')
+      const at=base+36+leading*i
+      const dash=bill?' stroke-dasharray="6 7"':''
+      panel+='<path d="M'+(x+pad)+' '+at+'h'+col+'" stroke="'+ink+'" opacity=".65" stroke-width="2"'+dash+'/>'
+      if(steps) panel+=outline(mono,'0'+(i+1),x+pad,at+leading*.67,leading*.53,'#85521c',inset-16)
+      panel+=type(row[0],at+leading*.32,Math.min(leading*.27,tall?49:35),mono,inset)
+        +type(row[1],at+leading*.81,Math.min(leading*.41,tall?80:60),bill?mono:display,inset)
+    })
+  }
+  const marker=logo ? '<image x="'+tx+'" y="'+(top-24)+'" width="40" height="40" href="'+logo+'"/>' : ''
   const ruleY=top+21
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${p.width}" height="${p.height}" viewBox="0 0 ${W} ${H}" role="img">
 <title>${escape(p.title)}</title><desc>${escape(p.alt)}</desc>
 
 <rect width="${W}" height="${H}" fill="${paper}"/>
-<image href="${art}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid ${fit}"/>
-${marker}${cap(label,tx+(logo?88:0),top,tall?29:21)}
+${panel || `<image href="${art}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid ${fit}"/>`}
+${marker}${cap(label,tx+(logo?54:0),top,tall?29:21)}
 <path d="M${tx} ${ruleY}h${tw}" stroke="${accent}" stroke-width="1.5"/>
 ${heading}${detail}
-${stacked&&!tall?'':cap(['Field notes','Studio lesson',p.medium==='capture'?'Product capture':'Illustration','Mechanism study','Workshop notes','World study'][p.index]+'   /   '+p.id.slice(-2),tx,foot,tall?26:19)}
+${stacked&&!tall?'':cap((p.panel?'Decision guide':['Field notes','Studio lesson',p.medium==='capture'?'Product capture':'Illustration','Mechanism study','Workshop notes','World study'][p.index])+'   /   '+p.id.slice(-2),tx,foot,tall?26:19)}
 </svg>`
 }
 
@@ -181,18 +208,34 @@ export function render(brief,ref,fonts,channel) {
   if(ref.logo && !ref.logo.ownerReceipt) throw Error('Unconfirmed mark')
   const display=fonts[p.tokens.display], mono=fonts[p.tokens.mono]
   if(!display || !mono) throw Error('Missing local type')
-  const svg=compose(p,input(ref.art),glyphs(display.path,display.sha256),glyphs(mono.path,mono.sha256),ref.logo && input(ref.logo))
+  if(p.panel && (p.character || p.medium!=='diagram' || ref.art.sha256!==hash(JSON.stringify(p.panel)))) throw Error('Panel binding')
+  const svg=compose(p,p.panel?null:input(ref.art),glyphs(display.path,display.sha256),glyphs(mono.path,mono.sha256),ref.logo && input(ref.logo))
   const sha256=hash(svg)
   const gate=review(p.scores,{...p.reviewEvidence,sha256},p.scoreThreshold)
-  if(!ref.art.record || !ref.rights || ref.rights==='unknown') {
+  if(!ref.art.record || !['owned','licensed','approved'].includes(ref.rights)) {
     gate.holds.push('VIS reconciliation')
     gate.status='hold'
   }
   return {svg,record:{...p,gate,sha256,parent:ref.art.sha256,identity:ref.identity?.sha256 || null,
-    logo:ref.logo?.sha256 || null,fonts:[display.sha256,mono.sha256],rights:ref.rights || 'unknown',
+    logo:ref.logo?.sha256 || null,logoSource:ref.logo?.ownerReceipt || null,fonts:[display.sha256,mono.sha256],rights:ref.rights || 'unknown',
     parentVersion:ref.art.version,settings:ref.settings || null,sourceRecord:ref.art.record || null,
     version:ref.version,method:'deterministic SVG composition',model:null,seed:null,
     promptHash:hash(p.prompt),renderer:hash(read(fileURLToPath(import.meta.url))),review:'hold'}}
+}
+
+export function provenance(item) {
+  return {
+    schema_version:'1.0.0',
+    asset:{media_type:'image',sha256:item.sha256,relative_path:item.output,version_id:item.version},
+    generation:{provider:'Atelier',model:null,prompt:item.prompt,seed:null,output_paths:[item.output],
+      settings:{...item.settings,method:item.method,encoder:item.encoder,parent:item.composition||item.parent,
+        sourceArt:item.parent,identity:item.identity,fonts:item.fonts,logo:item.logo,renderer:item.renderer,
+        title:item.title,channel:item.channel,width:item.width,height:item.height}},
+    agent:{coding_agent:item.author,repo:'starlight-design-intelligence',metadata:{date:item.created,source:item.source}},
+    skill:{name:'atelier-editorial-composition'},
+    evaluation:{gate:item.gate,review:item.review},
+    rights:{status:item.rights,sourceRecord:item.sourceRecord,logoSource:item.logoSource}
+  }
 }
 
 export function build(config,dest,ledger) {
@@ -211,7 +254,7 @@ export function build(config,dest,ledger) {
       const file=join(dest,name)
       const item={...record,author:'Codex',created:config.date,output:name}
       emit(file,svg)
-      emit(file+'.vis.provenance.json',JSON.stringify(item,null,2))
+      emit(file+'.vis.provenance.json',JSON.stringify(provenance(item),null,2))
       const entry=JSON.stringify({author:item.author,created:item.created,review:'hold',method:item.method,
         source:item.parent,output:file,sha256:item.sha256,project:'Atelier',promptHash:item.promptHash})+'\n'
       appendFileSync(join(dest,'production-ledger.jsonl'),entry)

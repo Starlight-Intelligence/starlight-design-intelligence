@@ -1,0 +1,145 @@
+[
+  {
+    "id": "plate-01",
+    "brand": "frankx",
+    "source": "ultimate-guide-ai-coding-agents-2026",
+    "franchise": "benchmark",
+    "thesis": "Start with the plan you already pay for.",
+    "headlines": {
+      "hero": "Pick a coding agent",
+      "og": "Choose your first coding agent",
+      "youtube": "Which agent fits?",
+      "social": "Before you install"
+    },
+    "panel": {
+      "label": "Your starting point",
+      "table": [
+        [
+          "Claude plan",
+          "Claude Code"
+        ],
+        [
+          "ChatGPT plan",
+          "Codex CLI"
+        ],
+        [
+          "Multiple providers",
+          "OpenCode"
+        ]
+      ]
+    },
+    "alt": "Claude plan to Claude Code. ChatGPT plan to Codex CLI. Multiple providers to OpenCode."
+  },
+  {
+    "id": "plate-02",
+    "brand": "frankx",
+    "source": "multi-agent-orchestration-patterns-2026",
+    "franchise": "lesson",
+    "thesis": "Agree on what the next agent must check.",
+    "headlines": {
+      "hero": "The handoff test",
+      "og": "A test for AI teams",
+      "youtube": "Who checks the work?",
+      "social": "Check the join"
+    },
+    "character": "Mini Frank · Architect",
+    "alt": "Mini Frank adjusts a brass comparator over a bridge drawing."
+  },
+  {
+    "id": "plate-03",
+    "brand": "frankx",
+    "source": "wispr-flow-vs-superwhisper-vs-macwhisper-vs-willow",
+    "franchise": "comparison",
+    "thesis": "Check your audio settings first.",
+    "headlines": {
+      "hero": "Where does your voice go?",
+      "og": "Four ways to dictate",
+      "youtube": "Local or cloud?",
+      "social": "Follow the audio"
+    },
+    "panel": {
+      "label": "Audio processing · Oct 2026",
+      "table": [
+        [
+          "Wispr Flow",
+          "Cloud"
+        ],
+        [
+          "Superwhisper",
+          "Local or cloud"
+        ],
+        [
+          "MacWhisper",
+          "Local"
+        ],
+        [
+          "Willow Voice",
+          "Cloud"
+        ]
+      ]
+    },
+    "alt": "Wispr Flow to Cloud. Superwhisper to Local or cloud. MacWhisper to Local. Willow Voice to Cloud."
+  },
+  {
+    "id": "plate-04",
+    "brand": "frankx",
+    "source": "claude-code-pricing-explained-2026",
+    "franchise": "essay",
+    "thesis": "Log each interruption for a week.",
+    "headlines": {
+      "hero": "When to upgrade",
+      "og": "Claude Code plan choices",
+      "youtube": "Is Max worth it?",
+      "social": "Upgrade or wait?"
+    },
+    "panel": {
+      "label": "What does a limit cost?",
+      "table": [
+        [
+          "Room to spare",
+          "Stay on Pro"
+        ],
+        [
+          "Repeated interruptions",
+          "Compare Max"
+        ],
+        [
+          "Variable workload",
+          "Estimate API cost"
+        ]
+      ]
+    },
+    "alt": "If limits interrupt work repeatedly, compare Max. For variable usage, estimate API cost."
+  },
+  {
+    "id": "plate-05",
+    "brand": "frankx",
+    "source": "autonomous-agentic-product-dev-ai-foundry-2026",
+    "franchise": "architecture",
+    "thesis": "Give each reviewer a testable change.",
+    "headlines": {
+      "hero": "Before the merge",
+      "og": "An independent check",
+      "youtube": "Can it merge?",
+      "social": "Who verifies it?"
+    },
+    "panel": {
+      "label": "From change to evidence",
+      "table": [
+        [
+          "Builder",
+          "Proposes a diff"
+        ],
+        [
+          "Tester",
+          "Runs the suite"
+        ],
+        [
+          "Reviewer",
+          "Checks proof"
+        ]
+      ]
+    },
+    "alt": "Builder to Proposes a diff. Tester to Runs the suite. Reviewer to Checks proof."
+  }
+]
