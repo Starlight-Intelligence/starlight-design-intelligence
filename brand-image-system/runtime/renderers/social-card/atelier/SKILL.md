@@ -59,3 +59,24 @@ Open Graph adapts the hero. Use placements.json to locate the original image, ro
 Set ATELIER_EVIDENCE to the private edition folder for the full campaign test with Python jsonschema. Check the five placements, their role and channel mappings, article digests, exact SVG sources, output sizes and review state. Review the actual pixels independently before releasing. The private gallery switches both visible titles and alt text.
 
 Hero WebPs are 640, 1280 and 1920 pixels wide. Use the PNG exports for Open Graph, YouTube and portrait social. Preserve the SVG and its evidence alongside the derivatives. Never substitute a YouTube crop for the OG card.
+
+## Independent review of a frozen edition
+
+Codex · 14 December 2026 · revision 4 · internal review
+
+Assign a different reviewer in the admitted review channel. Give them the original article and reference sheets, the exact raster files and a blank worksheet. Withhold the maker's assessment. Do not upload private materials to a new service. Supply the actual reviewer's name from that channel when checking the completed copy.
+
+```sh
+node review.mjs prepare /private/edition /private/blank.json
+node review.mjs check /private/edition /private/completed.json "Independent reviewer"
+```
+
+Open every file at native resolution and again at 180 pixels wide. Check the figure against the source section, face and hands against the master, logo proportions against the approved file and type against the pinned font. Check the small image without the surrounding article. Record one concrete finding per output. Set reviewer once, then fill scores in the listed order, craft30, fullSize, thumbnail, decision (accept, revise or reject) and notes. Preserve every other field. A changed file, sidecar, source composition, job or placement invalidates the packet. Issue a new worksheet after a correction.
+
+A passing visual score cannot grant rights. The check recomputes local evidence, relies on a separately authenticated reviewer and never publishes or updates approved.json. Keep VIS registration separate. Follow scripts/register-media-asset.mjs in preview mode only after approved job, rights, session, model and VIS lineage evidence exist. A deterministic renderer has no generation model. Preserve null when that is true and escalate the registration contract mismatch. Never fabricate a generation model, session reference, output ID or approval to satisfy it.
+
+### Vendor guest references
+
+- [OpenAI's Codex catalog](https://github.com/openai/codex/blob/main/codex-rs/tui/src/pets/catalog.rs) identifies the built-in companion. A paper stoat bringing a test receipt is an original storyboard proposal. Do not label it an official sprite.
+- [Anthropic's Claude Code changelog](https://github.com/anthropics/claude-code/blob/be16a12e08db4bac78a9c5674a142dcdc5fc652c/CHANGELOG.md#L5963) confirms Clawd and describes foot placement. The [earlier rendering note](https://github.com/anthropics/claude-code/blob/be16a12e08db4bac78a9c5674a142dcdc5fc652c/CHANGELOG.md#L7812) also identifies the eyes. Neither grants rights or supplies a turnaround. Hold the terracotta proofreader proposal separately from Riff.
+- [GitHub's Copilot guide](https://brand.github.com/brand-identity/copilot) retires the mascot head. Use a human navigator checking two proofs for the editorial concept and keep any approved vendor lockup separate.
