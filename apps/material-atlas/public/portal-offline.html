@@ -91,21 +91,21 @@
     <nav class="tabs" role="tablist" aria-label="Portal views">
       <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Overview & Flagships</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="materials">Materials (15)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="assets">Assets & Icons (22 / 24)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="assets">Assets & Icons (52 / 24)</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="kits">Kits & Tech Stack</button>
     </nav>
   </header>
 
   <main>
     <h1>Starlight Cinematic Web & Material Intelligence</h1>
-    <p class="lead">Self-contained executive portal compiled directly from @starlight/materials and verified DAM asset manifests. Zero external CDN dependencies.</p>
+    <p class="lead">Self-contained Operation Atelier executive portal compiled directly from @starlight/materials (12 components, 6 PBR packs) and starlight-dam verified manifests (ADR-009 Polar MoR staging). Zero external CDN dependencies.</p>
 
     <div class="stats">
-      <div class="stat"><strong>15/15</strong>Master-ready materials</div>
-      <div class="stat"><strong>22/22</strong>Verified WebP + SHA-256 assets</div>
-      <div class="stat"><strong>24</strong>Vector marks & ornaments</div>
-      <div class="stat"><strong>5</strong>Flagship brand websites</div>
-      <div class="stat"><strong>8</strong>Kit & product blueprints</div>
+      <div class="stat"><strong>15/15</strong>Master-ready materials (6 PBR packs)</div>
+      <div class="stat"><strong>52/52</strong>Verified WebP + SHA-256 DAM assets</div>
+      <div class="stat"><strong>12 / 24</strong>Registry components &amp; SVG marks</div>
+      <div class="stat"><strong>5</strong>Flagships (2 live portal routes)</div>
+      <div class="stat"><strong>8</strong>Kit blueprints (ADR-009 Polar MoR)</div>
     </div>
 
     <section id="tab-overview" class="panel-section active">
@@ -335,6 +335,38 @@
     </section>
 
     <section id="tab-assets" class="panel-section">
+      <h2>Synthesized PBR Texture Packs (6 packs · 30 seamless 1024px WebP maps)</h2>
+      <div class="grid" style="margin-bottom:32px">
+  <article class="card">
+    <div class="meta">starlight · 5 1024px WebP maps</div>
+    <h3>optical-glass PBR Pack</h3>
+    <ul class="small"><li class="mono">albedo: 59.1 KB (starlight-media-public)</li><li class="mono">normal: 52.0 KB (starlight-media-public)</li><li class="mono">roughness: 4.1 KB (starlight-media-public)</li><li class="mono">metalness: 1.9 KB (starlight-media-public)</li><li class="mono">ao: 35.2 KB (starlight-media-public)</li></ul>
+  </article>
+  <article class="card">
+    <div class="meta">starlight · 5 1024px WebP maps</div>
+    <h3>satin-titanium PBR Pack</h3>
+    <ul class="small"><li class="mono">albedo: 117.6 KB (starlight-media-public)</li><li class="mono">normal: 138.1 KB (starlight-media-public)</li><li class="mono">roughness: 7.4 KB (starlight-media-public)</li><li class="mono">metalness: 3.4 KB (starlight-media-public)</li><li class="mono">ao: 73.7 KB (starlight-media-public)</li></ul>
+  </article>
+  <article class="card">
+    <div class="meta">starlight · 5 1024px WebP maps</div>
+    <h3>obsidian PBR Pack</h3>
+    <ul class="small"><li class="mono">albedo: 38.6 KB (starlight-media-public)</li><li class="mono">normal: 50.4 KB (starlight-media-public)</li><li class="mono">roughness: 6.1 KB (starlight-media-public)</li><li class="mono">metalness: 1.9 KB (starlight-media-public)</li><li class="mono">ao: 25.5 KB (starlight-media-public)</li></ul>
+  </article>
+  <article class="card">
+    <div class="meta">arcanea · 5 1024px WebP maps</div>
+    <h3>dragonsteel PBR Pack</h3>
+    <ul class="small"><li class="mono">albedo: 321.8 KB (starlight-media-public)</li><li class="mono">normal: 325.9 KB (starlight-media-public)</li><li class="mono">roughness: 167.3 KB (starlight-media-public)</li><li class="mono">metalness: 19.2 KB (starlight-media-public)</li><li class="mono">ao: 291.7 KB (starlight-media-public)</li></ul>
+  </article>
+  <article class="card">
+    <div class="meta">arcanea · 5 1024px WebP maps</div>
+    <h3>mana-crystal PBR Pack</h3>
+    <ul class="small"><li class="mono">albedo: 156.6 KB (starlight-media-public)</li><li class="mono">normal: 181.6 KB (starlight-media-public)</li><li class="mono">roughness: 9.5 KB (starlight-media-public)</li><li class="mono">metalness: 1.9 KB (starlight-media-public)</li><li class="mono">ao: 104.2 KB (starlight-media-public)</li></ul>
+  </article>
+  <article class="card">
+    <div class="meta">arcanea · 5 1024px WebP maps</div>
+    <h3>runic-gold PBR Pack</h3>
+    <ul class="small"><li class="mono">albedo: 225.6 KB (starlight-media-public)</li><li class="mono">normal: 305.6 KB (starlight-media-public)</li><li class="mono">roughness: 90.3 KB (starlight-media-public)</li><li class="mono">metalness: 150.4 KB (starlight-media-public)</li><li class="mono">ao: 165.3 KB (starlight-media-public)</li></ul>
+  </article></div>
       <h2>Verified Master & WebP Assets (22)</h2>
       <div class="grid" style="margin-bottom:32px">
   <article class="card">
@@ -793,7 +825,7 @@
     <p>Indie founders &amp; AI product builders</p>
     <ul class="small"><li>12 art-directed 4K editorial hero masters + &lt;=350 KB WebP derivatives</li><li>Matched 16-bit depth maps and .vis.provenance.json rights manifests</li><li>v0 &amp; Next.js responsive HeroShell starter</li></ul>
     <div class="mono small muted">Packages: next@^16, @starlight/materials, motion</div>
-    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Polar MoR (or Stripe BV for B2B) checkout</div>
   </article>
   <article class="card">
     <div class="meta">EUR 49 (draft proposed)</div>
@@ -801,7 +833,7 @@
     <p>SaaS, AI hardware, and design engineering studios</p>
     <ul class="small"><li>Optical Glass, Satin Titanium, Obsidian, Spectral Glass, Ivory Ceramic, Champagne Alloy</li><li>4K seamless PBR map bundles + CC0 studio EXR lighting rigs</li><li>React Three Fiber + CSS fallback shaders under the 8 ms gate</li></ul>
     <div class="mono small muted">Packages: three@^0.186, @react-three/fiber, @react-three/drei, @starlight/materials</div>
-    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Polar MoR (or Stripe BV for B2B) checkout</div>
   </article>
   <article class="card">
     <div class="meta">EUR 79 (draft proposed)</div>
@@ -809,7 +841,7 @@
     <p>Fantasy authors, worldbuilders, indie game studios</p>
     <ul class="small"><li>Dragonsteel, Mana Crystal, Runic Gold, Dragonscale, Celestial Stone, Dragonheart</li><li>4K Damascus/mineral PBR maps + Blender shader node files + R3F presets</li><li>Arcanea-grade world portal vignette assets</li></ul>
     <div class="mono small muted">Packages: three@^0.186, @react-three/fiber, gsap, @starlight/materials</div>
-    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Polar MoR (or Stripe BV for B2B) checkout</div>
   </article>
   <article class="card">
     <div class="meta">EUR 149 (draft proposed)</div>
@@ -817,7 +849,7 @@
     <p>Speculative fiction authors &amp; collector imprints</p>
     <ul class="small"><li>Full Next.js 16 Dragonhearts-grade collector edition &amp; world portal boilerplate</li><li>Embossed leather, gilded paper &amp; archival parchment asset packs</li><li>v0 Git Import brief packet + edition comparison + safe checkout routes</li></ul>
     <div class="mono small muted">Packages: next@^16, react@^19, gsap, @starlight/materials, lucide-react</div>
-    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Polar MoR (or Stripe BV for B2B) checkout</div>
   </article>
   <article class="card">
     <div class="meta">EUR 197 (draft proposed)</div>
@@ -825,7 +857,7 @@
     <p>AI startups shipping flagship product reveals</p>
     <ul class="small"><li>Orbital Glass Next.js 16 + GSAP + R3F launch template</li><li>Interactive Living Product Demo pattern + optical material bundle</li><li>Full Lighthouse / Core Web Vitals &amp; anti-slop CI check suite</li></ul>
     <div class="mono small muted">Packages: next@^16, three@^0.186, gsap, @starlight/materials, @paper-design/shaders-react</div>
-    <div class="small muted">Demo / draft listing only until Frank approves live Stripe or Whop checkout</div>
+    <div class="small muted">Demo / draft listing only until Frank approves live Polar MoR (or Stripe BV for B2B) checkout</div>
   </article>
   <article class="card">
     <div class="meta">EUR 49 / month (draft proposed)</div>

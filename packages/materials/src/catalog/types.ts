@@ -90,6 +90,7 @@ export interface MaterialEntry {
     masterPath: string | null;
     damKey: string;
     provenancePath: string | null;
+    pbrPackPath?: string;
     assetTier: 'Tier B' | 'Tier C';
   };
 }

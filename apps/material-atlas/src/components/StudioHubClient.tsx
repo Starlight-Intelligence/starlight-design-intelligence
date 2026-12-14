@@ -48,23 +48,28 @@ export function StudioHubClient() {
             One material system across <em className="font-serif font-normal text-accent-bright">five visual worlds.</em>
           </h1>
           <p className="max-w-[60ch] text-body-lg text-on-surface/80">
-            Inspect all 15 master-ready materials in the Live 3D PBR Lab, browse 22 SHA-verified assets and 24 vector marks, and export Next.js kits or briefs for v0, Codex, and Claude Code.
+            Inspect 15 master-ready materials and 6 synthesized PBR texture packs in the Live 3D PBR Lab, explore 12 portable shadcn components, 52 SHA-verified assets, and launch both working Flagship experiences.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Button material="paper" asChild>
-              <Link href="/materials">
-                <span>Open Material Atlas</span>
+              <Link href="/flagships/optical-intelligence">
+                <span>Optical Intelligence Flagship</span>
                 <ArrowRight className="size-4" />
               </Link>
             </Button>
             <Button material="ink" asChild>
-              <Link href="/kits">
-                <span>Browse kits & blueprints</span>
+              <Link href="/flagships/arcanea-worldforge">
+                <span>Arcanea Worldforge Portal</span>
               </Link>
             </Button>
             <Button material="ink" asChild>
-              <Link href="/studio">
-                <span>Assemble v0 / Codex brief</span>
+              <Link href="/materials">
+                <span>Material Atlas (15)</span>
+              </Link>
+            </Button>
+            <Button material="ink" asChild>
+              <Link href="/kits">
+                <span>Kits &amp; Polar contracts</span>
               </Link>
             </Button>
             <Button material="ink" asChild>
@@ -266,7 +271,17 @@ export function StudioHubClient() {
                       ))}
                     </ul>
                     <div className="mt-auto flex flex-wrap gap-2 pt-2">
-                      <Button material="paper" size="sm" asChild>
+                      {exp.universe === 'starlight' && (
+                        <Button material="paper" size="sm" asChild>
+                          <Link href="/flagships/optical-intelligence">Open Optical Flagship</Link>
+                        </Button>
+                      )}
+                      {exp.universe === 'arcanea' && (
+                        <Button material="paper" size="sm" asChild>
+                          <Link href="/flagships/arcanea-worldforge">Open Worldforge Portal</Link>
+                        </Button>
+                      )}
+                      <Button material={exp.universe === 'starlight' || exp.universe === 'arcanea' ? 'ink' : 'paper'} size="sm" asChild>
                         <Link href={`/materials?material=${exp.materialIds[0] ?? 'optical-glass'}`}>
                           Inspect primary material
                         </Link>

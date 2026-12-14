@@ -1,0 +1,28 @@
+{
+  "schema": "starlight.checkout-contract.v1",
+  "productSlug": "optical-intelligence-kit",
+  "kitId": "cinematic-ai-launch-kit",
+  "name": "Starlight Optical Intelligence Kit",
+  "state": "staged_for_founder_approval",
+  "priceEur": 197,
+  "currency": "EUR",
+  "taxInclusive": true,
+  "priceState": "proposed",
+  "paymentRail": "polar-mor",
+  "allowedCheckoutOrigin": "https://buy.polar.sh",
+  "approvedCheckoutPath": null,
+  "checkoutEnvVar": "NEXT_PUBLIC_POLAR_CHECKOUT_AI_LAUNCH_KIT_URL",
+  "fulfillment": {
+    "r2Bucket": "starlight-media-private",
+    "r2Key": "kits/optical-intelligence-kit/optical-intelligence-kit-v2.zip",
+    "licenseFile": "kits/optical-intelligence-kit/LICENSE-COMMERCIAL.md",
+    "refundWindowDays": 14
+  },
+  "releaseFlags": {
+    "merchantApproved": false,
+    "priceApproved": false,
+    "rightsApproved": false,
+    "termsApproved": false,
+    "fulfillmentVerified": false
+  }
+}

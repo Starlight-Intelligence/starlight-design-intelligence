@@ -1,6 +1,9 @@
 ---
 name: cinematic-asset-production
 description: Produce 4K masters, optimized WebP derivatives under 350 KB, seamless Veo motion loops, and VIS provenance sidecars ready for starlight-dam ingest.
+license: Apache-2.0
+open_source: true
+distribution: skills.sh
 ---
 
 # Cinematic Asset Production

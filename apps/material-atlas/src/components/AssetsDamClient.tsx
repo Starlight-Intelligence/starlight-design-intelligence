@@ -39,7 +39,7 @@ const ORNAMENT_CATEGORY_LABELS: Record<OrnamentFilter, string> = {
 };
 
 const DAM_VERIFY_COMMAND = 'node apps/material-atlas/scripts/dam-ingest.mjs --verify-only';
-const DAM_PUSH_COMMAND = `STARLIGHT_DAM_TOKEN=$env:STARLIGHT_DAM_TOKEN node apps/material-atlas/scripts/dam-ingest.mjs --push --endpoint https://dam.starlight.local/ingest`;
+const DAM_PUSH_COMMAND = `STARLIGHT_DAM_TOKEN=$env:STARLIGHT_DAM_TOKEN node apps/material-atlas/scripts/dam-ingest.mjs --push --endpoint https://media.starlightintelligence.ai/ingest`;
 
 export function AssetsDamClient() {
   const [assetFilter, setAssetFilter] = React.useState<AssetKindFilter>('all');
@@ -370,9 +370,9 @@ export function AssetsDamClient() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card material="ink" className="gap-4">
             <CardHeader>
-              <CardTitle className="text-body-lg">Verify 22/22 assets locally (dry check)</CardTitle>
+              <CardTitle className="text-body-lg">Verify 52/52 DAM assets + PBR maps locally (dry check)</CardTitle>
               <CardDescription>
-                Confirms master JPGs, &lt;=350 KB WebP derivatives, SHA-256 hashes, and cleared rights in every sidecar.
+                Confirms 22 core masters/WebP derivatives plus 30 WebP PBR texture maps across 6 material packs for starlight-media-archive and starlight-media-public.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -405,7 +405,7 @@ export function AssetsDamClient() {
                 {DAM_PUSH_COMMAND}
               </pre>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface/70">
-                <span>Status: 81 DAM tests passing · 22/22 Atlas assets verified</span>
+                <span>Status: starlight-media-public + starlight-media-archive aligned · 52/52 check ready</span>
                 <CopyButton value={DAM_PUSH_COMMAND} label="Copy push command" />
               </div>
             </CardContent>

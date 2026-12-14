@@ -31,8 +31,8 @@ export interface GeneratedAssetRecord {
 export interface SkillCatalogRecord {
   name: string;
   track: 'Art direction' | 'Material engineering' | 'Asset production' | 'Web experience' | 'Fantasy & publishing' | 'v0 & QA';
-  origin: 'New in Atlas v1' | 'Existing canonical';
-  distribution: 'Open source (MIT)' | 'Open pattern / proprietary assets';
+  origin: 'Published in Atlas v2' | 'Existing canonical';
+  distribution: 'Open source (Apache-2.0)' | 'Open source (MIT)' | 'Open pattern / proprietary assets';
   summary: string;
 }
 
@@ -74,7 +74,7 @@ export const ESTATE_PROGRESS_LAYERS: readonly ProgressLayer[] = [
     layer: 'starlight-dam R2 + D1 Worker',
     owner: 'repos/starlight-dam',
     status: 'Pending deploy',
-    detail: '81 local tests passing + dam-ingest.mjs CLI ready (22/22 verified); 780 existing R2 objects waiting for Frank-approved deploy.',
+    detail: '81 local tests passing + dam-ingest.mjs CLI ready for starlight-media-archive and starlight-media-public (media.starlightintelligence.ai).',
     artifactPath: 'apps/material-atlas/scripts/dam-ingest.mjs',
   },
   {
@@ -82,7 +82,7 @@ export const ESTATE_PROGRESS_LAYERS: readonly ProgressLayer[] = [
     layer: 'Experience Studio Kits & Sprints',
     owner: 'apps/material-atlas/app/kits',
     status: 'Draft pricing',
-    detail: '8 engineered kit blueprints with package trees, shadcn installs, and safe demo-checkout boundaries until Stripe/Whop approval.',
+    detail: '8 engineered kit blueprints with Polar MoR (digital) and Stripe BV (B2B) ADR-009 fail-closed checkout boundaries.',
     artifactPath: 'packages/materials/src/catalog/kit-blueprints.ts',
   },
 ];
@@ -110,57 +110,57 @@ export const SKILL_LIBRARY_INDEX: readonly SkillCatalogRecord[] = [
   {
     name: 'cinematic-art-direction',
     track: 'Art direction',
-    origin: 'New in Atlas v1',
-    distribution: 'Open source (MIT)',
+    origin: 'Published in Atlas v2',
+    distribution: 'Open source (Apache-2.0)',
     summary: 'Lighting physics, camera framing, negative space locks, and five-universe composition grammar.',
   },
   {
     name: 'pbr-material-authoring',
     track: 'Material engineering',
-    origin: 'New in Atlas v1',
-    distribution: 'Open source (MIT)',
+    origin: 'Published in Atlas v2',
+    distribution: 'Open source (Apache-2.0)',
     summary: '4K albedo, OpenGL normal, roughness, metalness, AO, and Draco/KTX2 derivation pipeline.',
   },
   {
     name: 'optical-and-fantasy-materials',
     track: 'Material engineering',
-    origin: 'New in Atlas v1',
+    origin: 'Published in Atlas v2',
     distribution: 'Open pattern / proprietary assets',
     summary: 'Glass IOR/transmission/thickness, forged Damascus dragonsteel, mana crystals, and embossed bookbinding foil.',
   },
   {
     name: 'cinematic-asset-production',
     track: 'Asset production',
-    origin: 'New in Atlas v1',
-    distribution: 'Open source (MIT)',
+    origin: 'Published in Atlas v2',
+    distribution: 'Open source (Apache-2.0)',
     summary: 'Antigravity native and Veo asset pipeline with <=350 KB WebP derivatives and .vis.provenance.json enforcement.',
   },
   {
     name: 'cinematic-web-choreography',
     track: 'Web experience',
-    origin: 'New in Atlas v1',
-    distribution: 'Open source (MIT)',
+    origin: 'Published in Atlas v2',
+    distribution: 'Open source (Apache-2.0)',
     summary: 'GSAP ScrollTrigger, R3F, Paper Shaders, and Rive routing under the 1-GPU-surface and 8 ms probe law.',
   },
   {
     name: 'fantasy-world-portals',
     track: 'Fantasy & publishing',
-    origin: 'New in Atlas v1',
-    distribution: 'Open pattern / proprietary assets',
+    origin: 'Published in Atlas v2',
+    distribution: 'Open source (Apache-2.0)',
     summary: 'World threshold vistas, depth parallax, character and lore architecture grounded against canon.',
   },
   {
     name: 'collector-edition-commerce',
     track: 'Fantasy & publishing',
-    origin: 'New in Atlas v1',
+    origin: 'Published in Atlas v2',
     distribution: 'Open pattern / proprietary assets',
-    summary: 'Dragonsteel-grade macro binding inspection, edition specs, and safe checkout handoff.',
+    summary: 'Dragonsteel-grade macro binding inspection, edition specs, and Polar MoR safe checkout handoff.',
   },
   {
     name: 'v0-art-directed-generation',
     track: 'v0 & QA',
-    origin: 'New in Atlas v1',
-    distribution: 'Open source (MIT)',
+    origin: 'Published in Atlas v2',
+    distribution: 'Open source (Apache-2.0)',
     summary: 'Compiles Material Atlas Experience Briefs into v0, Codex, and Claude Code without slop or fake proof.',
   },
   {

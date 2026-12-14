@@ -1,6 +1,9 @@
 ---
 name: pbr-material-authoring
 description: Author tileable 2K to 4K PBR texture sets (albedo, OpenGL normal, roughness, metalness, AO, height) and Draco/KTX2 web assets from macro photography or Blender.
+license: Apache-2.0
+open_source: true
+distribution: skills.sh
 ---
 
 # PBR Material Authoring

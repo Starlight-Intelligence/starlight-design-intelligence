@@ -1,6 +1,9 @@
 ---
 name: cinematic-art-direction
 description: Establish art direction, lighting physics, camera framing, negative space locks, and five-universe visual separation before generating assets or writing UI code.
+license: Apache-2.0
+open_source: true
+distribution: skills.sh
 ---
 
 # Cinematic Art Direction

@@ -1,6 +1,9 @@
 ---
 name: cinematic-web-choreography
 description: Coordinate GSAP ScrollTrigger, React Three Fiber, Paper Shaders, Motion, and Rive in Next.js 16 under the 1-GPU-surface and 8 ms probe law.
+license: Apache-2.0
+open_source: true
+distribution: skills.sh
 ---
 
 # Cinematic Web Choreography

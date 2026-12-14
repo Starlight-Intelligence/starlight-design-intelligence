@@ -1,0 +1,79 @@
+{
+  "schema": "starlight.pbr-pack.v1",
+  "material_id": "dragonsteel",
+  "title": "Dragonsteel",
+  "universe": "arcanea",
+  "derived_from_master": "/assets/masters/dragonsteel.jpg",
+  "provenance_sidecar": "/assets/provenance/dragonsteel.vis.provenance.json",
+  "rights_status": "owned-generated",
+  "optics": {
+    "ior": 2.4,
+    "roughness": 0.34,
+    "metalness": 0.96,
+    "transmission": 0.0
+  },
+  "generated_at": "2026-12-14T03:12:10.416983+00:00",
+  "pack_manifest": "/assets/pbr/dragonsteel/pbr-pack.json",
+  "channels": [
+    {
+      "channel": "albedo",
+      "bit_depth": "8-bit sRGB",
+      "dimensions": "1024x1024",
+      "webp_quality": 76,
+      "bytes": 329484,
+      "within_350kb_budget": true,
+      "sha256": "9d52cf1e89e4c9810919ef0fd50b83d2cc8de90a8032e04992916f7ca82622e6",
+      "local_path": "/assets/pbr/dragonsteel/albedo.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/dragonsteel/albedo.webp"
+    },
+    {
+      "channel": "normal",
+      "bit_depth": "8-bit tangent-OpenGL",
+      "dimensions": "1024x1024",
+      "webp_quality": 72,
+      "bytes": 333686,
+      "within_350kb_budget": true,
+      "sha256": "a32ec79b25a639be10fdffbb0f5aa7e7ae4c66c6d3ff5a74d7bae5b43ded5948",
+      "local_path": "/assets/pbr/dragonsteel/normal.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/dragonsteel/normal.webp"
+    },
+    {
+      "channel": "roughness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 171284,
+      "within_350kb_budget": true,
+      "sha256": "b95ead83cb2971f9e1781936362c14d59444f0c850bf3d4e0f064b1d1c657511",
+      "local_path": "/assets/pbr/dragonsteel/roughness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/dragonsteel/roughness.webp"
+    },
+    {
+      "channel": "metalness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 19632,
+      "within_350kb_budget": true,
+      "sha256": "09d39aba9c65e40dc57da24afc0f03e9744e246c0c29a9a7aa3ebfaf8bbe354d",
+      "local_path": "/assets/pbr/dragonsteel/metalness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/dragonsteel/metalness.webp"
+    },
+    {
+      "channel": "ao",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 298750,
+      "within_350kb_budget": true,
+      "sha256": "1c9b40ebbfa78028ba87179b22cc585edecd1c4681c37d332450501831da477c",
+      "local_path": "/assets/pbr/dragonsteel/ao.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/dragonsteel/ao.webp"
+    }
+  ]
+}

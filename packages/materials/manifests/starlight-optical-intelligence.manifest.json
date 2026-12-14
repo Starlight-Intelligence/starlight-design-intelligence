@@ -1,0 +1,110 @@
+{
+  "schema": "starlight.experience-manifest.v2",
+  "manifestId": "starlight-optical-intelligence",
+  "brandPack": "sis",
+  "universeId": "starlight",
+  "classification": "canonical-brand",
+  "owningRepo": "frankxai/starlightintelligence.ai",
+  "showcaseRoute": "/flagships/optical-intelligence",
+  "consumableBy": ["v0", "codex", "claude-code", "antigravity"],
+  "referoReferenceLock": {
+    "leadingDirection": {
+      "styleId": "6c30efaa-c9e3-499e-98b3-85d92964ae44",
+      "name": "Ornn: markets through smoked glass",
+      "principles": [
+        "Tightly set editorial serif contrasted against matter-of-fact technical sans",
+        "Restrained optical glass reflection with hairline rules over obsidian black"
+      ]
+    },
+    "secondaryTraits": [
+      {
+        "styleId": "aa301d27-0d8f-4aeb-8abc-75d6b2bdd536",
+        "name": "Expand.ai: orbital instrumentation",
+        "principles": [
+          "Benchtop monospace telemetry markings and legible annotated artifact runners"
+        ]
+      },
+      {
+        "styleId": "773c771a-d943-40f5-a2c9-a93f362ef3c0",
+        "name": "Anduril: industrial cinema, printed steel",
+        "principles": [
+          "Chapter spacing and high-contrast precision photography without SaaS card walls"
+        ]
+      }
+    ],
+    "explicitRejects": [
+      "Playful SaaS blobs",
+      "Neon purple/cyan AI gradients",
+      "Arcanea fantasy lore or rune ornament mixing",
+      "Floating decorative spheres over body copy",
+      "Unverified metrics or fake enterprise logos"
+    ]
+  },
+  "tokens": {
+    "surfacePrimary": "primary",
+    "surfaceElevated": "glass-opaque",
+    "ink": "on-surface",
+    "accent": "accent-bright",
+    "signal": "signal",
+    "typography": {
+      "display": "Instrument Sans",
+      "editorialItalic": "Instrument Serif",
+      "telemetry": "IBM Plex Mono"
+    }
+  },
+  "pbrMaterials": [
+    {
+      "materialId": "optical-glass",
+      "pbrPackPath": "/assets/pbr/optical-glass/pbr-pack.json",
+      "posterSrc": "/assets/web/optical-glass.webp",
+      "r2Key": "web/material-atlas/optical-glass.webp",
+      "role": "Primary refractive viewport prism and glass gate showcase"
+    },
+    {
+      "materialId": "satin-titanium",
+      "pbrPackPath": "/assets/pbr/satin-titanium/pbr-pack.json",
+      "posterSrc": "/assets/web/satin-titanium.webp",
+      "r2Key": "web/material-atlas/satin-titanium.webp",
+      "role": "Machined hardware instrument rail and interactive trigger surfaces"
+    },
+    {
+      "materialId": "obsidian",
+      "pbrPackPath": "/assets/pbr/obsidian/pbr-pack.json",
+      "posterSrc": "/assets/web/obsidian.webp",
+      "r2Key": "web/material-atlas/obsidian.webp",
+      "role": "Architectural matte plate foundation and recessed proof containers"
+    }
+  ],
+  "components": [
+    "glass-surface",
+    "material-button",
+    "material-card",
+    "material-sheet",
+    "cinematic-hero-stage",
+    "material-specimen-viewer",
+    "scroll-chapter-reveal",
+    "living-demo-frame",
+    "provenance-ribbon",
+    "brand-atmosphere-rail"
+  ],
+  "dam": {
+    "publicBucket": "starlight-media-public",
+    "archivalBucket": "starlight-media-archive",
+    "privateKitBucket": "starlight-media-private",
+    "workerHost": "https://media.starlightintelligence.ai"
+  },
+  "commercialProduct": {
+    "kitId": "cinematic-ai-launch-kit",
+    "productSlug": "optical-intelligence-kit",
+    "contractPath": "kits/optical-intelligence-kit/CHECKOUT-CONTRACT.json",
+    "paymentRail": "polar-mor",
+    "priceEur": 197,
+    "priceState": "proposed"
+  },
+  "budgets": {
+    "maxHeroWebpKb": 350,
+    "maxGpuSurfacesPerRoute": 1,
+    "maxGpuProbeMs": 8,
+    "targetLcpMs": 2500
+  }
+}

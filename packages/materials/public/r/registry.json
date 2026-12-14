@@ -222,6 +222,158 @@
           "target": "~/components/starlight-materials/icons/index.ts"
         }
       ]
+    },
+    {
+      "name": "cinematic-hero-stage",
+      "type": "registry:component",
+      "title": "Cinematic hero stage",
+      "description": "Static-first WebP poster hero with optional reduced-motion-safe ambient video, contrast scrim, telemetry pill, and CTA frame.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/CinematicHeroStage.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/CinematicHeroStage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "material-specimen-viewer",
+      "type": "registry:component",
+      "title": "Material specimen viewer",
+      "description": "Interactive four-rig lighting stage and optical telemetry viewer with reduced-transparency preview toggle.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/MaterialSpecimenViewer.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/MaterialSpecimenViewer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-chapter-reveal",
+      "type": "registry:component",
+      "title": "Scroll chapter reveal",
+      "description": "IntersectionObserver chapter entrance that settles immediately when prefers-reduced-motion is active.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/materials-styles"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/ScrollChapterReveal.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/ScrollChapterReveal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "living-demo-frame",
+      "type": "registry:component",
+      "title": "Living demo frame",
+      "description": "WAI-ARIA keyboard-navigable multi-tab product demo window displaying real artifacts and metrics without form walls.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/LivingDemoFrame.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/LivingDemoFrame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "world-portal-header",
+      "type": "registry:component",
+      "title": "World portal header",
+      "description": "Layered worldbuilding portal header with crest slot, depth scrim, canon note, and chapter jump navigation.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/materials-styles"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/WorldPortalHeader.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/WorldPortalHeader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collector-edition-showcase",
+      "type": "registry:component",
+      "title": "Collector edition showcase",
+      "description": "Dragonsteel-grade collector macro plate switcher, binding specs, and Doctrine 0 checkout boundary panel.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/CollectorEditionShowcase.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/CollectorEditionShowcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "provenance-ribbon",
+      "type": "registry:component",
+      "title": "Provenance ribbon",
+      "description": "Compact SHA-256 digest, Cloudflare R2 bucket key, rights status, and tier verification bar.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/materials-styles"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/ProvenanceRibbon.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/ProvenanceRibbon.tsx"
+        }
+      ]
+    },
+    {
+      "name": "brand-atmosphere-rail",
+      "type": "registry:component",
+      "title": "Brand atmosphere rail",
+      "description": "Accessible toolbar switcher for universes, themes, and multi-view workspace lenses.",
+      "dependencies": [
+        "cn"
+      ],
+      "registryDependencies": [
+        "@starlight/material"
+      ],
+      "files": [
+        {
+          "path": "src/cinematic/BrandAtmosphereRail.tsx",
+          "type": "registry:component",
+          "target": "~/components/starlight-materials/cinematic/BrandAtmosphereRail.tsx"
+        }
+      ]
     }
   ]
 }

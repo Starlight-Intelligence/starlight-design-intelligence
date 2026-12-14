@@ -24,9 +24,9 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'Starlight Experience Studio & Material Atlas v1',
+  title: 'Starlight Material Atlas v2 | Experience Studio',
   description:
-    'Interactive material atlas, lighting rig lab, asset provenance gallery, and v0/Codex/Claude brief compiler across five visual universes.',
+    'Interactive material atlas, Live 3D PBR lab, asset provenance gallery, flagship experiences, and v0/Codex/Claude brief compiler across five visual universes.',
 };
 
 export const viewport: Viewport = {

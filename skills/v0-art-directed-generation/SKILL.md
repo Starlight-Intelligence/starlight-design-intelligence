@@ -1,6 +1,9 @@
 ---
 name: v0-art-directed-generation
 description: Compile Material Atlas Experience Briefs (brand manifest, material optics, pinned assets, anti-slop laws) into v0, Codex, and Claude Code generation workflows.
+license: Apache-2.0
+open_source: true
+distribution: skills.sh
 ---
 
 # v0 Art-Directed Generation

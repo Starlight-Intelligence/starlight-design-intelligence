@@ -31,7 +31,7 @@ export function KitsStudioClient() {
           Eight engineered kits from <em className="font-serif font-normal text-accent-bright">open skills to flagship sprints.</em>
         </h1>
         <p className="max-w-[66ch] text-body-md text-on-surface/75">
-          Inspect exact Next.js 16 route trees, dependency packages, shadcn registry installs, and performance guarantees for every Starlight Experience Studio product. All paid pricing remains in draft staging until you approve live Stripe or Whop checkout.
+          Inspect exact Next.js 16 route trees, dependency packages, shadcn registry installs, and performance guarantees for every Starlight Experience Studio product. All paid pricing remains in draft staging under ADR-009 (Polar MoR for digital products, Stripe BV for B2B sprints) until approved.
         </p>
       </header>
 
@@ -114,7 +114,7 @@ export function KitsStudioClient() {
                   <div className="font-mono text-xs text-accent-bright">Doctrine 0 checkout boundary (no live charge)</div>
                   <p className="mt-1 text-on-surface/85">{selectedKit.checkoutBoundary}</p>
                   <p className="mt-2 font-mono text-xs text-on-surface/65">
-                    Env contract: {blueprint.checkoutEnvVar ?? 'Open MIT / Apache-2.0 distribution or bespoke invoice'}
+                    Env contract: {blueprint.checkoutEnvVar ?? 'Open Apache-2.0 distribution or B2B invoice'} ({blueprint.paymentRail})
                   </p>
                 </div>
               )}

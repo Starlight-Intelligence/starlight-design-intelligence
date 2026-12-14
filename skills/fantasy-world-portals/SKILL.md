@@ -1,6 +1,9 @@
 ---
 name: fantasy-world-portals
 description: Design and engineer Arcanea and indie-game world portals combining monumental matte environments, depth parallax, mana crystal/dragonsteel materials, and canon-locked lore navigation.
+license: Apache-2.0
+open_source: true
+distribution: skills.sh
 ---
 
 # Fantasy World Portals

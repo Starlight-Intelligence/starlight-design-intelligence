@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "world-portal-header",
+  "title": "World portal header",
+  "description": "Layered worldbuilding portal header with crest slot, depth scrim, canon note, and chapter jump navigation.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@starlight/materials-styles"
+  ],
+  "files": [
+    {
+      "path": "src/cinematic/WorldPortalHeader.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from 'cn';\n\nexport interface WorldPortalChapterLink {\n  id: string;\n  label: string;\n}\n\nexport interface WorldPortalHeaderProps {\n  realmLabel: string;\n  title: string;\n  titleAccent?: string;\n  canonNote: string;\n  backdropSrc: string;\n  backdropAlt: string;\n  backdropWidth?: number;\n  backdropHeight?: number;\n  crestSlot?: React.ReactNode;\n  chapters?: readonly WorldPortalChapterLink[];\n  actions?: React.ReactNode;\n  className?: string;\n}\n\nexport function WorldPortalHeader({\n  realmLabel,\n  title,\n  titleAccent,\n  canonNote,\n  backdropSrc,\n  backdropAlt,\n  backdropWidth = 1344,\n  backdropHeight = 756,\n  crestSlot,\n  chapters = [],\n  actions,\n  className,\n}: WorldPortalHeaderProps) {\n  return (\n    <header\n      className={cn(\n        'relative isolate overflow-hidden rounded-xl border border-hairline bg-primary text-on-surface',\n        className\n      )}\n    >\n      <img\n        src={backdropSrc}\n        alt={backdropAlt}\n        width={backdropWidth}\n        height={backdropHeight}\n        decoding=\"async\"\n        fetchPriority=\"high\"\n        className=\"absolute inset-0 size-full object-cover object-center opacity-50\"\n      />\n      <div\n        aria-hidden=\"true\"\n        className=\"absolute inset-0 bg-[linear-gradient(180deg,color-mix(in_oklab,var(--sl-color-primary)_45%,transparent)_0%,var(--sl-color-primary)_94%)]\"\n      />\n\n      <div className=\"relative z-10 flex flex-col gap-6 px-6 py-12 md:px-10 md:py-16\">\n        <div className=\"flex flex-wrap items-center justify-between gap-4\">\n          <div className=\"inline-flex items-center gap-2.5 rounded-full border border-hairline bg-primary/85 px-3.5 py-1.5 font-mono text-xs text-signal\">\n            {crestSlot}\n            <span>{realmLabel}</span>\n          </div>\n\n          {chapters.length > 0 && (\n            <nav aria-label=\"World portal chapters\" className=\"flex flex-wrap gap-2\">\n              {chapters.map((ch) => (\n                <a\n                  key={ch.id}\n                  href={`#${ch.id}`}\n                  className=\"rounded-full border border-hairline bg-primary/80 px-3 py-1 text-xs text-on-surface/85 transition-colors hover:border-highlight focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus\"\n                >\n                  {ch.label}\n                </a>\n              ))}\n            </nav>\n          )}\n        </div>\n\n        <div className=\"max-w-[780px] space-y-4\">\n          <h1 className=\"text-display leading-[1.06] font-semibold tracking-display text-balance\">\n            {title}{' '}\n            {titleAccent && (\n              <em className=\"font-serif font-normal text-accent-bright\">{titleAccent}</em>\n            )}\n          </h1>\n          <p className=\"max-w-[64ch] text-body-lg text-on-surface/85\">{canonNote}</p>\n        </div>\n\n        {actions && <div className=\"flex flex-wrap gap-3 pt-1\">{actions}</div>}\n      </div>\n    </header>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/components/starlight-materials/cinematic/WorldPortalHeader.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

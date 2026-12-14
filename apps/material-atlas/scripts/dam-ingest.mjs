@@ -91,14 +91,47 @@ for (const item of items) {
   }
 }
 
+const pbrPacks = Array.isArray(manifest.pbr_packs) ? manifest.pbr_packs : [];
+let totalPbrMapBytes = 0;
+let totalPbrMaps = 0;
+
+for (const pack of pbrPacks) {
+  const packMetaRel = pack.pack_manifest?.replace(/^\//, '') ?? '';
+  const packMetaPath = join(PUBLIC_ROOT, packMetaRel);
+  if (!existsSync(packMetaPath)) {
+    failures.push(`pbr:${pack.material_id}: missing pack manifest ${packMetaPath}`);
+  }
+  const channels = Array.isArray(pack.channels) ? pack.channels : [];
+  for (const ch of channels) {
+    totalPbrMaps += 1;
+    const chRel = ch.local_path?.replace(/^\//, '') ?? '';
+    const chPath = join(PUBLIC_ROOT, chRel);
+    if (!existsSync(chPath)) {
+      failures.push(`pbr:${pack.material_id}:${ch.channel}: missing texture ${chPath}`);
+      continue;
+    }
+    const chBytes = statSync(chPath).size;
+    const chSha = sha256(chPath);
+    totalPbrMapBytes += chBytes;
+    if (chSha !== ch.sha256) {
+      failures.push(`pbr:${pack.material_id}:${ch.channel}: sha256 mismatch`);
+    }
+    if (chBytes > MAX_WEB_BYTES) {
+      failures.push(`pbr:${pack.material_id}:${ch.channel}: size ${chBytes} exceeds ${MAX_WEB_BYTES} byte budget`);
+    }
+  }
+}
+
 if (failures.length > 0) {
   console.error('DAM verification failed:');
   for (const msg of failures) console.error(`- ${msg}`);
   process.exit(1);
 }
 
+const totalVerified = items.length + totalPbrMaps;
+const totalWebAll = totalWebBytes + totalPbrMapBytes;
 console.log(
-  `Verified ${items.length}/${items.length} assets (masters: ${(totalMasterBytes / (1024 * 1024)).toFixed(2)} MB, web WebP: ${(totalWebBytes / (1024 * 1024)).toFixed(2)} MB, all <= 350 KB).`
+  `Verified ${totalVerified}/${totalVerified} assets (${items.length} core + ${totalPbrMaps} PBR maps across ${pbrPacks.length} packs; masters: ${(totalMasterBytes / (1024 * 1024)).toFixed(2)} MB, web WebP: ${(totalWebAll / (1024 * 1024)).toFixed(2)} MB, all <= 350 KB).`
 );
 
 if (!args.verifyOnly) {

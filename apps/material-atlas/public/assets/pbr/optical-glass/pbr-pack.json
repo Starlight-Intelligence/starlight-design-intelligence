@@ -1,0 +1,79 @@
+{
+  "schema": "starlight.pbr-pack.v1",
+  "material_id": "optical-glass",
+  "title": "Optical Glass",
+  "universe": "starlight",
+  "derived_from_master": "/assets/masters/optical-glass.jpg",
+  "provenance_sidecar": "/assets/provenance/optical-glass.vis.provenance.json",
+  "rights_status": "owned-generated",
+  "optics": {
+    "ior": 1.52,
+    "roughness": 0.04,
+    "metalness": 0.0,
+    "transmission": 0.96
+  },
+  "generated_at": "2026-12-14T03:12:04.393828+00:00",
+  "pack_manifest": "/assets/pbr/optical-glass/pbr-pack.json",
+  "channels": [
+    {
+      "channel": "albedo",
+      "bit_depth": "8-bit sRGB",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 60542,
+      "within_350kb_budget": true,
+      "sha256": "0547d0eea5c936c67cbc64631dc4db90513d225e219542f774c9c99906ab593a",
+      "local_path": "/assets/pbr/optical-glass/albedo.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/optical-glass/albedo.webp"
+    },
+    {
+      "channel": "normal",
+      "bit_depth": "8-bit tangent-OpenGL",
+      "dimensions": "1024x1024",
+      "webp_quality": 84,
+      "bytes": 53264,
+      "within_350kb_budget": true,
+      "sha256": "405cd3d5546a35020e4ee410a03a40e00a23d4ea0253bd6e42c91ae684ed7bf8",
+      "local_path": "/assets/pbr/optical-glass/normal.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/optical-glass/normal.webp"
+    },
+    {
+      "channel": "roughness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 4240,
+      "within_350kb_budget": true,
+      "sha256": "520467d5dfc53bb67739ca6247178bfe52b31e74e5b683e9213c662c26c2cb91",
+      "local_path": "/assets/pbr/optical-glass/roughness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/optical-glass/roughness.webp"
+    },
+    {
+      "channel": "metalness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 1926,
+      "within_350kb_budget": true,
+      "sha256": "15619b955de521c02d4d70a7ee111bfc75a50c79fc3fd7306d33f4175233f469",
+      "local_path": "/assets/pbr/optical-glass/metalness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/optical-glass/metalness.webp"
+    },
+    {
+      "channel": "ao",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 36024,
+      "within_350kb_budget": true,
+      "sha256": "ca863756bc458083c9434741830aa567a1a48f67ef12662db0a9e4a724a4200f",
+      "local_path": "/assets/pbr/optical-glass/ao.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/optical-glass/ao.webp"
+    }
+  ]
+}

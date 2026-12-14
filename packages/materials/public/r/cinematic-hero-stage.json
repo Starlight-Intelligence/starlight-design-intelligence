@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cinematic-hero-stage",
+  "title": "Cinematic hero stage",
+  "description": "Static-first WebP poster hero with optional reduced-motion-safe ambient video, contrast scrim, telemetry pill, and CTA frame.",
+  "dependencies": [
+    "cn"
+  ],
+  "registryDependencies": [
+    "@starlight/material"
+  ],
+  "files": [
+    {
+      "path": "src/cinematic/CinematicHeroStage.tsx",
+      "content": "'use client';\n\nimport * as React from 'react';\nimport { cn } from 'cn';\nimport { materialSurface } from '../primitives/material.ts';\n\nexport interface CinematicHeroStageProps {\n  eyebrow: string;\n  headline: string;\n  headlineAccent?: string;\n  subcopy: string;\n  posterSrc: string;\n  posterAlt: string;\n  posterWidth?: number;\n  posterHeight?: number;\n  videoSrc?: string;\n  telemetryBadge?: string;\n  primaryCta?: React.ReactNode;\n  secondaryCta?: React.ReactNode;\n  metaFooter?: React.ReactNode;\n  className?: string;\n}\n\nexport function CinematicHeroStage({\n  eyebrow,\n  headline,\n  headlineAccent,\n  subcopy,\n  posterSrc,\n  posterAlt,\n  posterWidth = 1344,\n  posterHeight = 756,\n  videoSrc,\n  telemetryBadge,\n  primaryCta,\n  secondaryCta,\n  metaFooter,\n  className,\n}: CinematicHeroStageProps) {\n  const [reducedMotion, setReducedMotion] = React.useState(true);\n\n  React.useEffect(() => {\n    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');\n    const sync = () => setReducedMotion(mq.matches);\n    sync();\n    mq.addEventListener('change', sync);\n    return () => mq.removeEventListener('change', sync);\n  }, []);\n\n  return (\n    <section\n      className={cn(\n        'relative isolate overflow-hidden rounded-xl border border-hairline bg-primary text-on-surface',\n        className\n      )}\n    >\n      <img\n        src={posterSrc}\n        alt={posterAlt}\n        width={posterWidth}\n        height={posterHeight}\n        decoding=\"async\"\n        fetchPriority=\"high\"\n        className=\"absolute inset-0 size-full object-cover object-center opacity-55\"\n      />\n      {videoSrc && !reducedMotion && (\n        <video\n          src={videoSrc}\n          poster={posterSrc}\n          autoPlay\n          muted\n          loop\n          playsInline\n          aria-hidden=\"true\"\n          className=\"absolute inset-0 size-full object-cover object-center opacity-55\"\n        />\n      )}\n      <div\n        aria-hidden=\"true\"\n        className=\"absolute inset-0 bg-[linear-gradient(110deg,var(--sl-color-primary)_14%,color-mix(in_oklab,var(--sl-color-primary)_76%,transparent)_56%,color-mix(in_oklab,var(--sl-color-primary)_38%,transparent)_100%)]\"\n      />\n\n      <div className=\"relative z-10 grid gap-8 px-6 py-12 md:grid-cols-[1.2fr_0.8fr] md:items-end md:px-10 md:py-16\">\n        <div className=\"space-y-5\">\n          <div className=\"flex flex-wrap items-center gap-3\">\n            <span className=\"rounded-full border border-hairline bg-primary/80 px-3 py-1 font-mono text-xs text-signal\">\n              {eyebrow}\n            </span>\n            {telemetryBadge && (\n              <span className=\"rounded-full border border-hairline bg-primary/80 px-3 py-1 font-mono text-xs text-accent-bright\">\n                {telemetryBadge}\n              </span>\n            )}\n          </div>\n\n          <h1 className=\"text-display leading-[1.06] font-semibold tracking-display text-balance\">\n            {headline}{' '}\n            {headlineAccent && (\n              <em className=\"font-serif font-normal text-accent-bright\">{headlineAccent}</em>\n            )}\n          </h1>\n\n          <p className=\"max-w-[58ch] text-body-lg text-on-surface/85\">{subcopy}</p>\n\n          {(primaryCta || secondaryCta) && (\n            <div className=\"flex flex-wrap gap-3 pt-2\">\n              {primaryCta}\n              {secondaryCta}\n            </div>\n          )}\n        </div>\n\n        {metaFooter && (\n          <div className={cn('rounded-lg p-5', materialSurface.ink)}>\n            {metaFooter}\n          </div>\n        )}\n      </div>\n    </section>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "~/components/starlight-materials/cinematic/CinematicHeroStage.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

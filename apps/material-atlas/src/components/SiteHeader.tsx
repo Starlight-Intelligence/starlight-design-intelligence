@@ -7,9 +7,11 @@ import { UniverseGlyph } from './StarlightOrnaments.tsx';
 const NAV_ITEMS = [
   { href: '/', label: 'Studio hub' },
   { href: '/materials', label: 'Material atlas' },
+  { href: '/flagships/optical-intelligence', label: 'Optical' },
+  { href: '/flagships/arcanea-worldforge', label: 'Worldforge' },
   { href: '/assets', label: 'Assets & DAM' },
-  { href: '/kits', label: 'Kits & products' },
-  { href: '/studio', label: 'Briefs & skills' },
+  { href: '/kits', label: 'Kits' },
+  { href: '/studio', label: 'Briefs' },
 ] as const;
 
 export function SiteHeader() {

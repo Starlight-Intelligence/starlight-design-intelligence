@@ -1,0 +1,115 @@
+{
+  "schema": "starlight.experience-manifest.v2",
+  "manifestId": "arcanea-worldforge",
+  "brandPack": "arcanea",
+  "universeId": "arcanea",
+  "classification": "canonical-brand",
+  "owningRepo": "Arcanea-Labs/arcanea-ai-app",
+  "showcaseRoute": "/flagships/arcanea-worldforge",
+  "consumableBy": ["v0", "codex", "claude-code", "antigravity"],
+  "canonLock": {
+    "source": "arcanea-ai-app/.arcanea/lore/CANON_LOCKED.md",
+    "primordialDuality": ["Lumina (Light / Form)", "Nero (Darkness / Fertile Void, never evil)"],
+    "fiveElements": ["Fire", "Water", "Earth", "Wind", "Void / Spirit"],
+    "tenGatesCount": 10,
+    "sevenHouses": ["Lumina", "Nero", "Pyros", "Aqualis", "Terra", "Ventus", "Synthesis"],
+    "luminorConstraint": "Luminor is the highest magic rank, never a separate species or entity type",
+    "celestialStonesRule": "Architectural/material reference kept separate from Ten Gates lore canon"
+  },
+  "referoReferenceLock": {
+    "leadingDirection": {
+      "styleId": "156fc893-1a3a-4a94-8011-af8fce05b61f",
+      "name": "Shader: analog dream theatre",
+      "principles": [
+        "Tactile dimensional artifacts framed on deep charcoal obsidian stages",
+        "Literary serif voice paired with physical world composition"
+      ]
+    },
+    "secondaryTraits": [
+      {
+        "styleId": "18a6de39-5549-40f5-87bd-c247e6ff5426",
+        "name": "Channel Studio: computational gallery theatre",
+        "principles": [
+          "Expansive environmental threshold scenes anchored by compact factual navigation"
+        ]
+      },
+      {
+        "styleId": "2ee7a8c3-2176-41e7-9a38-5cc534c5b22e",
+        "name": "Taxi Studio: lacquer and letterpress",
+        "principles": [
+          "Glossy tactile collector plates with clear material craftsmanship contrast"
+        ]
+      }
+    ],
+    "explicitRejects": [
+      "Generic purple AI neon haze",
+      "Floating cartoon RPG particle emitters",
+      "Unreadable fantasy brush scripts in UI controls",
+      "Enterprise SaaS terminology imported into Starlight Intelligence copy"
+    ]
+  },
+  "tokens": {
+    "surfacePrimary": "primary",
+    "surfacePaper": "surface-paper",
+    "ink": "on-surface",
+    "accent": "accent-bright",
+    "signal": "signal",
+    "typography": {
+      "display": "Instrument Serif",
+      "prose": "Instrument Sans",
+      "coordinates": "IBM Plex Mono"
+    }
+  },
+  "pbrMaterials": [
+    {
+      "materialId": "dragonsteel",
+      "pbrPackPath": "/assets/pbr/dragonsteel/pbr-pack.json",
+      "posterSrc": "/assets/web/dragonsteel.webp",
+      "r2Key": "web/material-atlas/dragonsteel.webp",
+      "role": "Hand-forged layered Damascus blade and collector bookbinding plate"
+    },
+    {
+      "materialId": "mana-crystal",
+      "pbrPackPath": "/assets/pbr/mana-crystal/pbr-pack.json",
+      "posterSrc": "/assets/web/mana-crystal.webp",
+      "r2Key": "web/material-atlas/mana-crystal.webp",
+      "role": "Azure-champagne quartz refraction core for Gate sanctuaries"
+    },
+    {
+      "materialId": "runic-gold",
+      "pbrPackPath": "/assets/pbr/runic-gold/pbr-pack.json",
+      "posterSrc": "/assets/web/runic-gold.webp",
+      "r2Key": "web/material-atlas/runic-gold.webp",
+      "role": "Flush-inlaid 22k gold geometry on dark basalt"
+    }
+  ],
+  "components": [
+    "world-portal-header",
+    "material-specimen-viewer",
+    "collector-edition-showcase",
+    "scroll-chapter-reveal",
+    "provenance-ribbon",
+    "brand-atmosphere-rail",
+    "material-card",
+    "material-button"
+  ],
+  "dam": {
+    "publicBucket": "starlight-media-public",
+    "archivalBucket": "starlight-media-archive",
+    "privateKitBucket": "starlight-media-private",
+    "workerHost": "https://media.starlightintelligence.ai"
+  },
+  "commercialProduct": {
+    "kitId": "fantasy-material-collection",
+    "relatedShopEditions": "arcanea-ai-app/apps/web/lib/shop/catalog.ts",
+    "paymentRail": "polar-mor",
+    "priceEur": 79,
+    "priceState": "proposed"
+  },
+  "budgets": {
+    "maxHeroWebpKb": 350,
+    "maxGpuSurfacesPerRoute": 1,
+    "maxGpuProbeMs": 8,
+    "targetLcpMs": 2500
+  }
+}

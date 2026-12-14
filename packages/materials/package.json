@@ -9,6 +9,7 @@
   ],
   "files": [
     "src",
+    "manifests",
     "DESIGN.md",
     "README.md",
     "registry.json"
@@ -19,6 +20,8 @@
     "./glass": "./src/glass/index.ts",
     "./primitives": "./src/primitives/index.ts",
     "./primitives/*": "./src/primitives/ui/*.tsx",
+    "./cinematic": "./src/cinematic/index.ts",
+    "./cinematic/*": "./src/cinematic/*.tsx",
     "./tokens": "./src/tokens/index.ts",
     "./catalog": "./src/catalog/index.ts",
     "./icons": "./src/icons/index.ts",

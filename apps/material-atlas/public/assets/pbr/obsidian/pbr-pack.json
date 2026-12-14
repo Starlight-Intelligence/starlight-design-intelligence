@@ -1,0 +1,79 @@
+{
+  "schema": "starlight.pbr-pack.v1",
+  "material_id": "obsidian",
+  "title": "Obsidian",
+  "universe": "starlight",
+  "derived_from_master": "/assets/masters/obsidian.jpg",
+  "provenance_sidecar": "/assets/provenance/obsidian.vis.provenance.json",
+  "rights_status": "owned-generated",
+  "optics": {
+    "ior": 1.49,
+    "roughness": 0.24,
+    "metalness": 0.05,
+    "transmission": 0.0
+  },
+  "generated_at": "2026-12-14T03:12:06.816314+00:00",
+  "pack_manifest": "/assets/pbr/obsidian/pbr-pack.json",
+  "channels": [
+    {
+      "channel": "albedo",
+      "bit_depth": "8-bit sRGB",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 39576,
+      "within_350kb_budget": true,
+      "sha256": "b403c4b12790498c1778b55b33245d9b7953afd79f51f2f74cd473aa6a068460",
+      "local_path": "/assets/pbr/obsidian/albedo.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/obsidian/albedo.webp"
+    },
+    {
+      "channel": "normal",
+      "bit_depth": "8-bit tangent-OpenGL",
+      "dimensions": "1024x1024",
+      "webp_quality": 84,
+      "bytes": 51626,
+      "within_350kb_budget": true,
+      "sha256": "41f66dc96ecff57d1610e029d4683f2c88562dcb68cd1b674491f0abcffafbd1",
+      "local_path": "/assets/pbr/obsidian/normal.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/obsidian/normal.webp"
+    },
+    {
+      "channel": "roughness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 6222,
+      "within_350kb_budget": true,
+      "sha256": "acc6c8bffa9e9fcfc6b2a9a163f59b60da9651b4c39eeaeaaec6577e1d141e9f",
+      "local_path": "/assets/pbr/obsidian/roughness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/obsidian/roughness.webp"
+    },
+    {
+      "channel": "metalness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 1926,
+      "within_350kb_budget": true,
+      "sha256": "417265118aca1ce8b15ef7d129365379c8f11c18b19e00b9db74f0a6684bae85",
+      "local_path": "/assets/pbr/obsidian/metalness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/obsidian/metalness.webp"
+    },
+    {
+      "channel": "ao",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 26092,
+      "within_350kb_budget": true,
+      "sha256": "bad1f1395daa7c8d7d6c18264dced2f4648ff3c272a90b9b6d19c916d5d5ad5e",
+      "local_path": "/assets/pbr/obsidian/ao.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/obsidian/ao.webp"
+    }
+  ]
+}

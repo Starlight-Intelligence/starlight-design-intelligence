@@ -5,6 +5,7 @@ export interface KitBlueprint {
   name: string;
   universe: UniverseId;
   pricingStatus: 'free-open' | 'draft-proposed';
+  paymentRail: 'open-apache-2.0' | 'polar-mor' | 'stripe-bv';
   priceLabel: string;
   targetRepoPattern: string;
   checkoutEnvVar: string | null;
@@ -21,8 +22,9 @@ export const KIT_BLUEPRINTS: readonly KitBlueprint[] = [
     name: 'Open cinematic web skills',
     universe: 'starlight',
     pricingStatus: 'free-open',
-    priceLabel: 'Free (MIT / Apache-2.0)',
-    targetRepoPattern: 'github.com/frankxai/claude-skills-library + starlight-design-intelligence',
+    paymentRail: 'open-apache-2.0',
+    priceLabel: 'Free (Apache-2.0 / MIT)',
+    targetRepoPattern: 'github.com/Starlight-Intelligence/starlight-design-intelligence + skills.sh',
     checkoutEnvVar: null,
     materialIds: ['optical-glass', 'obsidian', 'satin-titanium'],
     packages: ['@starlight/materials', 'lucide-react', 'tailwindcss@^4'],
@@ -41,9 +43,10 @@ export const KIT_BLUEPRINTS: readonly KitBlueprint[] = [
     name: 'Cinematic Hero Asset Pack',
     universe: 'starlight',
     pricingStatus: 'draft-proposed',
+    paymentRail: 'polar-mor',
     priceLabel: 'EUR 29 (draft proposed)',
     targetRepoPattern: 'v0-template-os + starlight-dam bundle',
-    checkoutEnvVar: 'NEXT_PUBLIC_CHECKOUT_HERO_PACK_URL',
+    checkoutEnvVar: 'NEXT_PUBLIC_POLAR_CHECKOUT_HERO_PACK_URL',
     materialIds: ['optical-glass', 'obsidian', 'dragonsteel'],
     packages: ['next@^16', '@starlight/materials', 'motion'],
     routeTree: [
@@ -61,9 +64,10 @@ export const KIT_BLUEPRINTS: readonly KitBlueprint[] = [
     name: 'Optical Material Collection',
     universe: 'starlight',
     pricingStatus: 'draft-proposed',
+    paymentRail: 'polar-mor',
     priceLabel: 'EUR 49 (draft proposed)',
     targetRepoPattern: 'packages/materials + R3F optical shader presets',
-    checkoutEnvVar: 'NEXT_PUBLIC_CHECKOUT_OPTICAL_COLLECTION_URL',
+    checkoutEnvVar: 'NEXT_PUBLIC_POLAR_CHECKOUT_OPTICAL_COLLECTION_URL',
     materialIds: ['optical-glass', 'obsidian', 'satin-titanium', 'spectral-glass', 'ivory-ceramic', 'champagne-alloy'],
     packages: ['three@^0.186', '@react-three/fiber', '@react-three/drei', '@starlight/materials'],
     routeTree: [
@@ -81,9 +85,10 @@ export const KIT_BLUEPRINTS: readonly KitBlueprint[] = [
     name: 'Fantasy Material Collection',
     universe: 'arcanea',
     pricingStatus: 'draft-proposed',
+    paymentRail: 'polar-mor',
     priceLabel: 'EUR 79 (draft proposed)',
     targetRepoPattern: 'arcanea-ai-app + publishing-house + game portals',
-    checkoutEnvVar: 'NEXT_PUBLIC_CHECKOUT_FANTASY_COLLECTION_URL',
+    checkoutEnvVar: 'NEXT_PUBLIC_POLAR_CHECKOUT_FANTASY_COLLECTION_URL',
     materialIds: ['dragonsteel', 'mana-crystal', 'runic-gold', 'dragonscale', 'celestial-stone', 'dragonheart'],
     packages: ['three@^0.186', '@react-three/fiber', 'gsap', '@starlight/materials'],
     routeTree: [
@@ -100,9 +105,10 @@ export const KIT_BLUEPRINTS: readonly KitBlueprint[] = [
     name: 'Author & Worldbuilder Website Kit',
     universe: 'dragonhearts',
     pricingStatus: 'draft-proposed',
+    paymentRail: 'polar-mor',
     priceLabel: 'EUR 149 (draft proposed)',
     targetRepoPattern: 'frankxai/publishing-house + v0-template-os',
-    checkoutEnvVar: 'NEXT_PUBLIC_CHECKOUT_AUTHOR_KIT_URL',
+    checkoutEnvVar: 'NEXT_PUBLIC_POLAR_CHECKOUT_AUTHOR_KIT_URL',
     materialIds: ['embossed-leather', 'gilded-paper', 'archival-parchment'],
     packages: ['next@^16', 'react@^19', 'gsap', '@starlight/materials', 'lucide-react'],
     routeTree: [
@@ -121,9 +127,10 @@ export const KIT_BLUEPRINTS: readonly KitBlueprint[] = [
     name: 'Cinematic AI Product Launch Kit',
     universe: 'starlight',
     pricingStatus: 'draft-proposed',
+    paymentRail: 'polar-mor',
     priceLabel: 'EUR 197 (draft proposed)',
     targetRepoPattern: 'starlight-intelligence-web + v0-template-os',
-    checkoutEnvVar: 'NEXT_PUBLIC_CHECKOUT_AI_LAUNCH_KIT_URL',
+    checkoutEnvVar: 'NEXT_PUBLIC_POLAR_CHECKOUT_AI_LAUNCH_KIT_URL',
     materialIds: ['optical-glass', 'obsidian', 'satin-titanium'],
     packages: ['next@^16', 'three@^0.186', 'gsap', '@starlight/materials', '@paper-design/shaders-react'],
     routeTree: [
@@ -142,9 +149,10 @@ export const KIT_BLUEPRINTS: readonly KitBlueprint[] = [
     name: 'Complete Experience Studio Membership',
     universe: 'gencreator',
     pricingStatus: 'draft-proposed',
+    paymentRail: 'polar-mor',
     priceLabel: 'EUR 49 / month (draft proposed)',
     targetRepoPattern: 'All studio kits + monthly R2 material drops',
-    checkoutEnvVar: 'NEXT_PUBLIC_CHECKOUT_STUDIO_MEMBERSHIP_URL',
+    checkoutEnvVar: 'NEXT_PUBLIC_POLAR_CHECKOUT_STUDIO_MEMBERSHIP_URL',
     materialIds: ['optical-glass', 'dragonsteel', 'embossed-leather'],
     packages: ['next@^16', '@starlight/materials', 'gsap', 'motion', '@react-three/fiber'],
     routeTree: [
@@ -161,6 +169,7 @@ export const KIT_BLUEPRINTS: readonly KitBlueprint[] = [
     name: 'Bespoke Cinematic Website Sprint',
     universe: 'frankx',
     pricingStatus: 'draft-proposed',
+    paymentRail: 'stripe-bv',
     priceLabel: 'EUR 2,500 to 10,000 (draft proposed)',
     targetRepoPattern: 'Dedicated repository + Figma master + Cloudflare deployment',
     checkoutEnvVar: null,

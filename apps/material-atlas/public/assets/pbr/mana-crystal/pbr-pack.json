@@ -1,0 +1,79 @@
+{
+  "schema": "starlight.pbr-pack.v1",
+  "material_id": "mana-crystal",
+  "title": "Mana Crystal",
+  "universe": "arcanea",
+  "derived_from_master": "/assets/masters/mana-crystal.jpg",
+  "provenance_sidecar": "/assets/provenance/mana-crystal.vis.provenance.json",
+  "rights_status": "owned-generated",
+  "optics": {
+    "ior": 1.55,
+    "roughness": 0.08,
+    "metalness": 0.0,
+    "transmission": 0.88
+  },
+  "generated_at": "2026-12-14T03:12:11.831215+00:00",
+  "pack_manifest": "/assets/pbr/mana-crystal/pbr-pack.json",
+  "channels": [
+    {
+      "channel": "albedo",
+      "bit_depth": "8-bit sRGB",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 160340,
+      "within_350kb_budget": true,
+      "sha256": "ff8285f4d8f96b66557ac0808378280ae7441a965ff10cb86a9799c198765554",
+      "local_path": "/assets/pbr/mana-crystal/albedo.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/mana-crystal/albedo.webp"
+    },
+    {
+      "channel": "normal",
+      "bit_depth": "8-bit tangent-OpenGL",
+      "dimensions": "1024x1024",
+      "webp_quality": 84,
+      "bytes": 186004,
+      "within_350kb_budget": true,
+      "sha256": "cf54ecf6cb041bf73ac0efa90951eb3512ac56713e147321c23afd6d52d20b58",
+      "local_path": "/assets/pbr/mana-crystal/normal.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/mana-crystal/normal.webp"
+    },
+    {
+      "channel": "roughness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 9746,
+      "within_350kb_budget": true,
+      "sha256": "66b00d6b889caa2dc08e7f826dc047228fa1d307f8d10e6e5b6dea14d6e03c50",
+      "local_path": "/assets/pbr/mana-crystal/roughness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/mana-crystal/roughness.webp"
+    },
+    {
+      "channel": "metalness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 1926,
+      "within_350kb_budget": true,
+      "sha256": "15619b955de521c02d4d70a7ee111bfc75a50c79fc3fd7306d33f4175233f469",
+      "local_path": "/assets/pbr/mana-crystal/metalness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/mana-crystal/metalness.webp"
+    },
+    {
+      "channel": "ao",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 106722,
+      "within_350kb_budget": true,
+      "sha256": "7392ddf3e37a61552f530d6385142a1fa0b6c44a154cb387e8957b563aeeba6f",
+      "local_path": "/assets/pbr/mana-crystal/ao.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/mana-crystal/ao.webp"
+    }
+  ]
+}

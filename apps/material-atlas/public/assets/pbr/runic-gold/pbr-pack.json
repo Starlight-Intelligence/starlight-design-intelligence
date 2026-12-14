@@ -1,0 +1,79 @@
+{
+  "schema": "starlight.pbr-pack.v1",
+  "material_id": "runic-gold",
+  "title": "Runic Gold",
+  "universe": "arcanea",
+  "derived_from_master": "/assets/masters/runic-gold.jpg",
+  "provenance_sidecar": "/assets/provenance/runic-gold.vis.provenance.json",
+  "rights_status": "owned-generated",
+  "optics": {
+    "ior": 2.3,
+    "roughness": 0.22,
+    "metalness": 0.98,
+    "transmission": 0.0
+  },
+  "generated_at": "2026-12-14T03:12:13.658840+00:00",
+  "pack_manifest": "/assets/pbr/runic-gold/pbr-pack.json",
+  "channels": [
+    {
+      "channel": "albedo",
+      "bit_depth": "8-bit sRGB",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 231012,
+      "within_350kb_budget": true,
+      "sha256": "14a5cf40e75ec02e723667800e69da413be1ee39833a2162dc326a9a46763ef0",
+      "local_path": "/assets/pbr/runic-gold/albedo.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/runic-gold/albedo.webp"
+    },
+    {
+      "channel": "normal",
+      "bit_depth": "8-bit tangent-OpenGL",
+      "dimensions": "1024x1024",
+      "webp_quality": 84,
+      "bytes": 312974,
+      "within_350kb_budget": true,
+      "sha256": "466bb2bbfce8f145e73cf1341f649360e691994035e8c0294f38ab38d3cf6abe",
+      "local_path": "/assets/pbr/runic-gold/normal.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/runic-gold/normal.webp"
+    },
+    {
+      "channel": "roughness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 92424,
+      "within_350kb_budget": true,
+      "sha256": "a6deff158f2d00fd7d620b68b4882c6fe8fb3dc153154f122c0fa1b4190a9cbf",
+      "local_path": "/assets/pbr/runic-gold/roughness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/runic-gold/roughness.webp"
+    },
+    {
+      "channel": "metalness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 154016,
+      "within_350kb_budget": true,
+      "sha256": "ea5a09503ecebc7cc7360920834ed4ac75443a870705795709fe4f63a6941063",
+      "local_path": "/assets/pbr/runic-gold/metalness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/runic-gold/metalness.webp"
+    },
+    {
+      "channel": "ao",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 169310,
+      "within_350kb_budget": true,
+      "sha256": "b4159f2a2596b5bc8966d673c031b77277335c7bb263ea003e3d75232438ed72",
+      "local_path": "/assets/pbr/runic-gold/ao.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/runic-gold/ao.webp"
+    }
+  ]
+}

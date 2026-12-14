@@ -1,0 +1,79 @@
+{
+  "schema": "starlight.pbr-pack.v1",
+  "material_id": "satin-titanium",
+  "title": "Satin Titanium",
+  "universe": "starlight",
+  "derived_from_master": "/assets/masters/satin-titanium.jpg",
+  "provenance_sidecar": "/assets/provenance/satin-titanium.vis.provenance.json",
+  "rights_status": "owned-generated",
+  "optics": {
+    "ior": 2.15,
+    "roughness": 0.28,
+    "metalness": 0.94,
+    "transmission": 0.0
+  },
+  "generated_at": "2026-12-14T03:12:05.761832+00:00",
+  "pack_manifest": "/assets/pbr/satin-titanium/pbr-pack.json",
+  "channels": [
+    {
+      "channel": "albedo",
+      "bit_depth": "8-bit sRGB",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 120392,
+      "within_350kb_budget": true,
+      "sha256": "aa8f4f07ec61784aa0f19665186c688d645256b542f6d47072d8b14130f3cd40",
+      "local_path": "/assets/pbr/satin-titanium/albedo.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/satin-titanium/albedo.webp"
+    },
+    {
+      "channel": "normal",
+      "bit_depth": "8-bit tangent-OpenGL",
+      "dimensions": "1024x1024",
+      "webp_quality": 84,
+      "bytes": 141450,
+      "within_350kb_budget": true,
+      "sha256": "a2da05ee573e4f227cd8d2003588657c055849717bf2922ab79ac6aa1d8149d7",
+      "local_path": "/assets/pbr/satin-titanium/normal.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/satin-titanium/normal.webp"
+    },
+    {
+      "channel": "roughness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 7528,
+      "within_350kb_budget": true,
+      "sha256": "fcb4a9a6824bead100152cca6a9db845ffd574e16ba1528110359c321a09e2bc",
+      "local_path": "/assets/pbr/satin-titanium/roughness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/satin-titanium/roughness.webp"
+    },
+    {
+      "channel": "metalness",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 3452,
+      "within_350kb_budget": true,
+      "sha256": "3662209b9046afbaaea9f43c0d0643938d4f89ebf30ef63072d6becf1de1cad8",
+      "local_path": "/assets/pbr/satin-titanium/metalness.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/satin-titanium/metalness.webp"
+    },
+    {
+      "channel": "ao",
+      "bit_depth": "8-bit linear",
+      "dimensions": "1024x1024",
+      "webp_quality": 82,
+      "bytes": 75466,
+      "within_350kb_budget": true,
+      "sha256": "cce24cfc33ecfdac7dfcb90a92201b04cf3f9bf6ae980d1657d69b2e58f45233",
+      "local_path": "/assets/pbr/satin-titanium/ao.webp",
+      "r2_bucket": "starlight-media-public",
+      "r2_key": "web/material-atlas/pbr/satin-titanium/ao.webp"
+    }
+  ]
+}

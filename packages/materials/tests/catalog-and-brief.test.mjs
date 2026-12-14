@@ -1,6 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import {
+  BRAND_EXPERIENCE_MANIFESTS,
   COMMERCIAL_KITS,
   EXPERIENCE_PATTERNS,
   FLAGSHIP_SPRINT_EXPERIENCES,
@@ -17,6 +21,9 @@ import {
   renderOrnamentSvg,
   renderOrnamentTsx,
 } from '../src/icons/index.ts';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const PKG_ROOT = join(__dirname, '..');
 
 test('catalog covers all 5 visual universes, 5 flagships, and 15 master-ready materials', () => {
   assert.equal(VISUAL_UNIVERSES.length, 5);
@@ -97,4 +104,32 @@ test('compileExperienceBrief produces clean markdown and JSON without em dashes'
   assert.ok(brief.markdown.includes('Embossed Leather'));
   assert.ok(brief.markdown.includes('Gilded Paper'));
   assert.ok(brief.markdown.includes('verify_anti_slop.py'));
+});
+
+test('atelier expands registry to 17 items (12 components), 6 PBR packs, 2 manifests, and ADR-009 Polar rails', () => {
+  const reg = JSON.parse(readFileSync(join(PKG_ROOT, 'registry.json'), 'utf8'));
+  assert.equal(reg.items.length, 17);
+  const componentItems = reg.items.filter(
+    (item) => item.type === 'registry:component' || item.type === 'registry:ui'
+  );
+  assert.equal(componentItems.length, 12);
+
+  const pbrBacked = MATERIAL_CATALOG.filter((m) => Boolean(m.asset.pbrPackPath));
+  assert.equal(pbrBacked.length, 6);
+
+  for (const kit of COMMERCIAL_KITS) {
+    assert.equal(kit.checkoutBoundary.toLowerCase().includes('whop'), false);
+  }
+  for (const bp of KIT_BLUEPRINTS) {
+    assert.ok(['open-apache-2.0', 'polar-mor', 'stripe-bv'].includes(bp.paymentRail));
+  }
+
+  assert.equal(BRAND_EXPERIENCE_MANIFESTS.length, 2);
+  for (const ref of BRAND_EXPERIENCE_MANIFESTS) {
+    const abs = join(PKG_ROOT, '..', '..', ref.manifestPath);
+    assert.ok(existsSync(abs), `Missing manifest JSON at ${abs}`);
+    const parsed = JSON.parse(readFileSync(abs, 'utf8'));
+    assert.equal(parsed.universeId, ref.universeId);
+    assert.equal(parsed.pbrMaterials.length, 3);
+  }
 });

@@ -20,6 +20,9 @@ const MANIFEST_PATH = join(APP_ROOT, 'public', 'assets', 'dam-ingest-manifest.js
 
 const manifest = JSON.parse(readFileSync(MANIFEST_PATH, 'utf8'));
 const assets = manifest.items ?? [];
+const pbrPacks = manifest.pbr_packs ?? [];
+const pbrMapCount = pbrPacks.reduce((acc, p) => acc + (p.channels?.length ?? 0), 0);
+const totalVerifiedAssets = assets.length + pbrMapCount;
 
 function esc(value) {
   return String(value)
@@ -51,6 +54,17 @@ const materialRows = MATERIAL_CATALOG.map(
     <td class="mono small">${esc(m.install.shadcnCommand)}</td>
   </tr>`
 ).join('');
+
+const pbrCards = pbrPacks
+  .map(
+    (p) => `
+  <article class="card">
+    <div class="meta">${esc(p.universe)} · ${(p.channels ?? []).length} 1024px WebP maps</div>
+    <h3>${esc(p.material_id)} PBR Pack</h3>
+    <ul class="small">${(p.channels ?? []).map((ch) => `<li class="mono">${esc(ch.channel)}: ${(ch.bytes / 1024).toFixed(1)} KB (${esc(ch.r2_bucket)})</li>`).join('')}</ul>
+  </article>`
+  )
+  .join('');
 
 const assetCards = assets
   .map(
@@ -203,21 +217,21 @@ const html = `<!doctype html>
     <nav class="tabs" role="tablist" aria-label="Portal views">
       <button class="tab-btn" role="tab" aria-selected="true" data-tab="overview">Overview & Flagships</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="materials">Materials (15)</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="assets">Assets & Icons (${assets.length} / ${VECTOR_ORNAMENTS.length})</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="assets">Assets & Icons (${totalVerifiedAssets} / ${VECTOR_ORNAMENTS.length})</button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="kits">Kits & Tech Stack</button>
     </nav>
   </header>
 
   <main>
     <h1>Starlight Cinematic Web & Material Intelligence</h1>
-    <p class="lead">Self-contained executive portal compiled directly from @starlight/materials and verified DAM asset manifests. Zero external CDN dependencies.</p>
+    <p class="lead">Self-contained Operation Atelier executive portal compiled directly from @starlight/materials (12 components, 6 PBR packs) and starlight-dam verified manifests (ADR-009 Polar MoR staging). Zero external CDN dependencies.</p>
 
     <div class="stats">
-      <div class="stat"><strong>${MATERIAL_CATALOG.length}/15</strong>Master-ready materials</div>
-      <div class="stat"><strong>${assets.length}/22</strong>Verified WebP + SHA-256 assets</div>
-      <div class="stat"><strong>${VECTOR_ORNAMENTS.length}</strong>Vector marks & ornaments</div>
-      <div class="stat"><strong>${FLAGSHIP_SPRINT_EXPERIENCES.length}</strong>Flagship brand websites</div>
-      <div class="stat"><strong>${COMMERCIAL_KITS.length}</strong>Kit & product blueprints</div>
+      <div class="stat"><strong>${MATERIAL_CATALOG.length}/15</strong>Master-ready materials (6 PBR packs)</div>
+      <div class="stat"><strong>${totalVerifiedAssets}/52</strong>Verified WebP + SHA-256 DAM assets</div>
+      <div class="stat"><strong>12 / ${VECTOR_ORNAMENTS.length}</strong>Registry components &amp; SVG marks</div>
+      <div class="stat"><strong>${FLAGSHIP_SPRINT_EXPERIENCES.length}</strong>Flagships (2 live portal routes)</div>
+      <div class="stat"><strong>${COMMERCIAL_KITS.length}</strong>Kit blueprints (ADR-009 Polar MoR)</div>
     </div>
 
     <section id="tab-overview" class="panel-section active">
@@ -247,6 +261,8 @@ const html = `<!doctype html>
     </section>
 
     <section id="tab-assets" class="panel-section">
+      <h2>Synthesized PBR Texture Packs (${pbrPacks.length} packs · ${pbrMapCount} seamless 1024px WebP maps)</h2>
+      <div class="grid" style="margin-bottom:32px">${pbrCards}</div>
       <h2>Verified Master & WebP Assets (${assets.length})</h2>
       <div class="grid" style="margin-bottom:32px">${assetCards}</div>
       <h2>Vector Icon & Ornament Library (${VECTOR_ORNAMENTS.length})</h2>

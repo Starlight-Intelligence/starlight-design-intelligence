@@ -350,7 +350,7 @@ export function StudioAssemblerClient() {
                   <span className="font-mono text-[11px] text-accent-bright">{skill.track}</span>
                   <span
                     className={
-                      skill.origin === 'New in Atlas v1'
+                      skill.origin === 'Published in Atlas v2'
                         ? 'rounded-full border border-signal/40 px-2 py-0.5 font-mono text-[10px] text-signal'
                         : 'rounded-full border border-hairline px-2 py-0.5 font-mono text-[10px] text-on-surface/60'
                     }
@@ -376,7 +376,7 @@ export function StudioAssemblerClient() {
               Commercial kits & Starlight Experience Studio ladder
             </h2>
             <p className="mt-1 text-body-sm text-on-surface/70">
-              All paid offerings remain in draft-proposed staging with demo boundaries until you approve live Stripe or Whop checkout links.
+              All paid offerings remain in draft-proposed staging under ADR-009 until you approve live Polar MoR (or Stripe BV for B2B) checkout links.
             </p>
           </div>
           <Button material="paper" size="sm" asChild>

@@ -54,6 +54,12 @@ export function InteractivePbrStage({
     status: plan.mode === 'webgl' ? 'initializing' : plan.reason,
   });
   const [probeBlocked, setProbeBlocked] = React.useState(false);
+  const [matReady, setMatReady] = React.useState(0);
+  const [pbrMapsStatus, setPbrMapsStatus] = React.useState<'scalar-only' | 'loading' | 'active'>('scalar-only');
+
+  const pbrMapsActiveRef = React.useRef(false);
+  const activeTexturesRef = React.useRef<ThreeNS.Texture[]>([]);
+  const threeModRef = React.useRef<typeof ThreeNS | null>(null);
 
   const materialParamsRef = React.useRef({
     roughness,
@@ -93,13 +99,18 @@ export function InteractivePbrStage({
     const mat = meshRef.current.material;
     const rig = RIG_LIGHT_STYLE[lightingRig];
     if (mat) {
-      mat.roughness = roughness;
-      mat.metalness = metalness;
+      const hasMaps = pbrMapsActiveRef.current;
+      mat.roughness = hasMaps
+        ? Math.min(1, Math.max(0.05, roughness / Math.max(0.05, material.optics.roughness)))
+        : roughness;
+      mat.metalness = hasMaps && material.optics.metalness > 0.02
+        ? Math.min(1, Math.max(0, metalness / Math.max(0.05, material.optics.metalness)))
+        : metalness;
       mat.ior = ior;
       mat.transmission = material.optics.transmission;
       mat.thickness = material.optics.thickness;
       const baseHex = MATERIAL_BASE_HEX[material.id] ?? 0x9aa3ad;
-      mat.color.setHex(baseHex);
+      mat.color.setHex(hasMaps ? 0xffffff : baseHex);
       mat.attenuationColor.setHex(baseHex);
       mat.iridescence =
         material.id === 'spectral-glass' ? 0.85 : material.optics.transmission > 0.3 ? 0.3 : 0;
@@ -142,6 +153,7 @@ export function InteractivePbrStage({
 
     (async () => {
       const THREE = await import('three');
+      threeModRef.current = THREE;
       if (disposed || !containerRef.current) return;
 
       const width = host.clientWidth || 640;
@@ -219,6 +231,7 @@ export function InteractivePbrStage({
       const specimen = new THREE.Mesh(geometry, physMaterial);
       scene.add(specimen);
       meshRef.current.material = physMaterial;
+      setMatReady((v) => v + 1);
 
       // Subtle reference ring behind the specimen gives transmissive glass crisp caustic refraction.
       const ringGeo = new THREE.TorusGeometry(1.48, 0.014, 16, 96);
@@ -295,6 +308,9 @@ export function InteractivePbrStage({
         ringGeo.dispose();
         ringMat.dispose();
         envRT.dispose();
+        for (const tex of activeTexturesRef.current) tex.dispose();
+        activeTexturesRef.current = [];
+        pbrMapsActiveRef.current = false;
       };
 
       const samples: number[] = [];
@@ -344,6 +360,107 @@ export function InteractivePbrStage({
     };
   }, [plan.mode, plan.reason, material.optics.transmission]);
 
+  // Asynchronously load & swap the 5 synthesized WebP PBR texture maps when a pack is present.
+  React.useEffect(() => {
+    const mat = meshRef.current.material;
+    const THREE = threeModRef.current;
+    if (!mat || !THREE || plan.mode !== 'webgl' || probeBlocked) return;
+
+    let cancelled = false;
+    const clearMaps = () => {
+      mat.map = null;
+      mat.normalMap = null;
+      mat.roughnessMap = null;
+      mat.metalnessMap = null;
+      mat.aoMap = null;
+      mat.aoMapIntensity = 0;
+      for (const tex of activeTexturesRef.current) tex.dispose();
+      activeTexturesRef.current = [];
+      pbrMapsActiveRef.current = false;
+      mat.color.setHex(MATERIAL_BASE_HEX[material.id] ?? 0x9aa3ad);
+      mat.roughness = materialParamsRef.current.roughness;
+      mat.metalness = materialParamsRef.current.metalness;
+      mat.needsUpdate = true;
+    };
+
+    if (!material.asset.pbrPackPath) {
+      clearMaps();
+      setPbrMapsStatus('scalar-only');
+      return;
+    }
+
+    const baseDir = material.asset.pbrPackPath.replace(/\/pbr-pack\.json$/, '');
+    setPbrMapsStatus('loading');
+    const loader = new THREE.TextureLoader();
+
+    const loadTex = (url: string, isColor: boolean) =>
+      new Promise<ThreeNS.Texture>((resolve, reject) => {
+        loader.load(
+          url,
+          (tex) => {
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.repeat.set(1.5, 1.5);
+            tex.channel = 0;
+            tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+            tex.needsUpdate = true;
+            resolve(tex);
+          },
+          undefined,
+          reject
+        );
+      });
+
+    Promise.all([
+      loadTex(`${baseDir}/albedo.webp`, true),
+      loadTex(`${baseDir}/normal.webp`, false),
+      loadTex(`${baseDir}/roughness.webp`, false),
+      loadTex(`${baseDir}/metalness.webp`, false),
+      loadTex(`${baseDir}/ao.webp`, false),
+    ])
+      .then((textures) => {
+        if (cancelled) {
+          for (const t of textures) t.dispose();
+          return;
+        }
+        const [albedo, normal, rough, metal, ao] = textures;
+        for (const oldTex of activeTexturesRef.current) oldTex.dispose();
+        activeTexturesRef.current = textures;
+        mat.map = albedo;
+        mat.normalMap = normal;
+        mat.normalScale.set(1.15, 1.15);
+        mat.roughnessMap = rough;
+        mat.metalnessMap = metal;
+        mat.aoMap = ao;
+        mat.aoMapIntensity = 0.85;
+        mat.color.setHex(0xffffff);
+        pbrMapsActiveRef.current = true;
+        mat.roughness = Math.min(
+          1,
+          Math.max(0.05, materialParamsRef.current.roughness / Math.max(0.05, material.optics.roughness))
+        );
+        mat.metalness =
+          material.optics.metalness > 0.02
+            ? Math.min(
+                1,
+                Math.max(0, materialParamsRef.current.metalness / Math.max(0.05, material.optics.metalness))
+              )
+            : materialParamsRef.current.metalness;
+        mat.needsUpdate = true;
+        setPbrMapsStatus('active');
+      })
+      .catch(() => {
+        if (!cancelled) {
+          clearMaps();
+          setPbrMapsStatus('scalar-only');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [material.id, material.asset.pbrPackPath, material.optics.metalness, material.optics.roughness, plan.mode, probeBlocked, matReady]);
+
   if (plan.mode !== 'webgl' || probeBlocked) {
     return (
       <div className="relative flex min-h-[380px] items-end overflow-hidden rounded-lg border border-hairline bg-primary p-5 md:min-h-[430px]">
@@ -373,6 +490,13 @@ export function InteractivePbrStage({
       <div className="pointer-events-none absolute top-4 left-4 flex flex-wrap gap-2">
         <span className="rounded-full border border-hairline bg-primary/85 px-3 py-1 font-mono text-xs text-signal">
           Live 3D PBR · {probeInfo.frameMs !== undefined ? `${probeInfo.frameMs.toFixed(2)} ms` : probeInfo.status}
+        </span>
+        <span className="rounded-full border border-hairline bg-primary/85 px-3 py-1 font-mono text-xs text-accent-bright">
+          {pbrMapsStatus === 'active'
+            ? '5 PBR maps active (1024px WebP)'
+            : pbrMapsStatus === 'loading'
+              ? 'Loading PBR maps...'
+              : 'Scalar PBR preset'}
         </span>
         <span className="rounded-full border border-hairline bg-primary/85 px-3 py-1 font-mono text-xs text-on-surface/80">
           Drag mesh to orbit
