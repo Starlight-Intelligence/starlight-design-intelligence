@@ -73,7 +73,7 @@ export function CollectorEditionShowcase({
                 aria-pressed={pressed}
                 onClick={() => setActiveId(plate.id)}
                 className={cn(
-                  'rounded-full px-3.5 py-1.5 text-xs font-medium',
+                  'min-h-11 rounded-full px-3.5 py-1.5 text-xs font-medium md:min-h-9',
                   pressed ? materialClasses('paper', true) : materialClasses('ink', true)
                 )}
               >

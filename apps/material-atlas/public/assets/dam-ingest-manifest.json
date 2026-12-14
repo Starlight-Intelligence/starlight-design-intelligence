@@ -1,6 +1,6 @@
 {
   "schema": "starlight-dam.ingest-manifest.v1",
-  "generated_at": "2026-12-14T03:12:13.665224+00:00",
+  "generated_at": "2026-12-14T12:53:49.506376+00:00",
   "target_service": "repos/starlight-dam (POST /ingest @ media.starlightintelligence.ai)",
   "bucket_archival": "starlight-media-archive",
   "bucket_public_web": "starlight-media-public",
@@ -28,7 +28,9 @@
         "prism",
         "refraction",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-obsidian",
@@ -51,7 +53,9 @@
         "starlight",
         "stone",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-satin-titanium",
@@ -75,7 +79,9 @@
         "metal",
         "cnc",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-spectral-glass",
@@ -99,7 +105,9 @@
         "dichroic",
         "refraction",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-ivory-ceramic",
@@ -123,7 +131,9 @@
         "ceramic",
         "paper",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-champagne-alloy",
@@ -147,7 +157,9 @@
         "metal",
         "anodized",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-dragonsteel",
@@ -171,7 +183,9 @@
         "damascus",
         "forge",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-mana-crystal",
@@ -195,7 +209,9 @@
         "crystal",
         "mineral",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-runic-gold",
@@ -219,7 +235,9 @@
         "gold-inlay",
         "basalt",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-dragonscale",
@@ -243,7 +261,9 @@
         "scales",
         "armor",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-celestial-stone",
@@ -267,7 +287,9 @@
         "travertine",
         "architecture",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-dragonheart",
@@ -291,7 +313,9 @@
         "geode",
         "amber-crystal",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-embossed-leather",
@@ -315,7 +339,9 @@
         "bookbinding",
         "gold-foil",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-archival-parchment",
@@ -339,7 +365,9 @@
         "cotton-rag",
         "paper",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-gilded-paper",
@@ -363,7 +391,9 @@
         "gold-leaf",
         "book-block",
         "macro"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-hero-starlight-orbital",
@@ -387,7 +417,9 @@
         "orbital-glass",
         "observatory",
         "16:9"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-hero-arcanea-portal",
@@ -411,7 +443,9 @@
         "world-portal",
         "citadel",
         "16:9"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-hero-dragonhearts-edition",
@@ -435,7 +469,9 @@
         "collector-edition",
         "publishing",
         "16:9"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-hero-gencreator-studio",
@@ -459,7 +495,9 @@
         "editorial",
         "paper",
         "16:9"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-hero-frankx-editorial",
@@ -483,7 +521,9 @@
         "editorial",
         "graphite",
         "16:9"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-object-orbital-prism",
@@ -506,7 +546,9 @@
         "starlight",
         "astrolabe",
         "3d-sculpture"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     },
     {
       "asset_id": "sl-mat-object-dragonsteel-sigil",
@@ -530,13 +572,17 @@
         "dragonsteel",
         "medallion",
         "3d-sculpture"
-      ]
+      ],
+      "resolution_class": "web-master-tier-b",
+      "archival_4k_status": "pending-blender-acescg-bake"
     }
   ],
   "pbr_packs": [
     {
       "material_id": "optical-glass",
       "universe": "starlight",
+      "resolution_class": "web-pbr-1024-derived",
+      "archival_4k_status": "pending-4k-16bit-exr-bake",
       "pack_manifest": "/assets/pbr/optical-glass/pbr-pack.json",
       "channels": [
         {
@@ -604,6 +650,8 @@
     {
       "material_id": "satin-titanium",
       "universe": "starlight",
+      "resolution_class": "web-pbr-1024-derived",
+      "archival_4k_status": "pending-4k-16bit-exr-bake",
       "pack_manifest": "/assets/pbr/satin-titanium/pbr-pack.json",
       "channels": [
         {
@@ -671,6 +719,8 @@
     {
       "material_id": "obsidian",
       "universe": "starlight",
+      "resolution_class": "web-pbr-1024-derived",
+      "archival_4k_status": "pending-4k-16bit-exr-bake",
       "pack_manifest": "/assets/pbr/obsidian/pbr-pack.json",
       "channels": [
         {
@@ -738,6 +788,8 @@
     {
       "material_id": "dragonsteel",
       "universe": "arcanea",
+      "resolution_class": "web-pbr-1024-derived",
+      "archival_4k_status": "pending-4k-16bit-exr-bake",
       "pack_manifest": "/assets/pbr/dragonsteel/pbr-pack.json",
       "channels": [
         {
@@ -805,6 +857,8 @@
     {
       "material_id": "mana-crystal",
       "universe": "arcanea",
+      "resolution_class": "web-pbr-1024-derived",
+      "archival_4k_status": "pending-4k-16bit-exr-bake",
       "pack_manifest": "/assets/pbr/mana-crystal/pbr-pack.json",
       "channels": [
         {
@@ -872,6 +926,8 @@
     {
       "material_id": "runic-gold",
       "universe": "arcanea",
+      "resolution_class": "web-pbr-1024-derived",
+      "archival_4k_status": "pending-4k-16bit-exr-bake",
       "pack_manifest": "/assets/pbr/runic-gold/pbr-pack.json",
       "channels": [
         {

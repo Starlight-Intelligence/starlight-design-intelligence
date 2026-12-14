@@ -15,7 +15,7 @@ import {
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@starlight/materials/primitives';
 import { CopyButton, DownloadTextButton } from './CopyButton.tsx';
 import { RenderOrnamentSvg } from './StarlightOrnaments.tsx';
-import { GENERATED_ASSETS } from '../data/atlas-runtime.ts';
+import { GENERATED_ASSETS, PBR_PACK_RECORDS } from '../data/atlas-runtime.ts';
 
 type AssetKindFilter = 'all' | 'material-macro' | 'universe-hero' | 'studio-object';
 type StackLayerFilter = 'all' | TechStackTool['layer'];
@@ -82,10 +82,10 @@ export function AssetsDamClient() {
         <div className="space-y-3">
           <p className="font-mono text-xs text-signal">Visual asset library, 24 vector marks & DAM fabric</p>
           <h1 className="text-headline-lg font-semibold tracking-headline-lg text-balance">
-            Twenty-two masters, vector ornaments, and <em className="font-serif font-normal text-accent-bright">Cloudflare R2 delivery.</em>
+            22 Tier B image masters, 30 PBR WebP channels, and Cloudflare R2 delivery.
           </h1>
           <p className="max-w-[65ch] text-body-md text-on-surface/75">
-            Every material macro, 16:9 hero scene, and studio 3D object is encoded into a WebP derivative under 350 KB, verified via SHA-256 into a VIS sidecar, and indexed for starlight-dam.
+            All 52 DAM-indexed files stay under the 350 KB WebP delivery ceiling with SHA-256 provenance sidecars. Lossless 4K–8K Blender ACEScg / EXR archival bakes stay cleanly tracked as pending.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -101,10 +101,10 @@ export function AssetsDamClient() {
         <div className="flex flex-col gap-4 border-b border-hairline pb-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 id="generated-gallery-heading" className="text-headline-md font-semibold tracking-headline-md">
-              Generated visual masters & web derivatives (22/22 verified)
+              Tier B Web Masters &amp; Derivatives (22 renders + 30 PBR channels = 52 verified)
             </h2>
             <p className="mt-1 text-body-sm text-on-surface/70">
-              All 22 generated masters inspected cleanly with zero text gibberish or watermarks.
+              1152x864 / 1344x756 inspected images plus 6 derived 1024px PBR texture packs (all WebP files under 326 KB).
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -113,7 +113,7 @@ export function AssetsDamClient() {
                 ['all', 'All (22)'],
                 ['material-macro', 'Material macros (15)'],
                 ['universe-hero', 'Universe heroes (5)'],
-                ['studio-object', '3D objects (2)'],
+                ['studio-object', 'Object renders (2)'],
               ] as const
             ).map(([val, label]) => (
               <Button
@@ -157,11 +157,11 @@ export function AssetsDamClient() {
                   </div>
                   <h3 className="text-body-md font-semibold text-on-surface">{asset.title}</h3>
                   <div className="flex items-center justify-between text-xs text-on-surface/65">
-                    <span>Master: {asset.masterKb} KB JPG</span>
+                    <span>Tier B JPEG: {asset.masterKb} KB ({asset.archivalStatus})</span>
                     <button
                       type="button"
                       onClick={() => setExpandedSlug(expanded ? null : asset.slug)}
-                      className="min-h-8 rounded-md px-2 font-mono text-xs text-accent-bright hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus"
+                      className="min-h-11 rounded-md px-2 font-mono text-xs text-accent-bright hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus md:min-h-8"
                     >
                       {expanded ? 'Hide provenance' : 'Inspect SHA & R2'}
                     </button>
@@ -178,6 +178,56 @@ export function AssetsDamClient() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section aria-labelledby="pbr-packs-heading" className="space-y-5">
+        <div className="border-b border-hairline pb-4">
+          <h2 id="pbr-packs-heading" className="text-headline-md font-semibold tracking-headline-md">
+            6 Synthesized PBR Texture Packs (30 WebP maps · 1024px derived)
+          </h2>
+          <p className="mt-1 text-body-sm text-on-surface/70">
+            Click any texture plate to inspect full 1024x1024 resolution. 4K 16-bit PNG/EXR Cycles archival bakes remain tracked as pending.
+          </p>
+        </div>
+
+        <div className="space-y-6">
+          {PBR_PACK_RECORDS.map((pack) => (
+            <div key={pack.materialId} className="space-y-3 rounded-lg border border-hairline bg-glass-opaque p-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="font-medium text-on-surface">
+                  {pack.materialId} <span className="ml-2 font-mono text-xs text-signal">{pack.universe}</span>
+                </div>
+                <div className="font-mono text-xs text-on-surface/65">
+                  {pack.resolutionClass} · {pack.archivalStatus}
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+                {pack.channels.map((ch) => (
+                  <a
+                    key={ch.channel}
+                    href={ch.localPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="overflow-hidden rounded-md border border-hairline bg-primary hover:border-accent"
+                  >
+                    <img
+                      src={ch.localPath}
+                      alt={`${pack.materialId} ${ch.channel} map`}
+                      width={256}
+                      height={256}
+                      loading="lazy"
+                      className="aspect-square w-full object-cover"
+                    />
+                    <div className="flex items-center justify-between px-2.5 py-1.5 font-mono text-[11px]">
+                      <span className="text-accent-bright">{ch.channel}</span>
+                      <span className="text-on-surface/65">{ch.kb} KB</span>
+                    </div>
+                  </a>
+                ))}
+              </div>
+            </div>
+          ))}
         </div>
       </section>
 

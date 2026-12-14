@@ -25,7 +25,26 @@ export interface GeneratedAssetRecord {
   masterKb: number;
   dimensions: string;
   tier: 'Tier B';
+  resolutionClass: string;
+  archivalStatus: string;
   tags: readonly string[];
+}
+
+export interface PbrPackRecord {
+  materialId: string;
+  universe: string;
+  resolutionClass: string;
+  archivalStatus: string;
+  packManifest: string;
+  channels: readonly {
+    channel: 'albedo' | 'normal' | 'roughness' | 'metalness' | 'ao';
+    bitDepth: string;
+    dimensions: string;
+    kb: number;
+    sha256: string;
+    localPath: string;
+    r2Key: string;
+  }[];
 }
 
 export interface SkillCatalogRecord {
@@ -42,23 +61,23 @@ export const ESTATE_PROGRESS_LAYERS: readonly ProgressLayer[] = [
     layer: '@starlight/materials + shadcn registry',
     owner: 'packages/materials',
     status: 'Verified',
-    detail: '15 master-ready materials, 24 vector icons, 8 kit blueprints, 7 tech recipes, 8 ms WebGL probe, and 14/14 passing tests.',
+    detail: '15 master-ready materials, 24 vector icons, 8 kit blueprints, 7 tech recipes, 8 ms WebGL probe, and 15/15 passing tests.',
     artifactPath: 'packages/materials/src/catalog/materials-catalog.ts',
   },
   {
     id: 'master-assets',
-    layer: 'Visual masters, WebP & 3D objects',
+    layer: 'Tier B Web Masters & PBR Packs',
     owner: 'apps/material-atlas/public/assets',
     status: 'Verified',
-    detail: '15 material macros + 5 universe 16:9 heroes + 2 studio 3D objects verified via SHA-256; all 22 WebP files under 286 KB.',
-    artifactPath: 'apps/material-atlas/public/assets/dam-ingest-manifest.json',
+    detail: '22 Tier B image assets (1152x864/1344x756) + 30 derived 1024px WebP PBR maps = 52 verified DAM files under 326 KB; 4K EXR archival bakes pending.',
+    artifactPath: 'docs/archival-material-and-film-workflow.md',
   },
   {
     id: 'portal-hub',
-    layer: 'Studio Hub, PBR Lab & Portable Portal',
+    layer: 'Material Atlas, Flagships & Offline Portal',
     owner: 'apps/material-atlas',
     status: 'Built',
-    detail: '5-route Cloudflare Workers static portal + live gated Three.js PBR lab + self-contained offline HTML portal.',
+    detail: '7-route Cloudflare Workers static app + Live 3D Optical Instrument + inspectable PBR channel gallery + offline HTML portal.',
     artifactPath: 'apps/material-atlas/wrangler.jsonc',
   },
   {
@@ -103,7 +122,27 @@ export const GENERATED_ASSETS: readonly GeneratedAssetRecord[] = manifest.items.
   masterKb: Number((item.master_bytes / 1024).toFixed(1)),
   dimensions: item.web_dimensions,
   tier: 'Tier B',
+  resolutionClass: (item as { resolution_class?: string }).resolution_class ?? 'web-master-tier-b',
+  archivalStatus:
+    (item as { archival_4k_status?: string }).archival_4k_status ?? 'pending-blender-acescg-bake',
   tags: item.tags,
+}));
+
+export const PBR_PACK_RECORDS: readonly PbrPackRecord[] = (manifest.pbr_packs ?? []).map((pack) => ({
+  materialId: pack.material_id,
+  universe: pack.universe,
+  resolutionClass: pack.resolution_class ?? 'web-pbr-1024-derived',
+  archivalStatus: pack.archival_4k_status ?? 'pending-4k-16bit-exr-bake',
+  packManifest: pack.pack_manifest,
+  channels: pack.channels.map((ch) => ({
+    channel: ch.channel as PbrPackRecord['channels'][number]['channel'],
+    bitDepth: ch.bit_depth,
+    dimensions: ch.dimensions,
+    kb: Number((ch.bytes / 1024).toFixed(1)),
+    sha256: ch.sha256,
+    localPath: ch.local_path,
+    r2Key: ch.r2_key,
+  })),
 }));
 
 export const SKILL_LIBRARY_INDEX: readonly SkillCatalogRecord[] = [

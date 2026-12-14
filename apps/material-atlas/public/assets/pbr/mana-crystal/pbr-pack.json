@@ -3,6 +3,8 @@
   "material_id": "mana-crystal",
   "title": "Mana Crystal",
   "universe": "arcanea",
+  "resolution_class": "web-pbr-1024-derived",
+  "archival_4k_status": "pending-4k-16bit-exr-bake",
   "derived_from_master": "/assets/masters/mana-crystal.jpg",
   "provenance_sidecar": "/assets/provenance/mana-crystal.vis.provenance.json",
   "rights_status": "owned-generated",
@@ -12,7 +14,7 @@
     "metalness": 0.0,
     "transmission": 0.88
   },
-  "generated_at": "2026-12-14T03:12:11.831215+00:00",
+  "generated_at": "2026-12-14T12:53:47.414694+00:00",
   "pack_manifest": "/assets/pbr/mana-crystal/pbr-pack.json",
   "channels": [
     {

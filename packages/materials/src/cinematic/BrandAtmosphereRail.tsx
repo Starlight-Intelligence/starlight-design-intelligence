@@ -45,7 +45,7 @@ export function BrandAtmosphereRail({
             title={opt.detail}
             onClick={() => onChange(opt.id)}
             className={cn(
-              'rounded-full px-3.5 py-1.5 text-label-sm font-medium',
+              'min-h-11 rounded-full px-3.5 py-1.5 text-label-sm font-medium md:min-h-9',
               active ? materialClasses('paper', true) : materialClasses('ink', true)
             )}
           >

@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Operation Atelier · Visual Evidence Gallery &amp; Material Catalog</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070a10;
+      --panel: #0d121c;
+      --hairline: rgba(236, 240, 248, 0.14);
+      --text: #eef2fa;
+      --muted: rgba(238, 242, 250, 0.72);
+      --accent: #f3c46b;
+      --signal: #67d6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 48px 24px 80px; }
+    header { border-bottom: 1px solid var(--hairline); padding-bottom: 28px; margin-bottom: 40px; }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: var(--signal); text-transform: uppercase; letter-spacing: 0.08em; }
+    h1 { margin: 12px 0 12px; font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -0.03em; line-height: 1.06; }
+    h2 { margin: 44px 0 16px; font-size: 1.5rem; letter-spacing: -0.02em; }
+    p { color: var(--muted); max-width: 68ch; }
+    .ledger { border-top: 1px solid var(--hairline); margin: 20px 0 36px; }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 220px 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 14px;
+    }
+    @media (max-width: 760px) { .ledger-row { grid-template-columns: 1fr; gap: 6px; } }
+    a { color: var(--signal); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .mono { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; }
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 11px;
+      color: var(--accent);
+    }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0 32px; font-size: 14px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+    th { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 12px; color: var(--muted); }
+    .grid-6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; margin-top: 20px; }
+    .specimen {
+      border: 1px solid var(--hairline);
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .specimen img.macro { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 1px solid var(--hairline); }
+    .maps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+    .maps img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; border: 1px solid var(--hairline); }
+    .maps span { display: block; font-family: ui-monospace, SFMono-Regular, monospace; font-size: 10px; color: var(--muted); margin-top: 3px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Operation Atelier · OP27-08 &amp; OP27-05 Visual Evidence Gallery</div>
+      <h1>Starlight Material Atlas v2 &amp; Flagship Preview Hub</h1>
+      <p>
+        Inspectable record of non-production preview URLs, the six calibrated Tier B PBR material collections,
+        Tier A 4K archival workflow honesty, fresh customer installation verification (Atelier Meridian),
+        and Polar sandbox webhook fulfillment checks.
+      </p>
+    </header>
+
+    <h2>1. Live Non-Production Preview Endpoints</h2>
+    <div class="ledger">
+      <div class="ledger-row">
+        <span class="mono">Material Atlas Hub</span>
+        <a href="https://starlight-material-atlas-preview.frankxai.workers.dev/" target="_blank" rel="noreferrer">https://starlight-material-atlas-preview.frankxai.workers.dev/</a>
+        <span class="badge">HTTP 200 · Workers Preview</span>
+      </div>
+      <div class="ledger-row">
+        <span class="mono">Material Inspector (15)</span>
+        <a href="https://starlight-material-atlas-preview.frankxai.workers.dev/materials?material=dragonsteel" target="_blank" rel="noreferrer">https://starlight-material-atlas-preview.frankxai.workers.dev/materials?material=dragonsteel</a>
+        <span class="badge">Live 3D + 5-Channel Solo</span>
+      </div>
+      <div class="ledger-row">
+        <span class="mono">Flagship 01 · Optical</span>
+        <a href="https://starlight-material-atlas-preview.frankxai.workers.dev/flagships/optical-intelligence" target="_blank" rel="noreferrer">https://starlight-material-atlas-preview.frankxai.workers.dev/flagships/optical-intelligence</a>
+        <span class="badge">Orbital Lens 3D · Pure Sans</span>
+      </div>
+      <div class="ledger-row">
+        <span class="mono">Flagship 02 · Arcanea</span>
+        <a href="https://starlight-material-atlas-preview.frankxai.workers.dev/flagships/arcanea-worldforge" target="_blank" rel="noreferrer">https://starlight-material-atlas-preview.frankxai.workers.dev/flagships/arcanea-worldforge</a>
+        <span class="badge">Cormorant Serif · Ten Gates</span>
+      </div>
+      <div class="ledger-row">
+        <span class="mono">Customer App · Atelier Meridian</span>
+        <a href="https://atelier-meridian-kit-preview.frankxai.workers.dev/" target="_blank" rel="noreferrer">https://atelier-meridian-kit-preview.frankxai.workers.dev/</a>
+        <span class="badge">HTTP 200 · Fresh Next 16 Build</span>
+      </div>
+    </div>
+
+    <h2>2. Six Calibrated PBR Material Collections (Tier B Web vs Tier A Archival)</h2>
+    <p>
+      All 6 primary material packs ship verified seamless 1024x1024 WebP texture maps (albedo, normal, roughness, metalness, ao) derived from 1152x864 Tier B web masters.
+      Lossless 4K-8K 16-bit PNG/EXR archival bakes, Draco GLB sculptures, and Veo hero films stay queued in
+      <span class="mono">docs/archival-material-and-film-workflow.md</span>.
+    </p>
+    <div class="grid-6">
+      <article class="specimen">
+        <img class="macro" src="../apps/material-atlas/public/assets/web/optical-glass.webp" alt="Optical Glass Tier B specimen" />
+        <h3>Optical Glass</h3>
+        <div class="mono">IOR 1.52 · Roughness 0.04 · Transmission 0.94 · Tier B WebP 1024</div>
+        <div class="maps">
+          <div><img src="../apps/material-atlas/public/assets/pbr/optical-glass/albedo.webp" alt="albedo" /><span>albedo</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/optical-glass/normal.webp" alt="normal" /><span>normal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/optical-glass/roughness.webp" alt="roughness" /><span>rough</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/optical-glass/metalness.webp" alt="metalness" /><span>metal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/optical-glass/ao.webp" alt="ao" /><span>ao</span></div>
+        </div>
+      </article>
+      <article class="specimen">
+        <img class="macro" src="../apps/material-atlas/public/assets/web/satin-titanium.webp" alt="Satin Titanium Tier B specimen" />
+        <h3>Satin Titanium</h3>
+        <div class="mono">IOR 2.15 · Roughness 0.28 · Metalness 0.92 · Tier B WebP 1024</div>
+        <div class="maps">
+          <div><img src="../apps/material-atlas/public/assets/pbr/satin-titanium/albedo.webp" alt="albedo" /><span>albedo</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/satin-titanium/normal.webp" alt="normal" /><span>normal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/satin-titanium/roughness.webp" alt="roughness" /><span>rough</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/satin-titanium/metalness.webp" alt="metalness" /><span>metal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/satin-titanium/ao.webp" alt="ao" /><span>ao</span></div>
+        </div>
+      </article>
+      <article class="specimen">
+        <img class="macro" src="../apps/material-atlas/public/assets/web/obsidian.webp" alt="Obsidian Tier B specimen" />
+        <h3>Obsidian</h3>
+        <div class="mono">IOR 1.49 · Roughness 0.24 · Specular bevel · Tier B WebP 1024</div>
+        <div class="maps">
+          <div><img src="../apps/material-atlas/public/assets/pbr/obsidian/albedo.webp" alt="albedo" /><span>albedo</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/obsidian/normal.webp" alt="normal" /><span>normal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/obsidian/roughness.webp" alt="roughness" /><span>rough</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/obsidian/metalness.webp" alt="metalness" /><span>metal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/obsidian/ao.webp" alt="ao" /><span>ao</span></div>
+        </div>
+      </article>
+      <article class="specimen">
+        <img class="macro" src="../apps/material-atlas/public/assets/web/dragonsteel.webp" alt="Dragonsteel Tier B specimen" />
+        <h3>Dragonsteel</h3>
+        <div class="mono">IOR 2.40 · Roughness 0.34 · Metalness 0.90 · Tier B WebP 1024</div>
+        <div class="maps">
+          <div><img src="../apps/material-atlas/public/assets/pbr/dragonsteel/albedo.webp" alt="albedo" /><span>albedo</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/dragonsteel/normal.webp" alt="normal" /><span>normal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/dragonsteel/roughness.webp" alt="roughness" /><span>rough</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/dragonsteel/metalness.webp" alt="metalness" /><span>metal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/dragonsteel/ao.webp" alt="ao" /><span>ao</span></div>
+        </div>
+      </article>
+      <article class="specimen">
+        <img class="macro" src="../apps/material-atlas/public/assets/web/mana-crystal.webp" alt="Mana Crystal Tier B specimen" />
+        <h3>Mana Crystal</h3>
+        <div class="mono">IOR 1.77 · Roughness 0.08 · Transmission 0.86 · Tier B WebP 1024</div>
+        <div class="maps">
+          <div><img src="../apps/material-atlas/public/assets/pbr/mana-crystal/albedo.webp" alt="albedo" /><span>albedo</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/mana-crystal/normal.webp" alt="normal" /><span>normal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/mana-crystal/roughness.webp" alt="roughness" /><span>rough</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/mana-crystal/metalness.webp" alt="metalness" /><span>metal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/mana-crystal/ao.webp" alt="ao" /><span>ao</span></div>
+        </div>
+      </article>
+      <article class="specimen">
+        <img class="macro" src="../apps/material-atlas/public/assets/web/runic-gold.webp" alt="Runic Gold Tier B specimen" />
+        <h3>Runic Gold</h3>
+        <div class="mono">IOR 0.47 · Roughness 0.22 · Metalness 0.96 · Tier B WebP 1024</div>
+        <div class="maps">
+          <div><img src="../apps/material-atlas/public/assets/pbr/runic-gold/albedo.webp" alt="albedo" /><span>albedo</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/runic-gold/normal.webp" alt="normal" /><span>normal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/runic-gold/roughness.webp" alt="roughness" /><span>rough</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/runic-gold/metalness.webp" alt="metalness" /><span>metal</span></div>
+          <div><img src="../apps/material-atlas/public/assets/pbr/runic-gold/ao.webp" alt="ao" /><span>ao</span></div>
+        </div>
+      </article>
+    </div>
+
+    <h2>3. Verification Matrix &amp; Commercial Release State</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Gate / Artifact</th>
+          <th>Verified State</th>
+          <th>Boundary / Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Optical Intelligence Kit Archive</td>
+          <td class="mono">optical-intelligence-kit-v2.0.0.zip · 727,428 B · 64 members</td>
+          <td><span class="mono">sha256: 9e5fa06f3264e615e33156321db452d8e2c26468053e1c9bae638cf0c071161f</span></td>
+        </tr>
+        <tr>
+          <td>Polar MoR Sandbox Fulfillment</td>
+          <td>6/6 webhook + signed R2 URL + refund revocation checks passed</td>
+          <td>Live sandbox HTTP API probe skipped (<span class="mono">POLAR_SANDBOX_ACCESS_TOKEN</span> absent). Live billing remains off.</td>
+        </tr>
+        <tr>
+          <td>Fresh Customer Install (Atelier Meridian)</td>
+          <td>8 shadcn registry items (14 files) + custom tokens + Next.js static export</td>
+          <td>Live preview deployed at <span class="mono">atelier-meridian-kit-preview.frankxai.workers.dev</span>. Upstream v0 key returned HTTP 401.</td>
+        </tr>
+        <tr>
+          <td>DAM Asset Integrity &amp; Kernel</td>
+          <td>52/52 assets verified · 22 core WebP &lt;= 350 KB · 30 PBR maps</td>
+          <td>Tier B WebP live; 4K 16-bit EXR bakes and Veo MP4 loops remain queued per workflow doc.</td>
+        </tr>
+        <tr>
+          <td>Responsive Mobile 390x844 QA</td>
+          <td>57px single-row header + Sheet drawer + 0 horizontal overflow</td>
+          <td>Verified across Studio Hub, Material Atlas, Optical Flagship, Worldforge Flagship, and Atelier Meridian.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</body>
+</html>

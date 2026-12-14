@@ -5,13 +5,15 @@ import type * as ThreeNS from 'three';
 import type { LightingRigId, MaterialEntry } from '@starlight/materials/catalog';
 import { useGlassPlan } from '@starlight/materials/gate';
 
+export type PbrChannelView = 'composite' | 'albedo' | 'normal' | 'roughness' | 'metalness' | 'ao';
+
 const RIG_LIGHT_STYLE: Record<
   LightingRigId,
   { bg: number; keyColor: number; rimColor: number; intensity: number }
 > = {
   observatory: { bg: 0x070a10, keyColor: 0xf0c87e, rimColor: 0x82d8e6, intensity: 3.1 },
   daylight: { bg: 0x161920, keyColor: 0xfbf6eb, rimColor: 0xcfe7f0, intensity: 2.8 },
-  arcane: { bg: 0x080d14, keyColor: 0x82d8e6, rimColor: 0xc9a15c, intensity: 3.3 },
+  arcane: { bg: 0x050912, keyColor: 0x7dd3e4, rimColor: 0xc59b52, intensity: 3.3 },
   collector: { bg: 0x0b0908, keyColor: 0xe6b86a, rimColor: 0xfbf6eb, intensity: 3.2 },
 };
 
@@ -40,6 +42,9 @@ export function InteractivePbrStage({
   metalness,
   ior,
   keyAngleDeg,
+  geometryPreset = 'specimen',
+  channelView = 'composite',
+  compact = false,
 }: {
   material: MaterialEntry;
   lightingRig: LightingRigId;
@@ -47,6 +52,9 @@ export function InteractivePbrStage({
   metalness: number;
   ior: number;
   keyAngleDeg: number;
+  geometryPreset?: 'specimen' | 'orbital-lens';
+  channelView?: PbrChannelView;
+  compact?: boolean;
 }) {
   const plan = useGlassPlan();
   const containerRef = React.useRef<HTMLDivElement>(null);
@@ -58,8 +66,15 @@ export function InteractivePbrStage({
   const [pbrMapsStatus, setPbrMapsStatus] = React.useState<'scalar-only' | 'loading' | 'active'>('scalar-only');
 
   const pbrMapsActiveRef = React.useRef(false);
-  const activeTexturesRef = React.useRef<ThreeNS.Texture[]>([]);
+  const loadedChannelsRef = React.useRef<{
+    albedo?: ThreeNS.Texture;
+    normal?: ThreeNS.Texture;
+    roughness?: ThreeNS.Texture;
+    metalness?: ThreeNS.Texture;
+    ao?: ThreeNS.Texture;
+  }>({});
   const threeModRef = React.useRef<typeof ThreeNS | null>(null);
+  const rotationRef = React.useRef({ x: 0.22, y: 0.45 });
 
   const materialParamsRef = React.useRef({
     roughness,
@@ -70,6 +85,7 @@ export function InteractivePbrStage({
     materialId: material.id,
     transmission: material.optics.transmission,
     thickness: material.optics.thickness,
+    channelView,
   });
 
   materialParamsRef.current = {
@@ -81,58 +97,113 @@ export function InteractivePbrStage({
     materialId: material.id,
     transmission: material.optics.transmission,
     thickness: material.optics.thickness,
+    channelView,
   };
 
-  const meshRef = React.useRef<{
+  const sceneObjRef = React.useRef<{
     material?: ThreeNS.MeshPhysicalMaterial;
-  }>({});
-  const lightRef = React.useRef<{
+    coreMesh?: ThreeNS.Mesh;
+    outerRing?: ThreeNS.Mesh;
+    gimbalRing?: ThreeNS.Mesh;
     key?: ThreeNS.DirectionalLight;
     rim?: ThreeNS.DirectionalLight;
     ringMat?: ThreeNS.MeshStandardMaterial;
     scene?: ThreeNS.Scene;
-    colorCtor?: typeof ThreeNS.Color;
   }>({});
 
-  // Sync slider updates directly without tearing down the WebGL context.
-  React.useEffect(() => {
-    const mat = meshRef.current.material;
-    const rig = RIG_LIGHT_STYLE[lightingRig];
-    if (mat) {
-      const hasMaps = pbrMapsActiveRef.current;
+  const applyChannelView = React.useCallback(
+    (mat: ThreeNS.MeshPhysicalMaterial, mode: PbrChannelView, matEntry: MaterialEntry) => {
+      const ch = loadedChannelsRef.current;
+      const baseHex = MATERIAL_BASE_HEX[matEntry.id] ?? 0x9aa3ad;
+      if (mode !== 'composite' && ch[mode]) {
+        mat.map = ch[mode] ?? null;
+        mat.normalMap = null;
+        mat.roughnessMap = null;
+        mat.metalnessMap = null;
+        mat.aoMap = null;
+        mat.roughness = 0.85;
+        mat.metalness = 0.0;
+        mat.transmission = 0;
+        mat.color.setHex(0xffffff);
+        mat.needsUpdate = true;
+        return;
+      }
+
+      const hasMaps = Boolean(ch.albedo);
+      mat.map = ch.albedo ?? null;
+      mat.normalMap = ch.normal ?? null;
+      mat.roughnessMap = ch.roughness ?? null;
+      mat.metalnessMap = ch.metalness ?? null;
+      mat.aoMap = ch.ao ?? null;
+      mat.aoMapIntensity = hasMaps ? 0.85 : 0;
       mat.roughness = hasMaps
-        ? Math.min(1, Math.max(0.05, roughness / Math.max(0.05, material.optics.roughness)))
-        : roughness;
-      mat.metalness = hasMaps && material.optics.metalness > 0.02
-        ? Math.min(1, Math.max(0, metalness / Math.max(0.05, material.optics.metalness)))
-        : metalness;
-      mat.ior = ior;
-      mat.transmission = material.optics.transmission;
-      mat.thickness = material.optics.thickness;
-      const baseHex = MATERIAL_BASE_HEX[material.id] ?? 0x9aa3ad;
+        ? Math.min(
+            1,
+            Math.max(
+              0.05,
+              materialParamsRef.current.roughness / Math.max(0.05, matEntry.optics.roughness)
+            )
+          )
+        : materialParamsRef.current.roughness;
+      mat.metalness =
+        hasMaps && matEntry.optics.metalness > 0.02
+          ? Math.min(
+              1,
+              Math.max(
+                0,
+                materialParamsRef.current.metalness / Math.max(0.05, matEntry.optics.metalness)
+              )
+            )
+          : materialParamsRef.current.metalness;
+      mat.ior = materialParamsRef.current.ior;
+      mat.transmission = matEntry.optics.transmission;
+      mat.thickness = matEntry.optics.thickness;
       mat.color.setHex(hasMaps ? 0xffffff : baseHex);
       mat.attenuationColor.setHex(baseHex);
       mat.iridescence =
-        material.id === 'spectral-glass' ? 0.85 : material.optics.transmission > 0.3 ? 0.3 : 0;
+        matEntry.id === 'spectral-glass' ? 0.85 : matEntry.optics.transmission > 0.3 ? 0.3 : 0;
       mat.needsUpdate = true;
+    },
+    []
+  );
+
+  // Sync slider, rig, and geometry updates cleanly WITHOUT recreating WebGLRenderer or PMREMGenerator.
+  React.useEffect(() => {
+    const obj = sceneObjRef.current;
+    const THREE = threeModRef.current;
+    const rig = RIG_LIGHT_STYLE[lightingRig];
+
+    if (obj.material) {
+      applyChannelView(obj.material, channelView, material);
     }
-    if (lightRef.current.key) {
+
+    if (obj.coreMesh && THREE && geometryPreset === 'specimen') {
+      const wantsOcta = material.optics.transmission > 0.3;
+      const isOcta = obj.coreMesh.geometry.type === 'OctahedronGeometry';
+      if (wantsOcta !== isOcta) {
+        const oldGeo = obj.coreMesh.geometry;
+        obj.coreMesh.geometry = wantsOcta
+          ? new THREE.OctahedronGeometry(1.08, 1)
+          : new THREE.TorusKnotGeometry(0.74, 0.24, 140, 28);
+        oldGeo.dispose();
+      }
+    }
+
+    if (obj.key) {
       const rad = (keyAngleDeg * Math.PI) / 180;
-      lightRef.current.key.position.set(Math.cos(rad) * 4.2, 2.8, Math.sin(rad) * 4.2);
-      lightRef.current.key.color.setHex(rig.keyColor);
-      lightRef.current.key.intensity = rig.intensity;
+      obj.key.position.set(Math.cos(rad) * 4.2, 2.8, Math.sin(rad) * 4.2);
+      obj.key.color.setHex(rig.keyColor);
+      obj.key.intensity = rig.intensity;
     }
-    if (lightRef.current.rim) {
-      lightRef.current.rim.color.setHex(rig.rimColor);
+    if (obj.rim) obj.rim.color.setHex(rig.rimColor);
+    if (obj.ringMat) {
+      obj.ringMat.color.setHex(rig.keyColor);
+      obj.ringMat.emissive.setHex(rig.keyColor);
     }
-    if (lightRef.current.ringMat) {
-      lightRef.current.ringMat.color.setHex(rig.keyColor);
-      lightRef.current.ringMat.emissive.setHex(rig.keyColor);
+    if (obj.scene && THREE) {
+      obj.scene.background = new THREE.Color(rig.bg);
     }
-    if (lightRef.current.scene && lightRef.current.colorCtor) {
-      lightRef.current.scene.background = new lightRef.current.colorCtor(rig.bg);
-    }
-  }, [roughness, metalness, ior, keyAngleDeg, lightingRig, material]);
+  }, [roughness, metalness, ior, keyAngleDeg, lightingRig, material, channelView, geometryPreset, applyChannelView]);
 
   React.useEffect(() => {
     const host = containerRef.current;
@@ -157,14 +228,14 @@ export function InteractivePbrStage({
       if (disposed || !containerRef.current) return;
 
       const width = host.clientWidth || 640;
-      const height = host.clientHeight || 400;
+      const height = host.clientHeight || (compact ? 360 : 430);
       const rig = RIG_LIGHT_STYLE[materialParamsRef.current.lightingRig];
 
       const scene = new THREE.Scene();
       scene.background = new THREE.Color(rig.bg);
 
-      const camera = new THREE.PerspectiveCamera(36, width / height, 0.1, 50);
-      camera.position.set(0, 0.25, 4.1);
+      const camera = new THREE.PerspectiveCamera(35, width / height, 0.1, 50);
+      camera.position.set(0, 0.2, geometryPreset === 'orbital-lens' ? 4.4 : 4.1);
 
       const glRenderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       glRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -175,8 +246,7 @@ export function InteractivePbrStage({
       host.appendChild(glRenderer.domElement);
       renderer = glRenderer;
 
-      // Build a local procedural softbox studio environment so optical glass and
-      // brushed alloys catch realistic highlights without external HDRI fetches.
+      // Procedural studio softbox environment convolved via PMREMGenerator.
       const envScene = new THREE.Scene();
       const panelSpecs = [
         { pos: [0, 5.5, 0] as const, rot: [Math.PI / 2, 0, 0] as const, size: [10, 10] as const, color: 0xf4f1ea },
@@ -200,10 +270,15 @@ export function InteractivePbrStage({
       pmrem.dispose();
       for (const item of envDisposables) item.dispose();
 
-      const geometry =
-        material.optics.transmission > 0.3
-          ? new THREE.OctahedronGeometry(1.08, 1)
-          : new THREE.TorusKnotGeometry(0.74, 0.24, 140, 28);
+      const assembly = new THREE.Group();
+      scene.add(assembly);
+
+      const coreGeo =
+        geometryPreset === 'orbital-lens'
+          ? new THREE.OctahedronGeometry(0.92, 2)
+          : materialParamsRef.current.transmission > 0.3
+            ? new THREE.OctahedronGeometry(1.08, 1)
+            : new THREE.TorusKnotGeometry(0.74, 0.24, 140, 28);
 
       const baseHex = MATERIAL_BASE_HEX[materialParamsRef.current.materialId] ?? 0x9aa3ad;
       const physMaterial = new THREE.MeshPhysicalMaterial({
@@ -213,7 +288,7 @@ export function InteractivePbrStage({
         ior: materialParamsRef.current.ior,
         transmission: materialParamsRef.current.transmission,
         thickness: materialParamsRef.current.thickness,
-        envMapIntensity: 1.65,
+        envMapIntensity: 1.75,
         specularIntensity: 1.0,
         attenuationColor: new THREE.Color(baseHex),
         attenuationDistance: 1.6,
@@ -224,17 +299,43 @@ export function InteractivePbrStage({
               ? 0.3
               : 0,
         iridescenceIOR: 1.45,
-        clearcoat: materialParamsRef.current.transmission > 0 ? 0.55 : 0.25,
-        clearcoatRoughness: 0.12,
+        clearcoat: materialParamsRef.current.transmission > 0 ? 0.6 : 0.25,
+        clearcoatRoughness: 0.1,
       });
 
-      const specimen = new THREE.Mesh(geometry, physMaterial);
-      scene.add(specimen);
-      meshRef.current.material = physMaterial;
-      setMatReady((v) => v + 1);
+      const coreMesh = new THREE.Mesh(coreGeo, physMaterial);
+      assembly.add(coreMesh);
 
-      // Subtle reference ring behind the specimen gives transmissive glass crisp caustic refraction.
-      const ringGeo = new THREE.TorusGeometry(1.48, 0.014, 16, 96);
+      const extraDisposables: Array<{ dispose: () => void }> = [];
+      let outerRing: ThreeNS.Mesh | undefined;
+      let gimbalRing: ThreeNS.Mesh | undefined;
+
+      if (geometryPreset === 'orbital-lens') {
+        const titaniumGeo = new THREE.TorusGeometry(1.34, 0.048, 24, 110);
+        const titaniumMat = new THREE.MeshPhysicalMaterial({
+          color: 0xa2acb6,
+          metalness: 0.94,
+          roughness: 0.26,
+          envMapIntensity: 1.6,
+        });
+        outerRing = new THREE.Mesh(titaniumGeo, titaniumMat);
+        outerRing.rotation.set(0.55, 0.25, 0);
+        assembly.add(outerRing);
+
+        const apertureGeo = new THREE.TorusGeometry(1.12, 0.022, 18, 96);
+        const apertureMat = new THREE.MeshPhysicalMaterial({
+          color: 0x161c24,
+          metalness: 0.15,
+          roughness: 0.18,
+          clearcoat: 0.8,
+        });
+        gimbalRing = new THREE.Mesh(apertureGeo, apertureMat);
+        gimbalRing.rotation.set(-0.48, 0.65, 0.3);
+        assembly.add(gimbalRing);
+        extraDisposables.push(titaniumGeo, titaniumMat, apertureGeo, apertureMat);
+      }
+
+      const ringGeo = new THREE.TorusGeometry(1.52, 0.012, 16, 96);
       const ringMat = new THREE.MeshStandardMaterial({
         color: rig.keyColor,
         emissive: rig.keyColor,
@@ -243,7 +344,7 @@ export function InteractivePbrStage({
         metalness: 0.8,
       });
       const referenceRing = new THREE.Mesh(ringGeo, ringMat);
-      referenceRing.position.set(0, 0, -1.25);
+      referenceRing.position.set(0, 0, -1.3);
       referenceRing.rotation.set(0.32, -0.22, 0);
       scene.add(referenceRing);
 
@@ -255,17 +356,25 @@ export function InteractivePbrStage({
       keyLight.position.set(Math.cos(rad) * 4.2, 2.8, Math.sin(rad) * 4.2);
       scene.add(keyLight);
 
-      const rimLight = new THREE.DirectionalLight(rig.rimColor, 1.8);
+      const rimLight = new THREE.DirectionalLight(rig.rimColor, 1.85);
       rimLight.position.set(-3.4, -1.6, -2.2);
       scene.add(rimLight);
 
-      lightRef.current = { key: keyLight, rim: rimLight, ringMat, scene, colorCtor: THREE.Color };
+      sceneObjRef.current = {
+        material: physMaterial,
+        coreMesh,
+        outerRing,
+        gimbalRing,
+        key: keyLight,
+        rim: rimLight,
+        ringMat,
+        scene,
+      };
+      setMatReady((v) => v + 1);
 
       let dragging = false;
       let lastX = 0;
       let lastY = 0;
-      let rotY = 0.45;
-      let rotX = 0.22;
 
       const onDown = (e: PointerEvent) => {
         dragging = true;
@@ -274,8 +383,8 @@ export function InteractivePbrStage({
       };
       const onMove = (e: PointerEvent) => {
         if (!dragging) return;
-        rotY += (e.clientX - lastX) * 0.01;
-        rotX += (e.clientY - lastY) * 0.01;
+        rotationRef.current.y += (e.clientX - lastX) * 0.01;
+        rotationRef.current.x += (e.clientY - lastY) * 0.01;
         lastX = e.clientX;
         lastY = e.clientY;
       };
@@ -291,7 +400,7 @@ export function InteractivePbrStage({
       const onResize = () => {
         if (!containerRef.current || !renderer) return;
         const w = containerRef.current.clientWidth || 640;
-        const h = containerRef.current.clientHeight || 400;
+        const h = containerRef.current.clientHeight || (compact ? 360 : 430);
         camera.aspect = w / h;
         camera.updateProjectionMatrix();
         renderer.setSize(w, h);
@@ -303,21 +412,25 @@ export function InteractivePbrStage({
         window.removeEventListener('pointermove', onMove);
         window.removeEventListener('pointerup', onUp);
         window.removeEventListener('resize', onResize);
-        geometry.dispose();
+        coreMesh.geometry.dispose();
         physMaterial.dispose();
         ringGeo.dispose();
         ringMat.dispose();
         envRT.dispose();
-        for (const tex of activeTexturesRef.current) tex.dispose();
-        activeTexturesRef.current = [];
+        for (const d of extraDisposables) d.dispose();
+        for (const tex of Object.values(loadedChannelsRef.current)) tex?.dispose();
+        loadedChannelsRef.current = {};
         pbrMapsActiveRef.current = false;
       };
 
+      // Honest GPU probe including gl.finish() matching mount-glass.ts
+      const glCtx = glRenderer.getContext();
       const samples: number[] = [];
-      for (let i = 0; i < 6; i += 1) {
+      for (let i = 0; i < 8; i += 1) {
         const t0 = performance.now();
         glRenderer.render(scene, camera);
-        samples.push(performance.now() - t0);
+        glCtx.finish();
+        if (i >= 2) samples.push(performance.now() - t0);
       }
       samples.sort((a, b) => a - b);
       const median = samples[Math.floor(samples.length / 2)] ?? 0;
@@ -342,8 +455,16 @@ export function InteractivePbrStage({
       const animate = () => {
         if (disposed) return;
         if (visible && !document.hidden) {
-          if (!dragging) rotY += 0.0045;
-          specimen.rotation.set(rotX, rotY, 0);
+          if (!dragging) rotationRef.current.y += 0.0038;
+          coreMesh.rotation.set(rotationRef.current.x, rotationRef.current.y, 0);
+          if (outerRing) {
+            outerRing.rotation.y = rotationRef.current.y * 0.45;
+            outerRing.rotation.z += 0.0012;
+          }
+          if (gimbalRing) {
+            gimbalRing.rotation.x = rotationRef.current.x * 0.65;
+            gimbalRing.rotation.y = -rotationRef.current.y * 0.3;
+          }
           glRenderer.render(scene, camera);
         }
         rafId = requestAnimationFrame(animate);
@@ -358,33 +479,24 @@ export function InteractivePbrStage({
       cleanupEvents();
       renderer?.dispose();
     };
-  }, [plan.mode, plan.reason, material.optics.transmission]);
+  }, [plan.mode, plan.reason, geometryPreset, compact]);
 
-  // Asynchronously load & swap the 5 synthesized WebP PBR texture maps when a pack is present.
+  // Asynchronously load the 5 synthesized WebP PBR texture maps for mapped materials
   React.useEffect(() => {
-    const mat = meshRef.current.material;
+    const mat = sceneObjRef.current.material;
     const THREE = threeModRef.current;
     if (!mat || !THREE || plan.mode !== 'webgl' || probeBlocked) return;
 
     let cancelled = false;
-    const clearMaps = () => {
-      mat.map = null;
-      mat.normalMap = null;
-      mat.roughnessMap = null;
-      mat.metalnessMap = null;
-      mat.aoMap = null;
-      mat.aoMapIntensity = 0;
-      for (const tex of activeTexturesRef.current) tex.dispose();
-      activeTexturesRef.current = [];
+    const disposeLoaded = () => {
+      for (const tex of Object.values(loadedChannelsRef.current)) tex?.dispose();
+      loadedChannelsRef.current = {};
       pbrMapsActiveRef.current = false;
-      mat.color.setHex(MATERIAL_BASE_HEX[material.id] ?? 0x9aa3ad);
-      mat.roughness = materialParamsRef.current.roughness;
-      mat.metalness = materialParamsRef.current.metalness;
-      mat.needsUpdate = true;
     };
 
     if (!material.asset.pbrPackPath) {
-      clearMaps();
+      disposeLoaded();
+      applyChannelView(mat, 'composite', material);
       setPbrMapsStatus('scalar-only');
       return;
     }
@@ -418,40 +530,21 @@ export function InteractivePbrStage({
       loadTex(`${baseDir}/metalness.webp`, false),
       loadTex(`${baseDir}/ao.webp`, false),
     ])
-      .then((textures) => {
+      .then(([albedo, normal, roughTex, metalTex, ao]) => {
         if (cancelled) {
-          for (const t of textures) t.dispose();
+          for (const t of [albedo, normal, roughTex, metalTex, ao]) t.dispose();
           return;
         }
-        const [albedo, normal, rough, metal, ao] = textures;
-        for (const oldTex of activeTexturesRef.current) oldTex.dispose();
-        activeTexturesRef.current = textures;
-        mat.map = albedo;
-        mat.normalMap = normal;
-        mat.normalScale.set(1.15, 1.15);
-        mat.roughnessMap = rough;
-        mat.metalnessMap = metal;
-        mat.aoMap = ao;
-        mat.aoMapIntensity = 0.85;
-        mat.color.setHex(0xffffff);
+        disposeLoaded();
+        loadedChannelsRef.current = { albedo, normal, roughness: roughTex, metalness: metalTex, ao };
         pbrMapsActiveRef.current = true;
-        mat.roughness = Math.min(
-          1,
-          Math.max(0.05, materialParamsRef.current.roughness / Math.max(0.05, material.optics.roughness))
-        );
-        mat.metalness =
-          material.optics.metalness > 0.02
-            ? Math.min(
-                1,
-                Math.max(0, materialParamsRef.current.metalness / Math.max(0.05, material.optics.metalness))
-              )
-            : materialParamsRef.current.metalness;
-        mat.needsUpdate = true;
+        applyChannelView(mat, materialParamsRef.current.channelView, material);
         setPbrMapsStatus('active');
       })
       .catch(() => {
         if (!cancelled) {
-          clearMaps();
+          disposeLoaded();
+          applyChannelView(mat, 'composite', material);
           setPbrMapsStatus('scalar-only');
         }
       });
@@ -459,11 +552,34 @@ export function InteractivePbrStage({
     return () => {
       cancelled = true;
     };
-  }, [material.id, material.asset.pbrPackPath, material.optics.metalness, material.optics.roughness, plan.mode, probeBlocked, matReady]);
+  }, [material, plan.mode, probeBlocked, matReady, applyChannelView]);
+
+  const onStageKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      rotationRef.current.y -= 0.25;
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      rotationRef.current.y += 0.25;
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      rotationRef.current.x -= 0.2;
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      rotationRef.current.x += 0.2;
+    } else if (e.key === 'r' || e.key === 'R') {
+      rotationRef.current = { x: 0.22, y: 0.45 };
+    }
+  };
 
   if (plan.mode !== 'webgl' || probeBlocked) {
     return (
-      <div className="relative flex min-h-[380px] items-end overflow-hidden rounded-lg border border-hairline bg-primary p-5 md:min-h-[430px]">
+      <div
+        className={cn(
+          'relative flex items-end overflow-hidden rounded-lg border border-hairline bg-primary p-5',
+          compact ? 'min-h-[320px] md:min-h-[360px]' : 'min-h-[380px] md:min-h-[430px]'
+        )}
+      >
         <img
           src={material.asset.webSrc ?? '/assets/web/optical-glass.webp'}
           alt={`${material.name} static fallback`}
@@ -471,37 +587,50 @@ export function InteractivePbrStage({
           height={864}
           className="absolute inset-0 size-full object-cover"
         />
-        <div className="relative z-10 max-w-[540px] rounded-lg border border-hairline bg-glass-opaque p-5">
+        <div className="relative z-10 max-w-[540px] rounded-lg border border-hairline bg-glass-opaque p-4">
           <div className="font-mono text-xs text-accent-bright">3D GPU stage gated ({probeInfo.status})</div>
-          <h2 className="mt-1 text-headline-md font-semibold">{material.name}</h2>
-          <p className="mt-2 text-body-sm text-on-surface/80">{material.webBudget.reducedMotionRule}</p>
+          <p className="mt-1 text-body-sm text-on-surface/80">{material.webBudget.reducedMotionRule}</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="relative overflow-hidden rounded-lg border border-hairline bg-primary">
+    <div
+      tabIndex={0}
+      onKeyDown={onStageKeyDown}
+      role="region"
+      aria-label={`Interactive 3D PBR stage for ${material.name}. Drag or press arrow keys to orbit, R to reset.`}
+      className="relative overflow-hidden rounded-lg border border-hairline bg-primary focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus"
+    >
       <div
         ref={containerRef}
-        className="h-[380px] w-full cursor-grab active:cursor-grabbing md:h-[430px]"
-        aria-label={`Interactive 3D PBR specimen for ${material.name}. Drag to rotate.`}
+        className={cn(
+          'w-full cursor-grab active:cursor-grabbing',
+          compact ? 'h-[320px] md:h-[360px]' : 'h-[380px] md:h-[430px]'
+        )}
       />
-      <div className="pointer-events-none absolute top-4 left-4 flex flex-wrap gap-2">
-        <span className="rounded-full border border-hairline bg-primary/85 px-3 py-1 font-mono text-xs text-signal">
+      <div aria-live="polite" className="pointer-events-none absolute top-4 left-4 flex flex-wrap gap-2">
+        <span className="rounded-full border border-hairline bg-primary/90 px-3 py-1 font-mono text-xs text-signal">
           Live 3D PBR · {probeInfo.frameMs !== undefined ? `${probeInfo.frameMs.toFixed(2)} ms` : probeInfo.status}
         </span>
-        <span className="rounded-full border border-hairline bg-primary/85 px-3 py-1 font-mono text-xs text-accent-bright">
+        <span className="rounded-full border border-hairline bg-primary/90 px-3 py-1 font-mono text-xs text-accent-bright">
           {pbrMapsStatus === 'active'
-            ? '5 PBR maps active (1024px WebP)'
+            ? channelView === 'composite'
+              ? '5 PBR maps active (1024px WebP)'
+              : `Solo: ${channelView}.webp`
             : pbrMapsStatus === 'loading'
               ? 'Loading PBR maps...'
               : 'Scalar PBR preset'}
         </span>
-        <span className="rounded-full border border-hairline bg-primary/85 px-3 py-1 font-mono text-xs text-on-surface/80">
-          Drag mesh to orbit
+        <span className="hidden rounded-full border border-hairline bg-primary/90 px-3 py-1 font-mono text-xs text-on-surface/75 sm:inline-block">
+          Drag or arrow keys to orbit
         </span>
       </div>
     </div>
   );
+}
+
+function cn(...parts: Array<string | false | undefined>) {
+  return parts.filter(Boolean).join(' ');
 }

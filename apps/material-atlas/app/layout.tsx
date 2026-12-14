@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from 'next/font/google';
+import { Cormorant_Garamond, IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from 'next/font/google';
 import { SiteHeader } from '../src/components/SiteHeader.tsx';
 import './globals.css';
 
@@ -14,6 +14,12 @@ const serif = Instrument_Serif({
   weight: '400',
   style: ['normal', 'italic'],
   variable: '--font-instrument-serif',
+  display: 'swap',
+});
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500', '600'],
+  variable: '--font-cormorant',
   display: 'swap',
 });
 const mono = IBM_Plex_Mono({
@@ -39,7 +45,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable} dark`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${cormorant.variable} ${mono.variable} dark`}>
       <body className="font-sans antialiased selection:bg-accent/30 selection:text-on-surface">
         <a
           href="#main-content"

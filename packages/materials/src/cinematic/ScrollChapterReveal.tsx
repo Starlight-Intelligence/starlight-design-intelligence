@@ -7,8 +7,8 @@ export interface ScrollChapterRevealProps extends React.ComponentProps<'section'
   delayMs?: number;
 }
 
-// Progressively reveals a content chapter as it enters the viewport. When
-// prefers-reduced-motion is active, content renders immediately with zero displacement.
+// Progressively reveals a content chapter as it enters the viewport without adding
+// post-hydration flashes for above-the-fold sections or leaving persistent will-change hints.
 export function ScrollChapterReveal({
   children,
   className,
@@ -17,32 +17,31 @@ export function ScrollChapterReveal({
   ...props
 }: ScrollChapterRevealProps) {
   const ref = React.useRef<HTMLElement>(null);
-  const [revealed, setRevealed] = React.useState(true);
+  const [stage, setStage] = React.useState<'visible' | 'primed' | 'settled'>('visible');
 
   React.useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (mq.matches) {
-      setRevealed(true);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setStage('settled');
       return;
     }
 
     const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight * 0.95) {
-      setRevealed(true);
+    if (rect.top <= window.innerHeight * 1.05) {
+      setStage('settled');
       return;
     }
 
-    setRevealed(false);
+    setStage('primed');
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setRevealed(true);
+          setStage('settled');
           observer.disconnect();
         }
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -51,14 +50,15 @@ export function ScrollChapterReveal({
   return (
     <section
       ref={ref}
-      data-chapter-revealed={revealed ? 'true' : 'false'}
+      data-chapter-revealed={stage === 'primed' ? 'false' : 'true'}
       style={{
-        transitionDelay: revealed ? `${delayMs}ms` : '0ms',
+        transitionDelay: stage === 'settled' ? `${delayMs}ms` : '0ms',
         ...style,
       }}
       className={cn(
-        'transition-all duration-500 ease-out will-change-[transform,opacity]',
-        revealed ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0',
+        'transition-[transform,opacity] duration-500 ease-out',
+        stage === 'primed' && 'translate-y-4 opacity-0 will-change-[transform,opacity]',
+        stage !== 'primed' && 'translate-y-0 opacity-100',
         className
       )}
       {...props}

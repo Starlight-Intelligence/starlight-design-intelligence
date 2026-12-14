@@ -12,7 +12,7 @@ import {
 import { VECTOR_ORNAMENTS } from '@starlight/materials/icons';
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@starlight/materials/primitives';
 import { ArrowRight, Grid3X3, Layers, Table2 } from 'lucide-react';
-import { ESTATE_PROGRESS_LAYERS, GENERATED_ASSETS } from '../data/atlas-runtime.ts';
+import { ESTATE_PROGRESS_LAYERS, GENERATED_ASSETS, PBR_PACK_RECORDS } from '../data/atlas-runtime.ts';
 import { UniverseGlyph } from './StarlightOrnaments.tsx';
 
 type ViewMode = 'gallery' | 'canvas' | 'matrix';
@@ -44,39 +44,36 @@ export function StudioHubClient() {
             <span className="size-2 rounded-full bg-signal" aria-hidden="true" />
             <span>Starlight Cinematic Web & Material Intelligence</span>
           </div>
-          <h1 className="text-headline-lg font-semibold tracking-headline-lg text-balance md:text-display md:tracking-display">
-            One material system across <em className="font-serif font-normal text-accent-bright">five visual worlds.</em>
+          <h1 className="text-display leading-[1.03] font-semibold tracking-display text-balance">
+            One material system
+            <span className="block text-on-surface/60">across five visual worlds.</span>
           </h1>
-          <p className="max-w-[60ch] text-body-lg text-on-surface/80">
-            Inspect 15 master-ready materials and 6 synthesized PBR texture packs in the Live 3D PBR Lab, explore 12 portable shadcn components, 52 SHA-verified assets, and launch both working Flagship experiences.
+          <p className="max-w-[58ch] text-body-md text-on-surface/80 md:text-body-lg">
+            15 calibrated materials, 6 synthesized 1024px WebP PBR packs, 12 portable shadcn components, and two flagship web experiences backed by 52 DAM-verified files.
           </p>
           <div className="flex flex-wrap gap-3 pt-1">
             <Button material="paper" asChild>
               <Link href="/flagships/optical-intelligence">
-                <span>Optical Intelligence Flagship</span>
+                <span>Explore Optical Flagship</span>
                 <ArrowRight className="size-4" />
               </Link>
             </Button>
             <Button material="ink" asChild>
-              <Link href="/flagships/arcanea-worldforge">
-                <span>Arcanea Worldforge Portal</span>
-              </Link>
-            </Button>
-            <Button material="ink" asChild>
               <Link href="/materials">
-                <span>Material Atlas (15)</span>
+                <span>Open Material Atlas (15)</span>
               </Link>
             </Button>
-            <Button material="ink" asChild>
-              <Link href="/kits">
-                <span>Kits &amp; Polar contracts</span>
-              </Link>
-            </Button>
-            <Button material="ink" asChild>
-              <a href="/portal-offline.html" target="_blank" rel="noreferrer">
-                <span>Portable HTML portal</span>
-              </a>
-            </Button>
+          </div>
+          <div className="flex flex-wrap gap-4 pt-1 font-mono text-xs text-on-surface/70">
+            <Link href="/flagships/arcanea-worldforge" className="hover:text-accent-bright hover:underline">
+              Arcanea Worldforge Portal
+            </Link>
+            <Link href="/kits" className="hover:text-accent-bright hover:underline">
+              Kits &amp; Polar Contracts
+            </Link>
+            <a href="/portal-offline.html" target="_blank" rel="noreferrer" className="hover:text-accent-bright hover:underline">
+              Offline HTML Portal
+            </a>
           </div>
         </div>
 
@@ -93,8 +90,8 @@ export function StudioHubClient() {
             />
             <div className="absolute inset-x-0 bottom-0 border-t border-hairline bg-primary/80 px-4 py-3 backdrop-blur-sm">
               <div className="flex items-center justify-between gap-3 text-label-sm">
-                <span className="font-medium text-on-surface">Flagship 01: Starlight Orbital Glass</span>
-                <span className="font-mono text-xs text-signal">43.8 KB WebP · Tier B</span>
+                <span className="font-medium text-on-surface">Flagship 01: Starlight Optical Intelligence</span>
+                <span className="font-mono text-xs text-signal">Tier B WebP · 1344x756</span>
               </div>
             </div>
           </div>
@@ -105,36 +102,34 @@ export function StudioHubClient() {
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-hairline pb-4">
           <div>
             <h2 id="progress-heading" className="text-headline-md font-semibold tracking-headline-md">
-              System build status across estate layers
+              System build ledger across estate layers
             </h2>
             <p className="mt-1 text-body-sm text-on-surface/70">
-              Every badge distinguishes verified local code and generated masters from pending cloud deploys and draft pricing.
+              Distinguishes verified Tier B web artifacts and tested local code from pending 4K EXR archival bakes, cloud deploys, and Polar checkout activation.
             </p>
           </div>
           <span className="font-mono text-xs text-on-surface/65">
-            {MATERIAL_CATALOG.length}/15 masters · {GENERATED_ASSETS.length} assets · {VECTOR_ORNAMENTS.length} icons · {COMMERCIAL_KITS.length} kits
+            {MATERIAL_CATALOG.length} materials · {GENERATED_ASSETS.length} Tier B renders · {PBR_PACK_RECORDS.length * 5} PBR maps · {VECTOR_ORNAMENTS.length} SVG marks
           </span>
         </div>
 
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div className="divide-y divide-hairline border-y border-hairline">
           {ESTATE_PROGRESS_LAYERS.map((layer) => (
-            <Card key={layer.id} material="ink" className="gap-3">
-              <CardHeader className="gap-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs text-on-surface/60">{layer.owner}</span>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 font-mono text-xs ${STATUS_STYLE[layer.status] ?? 'border-hairline text-on-surface/70'}`}
-                  >
-                    {layer.status}
-                  </span>
-                </div>
-                <CardTitle className="text-body-lg font-semibold">{layer.layer}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-2 pt-0">
+            <div
+              key={layer.id}
+              className="grid gap-2 py-4 md:grid-cols-[180px_1fr_auto] md:items-center md:gap-6"
+            >
+              <span className="font-mono text-xs text-on-surface/60">{layer.owner}</span>
+              <div className="space-y-1">
+                <div className="text-body-md font-semibold text-on-surface">{layer.layer}</div>
                 <p className="text-body-sm text-on-surface/75">{layer.detail}</p>
-                <p className="truncate font-mono text-xs text-on-surface/55">{layer.artifactPath}</p>
-              </CardContent>
-            </Card>
+              </div>
+              <span
+                className={`justify-self-start rounded-full border px-2.5 py-0.5 font-mono text-xs md:justify-self-end ${STATUS_STYLE[layer.status] ?? 'border-hairline text-on-surface/70'}`}
+              >
+                {layer.status}
+              </span>
+            </div>
           ))}
         </div>
       </section>

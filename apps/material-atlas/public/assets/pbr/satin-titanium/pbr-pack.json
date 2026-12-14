@@ -3,6 +3,8 @@
   "material_id": "satin-titanium",
   "title": "Satin Titanium",
   "universe": "starlight",
+  "resolution_class": "web-pbr-1024-derived",
+  "archival_4k_status": "pending-4k-16bit-exr-bake",
   "derived_from_master": "/assets/masters/satin-titanium.jpg",
   "provenance_sidecar": "/assets/provenance/satin-titanium.vis.provenance.json",
   "rights_status": "owned-generated",
@@ -12,7 +14,7 @@
     "metalness": 0.94,
     "transmission": 0.0
   },
-  "generated_at": "2026-12-14T03:12:05.761832+00:00",
+  "generated_at": "2026-12-14T12:53:41.502875+00:00",
   "pack_manifest": "/assets/pbr/satin-titanium/pbr-pack.json",
   "channels": [
     {

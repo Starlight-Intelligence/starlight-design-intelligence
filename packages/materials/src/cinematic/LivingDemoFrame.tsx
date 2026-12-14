@@ -72,7 +72,7 @@ export function LivingDemoFrame({ title, subtitle, tabs, className }: LivingDemo
                 onClick={() => setSelectedIndex(idx)}
                 onKeyDown={(e) => onTabKeyDown(e, idx)}
                 className={cn(
-                  'rounded-full px-4 py-1.5 text-label-sm font-medium',
+                  'min-h-11 rounded-full px-4 py-1.5 text-label-sm font-medium md:min-h-9',
                   active ? materialClasses('paper', true) : materialClasses('ink', true)
                 )}
               >

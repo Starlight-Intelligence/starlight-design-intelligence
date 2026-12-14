@@ -5,11 +5,25 @@
 @theme inline {
   --font-sans: var(--font-instrument-sans), system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-arcanea: var(--font-cormorant), Georgia, serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 :root {
   color-scheme: dark;
+  --text-display: clamp(2.125rem, 4.4vw + 0.85rem, 4.5rem);
+  --text-headline-lg: clamp(1.5rem, 2.1vw + 0.7rem, 2.375rem);
+  --text-headline-md: clamp(1.2rem, 1.1vw + 0.75rem, 1.5rem);
+}
+
+/* Scope Arcanea universe surfaces to twilight slate + antique brass without mutating shared DESIGN.md tokens */
+[data-universe="arcanea"] {
+  --sl-color-surface: #050912;
+  --sl-color-primary: #050912;
+  --sl-color-glass-opaque: #0b111e;
+  --sl-color-accent: #c59b52;
+  --sl-color-accent-bright: #e5c37e;
+  --sl-color-signal: #7dd3e4;
 }
 
 body {

@@ -14,7 +14,7 @@
   "checkoutEnvVar": "NEXT_PUBLIC_POLAR_CHECKOUT_AI_LAUNCH_KIT_URL",
   "fulfillment": {
     "r2Bucket": "starlight-media-private",
-    "r2Key": "kits/optical-intelligence-kit/optical-intelligence-kit-v2.zip",
+    "r2Key": "kits/optical-intelligence-kit/optical-intelligence-kit-v2.0.0.zip",
     "licenseFile": "kits/optical-intelligence-kit/LICENSE-COMMERCIAL.md",
     "refundWindowDays": 14
   },

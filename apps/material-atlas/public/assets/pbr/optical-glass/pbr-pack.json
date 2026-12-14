@@ -3,6 +3,8 @@
   "material_id": "optical-glass",
   "title": "Optical Glass",
   "universe": "starlight",
+  "resolution_class": "web-pbr-1024-derived",
+  "archival_4k_status": "pending-4k-16bit-exr-bake",
   "derived_from_master": "/assets/masters/optical-glass.jpg",
   "provenance_sidecar": "/assets/provenance/optical-glass.vis.provenance.json",
   "rights_status": "owned-generated",
@@ -12,7 +14,7 @@
     "metalness": 0.0,
     "transmission": 0.96
   },
-  "generated_at": "2026-12-14T03:12:04.393828+00:00",
+  "generated_at": "2026-12-14T12:53:39.829033+00:00",
   "pack_manifest": "/assets/pbr/optical-glass/pbr-pack.json",
   "channels": [
     {

@@ -14,12 +14,22 @@ import {
 import { GlassSurface, type GlassState } from '@starlight/materials/glass';
 import { Button, Card, CardContent, CardHeader, CardTitle } from '@starlight/materials/primitives';
 import { CopyButton } from './CopyButton.tsx';
-import { InteractivePbrStage } from './InteractivePbrStage.tsx';
+import { InteractivePbrStage, type PbrChannelView } from './InteractivePbrStage.tsx';
 import { UniverseGlyph } from './StarlightOrnaments.tsx';
+import { PBR_PACK_RECORDS } from '../data/atlas-runtime.ts';
 
 type DegradationSim = 'auto' | 'css-lite' | 'reduced-motion' | 'reduced-transparency';
 type StageViewMode = 'macro-optical' | 'live-3d-pbr';
 type InspectorTab = 'optics' | 'prompts' | 'code' | 'provenance';
+
+const CHANNEL_OPTIONS: readonly { id: PbrChannelView; label: string }[] = [
+  { id: 'composite', label: 'Composite' },
+  { id: 'albedo', label: 'Albedo' },
+  { id: 'normal', label: 'Normal' },
+  { id: 'roughness', label: 'Roughness' },
+  { id: 'metalness', label: 'Metalness' },
+  { id: 'ao', label: 'AO' },
+];
 
 const CATEGORY_LABELS: Record<MaterialCategory | 'all', string> = {
   all: 'All materials (15)',
@@ -29,10 +39,10 @@ const CATEGORY_LABELS: Record<MaterialCategory | 'all', string> = {
 };
 
 const RIG_STAGE_BACKDROP: Record<LightingRigId, string> = {
-  observatory: 'bg-[radial-gradient(circle_at_75%_22%,rgba(240,200,126,0.16),transparent_48%),radial-gradient(circle_at_20%_80%,rgba(130,216,230,0.10),transparent_55%)]',
-  daylight: 'bg-[radial-gradient(circle_at_50%_10%,rgba(239,237,231,0.22),transparent_60%)]',
-  arcane: 'bg-[radial-gradient(circle_at_68%_35%,rgba(130,216,230,0.22),transparent_52%),radial-gradient(circle_at_25%_75%,rgba(201,161,92,0.12),transparent_50%)]',
-  collector: 'bg-[radial-gradient(circle_at_20%_25%,rgba(201,161,92,0.24),transparent_52%)]',
+  observatory: 'bg-[radial-gradient(circle_at_75%_22%,color-mix(in_oklab,var(--sl-color-accent-bright)_16%,transparent),transparent_48%)]',
+  daylight: 'bg-[radial-gradient(circle_at_50%_10%,color-mix(in_oklab,var(--sl-color-on-surface)_18%,transparent),transparent_60%)]',
+  arcane: 'bg-[radial-gradient(circle_at_68%_35%,color-mix(in_oklab,var(--sl-color-signal)_18%,transparent),transparent_52%)]',
+  collector: 'bg-[radial-gradient(circle_at_20%_25%,color-mix(in_oklab,var(--sl-color-accent)_18%,transparent),transparent_52%)]',
 };
 
 export function MaterialAtlasClient() {
@@ -41,6 +51,7 @@ export function MaterialAtlasClient() {
   const [categoryFilter, setCategoryFilter] = React.useState<MaterialCategory | 'all'>('all');
   const [lightingRig, setLightingRig] = React.useState<LightingRigId>('observatory');
   const [stageMode, setStageMode] = React.useState<StageViewMode>('macro-optical');
+  const [channelView, setChannelView] = React.useState<PbrChannelView>('composite');
   const [degradationSim, setDegradationSim] = React.useState<DegradationSim>('auto');
   const [inspectorTab, setInspectorTab] = React.useState<InspectorTab>('optics');
   const [glassState, setGlassState] = React.useState<GlassState>({ mode: 'css', reason: 'server' });
@@ -84,20 +95,23 @@ export function MaterialAtlasClient() {
   const activeUniverse = VISUAL_UNIVERSES.find((u) => u.id === activeMaterial.universe);
   const activeRig = LIGHTING_RIGS.find((r) => r.id === lightingRig) ?? LIGHTING_RIGS[0]!;
   const stagePoster = activeMaterial.asset.webSrc ?? '/assets/web/optical-glass.webp';
+  const activePbrPack = PBR_PACK_RECORDS.find((p) => p.materialId === activeMaterial.id);
 
   const showWebglGlass =
     stageMode === 'macro-optical' && degradationSim === 'auto' && activeMaterial.usesWebglRefraction;
 
   return (
-    <main className="mx-auto max-w-[1280px] space-y-10 px-4 py-10 md:px-8 md:py-12">
-      <header className="flex flex-col gap-4 border-b border-hairline pb-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-2">
-          <p className="font-mono text-xs text-accent-bright">Starlight Material Atlas v2 (15/15 master-ready)</p>
+    <main className="mx-auto max-w-[1280px] space-y-8 px-4 py-8 md:px-8 md:py-10">
+      <header className="flex flex-col gap-4 border-b border-hairline pb-5 lg:flex-row lg:items-end lg:justify-between">
+        <div className="space-y-1.5">
+          <p className="font-mono text-xs text-accent-bright">
+            Starlight Material Atlas v2 · 15 materials (6 PBR packs · 9 scalar presets)
+          </p>
           <h1 className="text-headline-lg font-semibold tracking-headline-lg text-balance">
-            Fifteen digital materials across <em className="font-serif font-normal text-accent-bright">optics, metal, crystal, and leather.</em>
+            Fifteen surfaces across optics, steel, crystal, and archival binding.
           </h1>
-          <p className="max-w-[64ch] text-body-md text-on-surface/75">
-            Inspect every material with its studio macro photograph, toggle the gated Live 3D PBR specimen lab, test reduced-motion and reduced-transparency fallbacks, and copy prompts or install snippets.
+          <p className="max-w-[64ch] text-body-sm text-on-surface/75 md:text-body-md">
+            Toggle Live 3D PBR shading, solo individual 1024px WebP maps, test reduced-motion fallbacks, and verify Tier B web assets versus pending 4K EXR archival bakes.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -107,12 +121,12 @@ export function MaterialAtlasClient() {
             </Link>
           </Button>
           <Button material="ink" size="sm" asChild>
-            <Link href="/kits">View kits & packages</Link>
+            <Link href="/kits">View kits &amp; packages</Link>
           </Button>
         </div>
       </header>
 
-      <section aria-label="Material filters" className="space-y-3">
+      <section aria-label="Material filters" className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-wrap gap-2">
           {(Object.keys(CATEGORY_LABELS) as (MaterialCategory | 'all')[]).map((cat) => (
             <Button
@@ -128,39 +142,61 @@ export function MaterialAtlasClient() {
           ))}
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          <Button
-            type="button"
-            material={universeFilter === 'all' ? 'paper' : 'ink'}
-            size="sm"
-            onClick={() => setUniverseFilter('all')}
+        <label className="flex items-center gap-2 text-xs">
+          <span className="font-mono text-on-surface/65">Universe</span>
+          <select
+            value={universeFilter}
+            onChange={(e) => setUniverseFilter(e.target.value as UniverseId | 'all')}
+            aria-label="Filter by universe"
+            className="min-h-11 rounded-full border border-hairline bg-glass-opaque px-3.5 text-xs text-on-surface focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus md:min-h-9"
           >
-            All universes
-          </Button>
-          {VISUAL_UNIVERSES.map((u) => (
-            <Button
-              key={u.id}
-              type="button"
-              material={universeFilter === u.id ? 'paper' : 'ink'}
-              size="sm"
-              onClick={() => setUniverseFilter(u.id)}
-            >
-              <UniverseGlyph universe={u.id} className="size-3.5" />
-              <span>{u.name}</span>
-            </Button>
-          ))}
-        </div>
+            <option value="all">All universes (5)</option>
+            {VISUAL_UNIVERSES.map((u) => (
+              <option key={u.id} value={u.id}>
+                {u.name}
+              </option>
+            ))}
+          </select>
+        </label>
       </section>
 
-      <div className="grid gap-8 lg:grid-cols-[310px_1fr]">
-        <aside aria-label="Material index" className="space-y-2">
+      {/* Compact mobile specimen scroller so the main inspection stage stays above the 390px fold */}
+      <nav aria-label="Quick material selector" className="flex w-full max-w-full min-w-0 gap-2 overflow-x-auto pb-1 lg:hidden">
+        {filteredMaterials.map((item) => {
+          const selected = item.id === activeMaterial.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                setSelectedId(item.id);
+                setChannelView('composite');
+              }}
+              className={
+                selected
+                  ? 'flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-accent bg-glass-opaque px-3.5 text-xs font-medium text-on-surface'
+                  : 'flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-hairline bg-primary px-3.5 text-xs text-on-surface/75'
+              }
+            >
+              <span>{item.name}</span>
+              {item.asset.pbrPackPath && <span className="font-mono text-[10px] text-signal">PBR</span>}
+            </button>
+          );
+        })}
+      </nav>
+
+      <div className="grid min-w-0 gap-8 lg:grid-cols-[300px_1fr]">
+        <aside aria-label="Material index" className="hidden space-y-2 lg:block">
           {filteredMaterials.map((item) => {
             const selected = item.id === activeMaterial.id;
             return (
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setSelectedId(item.id)}
+                onClick={() => {
+                  setSelectedId(item.id);
+                  setChannelView('composite');
+                }}
                 className={
                   selected
                     ? 'flex min-h-14 w-full items-center justify-between gap-3 rounded-lg border border-accent bg-glass-opaque px-3 py-2.5 text-left transition-[border-color,background-color] duration-120 focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus'
@@ -186,15 +222,15 @@ export function MaterialAtlasClient() {
                   </div>
                 </div>
                 <span className="shrink-0 rounded-full border border-signal/40 px-2 py-0.5 font-mono text-[11px] text-signal">
-                  Master
+                  {item.asset.pbrPackPath ? '5-PBR' : 'WebP'}
                 </span>
               </button>
             );
           })}
         </aside>
 
-        <section aria-label="Material inspection stage" className="space-y-6">
-          <div className="flex flex-col gap-4 rounded-lg border border-hairline bg-glass-opaque p-5">
+        <section aria-label="Material inspection stage" className="min-w-0 space-y-6">
+          <div className="flex min-w-0 flex-col gap-4 rounded-lg border border-hairline bg-glass-opaque p-4 sm:p-5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Stage view mode">
                 <Button
@@ -316,7 +352,24 @@ export function MaterialAtlasClient() {
                   metalness={tunedMetalness}
                   ior={tunedIor}
                   keyAngleDeg={keyAngleDeg}
+                  channelView={channelView}
                 />
+                {activePbrPack && (
+                  <div className="flex flex-wrap gap-1.5" role="group" aria-label="Solo shader channel">
+                    {CHANNEL_OPTIONS.map((ch) => (
+                      <Button
+                        key={ch.id}
+                        type="button"
+                        size="sm"
+                        material={channelView === ch.id ? 'paper' : 'ink'}
+                        aria-pressed={channelView === ch.id}
+                        onClick={() => setChannelView(ch.id)}
+                      >
+                        {ch.label}
+                      </Button>
+                    ))}
+                  </div>
+                )}
                 <div className="grid gap-4 rounded-md border border-hairline bg-primary/80 p-4 sm:grid-cols-4">
                   <label className="space-y-1.5 text-xs">
                     <span className="flex justify-between font-mono text-on-surface/75">
@@ -409,15 +462,27 @@ export function MaterialAtlasClient() {
                   ['code', 'Code & shadcn'],
                   ['provenance', 'DAM & provenance'],
                 ] as const
-              ).map(([tab, label]) => (
+              ).map(([tab, label], idx, arr) => (
                 <Button
                   key={tab}
                   type="button"
+                  id={`atlas-tab-${tab}`}
                   role="tab"
                   size="sm"
                   aria-selected={inspectorTab === tab}
+                  aria-controls={`atlas-panel-${tab}`}
+                  tabIndex={inspectorTab === tab ? 0 : -1}
                   material={inspectorTab === tab ? 'paper' : 'ink'}
                   onClick={() => setInspectorTab(tab)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'ArrowRight') {
+                      e.preventDefault();
+                      setInspectorTab(arr[(idx + 1) % arr.length]![0]);
+                    } else if (e.key === 'ArrowLeft') {
+                      e.preventDefault();
+                      setInspectorTab(arr[(idx - 1 + arr.length) % arr.length]![0]);
+                    }
+                  }}
                 >
                   {label}
                 </Button>
@@ -425,7 +490,7 @@ export function MaterialAtlasClient() {
             </div>
 
             {inspectorTab === 'optics' && (
-              <div className="mt-5 space-y-6">
+              <div id="atlas-panel-optics" role="tabpanel" aria-labelledby="atlas-tab-optics" className="mt-5 space-y-6">
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
                   {[
                     ['IOR', String(tunedIor.toFixed(2))],
@@ -441,13 +506,53 @@ export function MaterialAtlasClient() {
                   ))}
                 </div>
 
+                {activePbrPack ? (
+                  <div className="space-y-3 rounded-md border border-hairline bg-primary/65 p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-xs">
+                      <span className="text-signal">Inspectable 1024px WebP PBR Maps (5 channels verified)</span>
+                      <span className="text-on-surface/60">4K 16-bit EXR archival bake pending</span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+                      {activePbrPack.channels.map((ch) => (
+                        <a
+                          key={ch.channel}
+                          href={ch.localPath}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="overflow-hidden rounded-md border border-hairline bg-glass-opaque hover:border-accent"
+                        >
+                          <img
+                            src={ch.localPath}
+                            alt={`${activeMaterial.name} ${ch.channel} PBR channel`}
+                            width={256}
+                            height={256}
+                            loading="lazy"
+                            className="aspect-square w-full object-cover"
+                          />
+                          <div className="flex items-center justify-between px-2.5 py-2 font-mono text-[11px]">
+                            <span className="text-accent-bright">{ch.channel}</span>
+                            <span className="text-on-surface/65">{ch.kb} KB</span>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <div className="rounded-md border border-hairline bg-primary/65 p-4 text-body-sm text-on-surface/80">
+                    <div className="font-mono text-xs text-accent-bright">Scalar Physical Preset (Tier B WebP macro only)</div>
+                    <p className="mt-1 text-xs text-on-surface/70">
+                      This secondary material renders from its Tier B WebP macro poster plus calibrated scalar optics; the 5-map 1024px/4K PBR texture bake is queued per docs/archival-material-and-film-workflow.md.
+                    </p>
+                  </div>
+                )}
+
                 <div className="overflow-x-auto rounded-md border border-hairline">
                   <table className="w-full min-w-[520px] border-collapse text-left text-body-sm">
                     <thead>
                       <tr className="border-b border-hairline bg-primary/80 text-xs text-on-surface/75">
-                        <th className="px-3 py-2.5 font-medium">Channel</th>
-                        <th className="px-3 py-2.5 font-medium">Format</th>
-                        <th className="px-3 py-2.5 font-medium">Resolution</th>
+                        <th className="px-3 py-2.5 font-medium">Target Channel Spec</th>
+                        <th className="px-3 py-2.5 font-medium">Archival Target</th>
+                        <th className="px-3 py-2.5 font-medium">Current Web Status</th>
                         <th className="px-3 py-2.5 font-medium">Physical role</th>
                       </tr>
                     </thead>
@@ -455,8 +560,12 @@ export function MaterialAtlasClient() {
                       {activeMaterial.pbrMaps.map((channel) => (
                         <tr key={channel.channel}>
                           <td className="px-3 py-2.5 font-mono text-xs text-accent-bright">{channel.channel}</td>
-                          <td className="px-3 py-2.5 font-mono text-xs text-on-surface/80">{channel.bitDepth}</td>
-                          <td className="px-3 py-2.5 font-mono text-xs text-on-surface/80">{channel.resolution}</td>
+                          <td className="px-3 py-2.5 font-mono text-xs text-on-surface/80">{channel.bitDepth} · {channel.resolution.split('/')[0]}</td>
+                          <td className="px-3 py-2.5 font-mono text-xs text-signal">
+                            {activePbrPack && ['albedo', 'normal', 'roughness', 'metalness', 'ao'].includes(channel.channel)
+                              ? '1024px WebP live'
+                              : 'Archival bake pending'}
+                          </td>
                           <td className="px-3 py-2.5 text-xs text-on-surface/75">{channel.purpose}</td>
                         </tr>
                       ))}

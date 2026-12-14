@@ -1,0 +1,336 @@
+{
+  "schema": "starlight.kit-release-manifest.v1",
+  "productSlug": "optical-intelligence-kit",
+  "version": "2.0.0",
+  "archiveName": "optical-intelligence-kit-v2.0.0.zip",
+  "archiveRelativePath": "kits/optical-intelligence-kit/.dist/optical-intelligence-kit-v2.0.0.zip",
+  "archiveBytes": 727428,
+  "archiveSha256": "9e5fa06f3264e615e33156321db452d8e2c26468053e1c9bae638cf0c071161f",
+  "r2FulfillmentTarget": {
+    "bucket": "starlight-media-private",
+    "key": "kits/optical-intelligence-kit/optical-intelligence-kit-v2.0.0.zip"
+  },
+  "memberCount": 64,
+  "members": [
+    {
+      "path": "apps/material-atlas/public/assets/pbr/obsidian/albedo.webp",
+      "bytes": 39576,
+      "sha256": "b403c4b12790498c1778b55b33245d9b7953afd79f51f2f74cd473aa6a068460"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/obsidian/ao.webp",
+      "bytes": 26092,
+      "sha256": "bad1f1395daa7c8d7d6c18264dced2f4648ff3c272a90b9b6d19c916d5d5ad5e"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/obsidian/metalness.webp",
+      "bytes": 1926,
+      "sha256": "417265118aca1ce8b15ef7d129365379c8f11c18b19e00b9db74f0a6684bae85"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/obsidian/normal.webp",
+      "bytes": 51626,
+      "sha256": "41f66dc96ecff57d1610e029d4683f2c88562dcb68cd1b674491f0abcffafbd1"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/obsidian/pbr-pack.json",
+      "bytes": 2906,
+      "sha256": "493d1ed509873f7f1d199d3cd6df13bbc649ae749f35ab1661eacb358c9a0992"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/obsidian/roughness.webp",
+      "bytes": 6222,
+      "sha256": "acc6c8bffa9e9fcfc6b2a9a163f59b60da9651b4c39eeaeaaec6577e1d141e9f"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/optical-glass/albedo.webp",
+      "bytes": 60542,
+      "sha256": "0547d0eea5c936c67cbc64631dc4db90513d225e219542f774c9c99906ab593a"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/optical-glass/ao.webp",
+      "bytes": 36024,
+      "sha256": "ca863756bc458083c9434741830aa567a1a48f67ef12662db0a9e4a724a4200f"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/optical-glass/metalness.webp",
+      "bytes": 1926,
+      "sha256": "15619b955de521c02d4d70a7ee111bfc75a50c79fc3fd7306d33f4175233f469"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/optical-glass/normal.webp",
+      "bytes": 53264,
+      "sha256": "405cd3d5546a35020e4ee410a03a40e00a23d4ea0253bd6e42c91ae684ed7bf8"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/optical-glass/pbr-pack.json",
+      "bytes": 2981,
+      "sha256": "6d7798e434107243f3edf9a07c8522cbe5feab0b3dceafa0a37bdf222ff7b40b"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/optical-glass/roughness.webp",
+      "bytes": 4240,
+      "sha256": "520467d5dfc53bb67739ca6247178bfe52b31e74e5b683e9213c662c26c2cb91"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/satin-titanium/albedo.webp",
+      "bytes": 120392,
+      "sha256": "aa8f4f07ec61784aa0f19665186c688d645256b542f6d47072d8b14130f3cd40"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/satin-titanium/ao.webp",
+      "bytes": 75466,
+      "sha256": "cce24cfc33ecfdac7dfcb90a92201b04cf3f9bf6ae980d1657d69b2e58f45233"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/satin-titanium/metalness.webp",
+      "bytes": 3452,
+      "sha256": "3662209b9046afbaaea9f43c0d0643938d4f89ebf30ef63072d6becf1de1cad8"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/satin-titanium/normal.webp",
+      "bytes": 141450,
+      "sha256": "a2da05ee573e4f227cd8d2003588657c055849717bf2922ab79ac6aa1d8149d7"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/satin-titanium/pbr-pack.json",
+      "bytes": 2998,
+      "sha256": "867a6bde20c9d0173b27149d8ea5998ab99a99b3dbd69490caa6219d0526677a"
+    },
+    {
+      "path": "apps/material-atlas/public/assets/pbr/satin-titanium/roughness.webp",
+      "bytes": 7528,
+      "sha256": "fcb4a9a6824bead100152cca6a9db845ffd574e16ba1528110359c321a09e2bc"
+    },
+    {
+      "path": "docs/archival-material-and-film-workflow.md",
+      "bytes": 5993,
+      "sha256": "7205605e2fe129371881a197755e3e7e5492c1cb2cef10e8cd2019fac00fc91c"
+    },
+    {
+      "path": "docs/operation-atelier-architecture.md",
+      "bytes": 3863,
+      "sha256": "c2be8ca278f610320a3f4b317f4ff1308fc444c3d2e3a413058939c73f8a3af6"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/CHECKOUT-CONTRACT.json",
+      "bytes": 919,
+      "sha256": "617da4b49219770797b1aca8dfd8e5e48843b40cca76c7aea56646bcbf9da4c7"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/CUSTOMIZATION-GUIDE.md",
+      "bytes": 2189,
+      "sha256": "80b89252fa29cb23808586e2f797856ea82b1ef6a0872fe250a21e5ac5dff124"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/INSTALL.md",
+      "bytes": 1310,
+      "sha256": "484840761f774c500cfb1ee0dfe420838f579591f7432839ed9738173d4a968a"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/LICENSE-COMMERCIAL.md",
+      "bytes": 1429,
+      "sha256": "8a06965267da675675ed0a38fa6e51da8b39251b8abbf625f99e09655083787f"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/PLAYBOOK.md",
+      "bytes": 1949,
+      "sha256": "9f78ffeb71b79b6ce1b80214e4e6c1d6fc17bf56d32d0e256c3dbb3236f99af2"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/PRODUCT.md",
+      "bytes": 2173,
+      "sha256": "d2300583e4a8df737773ca6dcb43ccf90b4bc3de449ddb044c10ab990e5fc39f"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/boilerplate/app/globals.css",
+      "bytes": 496,
+      "sha256": "bc19be479cf8d411c9c804b0a33f1e1a93a20ea40f2119f4134357fd95ed5910"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/boilerplate/app/layout.tsx",
+      "bytes": 1084,
+      "sha256": "ed8aa6d7a26b339809e2ff41b03e758566dab2f36a72134aa67d23e131e3af58"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/boilerplate/app/page.tsx",
+      "bytes": 3064,
+      "sha256": "893fd066c33e6443eecfa8c3f9c3ea2e1660db94bd7da9dc977f820b74adf31a"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/boilerplate/components.json",
+      "bytes": 560,
+      "sha256": "f5eb798df192e1e553e683165b6a0033a258791ef4c26faafd8115234eeed24c"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/boilerplate/next.config.ts",
+      "bytes": 150,
+      "sha256": "f2f560cb50a6fad7911391488100f3d71a96b9e360437c8a62d808e29e55b267"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/boilerplate/package.json",
+      "bytes": 747,
+      "sha256": "f0f355a468d97961a01e89b175296e998548fde0c135ab22032ee63154650253"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/boilerplate/postcss.config.mjs",
+      "bytes": 94,
+      "sha256": "9ca55411b62b2c9cc5631a3e6c631d80c8b8171c7b9ea1e19f83400f4100e910"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/boilerplate/tsconfig.json",
+      "bytes": 613,
+      "sha256": "9110646f03295e7c328bb13728e624412120fcd2b60c01152365e5a2495307da"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/verify-checkout-contract.mjs",
+      "bytes": 4198,
+      "sha256": "dab1c98b77338c12eec15e96fc32d13b15d99a4541b63b33e46ef3bde58951f4"
+    },
+    {
+      "path": "kits/optical-intelligence-kit/verify-polar-sandbox-fulfillment.mjs",
+      "bytes": 6511,
+      "sha256": "abe035896894220eb597f20e95d75fd6e8e85024de8f0064834bdea6f3763910"
+    },
+    {
+      "path": "packages/materials/manifests/arcanea-worldforge.manifest.json",
+      "bytes": 4084,
+      "sha256": "e0828bf23d084ab667ddf51f6dd35f42cf542f1f2153631cc7bb23470d71675d"
+    },
+    {
+      "path": "packages/materials/manifests/starlight-optical-intelligence.manifest.json",
+      "bytes": 3674,
+      "sha256": "5608e0c5d83a362df6cc8394a3880f33ea24388b8eb96c1fe3b7ed80aeb6205d"
+    },
+    {
+      "path": "packages/materials/public/r/brand-atmosphere-rail.json",
+      "bytes": 2057,
+      "sha256": "48220b6fc2395c08b58aca5743c86c68ae5acc4c6ad3e5ad8a153cb4e69d62ef"
+    },
+    {
+      "path": "packages/materials/public/r/cinematic-hero-stage.json",
+      "bytes": 4968,
+      "sha256": "0328f333b95c6d7d64eca8464b4235cb08e4956d92226db38667d80197e8b11a"
+    },
+    {
+      "path": "packages/materials/public/r/collector-edition-showcase.json",
+      "bytes": 4807,
+      "sha256": "5a760e768c3c84d8adbf80f3d621d22f218f11c174fca543ac30d1648c08b8b4"
+    },
+    {
+      "path": "packages/materials/public/r/glass-gate.json",
+      "bytes": 7423,
+      "sha256": "734bb1dc376640fcf57f954e29a6da90714ffb9c7bf46917f8b8a812d6a875fd"
+    },
+    {
+      "path": "packages/materials/public/r/glass-surface.json",
+      "bytes": 19363,
+      "sha256": "91fe84fa3328ae4a6fd0b26219515826ab1265716e8d3b70a9f3b618dad98979"
+    },
+    {
+      "path": "packages/materials/public/r/living-demo-frame.json",
+      "bytes": 5295,
+      "sha256": "d466bb4576539a936a7e6ba5f6a18d991eac5e3d347942af191b877e548908a7"
+    },
+    {
+      "path": "packages/materials/public/r/material-button.json",
+      "bytes": 2392,
+      "sha256": "be92736ea1089e794dc25783e34b7c7a8db39b2201daa76f4e60e9af177cf928"
+    },
+    {
+      "path": "packages/materials/public/r/material-card.json",
+      "bytes": 3867,
+      "sha256": "4d55bf2972f4178607a5980eeb75c491810dfa269ca46e50eefe9e9da583cfaf"
+    },
+    {
+      "path": "packages/materials/public/r/material-catalog.json",
+      "bytes": 87995,
+      "sha256": "a6bfcf335570594a2a17cb5df1da0faf0037996e2a0a88a00531ab178c88044f"
+    },
+    {
+      "path": "packages/materials/public/r/material-ornaments.json",
+      "bytes": 11847,
+      "sha256": "395919eb66da577fe6babefcfa5b12fff0599ce2f9803f4d811e6089cabe318b"
+    },
+    {
+      "path": "packages/materials/public/r/material-sheet.json",
+      "bytes": 6198,
+      "sha256": "b30d2ea347c09d30ed60d21233bd33d5b4d11c68e9b7bd67977a3523931b4f4b"
+    },
+    {
+      "path": "packages/materials/public/r/material-specimen-viewer.json",
+      "bytes": 7782,
+      "sha256": "7d67b95f9f7c7c64513361e0d837328c1a734b17fcf94481737bf046a298b792"
+    },
+    {
+      "path": "packages/materials/public/r/material.json",
+      "bytes": 3715,
+      "sha256": "73a31d66b4edcf277971777cbef36f564c1e1623da8fe7777f3e034e0871c494"
+    },
+    {
+      "path": "packages/materials/public/r/materials-styles.json",
+      "bytes": 10776,
+      "sha256": "aa2c497c42ed2d0514d76da7f179f1a1b2cd4c4cec0b980a7b74cbbd4b130631"
+    },
+    {
+      "path": "packages/materials/public/r/provenance-ribbon.json",
+      "bytes": 1929,
+      "sha256": "f671d2cbae99a59534330999f9cc1b821043fa0bef252d03987a33cfdad2fc85"
+    },
+    {
+      "path": "packages/materials/public/r/registry.json",
+      "bytes": 12763,
+      "sha256": "88382fc2eb139bb66b4dc2e238a248405db73071cf930d527c35f66ae104d714"
+    },
+    {
+      "path": "packages/materials/public/r/scroll-chapter-reveal.json",
+      "bytes": 2554,
+      "sha256": "e469488b977e890316acbd41bcfd498ea2f943b1497782ec70ad628c9473ae32"
+    },
+    {
+      "path": "packages/materials/public/r/world-portal-header.json",
+      "bytes": 3906,
+      "sha256": "1d840a45f5a7a607935080dd9d3c815cd2df2f7eb537789ee3b140ef6f20bc24"
+    },
+    {
+      "path": "packages/materials/registry.json",
+      "bytes": 12763,
+      "sha256": "88382fc2eb139bb66b4dc2e238a248405db73071cf930d527c35f66ae104d714"
+    },
+    {
+      "path": "skills/OPEN-SOURCE-INDEX.md",
+      "bytes": 2129,
+      "sha256": "0aba750370f6ab7656922c314a7a909ac99c2a7c7b404b2a3b6ad8dfa3598574"
+    },
+    {
+      "path": "skills/cinematic-art-direction/SKILL.md",
+      "bytes": 2062,
+      "sha256": "ffa793311b94799ed1a96adea52464e8159d3099a4ad4cd1decc4c93bed032a7"
+    },
+    {
+      "path": "skills/cinematic-asset-production/SKILL.md",
+      "bytes": 1622,
+      "sha256": "f3a61fa45510ae71e28b5723d3758755da50019a4f46b2dd50ef081203d2e227"
+    },
+    {
+      "path": "skills/cinematic-web-choreography/SKILL.md",
+      "bytes": 1663,
+      "sha256": "6a770e48b1ab363eb84d17eef1c5895881786f6cfd052c06bf68c27656cae2db"
+    },
+    {
+      "path": "skills/fantasy-world-portals/SKILL.md",
+      "bytes": 1366,
+      "sha256": "c86af39e4a276835dac95b43c17c1a8409400334ca673bcb522c344a0779e3e6"
+    },
+    {
+      "path": "skills/pbr-material-authoring/SKILL.md",
+      "bytes": 1741,
+      "sha256": "86a9a7f9b6ce5265d32ce0a60f0181f40757bb2f943d41f8c6322c0c28cd802c"
+    },
+    {
+      "path": "skills/v0-art-directed-generation/SKILL.md",
+      "bytes": 1469,
+      "sha256": "587b65cbacad6d20b632f69888535ab5e1e6c66b1ef04fb635002adcfa61fccd"
+    }
+  ]
+}

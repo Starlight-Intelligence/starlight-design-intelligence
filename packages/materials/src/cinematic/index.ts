@@ -4,6 +4,7 @@ export { MaterialSpecimenViewer } from './MaterialSpecimenViewer.tsx';
 export type {
   MaterialSpecimenViewerProps,
   SpecimenLightingRig,
+  SpecimenPbrPlate,
   SpecimenRigId,
 } from './MaterialSpecimenViewer.tsx';
 export { ScrollChapterReveal } from './ScrollChapterReveal.tsx';

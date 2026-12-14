@@ -12,3 +12,4 @@ link-checker-report.txt
 .starlight/
 .gemini/
 node_modules/
+kits/optical-intelligence-kit/.dist/

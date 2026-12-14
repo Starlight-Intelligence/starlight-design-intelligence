@@ -975,7 +975,7 @@ export const FLAGSHIP_SPRINT_EXPERIENCES: readonly FlagshipExperience[] = [
     targetRoute: '/ (flagship AI product reveal)',
     heroImage: '/assets/web/hero-starlight-orbital.webp',
     materialIds: ['optical-glass', 'obsidian', 'satin-titanium'],
-    summary: 'Optical torus sculpture, single-pass gated refraction over 4K nocturnal observatory poster, governed decision receipt flow.',
+    summary: 'Optical torus sculpture, single-pass gated refraction over Tier B nocturnal observatory poster, governed decision receipt flow.',
     buildStatus: 'atlas-ready',
     acceptanceCriteria: [
       'First viewport ships crisp static WebP <=350 KB with LCP <=2.5s',
@@ -1074,7 +1074,7 @@ export const COMMERCIAL_KITS: readonly CommercialKit[] = [
     pricingStatus: 'draft-proposed',
     audience: 'Indie founders & AI product builders',
     deliverables: [
-      '12 art-directed 4K editorial hero masters + <=350 KB WebP derivatives',
+      '12 art-directed Tier B editorial hero posters (<=350 KB WebP live; 4K EXR archival pipeline queued)',
       'Matched 16-bit depth maps and .vis.provenance.json rights manifests',
       'v0 & Next.js responsive HeroShell starter',
     ],
@@ -1088,7 +1088,7 @@ export const COMMERCIAL_KITS: readonly CommercialKit[] = [
     audience: 'SaaS, AI hardware, and design engineering studios',
     deliverables: [
       'Optical Glass, Satin Titanium, Obsidian, Spectral Glass, Ivory Ceramic, Champagne Alloy',
-      '4K seamless PBR map bundles + CC0 studio EXR lighting rigs',
+      '1024px WebP seamless PBR bundles live + 4K ACEScg studio EXR rigs queued',
       'React Three Fiber + CSS fallback shaders under the 8 ms gate',
     ],
     checkoutBoundary: 'Demo / draft listing only until Frank approves live Polar MoR (or Stripe BV for B2B) checkout',
@@ -1101,7 +1101,7 @@ export const COMMERCIAL_KITS: readonly CommercialKit[] = [
     audience: 'Fantasy authors, worldbuilders, indie game studios',
     deliverables: [
       'Dragonsteel, Mana Crystal, Runic Gold, Dragonscale, Celestial Stone, Dragonheart',
-      '4K Damascus/mineral PBR maps + Blender shader node files + R3F presets',
+      '1024px Damascus/mineral WebP PBR maps live + Blender 4K shader workflow + R3F presets',
       'Arcanea-grade world portal vignette assets',
     ],
     checkoutBoundary: 'Demo / draft listing only until Frank approves live Polar MoR (or Stripe BV for B2B) checkout',

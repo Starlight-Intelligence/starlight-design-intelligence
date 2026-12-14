@@ -304,6 +304,8 @@ def synthesize_pack(spec: dict) -> dict:
         'material_id': slug,
         'title': spec['title'],
         'universe': spec['universe'],
+        'resolution_class': 'web-pbr-1024-derived',
+        'archival_4k_status': 'pending-4k-16bit-exr-bake',
         'derived_from_master': f'/assets/masters/{slug}.jpg',
         'provenance_sidecar': f'/assets/provenance/{slug}.vis.provenance.json',
         'rights_status': 'owned-generated',
@@ -321,6 +323,8 @@ def synthesize_pack(spec: dict) -> dict:
     return {
         'material_id': slug,
         'universe': spec['universe'],
+        'resolution_class': 'web-pbr-1024-derived',
+        'archival_4k_status': 'pending-4k-16bit-exr-bake',
         'pack_manifest': pack_doc['pack_manifest'],
         'channels': channels,
     }
@@ -329,6 +333,9 @@ def synthesize_pack(spec: dict) -> dict:
 def main() -> None:
     pbr_packs = [synthesize_pack(spec) for spec in SPECS]
     manifest = json.loads(MANIFEST_PATH.read_text(encoding='utf-8'))
+    for item in manifest.get('items', []):
+        item['resolution_class'] = 'web-master-tier-b'
+        item['archival_4k_status'] = 'pending-blender-acescg-bake'
     manifest['pbr_packs'] = pbr_packs
     manifest['generated_at'] = datetime.now(timezone.utc).isoformat()
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')

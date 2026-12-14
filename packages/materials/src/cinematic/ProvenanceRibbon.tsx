@@ -31,7 +31,7 @@ export function ProvenanceRibbon({
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-accent-bright">{assetId}</span>
         <span className="text-on-surface/50">{tier}</span>
-        <span className="text-signal">{r2Bucket}/{r2Key}</span>
+        <span className="break-all text-signal">{r2Bucket}/{r2Key}</span>
       </div>
       <div className="flex flex-wrap items-center gap-3">
         <span className="text-on-surface/70">sha256: {sha256.slice(0, 12)}...</span>

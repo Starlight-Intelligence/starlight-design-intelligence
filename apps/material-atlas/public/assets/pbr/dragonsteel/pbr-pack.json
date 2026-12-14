@@ -3,6 +3,8 @@
   "material_id": "dragonsteel",
   "title": "Dragonsteel",
   "universe": "arcanea",
+  "resolution_class": "web-pbr-1024-derived",
+  "archival_4k_status": "pending-4k-16bit-exr-bake",
   "derived_from_master": "/assets/masters/dragonsteel.jpg",
   "provenance_sidecar": "/assets/provenance/dragonsteel.vis.provenance.json",
   "rights_status": "owned-generated",
@@ -12,7 +14,7 @@
     "metalness": 0.96,
     "transmission": 0.0
   },
-  "generated_at": "2026-12-14T03:12:10.416983+00:00",
+  "generated_at": "2026-12-14T12:53:46.035434+00:00",
   "pack_manifest": "/assets/pbr/dragonsteel/pbr-pack.json",
   "channels": [
     {

@@ -3,6 +3,8 @@
   "material_id": "obsidian",
   "title": "Obsidian",
   "universe": "starlight",
+  "resolution_class": "web-pbr-1024-derived",
+  "archival_4k_status": "pending-4k-16bit-exr-bake",
   "derived_from_master": "/assets/masters/obsidian.jpg",
   "provenance_sidecar": "/assets/provenance/obsidian.vis.provenance.json",
   "rights_status": "owned-generated",
@@ -12,7 +14,7 @@
     "metalness": 0.05,
     "transmission": 0.0
   },
-  "generated_at": "2026-12-14T03:12:06.816314+00:00",
+  "generated_at": "2026-12-14T12:53:42.590259+00:00",
   "pack_manifest": "/assets/pbr/obsidian/pbr-pack.json",
   "channels": [
     {
