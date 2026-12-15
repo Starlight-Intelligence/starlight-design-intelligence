@@ -19,16 +19,16 @@ const SLOP_PHRASES = [
 ];
 
 const SECRET_PATTERNS = [
-  /sk-[A-Za-z0-9]{20,}/,
-  /ghp_[A-Za-z0-9]{20,}/,
-  /AKIA[0-9A-Z]{16}/,
-  /eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
+  /\bsk-[A-Za-z0-9]{20,}/,
+  /\bghp_[A-Za-z0-9]{20,}/,
+  /\bAKIA[0-9A-Z]{16}/,
+  /\beyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}/
 ];
 
-// Detects common pictographic emoji blocks without flagging typographic arrows/stars.
-const EMOJI_RE = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u;
+// Targets Unicode Emoji_Presentation characters (✨ ✅ ❌ ⚡ 🚀 ⭐ ❤️) and bare U+2764 while permitting ★ ✓ ✦ ✕.
+const EMOJI_RE = /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F|\u2764/u;
 
-export function auditSurfaceTaste({ html = '', css = '', copy = '' } = {}) {
+export function auditSurfaceTaste({ html = '', css = '', copy = '', mode = 'auto' } = {}) {
   const combinedText = `${html}\n${copy}`;
   const findings = [];
   const strengths = [];
@@ -68,7 +68,7 @@ export function auditSurfaceTaste({ html = '', css = '', copy = '' } = {}) {
     strengths.push('Copy free of banned AI-slop phrasing.');
   }
 
-  if (/not\s+[a-z\s]{2,28}[,—-]+\s*(?:it'?s|but)\s+/i.test(combinedText)) {
+  if (/\bnot\s+[a-z\s]{2,28}[,—-]+\s*(?:it'?s|it\s+is|but)\b/i.test(combinedText)) {
     findings.push('Detected rhetorical "not X, it is Y" contrast formula; state what the product does directly.');
     score -= 8;
   }
@@ -92,12 +92,17 @@ export function auditSurfaceTaste({ html = '', css = '', copy = '' } = {}) {
   }
 
   if (html.trim().length > 0) {
-    if (/<h1[\s>]/i.test(html)) {
-      strengths.push('Semantic <h1> hierarchy present.');
-      score += 3;
+    const looksLikeDocument = mode === 'page' || (mode === 'auto' && /<(?:!doctype|html|main|h1)\b/i.test(html));
+    if (looksLikeDocument) {
+      if (/<h1[\s>]/i.test(html)) {
+        strengths.push('Semantic <h1> hierarchy present.');
+        score += 3;
+      } else {
+        findings.push('Missing primary <h1> landmark in full page HTML.');
+        score -= 7;
+      }
     } else {
-      findings.push('Missing primary <h1> landmark in HTML snippet.');
-      score -= 7;
+      strengths.push('Audited as component fragment without page-level <h1> requirement.');
     }
 
     const imgTags = html.match(/<img\b[^>]*>/gi) || [];
