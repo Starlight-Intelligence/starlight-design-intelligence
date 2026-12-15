@@ -54,6 +54,11 @@ Actual skills live under `skills/<name>/SKILL.md`. This file is an inventory; do
 
 ## Frontier experience routing
 
+For HTML, websites, kits, components and product flows, use the
+[build and review handoff](playbooks/build-review.md) to share the selected
+brand and design sources with a local or cloud reviewer. The standalone reader
+checks the inputs and keeps visual acceptance open.
+
 Use an owning repository's kernel pin. In a design-kernel checkout,
 `node scripts/design-toolkit.mjs read <stage> <full-kernel-commit>` returns
 the [constitution](portfolio/frontier-experience-constitution.md), the selected
