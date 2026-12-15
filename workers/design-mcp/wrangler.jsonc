@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "starlight-atelier-mcp",
+  "main": "src/index.mjs",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "CATALOG_VERSION": "2026.12.15",
+    "MCP_PROTOCOL_VERSION": "2026-07-28",
+    "COMMERCE_MODE": "sandbox",
+    "LEGAL_ENTITY": "Starlight Intelligence (Dutch Eenmanszaak)"
+  },
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "traces": {
+      "enabled": true
+    }
+  }
+}
