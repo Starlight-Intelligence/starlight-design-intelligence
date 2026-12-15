@@ -117,6 +117,24 @@ test('auditLivingCraft blocks @layer/@import/@container/Unicode-I/var-purple/bor
   assert.ok(layerImportBypass.findings.some((f) => f.code === 'excessive-backdrop-blur'));
   assert.ok(layerImportBypass.findings.some((f) => f.code === 'unbacked-glass-surface'));
 
+  const varHeldBlurBypass = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: `:root { --f: blur(64px); } .g { backdrop-filter: var(--f); background: rgba(17,17,17,1); border: 1px solid transparent; }`,
+  });
+  assert.ok(varHeldBlurBypass.findings.some((f) => f.code === 'excessive-backdrop-blur'));
+  assert.ok(varHeldBlurBypass.findings.some((f) => f.code === 'unbacked-glass-surface'));
+
+  const negatedReducedMotion = auditLivingCraft({
+    html: FLAGSHIP_HTML.replace('@media (prefers-reduced-motion: reduce), print', '@media not (prefers-reduced-motion: reduce)'),
+  });
+  assert.ok(negatedReducedMotion.findings.some((f) => f.code === 'missing-reduced-motion'));
+
+  const progressBarLinear = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: '.progress-bar { transition: opacity 300ms linear; }',
+  });
+  assert.ok(progressBarLinear.findings.some((f) => f.code === 'linear-ui-easing'));
+
   const turkishI = auditLivingCraft({
     html: FLAGSHIP_HTML,
     css: `.k::after { content: "İ"; } .p { background: linear-gradient(135deg, rgba(0,0,0,0.4), #7c3aedcc); }`,

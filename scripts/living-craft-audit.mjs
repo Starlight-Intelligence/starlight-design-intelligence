@@ -77,9 +77,9 @@ function hasPurpleSlopColor(str) {
   for (const fn of extractFunctionCalls(str, ['hsla', 'hsl'])) {
     const nums = fn.slice(fn.indexOf('(') + 1, -1).replace(/deg|%/gi, '').trim().split(/[\s,/]+/).map(Number.parseFloat);
     if (nums.length >= 3 && nums.slice(0, 3).every(Number.isFinite)) {
-      const [h, s] = nums;
+      const [h, s, l] = nums;
       const hue = ((h % 360) + 360) % 360;
-      if (hue >= 245 && hue <= 315 && s >= 35) return true;
+      if (hue >= 245 && hue <= 315 && s >= 35 && l >= 12 && l <= 88) return true;
     }
   }
   return false;
@@ -102,12 +102,17 @@ function splitTopLevelCommas(str) {
 }
 
 function isLowChromaShadow(layer) {
+  if (/\b(?:black|white|transparent)\b/i.test(layer)) return true;
   for (const fn of extractFunctionCalls(layer, ['rgba', 'rgb'])) {
     const nums = fn.slice(fn.indexOf('(') + 1, -1).trim().split(/[\s,/]+/).map(Number.parseFloat);
     if (nums.length >= 3 && nums.slice(0, 3).every(Number.isFinite)) {
       const [r, g, b] = nums;
       if (Math.max(r, g, b) - Math.min(r, g, b) <= 24) return true;
     }
+  }
+  for (const fn of extractFunctionCalls(layer, ['hsla', 'hsl'])) {
+    const nums = fn.slice(fn.indexOf('(') + 1, -1).replace(/deg|%/gi, '').trim().split(/[\s,/]+/).map(Number.parseFloat);
+    if (nums.length >= 3 && Number.isFinite(nums[1]) && nums[1] <= 12) return true;
   }
   const hexMatch = /#([0-9a-f]{3,8})\b/i.exec(layer);
   if (hexMatch) {
@@ -368,19 +373,22 @@ export function auditLivingCraft({
 
   // 2. Optical Liquid-Glass & Living Materiality (0..6)
   let livingMaterial = 6;
-  const blurredRules = rules.filter((r) => /(?:^|[;\s])(?:-webkit-)?backdrop-filter\s*:\s*[^;{}]*\bblur\(/i.test(` ${r.body}`));
+  const resolvedRules = rules.map((r) => ({ ...r, expanded: resolveVars(r.body) }));
+  const blurredRules = resolvedRules.filter((r) =>
+    /(?:^|[;\s])(?:-webkit-)?backdrop-filter\s*:\s*[^;{}]*(?:\bblur\(|var\()/i.test(` ${r.expanded}`),
+  );
   let exceededBlur = false;
   let unboundedBlur = false;
   let activeBlurLayers = 0;
   let hasUnbackedGlassRule = false;
 
   for (const r of blurredRules) {
-    const expanded = resolveVars(r.body);
+    const expanded = r.expanded;
     const exprs = [...expanded.matchAll(/(?:^|[;\s])(?:-webkit-)?backdrop-filter\s*:\s*([^;{}]+)/gi)].map((m) => m[1]);
     let ruleHasNonZeroBlur = false;
     for (const blurExpr of exprs) {
       if (/\bblur\(\s*0(?:px|rem)?\s*\)/i.test(blurExpr)) continue;
-      if (!/\bblur\(/i.test(blurExpr)) continue;
+      if (!/\bblur\(/i.test(blurExpr) && !/\bvar\(/i.test(blurExpr)) continue;
       ruleHasNonZeroBlur = true;
       const pxMatch = /\bblur\(\s*(\d+(?:\.\d+)?)px\s*\)/i.exec(blurExpr);
       const remMatch = /\bblur\(\s*(\d+(?:\.\d+)?)rem\s*\)/i.exec(blurExpr);
@@ -400,13 +408,22 @@ export function auditLivingCraft({
 
     const bgDecls = expanded.match(/(?<![a-z-])background(?:-color)?\s*:\s*[^;{}]+/gi) ?? [];
     const bgVals = bgDecls.map((d) => d.replace(/^[^:]+:/, '')).join(' ');
-    const hasTranslucentBg =
-      /(?:rgba|hsla|color-mix)\(/i.test(bgVals) ||
-      /\b(?:rgb|hsl)\([^)]*\/\s*0?\.\d+/i.test(bgVals) ||
-      /#[0-9a-f]{8}\b|#[0-9a-f]{4}\b/i.test(bgVals);
+    const hasAlphaParen = [...extractFunctionCalls(bgVals, ['rgba', 'hsla', 'rgb', 'hsl'])].some((fn) => {
+      const mAlpha = /(?:,|\/)\s*(?:(0?\.\d+)|([1-9]?\d)%)\s*\)$/.exec(fn.trim());
+      if (!mAlpha) return false;
+      const a = mAlpha[1] ? Number.parseFloat(mAlpha[1]) : Number.parseFloat(mAlpha[2]) / 100;
+      return Number.isFinite(a) && a > 0 && a < 1;
+    });
+    const hasHexAlpha = [...(bgVals.matchAll(/#([0-9a-f]{4}|[0-9a-f]{8})\b/gi))].some((m) => {
+      const tail = m[1].length === 4 ? m[1][3] + m[1][3] : m[1].slice(6, 8);
+      return Number.parseInt(tail, 16) < 255;
+    });
+    const hasTranslucentBg = hasAlphaParen || hasHexAlpha || /\bcolor-mix\(/i.test(bgVals);
 
     const borderDecls = expanded.match(/(?<![a-z-])border(?:-(?:top|bottom|left|right))?(?:-width|-style|-color)?\s*:\s*[^;{}]+/gi) ?? [];
-    const hasRealBorder = borderDecls.some((d) => !/:\s*(?:none|0(?:px)?)\s*$/i.test(d));
+    const hasRealBorder = borderDecls.some(
+      (d) => !/:\s*(?:none|0(?:px)?)\s*$/i.test(d) && !/\btransparent\b/i.test(d),
+    );
     const hasInsetEdge = /(?<![a-z-])box-shadow\s*:[^;{}]*\binset\b/i.test(expanded);
     if (!hasTranslucentBg || (!hasRealBorder && !hasInsetEdge)) {
       hasUnbackedGlassRule = true;
@@ -439,7 +456,9 @@ export function auditLivingCraft({
   let motion = 6;
   const hasMotion = /(?:@keyframes\b|(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?)\s*:)/i.test(combinedCss);
   if (hasMotion) {
-    const reducedBlocks = extractBraceBlocks(combinedCss, REDUCED_MOTION_QUERY_RE);
+    const reducedBlocks = extractBraceBlocks(combinedCss, REDUCED_MOTION_QUERY_RE).filter(
+      (b) => !/@media\b[^@{]*\bnot\s+\(/i.test(b.header),
+    );
     const hasEffectiveReducedMotion = reducedBlocks.some((b) =>
       parsePlainCssRules(b.body).some((r) => /(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?|scroll-behavior)\s*:/i.test(r.body)),
     );
@@ -463,7 +482,9 @@ export function auditLivingCraft({
     }
 
     const badLinearRule = rules.some(
-      (r) => !/\.(?:progress|marquee)\b/i.test(r.selector) && /(?<![a-z-])transition(?:-timing-function)?\s*:[^;{}]*\blinear\b(?!\s*\()/i.test(r.body),
+      (r) =>
+        !/(?:^|[\s,])\.(?:progress|marquee)(?=[\s.:,{]|$)/i.test(r.selector) &&
+        /(?<![a-z-])transition(?:-timing-function)?\s*:[^;{}]*\blinear\b(?!\s*\()/i.test(r.body),
     );
     if (badLinearRule) {
       motion -= 2;
