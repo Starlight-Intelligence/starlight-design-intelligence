@@ -194,6 +194,24 @@ test('auditLivingCraft blocks @layer/@import/@container/Unicode-I/var-purple/bor
   });
   assert.ok(notAllReduced.findings.some((f) => f.code === 'missing-reduced-motion'));
 
+  // Regression guards for Codex P2s: opaque rgb(0%,0%,50%), border-color-only, string-literal '{', and transition:none static reset
+  const opaquePctGlass = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: `.g { backdrop-filter: blur(18px); background: rgb(0%, 0%, 50%); border-color: white; }`,
+  });
+  assert.ok(opaquePctGlass.findings.some((f) => f.code === 'unbacked-glass-surface'));
+
+  const braceInString = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: `.code::before { content: "{"; } button { height: 20px; }`,
+  });
+  assert.ok(braceInString.findings.some((f) => f.code === 'undersized-touch-target'));
+
+  const disabledResetStatic = auditLivingCraft({
+    html: FLAGSHIP_HTML.replace(/transition:[^;]+;/g, 'transition: none;').replace(/@media \(prefers-reduced-motion: reduce\)[^}]+transition: none;\s*\}/i, ''),
+  });
+  assert.equal(disabledResetStatic.findings.some((f) => f.code === 'missing-reduced-motion'), false);
+
   const marginTransition = auditLivingCraft({
     html: FLAGSHIP_HTML,
     css: '.card { transition: margin-left 200ms ease, max-height 200ms ease; }',

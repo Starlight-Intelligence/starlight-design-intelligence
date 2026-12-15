@@ -143,37 +143,43 @@ function isNeonShadowLayer(layer) {
   return Number.isFinite(blurPx) && blurPx >= 24;
 }
 
+function findBalancedBraceEnd(css, openIdx) {
+  let depth = 0;
+  let quote = null;
+  for (let i = openIdx; i < css.length; i += 1) {
+    const ch = css[i];
+    if (quote) {
+      if (ch === '\\') {
+        i += 1;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+    } else if (ch === '{') {
+      depth += 1;
+    } else if (ch === '}') {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
 function extractBraceBlocks(css, headerRegex) {
   const blocks = [];
   const re = new RegExp(headerRegex.source, headerRegex.flags.includes('g') ? headerRegex.flags : `${headerRegex.flags}g`);
   let m;
   while ((m = re.exec(css)) !== null) {
     const braceStart = m.index + m[0].length - 1;
-    let depth = 0;
-    for (let i = braceStart; i < css.length; i += 1) {
-      if (css[i] === '{') depth += 1;
-      else if (css[i] === '}') {
-        depth -= 1;
-        if (depth === 0) {
-          blocks.push({ header: m[0], body: css.slice(braceStart + 1, i) });
-          break;
-        }
-      }
+    const close = findBalancedBraceEnd(css, braceStart);
+    if (close !== -1) {
+      blocks.push({ header: m[0], body: css.slice(braceStart + 1, close) });
     }
   }
   return blocks;
-}
-
-function findBalancedBraceEnd(css, openIdx) {
-  let depth = 0;
-  for (let i = openIdx; i < css.length; i += 1) {
-    if (css[i] === '{') depth += 1;
-    else if (css[i] === '}') {
-      depth -= 1;
-      if (depth === 0) return i;
-    }
-  }
-  return -1;
 }
 
 function stripNestedSubBlocks(body) {
@@ -416,9 +422,17 @@ export function auditLivingCraft({
     const bgDecls = expanded.match(/(?<![a-z-])background(?:-color)?\s*:\s*[^;{}]+/gi) ?? [];
     const bgVals = bgDecls.map((d) => d.replace(/^[^:]+:/, '')).join(' ');
     const hasAlphaParen = [...extractFunctionCalls(bgVals, ['rgba', 'hsla', 'rgb', 'hsl'])].some((fn) => {
-      const mAlpha = /(?:,|\/)\s*(?:(0?\.\d+)|([1-9]?\d)%)\s*\)$/.exec(fn.trim());
-      if (!mAlpha) return false;
-      const a = mAlpha[1] ? Number.parseFloat(mAlpha[1]) : Number.parseFloat(mAlpha[2]) / 100;
+      const inner = fn.slice(fn.indexOf('(') + 1, -1).trim();
+      let alphaToken = null;
+      const slashParts = inner.split('/');
+      if (slashParts.length === 2) {
+        alphaToken = slashParts[1].trim();
+      } else {
+        const commaParts = inner.split(',');
+        if (commaParts.length === 4) alphaToken = commaParts[3].trim();
+      }
+      if (!alphaToken) return false;
+      const a = alphaToken.endsWith('%') ? Number.parseFloat(alphaToken) / 100 : Number.parseFloat(alphaToken);
       return Number.isFinite(a) && a > 0 && a < 1;
     });
     const hasHexAlpha = [...(bgVals.matchAll(/#([0-9a-f]{4}|[0-9a-f]{8})\b/gi))].some((m) => {
@@ -427,10 +441,11 @@ export function auditLivingCraft({
     });
     const hasTranslucentBg = hasAlphaParen || hasHexAlpha || /\bcolor-mix\(/i.test(bgVals);
 
-    const borderDecls = expanded.match(/(?<![a-z-])border(?:-(?:top|bottom|left|right))?(?:-width|-style|-color)?\s*:\s*[^;{}]+/gi) ?? [];
-    const hasRealBorder = borderDecls.some(
-      (d) => !/:\s*(?:none|0(?:px)?)\s*$/i.test(d) && !/\btransparent\b/i.test(d),
-    );
+    const borderDecls = expanded.match(/(?<![a-z-])border(?:-(?:top|bottom|left|right))?\s*:\s*[^;{}]+/gi) ?? [];
+    const hasRealBorder = borderDecls.some((d) => {
+      const val = d.replace(/^[^:]+:/, '').trim();
+      return !/^(?:none|hidden|0(?:px)?|transparent)$/i.test(val) && !/\b(?:none|hidden|transparent)\b/i.test(val);
+    });
     const hasInsetEdge = /(?<![a-z-])box-shadow\s*:[^;{}]*\binset\b/i.test(expanded);
     if (!hasTranslucentBg || (!hasRealBorder && !hasInsetEdge)) {
       hasUnbackedGlassRule = true;
@@ -461,7 +476,10 @@ export function auditLivingCraft({
 
   // 3. Motion Restraint & Biomimetic Fluidity (0..6)
   let motion = 6;
-  const hasMotion = /(?:@keyframes\b|(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?)\s*:)/i.test(combinedCss);
+  const activeMotionDecls = [...combinedCss.matchAll(/(?<![a-z-])(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?)\s*:\s*([^;{}]+)/gi)].filter(
+    (m) => !/^(?:none|0m?s)$/i.test(m[1].trim()),
+  );
+  const hasMotion = /@keyframes\b/i.test(combinedCss) || activeMotionDecls.length > 0;
   if (hasMotion) {
     const reducedBlocks = extractBraceBlocks(combinedCss, REDUCED_MOTION_QUERY_RE).filter(
       (b) => !/\bnot\b/i.test(b.header),
