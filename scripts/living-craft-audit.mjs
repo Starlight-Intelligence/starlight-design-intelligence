@@ -5,49 +5,173 @@
  *
  * Pure Node ESM with zero external dependencies so it runs cleanly on low-RAM hosts before Clef-2 Playwright QA.
  */
-import { readFileSync } from 'node:fs';
-import { realpathSync } from 'node:fs';
+import { readFileSync, realpathSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
 export const LIVING_CRAFT_SCHEMA_VERSION = 'starlight.living-craft-audit.v1';
 export const RUBRIC_MAX_SCORE = 30;
 export const RUBRIC_PASS_THRESHOLD = 28;
 
-const PURPLE_SLOP_GRADIENT_RE =
-  /(linear|radial|conic)-gradient\([^)]*(?:#(?:7c3aed|6366f1|a855f7|8b5cf6|9333ea|4f46e5)|violet|indigo)\b/gi;
 const HYPE_SLOP_COPY_RE =
   /\b(?:ai-powered solution|unlock the power|revolutionize your|supercharge your|transform your workflow with ai|next-gen ai platform|lorem ipsum)\b/i;
 const STYLE_TAG_RE = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
+const INLINE_STYLE_ATTR_RE = /\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 const CSS_COMMENT_RE = /\/\*[\s\S]*?\*\//g;
 const HTML_COMMENT_RE = /<!--[\s\S]*?-->/g;
-const BACKDROP_BLUR_RE = /backdrop-filter\s*:\s*[^;{}]*blur\(\s*(\d+(?:\.\d+)?)px\s*\)/gi;
-const MOTION_PRESENT_RE = /(@keyframes\b|(?:animation|transition)\s*:)/i;
-const REDUCED_MOTION_RE = /@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/i;
-const LAYOUT_THRASH_RE =
-  /(?:transition(?:-property)?\s*:\s*[^;{}]*\b(?:top|left|right|bottom|width|height|margin|padding)\b|@keyframes\b[^}]*\{[^}]*\b(?:top|left|right|bottom|width|height|margin|padding)\s*:)/i;
-const PROGRESS_MARQUEE_LINEAR_RE = /\.(?:progress|marquee)[^}]*transition\s*:[^;{}]*\blinear\b/i;
-const LINEAR_UI_TRANSITION_RE = /transition\s*:[^;{}]*\blinear\b/i;
+const PURPLE_COLOR_RE =
+  /#(?:7c3aed|6366f1|a855f7|8b5cf6|9333ea|4f46e5)(?:[0-9a-f]{2})?\b|\b(?:violet|indigo|purple|fuchsia)\b|(?:rgb|hsl)a?\(\s*(?:12[0-9]|13[0-9]|14[0-9]|16[0-9]|99)\s*,/i;
+const TAILWIND_PURPLE_GRADIENT_RE = /\bfrom-(?:indigo|violet|purple|fuchsia)-\d{3}\b/i;
+const LAYOUT_THRASH_PROP_RE = /(?<![a-z-])(?:top|left|right|bottom|width|height|margin|padding|all)(?![a-z-])/i;
+const REDUCED_MOTION_QUERY_RE = /@media\b[^{}]*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)\s*\{/gi;
 
-function extractCombinedCss(html, externalCss) {
-  const inlineBlocks = [];
-  let match;
-  STYLE_TAG_RE.lastIndex = 0;
-  while ((match = STYLE_TAG_RE.exec(html)) !== null) {
-    inlineBlocks.push(match[1]);
+function extractFunctionCalls(text, fnNames) {
+  const out = [];
+  const lower = text.toLowerCase();
+  for (const name of fnNames) {
+    const token = `${name}(`;
+    let idx = lower.indexOf(token);
+    while (idx !== -1) {
+      let depth = 0;
+      let end = idx + name.length;
+      for (let i = end; i < text.length; i += 1) {
+        if (text[i] === '(') depth += 1;
+        else if (text[i] === ')') {
+          depth -= 1;
+          if (depth === 0) {
+            out.push(text.slice(idx, i + 1));
+            end = i + 1;
+            break;
+          }
+        }
+      }
+      idx = lower.indexOf(token, Math.max(end, idx + token.length));
+    }
   }
-  return `${externalCss}\n${inlineBlocks.join('\n')}`.replace(CSS_COMMENT_RE, '');
+  return out;
 }
 
-function stripTagsAndComments(html) {
-  return html
-    .replace(HTML_COMMENT_RE, ' ')
+function extractBraceBlocks(css, headerRegex) {
+  const blocks = [];
+  const re = new RegExp(headerRegex.source, headerRegex.flags.includes('g') ? headerRegex.flags : `${headerRegex.flags}g`);
+  let m;
+  while ((m = re.exec(css)) !== null) {
+    const braceStart = m.index + m[0].length - 1;
+    let depth = 0;
+    for (let i = braceStart; i < css.length; i += 1) {
+      if (css[i] === '{') depth += 1;
+      else if (css[i] === '}') {
+        depth -= 1;
+        if (depth === 0) {
+          blocks.push({ header: m[0], body: css.slice(braceStart + 1, i) });
+          break;
+        }
+      }
+    }
+  }
+  return blocks;
+}
+
+function parsePlainCssRules(css) {
+  // Remove balanced @media / @keyframes at-blocks first so plain selector:declarations are cleanly scanned
+  let stripped = '';
+  let i = 0;
+  while (i < css.length) {
+    if (css[i] === '@' && /^@(?:media|keyframes|supports)\b/i.test(css.slice(i))) {
+      const open = css.indexOf('{', i);
+      if (open === -1) break;
+      let depth = 0;
+      let j = open;
+      for (; j < css.length; j += 1) {
+        if (css[j] === '{') depth += 1;
+        else if (css[j] === '}') {
+          depth -= 1;
+          if (depth === 0) {
+            i = j + 1;
+            break;
+          }
+        }
+      }
+      if (depth !== 0) break;
+      continue;
+    }
+    stripped += css[i];
+    i += 1;
+  }
+  const rules = [];
+  const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
+  let m;
+  while ((m = ruleRe.exec(stripped)) !== null) {
+    rules.push({ selector: m[1].trim(), body: m[2].trim() });
+  }
+  return rules;
+}
+
+function extractInlineElementStyles(htmlWithoutComments) {
+  const decls = [];
+  INLINE_STYLE_ATTR_RE.lastIndex = 0;
+  let m;
+  while ((m = INLINE_STYLE_ATTR_RE.exec(htmlWithoutComments)) !== null) {
+    decls.push(m[1] ?? m[2] ?? '');
+  }
+  return decls.join(';\n');
+}
+
+function extractCombinedCss(cleanHtml, externalCss) {
+  const inlineBlocks = [];
+  STYLE_TAG_RE.lastIndex = 0;
+  let match;
+  while ((match = STYLE_TAG_RE.exec(cleanHtml)) !== null) {
+    inlineBlocks.push(match[1]);
+  }
+  const inlineAttrs = extractInlineElementStyles(cleanHtml);
+  const inlineAttrRule = inlineAttrs.trim() ? `\n[data-inline-style] { ${inlineAttrs} }\n` : '';
+  return `${externalCss}\n${inlineBlocks.join('\n')}${inlineAttrRule}`.replace(CSS_COMMENT_RE, '');
+}
+
+function stripTagsAndComments(cleanHtml) {
+  return cleanHtml
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi, ' ');
 }
 
 function visibleText(fragment) {
-  return fragment.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  return fragment
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&#160;/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function extractHeroBlocks(html) {
+  const blocks = [];
+  const headerRe = /<header\b[^>]*>([\s\S]*?)<\/header>/gi;
+  let m;
+  while ((m = headerRe.exec(html)) !== null) {
+    blocks.push(m[1]);
+  }
+  const heroOpenRe = /<(?:section|div)\b[^>]*class\s*=\s*["'][^"']*\bhero\b[^"']*["'][^>]*>/gi;
+  while ((m = heroOpenRe.exec(html)) !== null) {
+    const tag = m[0].slice(1, m[0].search(/[\s>]/));
+    const closeRe = new RegExp(`</?${tag}\\b[^>]*>`, 'gi');
+    closeRe.lastIndex = m.index + m[0].length;
+    let depth = 1;
+    let step;
+    while ((step = closeRe.exec(html)) !== null) {
+      if (step[0].startsWith('</')) {
+        depth -= 1;
+        if (depth === 0) {
+          blocks.push(html.slice(m.index + m[0].length, step.index));
+          break;
+        }
+      } else {
+        depth += 1;
+      }
+    }
+  }
+  return blocks;
 }
 
 export function auditLivingCraft({
@@ -58,10 +182,11 @@ export function auditLivingCraft({
   commit = null,
 } = {}) {
   const findings = [];
-  const combinedCss = extractCombinedCss(html, css);
   const cleanHtml = html.replace(HTML_COMMENT_RE, '');
+  const combinedCss = extractCombinedCss(cleanHtml, css);
   const htmlWithoutScriptStyle = stripTagsAndComments(cleanHtml);
   const bodyVisibleText = visibleText(htmlWithoutScriptStyle);
+  const rules = parsePlainCssRules(combinedCss);
 
   const addFinding = (pillar, code, severity, message) => {
     findings.push({ pillar, code, severity, message });
@@ -69,7 +194,8 @@ export function auditLivingCraft({
 
   // 1. Anti-Slop Purity (0..6)
   let antiSlop = 6;
-  if (PURPLE_SLOP_GRADIENT_RE.test(combinedCss) || PURPLE_SLOP_GRADIENT_RE.test(cleanHtml)) {
+  const gradients = extractFunctionCalls(`${combinedCss}\n${cleanHtml}`, ['linear-gradient', 'radial-gradient', 'conic-gradient']);
+  if (gradients.some((g) => PURPLE_COLOR_RE.test(g)) || TAILWIND_PURPLE_GRADIENT_RE.test(cleanHtml)) {
     antiSlop -= 2;
     addFinding('anti_slop_purity', 'generic-purple-gradient', 'high', 'Banned generic purple/indigo SaaS gradient detected.');
   }
@@ -77,30 +203,44 @@ export function auditLivingCraft({
     antiSlop -= 2;
     addFinding('anti_slop_purity', 'generic-ai-hype-copy', 'high', 'Generic AI marketing slop copy or Lorem ipsum placeholder detected.');
   }
-  const heavyGlowMatches = combinedCss.match(/box-shadow\s*:\s*[^;{}]*\b(?:2[4-9]|[3-9]\d|\d{3,})px\b[^;{}]*(?:rgba|hsla|#)/gi) ?? [];
-  if (heavyGlowMatches.length >= 4) {
+  const shadowDecls = combinedCss.match(/box-shadow\s*:\s*[^;{}]+/gi) ?? [];
+  const neonGlows = shadowDecls.filter((decl) => {
+    const blurMatch = /\b(\d+(?:\.\d+)?)px\b/g;
+    const nums = [...decl.matchAll(blurMatch)].map((x) => Number.parseFloat(x[1]));
+    const hasHighBlur = nums.some((n) => n >= 24);
+    if (!hasHighBlur || /\binset\b/i.test(decl)) return false;
+    // Exclude neutral black/obsidian elevation shadows; flag vivid/colored neon shadow spam
+    return !/(?:rgba?\(\s*0\s*,\s*0\s*,\s*0\b|#0{3,6}\b)/i.test(decl);
+  });
+  if (neonGlows.length >= 4) {
     antiSlop -= 2;
-    addFinding('anti_slop_purity', 'neon-glow-card-spam', 'medium', `Found ${heavyGlowMatches.length} heavy colored shadow glows (max 3 allowed).`);
+    addFinding('anti_slop_purity', 'neon-glow-card-spam', 'medium', `Found ${neonGlows.length} colored glow shadows (max 3 allowed).`);
   }
   antiSlop = Math.max(0, antiSlop);
 
   // 2. Optical Liquid-Glass & Living Materiality (0..6)
   let livingMaterial = 6;
-  const blurRadii = [];
-  let blurMatch;
-  BACKDROP_BLUR_RE.lastIndex = 0;
-  while ((blurMatch = BACKDROP_BLUR_RE.exec(combinedCss)) !== null) {
-    blurRadii.push(Number.parseFloat(blurMatch[1]));
-  }
-  if (blurRadii.length > 0) {
-    const oversizedBlur = blurRadii.find((px) => px > 40);
-    if (oversizedBlur !== undefined) {
-      livingMaterial -= 2;
-      addFinding('living_materiality', 'excessive-backdrop-blur', 'medium', `Backdrop blur ${oversizedBlur}px exceeds 40px optical-legibility ceiling.`);
+  const backdropDecls = combinedCss.match(/(?<![a-z-])backdrop-filter\s*:\s*[^;{}]+/gi) ?? [];
+  const blurDecls = backdropDecls.filter((d) => /\bblur\(/i.test(d));
+  if (blurDecls.length > 0) {
+    for (const decl of blurDecls) {
+      const pxMatch = /blur\(\s*(\d+(?:\.\d+)?)px\s*\)/i.exec(decl);
+      const remMatch = /blur\(\s*(\d+(?:\.\d+)?)rem\s*\)/i.exec(decl);
+      const effectivePx = pxMatch ? Number.parseFloat(pxMatch[1]) : remMatch ? Number.parseFloat(remMatch[1]) * 16 : null;
+      if (effectivePx !== null && effectivePx > 40) {
+        livingMaterial -= 2;
+        addFinding('living_materiality', 'excessive-backdrop-blur', 'medium', `Backdrop blur (${effectivePx}px) exceeds 40px optical-legibility ceiling.`);
+        break;
+      }
+      if (effectivePx === null) {
+        livingMaterial -= 2;
+        addFinding('living_materiality', 'unbounded-backdrop-blur', 'medium', 'Dynamic CSS var/calc backdrop blur cannot guarantee <= 40px optical ceiling.');
+        break;
+      }
     }
-    if (blurRadii.length > 6) {
+    if (blurDecls.length > 6) {
       livingMaterial -= 1;
-      addFinding('living_materiality', 'blur-layer-overuse', 'medium', `${blurRadii.length} backdrop-filter layers exceed 6 GPU compositing cap.`);
+      addFinding('living_materiality', 'blur-layer-overuse', 'medium', `${blurDecls.length} backdrop-filter layers exceed 6 GPU compositing cap.`);
     }
     const hasTranslucentFill = /(?:rgba|hsla|color-mix)\(/i.test(combinedCss);
     const hasHairlineOrSpecular = /(?:border(?:-top|-bottom|-left|-right)?\s*:|inset\s+)/i.test(combinedCss);
@@ -115,26 +255,43 @@ export function auditLivingCraft({
     }
   }
   const hasMaterialTextureOrDepth =
-    /(?:feTurbulence|--surface|--glass|--grain|noise|backdrop-filter|radial-gradient|border:)/i.test(combinedCss) ||
+    /(?:feTurbulence|--surface|--glass|--grain|noise|backdrop-filter|radial-gradient|box-shadow\s*:\s*inset)/i.test(combinedCss) ||
     /<feTurbulence\b/i.test(cleanHtml);
   if (combinedCss.trim().length > 0 && !hasMaterialTextureOrDepth) {
     livingMaterial -= 1;
-    addFinding('living_materiality', 'flat-digital-surface', 'low', 'Styles lack atmospheric surface depth, hairline rules, or organic noise/grain tokens.');
+    addFinding('living_materiality', 'flat-digital-surface', 'low', 'Styles lack atmospheric surface depth, inset light edges, or organic noise/grain tokens.');
   }
   livingMaterial = Math.max(0, livingMaterial);
 
   // 3. Motion Restraint & Biomimetic Fluidity (0..6)
   let motion = 6;
-  if (MOTION_PRESENT_RE.test(combinedCss)) {
-    if (!REDUCED_MOTION_RE.test(combinedCss)) {
+  const hasMotion = /(?:@keyframes\b|(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?)\s*:)/i.test(combinedCss);
+  if (hasMotion) {
+    const reducedBlocks = extractBraceBlocks(combinedCss, REDUCED_MOTION_QUERY_RE);
+    const hasNonEmptyReducedMotion = reducedBlocks.some((b) => b.body.trim().length > 0);
+    if (!hasNonEmptyReducedMotion) {
       motion -= 2;
-      addFinding('motion_restraint', 'missing-reduced-motion', 'high', 'Animations/transitions declared without @media (prefers-reduced-motion: reduce).');
+      addFinding('motion_restraint', 'missing-reduced-motion', 'high', 'Animations/transitions declared without non-empty @media (prefers-reduced-motion: reduce) fallback.');
     }
-    if (LAYOUT_THRASH_RE.test(combinedCss)) {
+
+    const transitionDecls = combinedCss.match(/(?<![a-z-])transition(?:-property)?\s*:\s*[^;{}]+/gi) ?? [];
+    const keyframeBlocks = extractBraceBlocks(combinedCss, /@keyframes\s+[^{]+\{/i);
+    const keyframeBodyHasThrash = keyframeBlocks.some((kb) =>
+      /(?:^|[{;\s])(?:top|left|right|bottom|width|height|margin|padding)\s*:/i.test(kb.body),
+    );
+    const transitionHasThrash = transitionDecls.some((decl) => {
+      const value = decl.replace(/^[^:]+:/, '');
+      return LAYOUT_THRASH_PROP_RE.test(value);
+    });
+    if (keyframeBodyHasThrash || transitionHasThrash) {
       motion -= 2;
-      addFinding('motion_restraint', 'layout-thrashing-motion', 'high', 'Motion animates layout geometry (top/left/width/height/margin/padding) instead of compositor transform/opacity.');
+      addFinding('motion_restraint', 'layout-thrashing-motion', 'high', 'Motion animates layout geometry (top/left/width/height/margin/padding/all) instead of compositor transform/opacity.');
     }
-    if (LINEAR_UI_TRANSITION_RE.test(combinedCss) && !PROGRESS_MARQUEE_LINEAR_RE.test(combinedCss)) {
+
+    const badLinearRule = rules.some(
+      (r) => !/\.(?:progress|marquee)\b/i.test(r.selector) && /(?<![a-z-])transition(?:-timing-function)?\s*:[^;{}]*\blinear\b/i.test(r.body),
+    );
+    if (badLinearRule) {
       motion -= 2;
       addFinding('motion_restraint', 'linear-ui-easing', 'medium', 'Robotic linear easing detected in UI transition; use organic cubic-bezier physics.');
     }
@@ -143,28 +300,36 @@ export function auditLivingCraft({
 
   // 4. Apple HIG Accessibility & Interaction Precision (0..6)
   let accessibility = 6;
-  if (!/<html\b[^>]*\blang\s*=\s*["']?[a-z]{2}/i.test(cleanHtml)) {
+  if (!/<html\b[^>]*\s+lang\s*=\s*["']?[a-z]{2}/i.test(cleanHtml)) {
     accessibility -= 1;
     addFinding('apple_hig_accessibility', 'missing-html-lang', 'medium', 'Root <html> element requires an explicit lang attribute.');
   }
-  if (!/<meta\b[^>]*name\s*=\s*["']viewport["']/i.test(cleanHtml)) {
+  if (!/<meta\b[^>]*\sname\s*=\s*["']viewport["']/i.test(cleanHtml)) {
     accessibility -= 1;
     addFinding('apple_hig_accessibility', 'missing-viewport-meta', 'medium', 'Document <head> requires a responsive viewport meta tag.');
   }
   const hasInteractiveControls = /<(?:button|a|input|select|textarea)\b/i.test(htmlWithoutScriptStyle);
-  if (hasInteractiveControls && !/:focus-visible\b/i.test(combinedCss)) {
+  const focusVisibleRule = rules.some((r) => /:focus-visible\b/i.test(r.selector) && r.body.trim().length > 0);
+  if (hasInteractiveControls && !focusVisibleRule) {
     accessibility -= 2;
-    addFinding('apple_hig_accessibility', 'missing-focus-visible', 'high', 'Interactive controls present without explicit :focus-visible keyboard indicator styles.');
+    addFinding('apple_hig_accessibility', 'missing-focus-visible', 'high', 'Interactive controls present without non-empty :focus-visible keyboard indicator styles.');
   }
   const imgs = htmlWithoutScriptStyle.match(/<img\b[^>]*>/gi) ?? [];
-  if (imgs.some((tag) => !/\balt\s*=/i.test(tag))) {
+  if (imgs.some((tag) => !/\salt\s*=/i.test(tag))) {
     accessibility -= 2;
     addFinding('apple_hig_accessibility', 'img-missing-alt', 'high', 'Every <img> element must carry a descriptive or explicitly empty alt attribute.');
   }
-  const tinyTargetMatches = combinedCss.match(/(?:button|\.btn|\.cta)[^}]*\b(?:height|min-height)\s*:\s*([1-3]?\d)px/gi) ?? [];
-  if (tinyTargetMatches.some((decl) => Number.parseInt(decl.match(/(\d+)px/i)?.[1] ?? '44', 10) < 40)) {
+  const interactiveRules = rules.filter((r) => /(?:^|[\s,])(?:button|a|input|\.btn|\.cta)(?=[\s.:,{]|$)/i.test(r.selector));
+  const undersizedTouch = interactiveRules.some((r) => {
+    const hMatch = /(?<![a-z-])(?:min-)?height\s*:\s*(\d+(?:\.\d+)?)(px|rem)\b/i.exec(r.body);
+    if (!hMatch) return false;
+    const val = Number.parseFloat(hMatch[1]);
+    const px = hMatch[2].toLowerCase() === 'rem' ? val * 16 : val;
+    return px < 40;
+  });
+  if (undersizedTouch) {
     accessibility -= 1;
-    addFinding('apple_hig_accessibility', 'undersized-touch-target', 'low', 'Interactive button/CTA height below 40px undermines touch ergonomics.');
+    addFinding('apple_hig_accessibility', 'undersized-touch-target', 'medium', 'Interactive button/CTA height below 40px undermines touch ergonomics.');
   }
   accessibility = Math.max(0, accessibility);
 
@@ -179,16 +344,13 @@ export function auditLivingCraft({
     silence -= 2;
     addFinding('editorial_silence', 'missing-main-landmark', 'medium', 'Semantic <main> landmark is missing.');
   }
-  const heroContainerMatch =
-    /(?:<(?:header)\b[^>]*>([\s\S]*?)<\/header>|<(?:section|div)\b[^>]*class=["'][^"']*\bhero\b[^"']*["'][^>]*>([\s\S]*?)<\/(?:section|div)>)/i.exec(
-      htmlWithoutScriptStyle,
-    );
-  const heroInner = heroContainerMatch ? (heroContainerMatch[1] ?? heroContainerMatch[2] ?? '') : '';
-  if (heroInner) {
-    const heroParagraphs = heroInner.match(/<p\b[^>]*>([\s\S]*?)<\/p>/gi) ?? [];
+  const heroBlocks = extractHeroBlocks(htmlWithoutScriptStyle);
+  for (const hb of heroBlocks) {
+    const heroParagraphs = hb.match(/<p\b[^>]*>([\s\S]*?)<\/p>/gi) ?? [];
     if (heroParagraphs.some((p) => visibleText(p).length > 260)) {
       silence -= 2;
       addFinding('editorial_silence', 'uncompressed-hero-copy', 'medium', 'Hero paragraph exceeds 260 visible characters; compress prose to protect visual silence.');
+      break;
     }
   }
   silence = Math.max(0, silence);
@@ -201,8 +363,8 @@ export function auditLivingCraft({
     editorial_silence: silence,
   };
   const score = antiSlop + livingMaterial + motion + accessibility + silence;
-  const hasHighFinding = findings.some((f) => f.severity === 'high');
-  const verdict = score >= RUBRIC_PASS_THRESHOLD && !hasHighFinding ? 'pass' : score >= 22 ? 'revise' : 'block';
+  const hasBlockingSeverity = findings.some((f) => f.severity === 'high' || f.severity === 'medium');
+  const verdict = score >= RUBRIC_PASS_THRESHOLD && !hasBlockingSeverity ? 'pass' : score >= 22 ? 'revise' : 'block';
 
   return {
     schema_version: LIVING_CRAFT_SCHEMA_VERSION,
@@ -221,11 +383,9 @@ export function auditLivingCraft({
 
 function isMainModule() {
   if (!process.argv[1]) return false;
-  try {
-    return realpathSync(resolve(process.argv[1])) === realpathSync(resolve(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')));
-  } catch {
-    return false;
-  }
+  const invoked = realpathSync(resolve(process.argv[1]));
+  const current = realpathSync(fileURLToPath(import.meta.url));
+  return process.platform === 'win32' ? invoked.toLowerCase() === current.toLowerCase() : invoked === current;
 }
 
 if (isMainModule()) {

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -24,9 +24,17 @@ const FLAGSHIP_HTML = `<!doctype html>
     .panel-glass {
       background: var(--glass-obsidian);
       backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
       border: 1px solid var(--hairline-mineral);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-left-color 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-height-static {
+      height: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .progress {
+      transition: opacity 2s linear;
     }
     .cta-primary {
       min-height: 44px;
@@ -36,107 +44,147 @@ const FLAGSHIP_HTML = `<!doctype html>
       outline: 2px solid #76e4f7;
       outline-offset: 2px;
     }
-    @media (prefers-reduced-motion: reduce) {
+    @media screen and (prefers-reduced-motion: reduce) {
       .panel-glass { transition: none; }
     }
   </style>
 </head>
 <body>
   <main>
-    <header class="hero">
+    <header class="top-nav"><p>Compact top rail.</p></header>
+    <div class="hero">
       <svg width="0" height="0" aria-hidden="true"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.8" /></filter></svg>
       <h1>Build Systems That Outlast Hype</h1>
       <p>Calm, verifiable software craft engineered for sovereign creators.</p>
       <a class="cta-primary" href="#start">Open Workbench</a>
       <img src="/assets/atelier.webp" alt="Quiet architectural workspace under soft daylight" />
-    </header>
+    </div>
   </main>
 </body>
 </html>`;
 
 const AI_SLOP_HTML = `<!doctype html>
-<html>
+<html data-lang="en">
 <head>
   <style>
-    .hero { background: linear-gradient(135deg, #7c3aed, #6366f1); }
-    .glass { backdrop-filter: blur(64px); background: #111111; }
-    .card { transition: left 300ms linear; height: 28px; }
-    .btn { height: 28px; }
+    .hero { background: linear-gradient(135deg, rgba(0, 0, 0, 0.4), #7c3aedcc); }
+    .glass { backdrop-filter: blur(3rem); background: #111111; }
+    .btn { width: 120px; height: 28px; transition: color 300ms linear; }
+    .progress { transition: opacity 500ms linear; }
+    @keyframes slideIn { from { opacity: 0; } to { width: 100%; } }
     .glow1 { box-shadow: 0 0 32px rgba(124,58,237,0.6); }
     .glow2 { box-shadow: 0 0 36px rgba(99,102,241,0.6); }
     .glow3 { box-shadow: 0 0 40px rgba(168,85,247,0.6); }
     .glow4 { box-shadow: 0 0 44px rgba(139,92,246,0.6); }
   </style>
+  <!-- <style>:focus-visible { outline: 2px solid red; } @media (prefers-reduced-motion: reduce) { * { animation: none; } }</style> -->
 </head>
 <body>
+  <header class="site-header"><p>Short header.</p></header>
   <div class="hero">
     <h1>First</h1>
     <h1>Second</h1>
-    <p>Unlock the power to revolutionize your workflow with AI across an endless block of marketing filler text that keeps going far beyond a disciplined editorial measure so visitors skim instead of experiencing calm visual hierarchy and purposeful product craft in the viewport.</p>
+    <p>Unlock&nbsp;the&nbsp;power to revolutionize your workflow with AI across an endless block of marketing filler text that keeps going far beyond a disciplined editorial measure so visitors skim instead of experiencing calm visual hierarchy and purposeful product craft in the viewport.</p>
     <button class="btn">Try Now</button>
-    <img src="/bad.png" />
+    <img src="/bad.png" data-alt="spoof" />
   </div>
 </body>
 </html>`;
 
-test('auditLivingCraft passes flagship living-material liquid-glass HTML at >= 28/30', () => {
-  const res = auditLivingCraft({
+test('auditLivingCraft passes flagship living-material liquid-glass HTML at >= 28/30 and sums pillars deterministically', () => {
+  const first = auditLivingCraft({
     html: FLAGSHIP_HTML,
+    css: '.x { border: 1px solid rgba(255,255,255,0.1); }',
     surfaceName: 'atelier-home',
     brandId: 'starlight',
     commit: 'abc1234',
   });
-  assert.equal(res.schema_version, LIVING_CRAFT_SCHEMA_VERSION);
-  assert.equal(res.verdict, 'pass');
-  assert.equal(res.ready_for_clef2_visual_qa, true);
-  assert.ok(res.score >= RUBRIC_PASS_THRESHOLD, `Expected >= ${RUBRIC_PASS_THRESHOLD}, got ${res.score}`);
-  assert.deepEqual(res.findings, []);
+  const second = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: 'header { border: 1px solid rgba(255,255,255,0.1); }',
+    surfaceName: 'atelier-home',
+  });
+  assert.equal(first.schema_version, LIVING_CRAFT_SCHEMA_VERSION);
+  assert.equal(first.verdict, 'pass');
+  assert.equal(first.ready_for_clef2_visual_qa, true);
+  assert.ok(first.score >= RUBRIC_PASS_THRESHOLD, `Expected >= ${RUBRIC_PASS_THRESHOLD}, got ${first.score}`);
+  const sum = Object.values(first.pillars).reduce((a, b) => a + b, 0);
+  assert.equal(first.score, sum);
+  assert.deepEqual(first.findings, []);
+  assert.equal(second.verdict, 'pass');
 });
 
-test('auditLivingCraft blocks generic AI-slop templates with deterministic finding codes', () => {
-  const res = auditLivingCraft({ html: AI_SLOP_HTML, surfaceName: 'slop-page' });
-  assert.equal(res.verdict, 'block');
-  assert.equal(res.ready_for_clef2_visual_qa, false);
-  const codes = new Set(res.findings.map((f) => f.code));
-  for (const expected of [
-    'generic-purple-gradient',
-    'generic-ai-hype-copy',
-    'neon-glow-card-spam',
-    'excessive-backdrop-blur',
-    'unbacked-glass-surface',
-    'missing-reduced-motion',
-    'layout-thrashing-motion',
-    'linear-ui-easing',
-    'missing-html-lang',
-    'missing-viewport-meta',
-    'missing-focus-visible',
-    'img-missing-alt',
-    'h1-hierarchy-violation',
-    'missing-main-landmark',
-    'uncompressed-hero-copy',
-  ]) {
-    assert.ok(codes.has(expected), `Missing finding code: ${expected}`);
+test('auditLivingCraft catches hard medium/high findings (never passes at 28 on missing lang/viewport/blur/layers) and slop patterns across repeated calls', () => {
+  // Alone excessive 64px blur (score 28) MUST NOT return pass because severity is medium
+  const singleMediumBlur = auditLivingCraft({
+    html: FLAGSHIP_HTML.replace('blur(18px)', 'blur(64px)'),
+    surfaceName: 'overblurred',
+  });
+  assert.notEqual(singleMediumBlur.verdict, 'pass');
+  assert.equal(singleMediumBlur.ready_for_clef2_visual_qa, false);
+
+  // Flat surface + 7 blur layers trigger expected findings
+  const flat = auditLivingCraft({
+    html: FLAGSHIP_HTML.replace(/<filter[\s\S]*?<\/filter>/i, '').replace(/--surface[\s\S]*?backdrop-filter:[^;]+;/i, '').replace('-webkit-backdrop-filter: blur(18px) saturate(145%);', ''),
+    css: 'body { color: #111; }',
+  });
+  assert.ok(flat.findings.some((f) => f.code === 'flat-digital-surface'));
+
+  const sevenBlurs = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: Array.from({ length: 7 }, (_, idx) => `.g${idx} { backdrop-filter: blur(12px); }`).join('\n'),
+  });
+  assert.ok(sevenBlurs.findings.some((f) => f.code === 'blur-layer-overuse'));
+
+  // Calling twice proves no stateful regex g-flag leak
+  for (let pass = 0; pass < 2; pass += 1) {
+    const res = auditLivingCraft({ html: AI_SLOP_HTML, css: '.extra { background: linear-gradient(90deg, indigo, #fff); }', surfaceName: 'slop-page' });
+    assert.equal(res.verdict, 'block');
+    assert.equal(res.ready_for_clef2_visual_qa, false);
+    const codes = new Set(res.findings.map((f) => f.code));
+    for (const expected of [
+      'generic-purple-gradient',
+      'generic-ai-hype-copy',
+      'neon-glow-card-spam',
+      'excessive-backdrop-blur',
+      'unbacked-glass-surface',
+      'missing-reduced-motion',
+      'layout-thrashing-motion',
+      'linear-ui-easing',
+      'missing-html-lang',
+      'missing-viewport-meta',
+      'missing-focus-visible',
+      'img-missing-alt',
+      'undersized-touch-target',
+      'h1-hierarchy-violation',
+      'missing-main-landmark',
+      'uncompressed-hero-copy',
+    ]) {
+      assert.ok(codes.has(expected), `Pass ${pass}: Missing finding code ${expected}`);
+    }
   }
 });
 
-test('living-craft-audit CLI returns exit 0 on flagship fixture and exit 1 on slop fixture', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'living-craft-'));
+test('living-craft-audit CLI returns exit 0 on flagship fixture, exit 1 on slop, and handles spaced script path', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'living craft '));
   try {
+    const copiedScript = join(dir, 'living-craft-audit.mjs');
     const goodPath = join(dir, 'good.html');
     const badPath = join(dir, 'bad.html');
+    copyFileSync(join(process.cwd(), 'scripts', 'living-craft-audit.mjs'), copiedScript);
     writeFileSync(goodPath, FLAGSHIP_HTML, 'utf8');
     writeFileSync(badPath, AI_SLOP_HTML, 'utf8');
 
-    const goodOut = execFileSync(process.execPath, ['scripts/living-craft-audit.mjs', '--html', goodPath, '--brand', 'starlight'], {
-      cwd: process.cwd(),
+    const goodOut = execFileSync(process.execPath, [copiedScript, '--html', goodPath, '--brand', 'starlight'], {
+      cwd: dir,
       encoding: 'utf8',
     });
     assert.equal(JSON.parse(goodOut).verdict, 'pass');
 
     let badStatus = 0;
     try {
-      execFileSync(process.execPath, ['scripts/living-craft-audit.mjs', '--html', badPath], {
-        cwd: process.cwd(),
+      execFileSync(process.execPath, [copiedScript, '--html', badPath], {
+        cwd: dir,
         encoding: 'utf8',
       });
     } catch (err) {
