@@ -7,6 +7,9 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@starlight/materials'],
   turbopack: { root: fileURLToPath(new URL('../..', import.meta.url)) },
   reactStrictMode: true,
+  experimental: {
+    agentUpgrade: 'security',
+  },
 };
 
 export default nextConfig;

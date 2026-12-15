@@ -4,8 +4,8 @@
   "version": "2.0.0",
   "archiveName": "optical-intelligence-kit-v2.0.0.zip",
   "archiveRelativePath": "kits/optical-intelligence-kit/.dist/optical-intelligence-kit-v2.0.0.zip",
-  "archiveBytes": 727428,
-  "archiveSha256": "9e5fa06f3264e615e33156321db452d8e2c26468053e1c9bae638cf0c071161f",
+  "archiveBytes": 727408,
+  "archiveSha256": "103585b9c875a30f6f55ec18e58127299380f03b724429d80269a272a9a879b8",
   "r2FulfillmentTarget": {
     "bucket": "starlight-media-private",
     "key": "kits/optical-intelligence-kit/optical-intelligence-kit-v2.0.0.zip"
@@ -34,8 +34,8 @@
     },
     {
       "path": "apps/material-atlas/public/assets/pbr/obsidian/pbr-pack.json",
-      "bytes": 2906,
-      "sha256": "493d1ed509873f7f1d199d3cd6df13bbc649ae749f35ab1661eacb358c9a0992"
+      "bytes": 2825,
+      "sha256": "c84f9862aa0e477fdeacda8c2a15004835fff5becc52fc52ec181df40b40e71b"
     },
     {
       "path": "apps/material-atlas/public/assets/pbr/obsidian/roughness.webp",
@@ -64,8 +64,8 @@
     },
     {
       "path": "apps/material-atlas/public/assets/pbr/optical-glass/pbr-pack.json",
-      "bytes": 2981,
-      "sha256": "6d7798e434107243f3edf9a07c8522cbe5feab0b3dceafa0a37bdf222ff7b40b"
+      "bytes": 2900,
+      "sha256": "d107c9eb823d8ffd1e3fefb4e76a0e4331686ac0d3b1e5d7f28a4f0b2211ab94"
     },
     {
       "path": "apps/material-atlas/public/assets/pbr/optical-glass/roughness.webp",
@@ -94,8 +94,8 @@
     },
     {
       "path": "apps/material-atlas/public/assets/pbr/satin-titanium/pbr-pack.json",
-      "bytes": 2998,
-      "sha256": "867a6bde20c9d0173b27149d8ea5998ab99a99b3dbd69490caa6219d0526677a"
+      "bytes": 2917,
+      "sha256": "e25c0b1657591eb3809b87181edd3968615972566465757a352098e6b8d4f5cb"
     },
     {
       "path": "apps/material-atlas/public/assets/pbr/satin-titanium/roughness.webp",
@@ -170,7 +170,7 @@
     {
       "path": "kits/optical-intelligence-kit/boilerplate/package.json",
       "bytes": 747,
-      "sha256": "f0f355a468d97961a01e89b175296e998548fde0c135ab22032ee63154650253"
+      "sha256": "8fb64e6651e894b673263b3a0de8034e715aeab911c0c6966ab522a147da4623"
     },
     {
       "path": "kits/optical-intelligence-kit/boilerplate/postcss.config.mjs",
