@@ -171,11 +171,28 @@ test('auditLivingCraft blocks @layer/@import/@container/Unicode-I/var-purple/bor
 
   const mediaChecks = auditLivingCraft({
     html: FLAGSHIP_HTML.replace('.cta-primary:focus-visible { outline: 2px solid #76e4f7; outline-offset: 2px; }', ''),
-    css: '@media (max-width: 600px) { .btn-primary { height: 24px; transition: color 200ms linear; } a:focus-visible { outline: none; } }',
+    css: '@media (max-width: 600px) { .btn-primary { height: 24px; transition: color 200ms linear; } a:focus-visible { outline: none; box-shadow: none; } }',
   });
   assert.ok(mediaChecks.findings.some((f) => f.code === 'undersized-touch-target'));
   assert.ok(mediaChecks.findings.some((f) => f.code === 'linear-ui-easing'));
   assert.ok(mediaChecks.findings.some((f) => f.code === 'missing-focus-visible'));
+
+  const scopedLocalVarBlur = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: `.glass { --b: 64px; backdrop-filter: blur(var(--b)); background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.2); } .unrelated { --b: 12px; }`,
+  });
+  assert.ok(scopedLocalVarBlur.findings.some((f) => f.code === 'excessive-backdrop-blur'));
+
+  const nonBindingMinHeightOk = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: `.btn-ok { min-height: 20px; height: 44px; padding: 0; border: 0; } /* linear-gradient(indigo, white) */`,
+  });
+  assert.equal(nonBindingMinHeightOk.verdict, 'pass');
+
+  const notAllReduced = auditLivingCraft({
+    html: FLAGSHIP_HTML.replace('@media (prefers-reduced-motion: reduce), print', '@media not all and (prefers-reduced-motion: reduce)'),
+  });
+  assert.ok(notAllReduced.findings.some((f) => f.code === 'missing-reduced-motion'));
 
   const marginTransition = auditLivingCraft({
     html: FLAGSHIP_HTML,

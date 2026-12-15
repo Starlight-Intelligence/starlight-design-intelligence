@@ -328,18 +328,25 @@ export function auditLivingCraft({
   const bodyVisibleText = visibleText(htmlWithoutScriptStyle);
   const rules = parsePlainCssRules(combinedCss);
 
-  const cssVars = new Map();
+  const globalVars = new Map();
   for (const r of rules) {
+    if (!/(?:^|[\s,])(?::root|:host|html|body|\[data-theme)/i.test(r.selector)) continue;
     const varRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+)/g;
     let vm;
     while ((vm = varRe.exec(r.body)) !== null) {
-      cssVars.set(vm[1], vm[2].trim());
+      globalVars.set(vm[1], vm[2].trim());
     }
   }
-  const resolveVars = (text) => {
+  const resolveVars = (text, localSrc = text) => {
+    const localVars = new Map();
+    const varRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+)/g;
+    let vm;
+    while ((vm = varRe.exec(localSrc)) !== null) {
+      localVars.set(vm[1], vm[2].trim());
+    }
     let out = text;
     for (let pass = 0; pass < 2; pass += 1) {
-      out = out.replace(/var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,[^)]*)?\)/g, (m, k) => cssVars.get(k) ?? m);
+      out = out.replace(/var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,[^)]*)?\)/g, (m, k) => localVars.get(k) ?? globalVars.get(k) ?? m);
     }
     return out;
   };
@@ -350,9 +357,9 @@ export function auditLivingCraft({
 
   // 1. Anti-Slop Purity (0..6)
   let antiSlop = 6;
-  const resolvedCssForGradient = resolveVars(combinedCss);
-  const gradients = extractFunctionCalls(`${resolvedCssForGradient}\n${cleanHtml}`, ['linear-gradient', 'radial-gradient', 'conic-gradient']);
-  if (gradients.some(hasPurpleSlopColor) || TAILWIND_PURPLE_GRADIENT_RE.test(cleanHtml)) {
+  const resolvedCssForGradient = rules.map((r) => `${r.selector} { ${resolveVars(r.body)} }`).join('\n');
+  const gradients = extractFunctionCalls(`${resolvedCssForGradient}\n${htmlWithoutScriptStyle}`, ['linear-gradient', 'radial-gradient', 'conic-gradient']);
+  if (gradients.some(hasPurpleSlopColor) || TAILWIND_PURPLE_GRADIENT_RE.test(htmlWithoutScriptStyle)) {
     antiSlop -= 2;
     addFinding('anti_slop_purity', 'generic-purple-gradient', 'high', 'Banned generic purple/indigo SaaS gradient detected.');
   }
@@ -457,7 +464,7 @@ export function auditLivingCraft({
   const hasMotion = /(?:@keyframes\b|(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?)\s*:)/i.test(combinedCss);
   if (hasMotion) {
     const reducedBlocks = extractBraceBlocks(combinedCss, REDUCED_MOTION_QUERY_RE).filter(
-      (b) => !/@media\b[^@{]*\bnot\s+\(/i.test(b.header),
+      (b) => !/\bnot\b/i.test(b.header),
     );
     const hasEffectiveReducedMotion = reducedBlocks.some((b) =>
       parsePlainCssRules(b.body).some((r) => /(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?|scroll-behavior)\s*:/i.test(r.body)),
@@ -506,8 +513,15 @@ export function auditLivingCraft({
   const hasInteractiveControls = /<(?:button|a|input|select|textarea)\b/i.test(htmlWithoutScriptStyle);
   const focusVisibleRule = rules.some((r) => {
     if (!/:focus-visible\b/i.test(r.selector) || !r.body.trim()) return false;
-    const hidesOutlineOnly = /outline\s*:\s*(?:none|0)\b/i.test(r.body) && !/box-shadow\s*:/i.test(r.body);
-    return !hidesOutlineOnly;
+    const expanded = resolveVars(r.body);
+    const outlines = [...expanded.matchAll(/(?<![a-z-])outline\s*:\s*([^;{}]+)/gi)].map((m) => m[1].trim());
+    const shadows = [...expanded.matchAll(/(?<![a-z-])box-shadow\s*:\s*([^;{}]+)/gi)].map((m) => m[1].trim());
+    const borders = [...expanded.matchAll(/(?<![a-z-])border(?:-color)?\s*:\s*([^;{}]+)/gi)].map((m) => m[1].trim());
+    const hasVisibleOutline = outlines.some((v) => !/^(?:none|0(?:px)?|transparent)$/i.test(v));
+    const hasVisibleShadow = shadows.some((v) => !/^(?:none|0)$/i.test(v));
+    const hasVisibleBorder = borders.some((v) => !/^(?:none|0(?:px)?|transparent)$/i.test(v) && !/\btransparent\b/i.test(v));
+    const suppressesOutline = outlines.some((v) => /^(?:none|0(?:px)?)$/i.test(v));
+    return suppressesOutline ? hasVisibleShadow || hasVisibleBorder : hasVisibleOutline || hasVisibleShadow || hasVisibleBorder;
   });
   if (hasInteractiveControls && !focusVisibleRule) {
     accessibility -= 2;
@@ -519,12 +533,17 @@ export function auditLivingCraft({
     addFinding('apple_hig_accessibility', 'img-missing-alt', 'high', 'Every <img> element must carry a descriptive or explicitly empty alt attribute.');
   }
   const interactiveRules = rules.filter((r) => /(?:^|[\s,])(?:button|a|input|\.btn(?:-[a-z0-9-]+)?|\.cta(?:-[a-z0-9-]+)?)(?=[\s.:,{]|$)/i.test(r.selector));
+  const parsePxDecl = (body, propName) => {
+    const m = new RegExp(`(?<![a-z-])${propName}\\s*:\\s*(\\d+(?:\\.\\d+)?)(px|rem)\\b`, 'i').exec(body);
+    if (!m) return null;
+    const val = Number.parseFloat(m[1]);
+    return m[2].toLowerCase() === 'rem' ? val * 16 : val;
+  };
   const undersizedTouch = interactiveRules.some((r) => {
-    const hMatch = /(?<![a-z-])(?:min-)?height\s*:\s*(\d+(?:\.\d+)?)(px|rem)\b/i.exec(r.body);
-    if (!hMatch) return false;
-    const val = Number.parseFloat(hMatch[1]);
-    const px = hMatch[2].toLowerCase() === 'rem' ? val * 16 : val;
-    return px < 40;
+    const explicitH = parsePxDecl(r.body, 'height');
+    const minH = parsePxDecl(r.body, 'min-height');
+    if (explicitH !== null) return explicitH < 40;
+    return minH !== null && minH < 40;
   });
   if (undersizedTouch) {
     accessibility -= 1;
