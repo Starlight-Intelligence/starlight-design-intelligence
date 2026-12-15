@@ -20,11 +20,11 @@ const STYLE_TAG_RE = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
 const INLINE_STYLE_ATTR_RE = /\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 const CSS_COMMENT_RE = /\/\*[\s\S]*?\*\//g;
 const HTML_COMMENT_RE = /<!--[\s\S]*?-->/g;
-const PURPLE_COLOR_RE =
-  /#(?:7c3aed|6366f1|a855f7|8b5cf6|9333ea|4f46e5)(?:[0-9a-f]{2})?\b|\b(?:violet|indigo|purple|fuchsia)\b|(?:rgb|hsl)a?\(\s*(?:12[0-9]|13[0-9]|14[0-9]|16[0-9]|99)\s*,/i;
-const TAILWIND_PURPLE_GRADIENT_RE = /\bfrom-(?:indigo|violet|purple|fuchsia)-\d{3}\b/i;
-const LAYOUT_THRASH_PROP_RE = /(?<![a-z-])(?:top|left|right|bottom|width|height|margin|padding|all)(?![a-z-])/i;
-const REDUCED_MOTION_QUERY_RE = /@media\b[^{}]*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)\s*\{/gi;
+const PURPLE_NAMED_OR_HEX_RE = /#(?:7c3aed|6366f1|a855f7|8b5cf6|9333ea|4f46e5)(?:[0-9a-f]{2})?\b|\b(?:violet|indigo|purple|fuchsia)\b/i;
+const TAILWIND_PURPLE_GRADIENT_RE = /\b(?:from|via|to)-(?:indigo|violet|purple|fuchsia)-\d{2,3}\b/i;
+const LAYOUT_THRASH_PROP_RE =
+  /(?<![a-z-])(?:top|left|right|bottom|width|min-width|max-width|height|min-height|max-height|margin(?:-(?:top|right|bottom|left))?|padding(?:-(?:top|right|bottom|left))?|gap|font-size|all)(?![a-z-])/i;
+const REDUCED_MOTION_QUERY_RE = /@media\b[^{}]*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)[^{]*\{/gi;
 
 function extractFunctionCalls(text, fnNames) {
   const out = [];
@@ -52,6 +52,62 @@ function extractFunctionCalls(text, fnNames) {
   return out;
 }
 
+function hasPurpleSlopColor(str) {
+  if (PURPLE_NAMED_OR_HEX_RE.test(str)) return true;
+  for (const fn of extractFunctionCalls(str, ['rgba', 'rgb'])) {
+    const nums = fn.slice(fn.indexOf('(') + 1, -1).trim().split(/[\s,/]+/).map(Number.parseFloat);
+    if (nums.length >= 3 && nums.slice(0, 3).every(Number.isFinite)) {
+      const [r, g, b] = nums;
+      // Distinct purple/indigo chroma: blue channel dominates green and red is lifted above pure blue
+      if (b >= 140 && r >= 70 && b - g >= 35) return true;
+    }
+  }
+  for (const fn of extractFunctionCalls(str, ['hsla', 'hsl'])) {
+    const nums = fn.slice(fn.indexOf('(') + 1, -1).replace(/deg|%/gi, '').trim().split(/[\s,/]+/).map(Number.parseFloat);
+    if (nums.length >= 3 && nums.slice(0, 3).every(Number.isFinite)) {
+      const [h, s] = nums;
+      const hue = ((h % 360) + 360) % 360;
+      if (hue >= 245 && hue <= 315 && s >= 35) return true;
+    }
+  }
+  return false;
+}
+
+function splitTopLevelCommas(str) {
+  const parts = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < str.length; i += 1) {
+    if (str[i] === '(') depth += 1;
+    else if (str[i] === ')') depth = Math.max(0, depth - 1);
+    else if (str[i] === ',' && depth === 0) {
+      parts.push(str.slice(start, i).trim());
+      start = i + 1;
+    }
+  }
+  parts.push(str.slice(start).trim());
+  return parts.filter(Boolean);
+}
+
+function isNeonShadowLayer(layer) {
+  if (/\binset\b/i.test(layer)) return false;
+  // Ignore neutral obsidian/black/white shadow colors
+  if (/(?:rgba?\(\s*(?:0\s*[, ]\s*0\s*[, ]\s*0|255\s*[, ]\s*255\s*[, ]\s*255)\b|#0{3,8}\b|#f{3,8}\b)/i.test(layer)) {
+    return false;
+  }
+  // Extract length tokens outside color function parens; shadow syntax: [offset-x] [offset-y] [blur] [spread]
+  const noFuncs = layer.replace(/[a-z-]+\([^)]*\)/gi, ' ');
+  const lengths = noFuncs
+    .trim()
+    .split(/\s+/)
+    .filter((tok) => /^(?:0|-?\d+(?:\.\d+)?(?:px|rem))$/i.test(tok));
+  if (lengths.length < 3) return false;
+  const tok = lengths[2].toLowerCase();
+  const raw = Number.parseFloat(tok);
+  const blurPx = tok.endsWith('rem') ? raw * 16 : raw;
+  return Number.isFinite(blurPx) && blurPx >= 24;
+}
+
 function extractBraceBlocks(css, headerRegex) {
   const blocks = [];
   const re = new RegExp(headerRegex.source, headerRegex.flags.includes('g') ? headerRegex.flags : `${headerRegex.flags}g`);
@@ -74,48 +130,62 @@ function extractBraceBlocks(css, headerRegex) {
 }
 
 function parsePlainCssRules(css) {
-  // Remove balanced @media / @keyframes at-blocks first so plain selector:declarations are cleanly scanned
-  let stripped = '';
+  const rules = [];
   let i = 0;
   while (i < css.length) {
-    if (css[i] === '@' && /^@(?:media|keyframes|supports)\b/i.test(css.slice(i))) {
+    const ch = css[i];
+    if (ch === '@') {
       const open = css.indexOf('{', i);
       if (open === -1) break;
+      const header = css.slice(i, open).trim();
       let depth = 0;
       let j = open;
       for (; j < css.length; j += 1) {
         if (css[j] === '{') depth += 1;
         else if (css[j] === '}') {
           depth -= 1;
-          if (depth === 0) {
-            i = j + 1;
-            break;
-          }
+          if (depth === 0) break;
         }
       }
       if (depth !== 0) break;
+      const inner = css.slice(open + 1, j);
+      // Recurse into @media / @supports so responsive rules cannot hide tiny targets or linear transitions; skip @keyframes
+      if (/^@(?:media|supports)\b/i.test(header)) {
+        rules.push(...parsePlainCssRules(inner));
+      }
+      i = j + 1;
       continue;
     }
-    stripped += css[i];
-    i += 1;
-  }
-  const rules = [];
-  const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
-  let m;
-  while ((m = ruleRe.exec(stripped)) !== null) {
-    rules.push({ selector: m[1].trim(), body: m[2].trim() });
+    const nextAt = css.indexOf('@', i);
+    const nextOpen = css.indexOf('{', i);
+    if (nextOpen === -1) break;
+    if (nextAt !== -1 && nextAt < nextOpen) {
+      i = nextAt;
+      continue;
+    }
+    const selector = css.slice(i, nextOpen).trim();
+    const close = css.indexOf('}', nextOpen + 1);
+    if (close === -1) break;
+    const body = css.slice(nextOpen + 1, close).trim();
+    if (selector) rules.push({ selector, body });
+    i = close + 1;
   }
   return rules;
 }
 
 function extractInlineElementStyles(htmlWithoutComments) {
-  const decls = [];
+  const rules = [];
   INLINE_STYLE_ATTR_RE.lastIndex = 0;
   let m;
+  let idx = 0;
   while ((m = INLINE_STYLE_ATTR_RE.exec(htmlWithoutComments)) !== null) {
-    decls.push(m[1] ?? m[2] ?? '');
+    const decl = (m[1] ?? m[2] ?? '').trim();
+    if (decl) {
+      idx += 1;
+      rules.push({ selector: `[data-inline-style="${idx}"]`, body: decl });
+    }
   }
-  return decls.join(';\n');
+  return rules;
 }
 
 function extractCombinedCss(cleanHtml, externalCss) {
@@ -125,9 +195,9 @@ function extractCombinedCss(cleanHtml, externalCss) {
   while ((match = STYLE_TAG_RE.exec(cleanHtml)) !== null) {
     inlineBlocks.push(match[1]);
   }
-  const inlineAttrs = extractInlineElementStyles(cleanHtml);
-  const inlineAttrRule = inlineAttrs.trim() ? `\n[data-inline-style] { ${inlineAttrs} }\n` : '';
-  return `${externalCss}\n${inlineBlocks.join('\n')}${inlineAttrRule}`.replace(CSS_COMMENT_RE, '');
+  const inlineRules = extractInlineElementStyles(cleanHtml);
+  const inlineSerialized = inlineRules.map((r) => `${r.selector} { ${r.body} }`).join('\n');
+  return `${externalCss}\n${inlineBlocks.join('\n')}\n${inlineSerialized}`.replace(CSS_COMMENT_RE, '');
 }
 
 function stripTagsAndComments(cleanHtml) {
@@ -195,7 +265,7 @@ export function auditLivingCraft({
   // 1. Anti-Slop Purity (0..6)
   let antiSlop = 6;
   const gradients = extractFunctionCalls(`${combinedCss}\n${cleanHtml}`, ['linear-gradient', 'radial-gradient', 'conic-gradient']);
-  if (gradients.some((g) => PURPLE_COLOR_RE.test(g)) || TAILWIND_PURPLE_GRADIENT_RE.test(cleanHtml)) {
+  if (gradients.some(hasPurpleSlopColor) || TAILWIND_PURPLE_GRADIENT_RE.test(cleanHtml)) {
     antiSlop -= 2;
     addFinding('anti_slop_purity', 'generic-purple-gradient', 'high', 'Banned generic purple/indigo SaaS gradient detected.');
   }
@@ -203,65 +273,69 @@ export function auditLivingCraft({
     antiSlop -= 2;
     addFinding('anti_slop_purity', 'generic-ai-hype-copy', 'high', 'Generic AI marketing slop copy or Lorem ipsum placeholder detected.');
   }
-  const shadowDecls = combinedCss.match(/box-shadow\s*:\s*[^;{}]+/gi) ?? [];
-  const neonGlows = shadowDecls.filter((decl) => {
-    const blurMatch = /\b(\d+(?:\.\d+)?)px\b/g;
-    const nums = [...decl.matchAll(blurMatch)].map((x) => Number.parseFloat(x[1]));
-    const hasHighBlur = nums.some((n) => n >= 24);
-    if (!hasHighBlur || /\binset\b/i.test(decl)) return false;
-    // Exclude neutral black/obsidian elevation shadows; flag vivid/colored neon shadow spam
-    return !/(?:rgba?\(\s*0\s*,\s*0\s*,\s*0\b|#0{3,6}\b)/i.test(decl);
-  });
-  if (neonGlows.length >= 4) {
+  const shadowDecls = combinedCss.match(/(?<![a-z-])box-shadow\s*:\s*[^;{}]+/gi) ?? [];
+  const neonLayerCount = shadowDecls.reduce((count, decl) => {
+    const val = decl.replace(/^[^:]+:/, '');
+    return count + splitTopLevelCommas(val).filter(isNeonShadowLayer).length;
+  }, 0);
+  if (neonLayerCount >= 4) {
     antiSlop -= 2;
-    addFinding('anti_slop_purity', 'neon-glow-card-spam', 'medium', `Found ${neonGlows.length} colored glow shadows (max 3 allowed).`);
+    addFinding('anti_slop_purity', 'neon-glow-card-spam', 'medium', `Found ${neonLayerCount} colored glow shadow layers (max 3 allowed).`);
   }
   antiSlop = Math.max(0, antiSlop);
 
   // 2. Optical Liquid-Glass & Living Materiality (0..6)
   let livingMaterial = 6;
-  const backdropDecls = combinedCss.match(/(?<![a-z-])backdrop-filter\s*:\s*[^;{}]+/gi) ?? [];
-  const blurDecls = backdropDecls.filter((d) => /\bblur\(/i.test(d));
-  if (blurDecls.length > 0) {
-    for (const decl of blurDecls) {
-      const pxMatch = /blur\(\s*(\d+(?:\.\d+)?)px\s*\)/i.exec(decl);
-      const remMatch = /blur\(\s*(\d+(?:\.\d+)?)rem\s*\)/i.exec(decl);
-      const effectivePx = pxMatch ? Number.parseFloat(pxMatch[1]) : remMatch ? Number.parseFloat(remMatch[1]) * 16 : null;
-      if (effectivePx !== null && effectivePx > 40) {
-        livingMaterial -= 2;
-        addFinding('living_materiality', 'excessive-backdrop-blur', 'medium', `Backdrop blur (${effectivePx}px) exceeds 40px optical-legibility ceiling.`);
-        break;
-      }
-      if (effectivePx === null) {
-        livingMaterial -= 2;
-        addFinding('living_materiality', 'unbounded-backdrop-blur', 'medium', 'Dynamic CSS var/calc backdrop blur cannot guarantee <= 40px optical ceiling.');
-        break;
-      }
+  const cssVars = new Map();
+  for (const r of rules) {
+    const varRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+)/g;
+    let vm;
+    while ((vm = varRe.exec(r.body)) !== null) {
+      cssVars.set(vm[1], vm[2].trim());
     }
-    if (blurDecls.length > 6) {
-      livingMaterial -= 1;
-      addFinding('living_materiality', 'blur-layer-overuse', 'medium', `${blurDecls.length} backdrop-filter layers exceed 6 GPU compositing cap.`);
+  }
+  const resolveVars = (text) => text.replace(/var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,[^)]*)?\)/g, (m, k) => cssVars.get(k) ?? m);
+
+  const blurredRules = rules.filter((r) => /(?:^|[;\s])(?:-webkit-)?backdrop-filter\s*:\s*[^;{}]*\bblur\(/i.test(` ${r.body}`));
+  let exceededBlur = false;
+  let unboundedBlur = false;
+  let activeBlurLayers = 0;
+
+  for (const r of blurredRules) {
+    const expanded = resolveVars(r.body);
+    const stdMatch = /(?<![a-z-])backdrop-filter\s*:\s*([^;{}]+)/i.exec(expanded);
+    const webkitMatch = /(?<![a-z-])(?:-webkit-backdrop-filter)\s*:\s*([^;{}]+)/i.exec(expanded);
+    const blurExpr = stdMatch?.[1] ?? webkitMatch?.[1] ?? '';
+    const pxMatch = /\bblur\(\s*(\d+(?:\.\d+)?)px\s*\)/i.exec(blurExpr);
+    const remMatch = /\bblur\(\s*(\d+(?:\.\d+)?)rem\s*\)/i.exec(blurExpr);
+    const zeroMatch = /\bblur\(\s*0(?:px|rem)?\s*\)/i.test(blurExpr);
+    if (zeroMatch) continue;
+    activeBlurLayers += 1;
+    const effectivePx = pxMatch ? Number.parseFloat(pxMatch[1]) : remMatch ? Number.parseFloat(remMatch[1]) * 16 : null;
+    if (effectivePx === null && !unboundedBlur) {
+      unboundedBlur = true;
+      livingMaterial -= 2;
+      addFinding('living_materiality', 'unbounded-backdrop-blur', 'medium', 'Dynamic CSS var/calc backdrop blur cannot guarantee <= 40px optical ceiling.');
+    } else if (effectivePx !== null && effectivePx > 40 && !exceededBlur) {
+      exceededBlur = true;
+      livingMaterial -= 2;
+      addFinding('living_materiality', 'excessive-backdrop-blur', 'medium', `Backdrop blur (${effectivePx}px) exceeds 40px optical-legibility ceiling.`);
     }
-    const cssVars = new Map();
-    for (const r of rules) {
-      const varRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+)/g;
-      let vm;
-      while ((vm = varRe.exec(r.body)) !== null) {
-        cssVars.set(vm[1], vm[2].trim());
-      }
-    }
-    const resolveVars = (text) => text.replace(/var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,[^)]*)?\)/g, (m, k) => cssVars.get(k) ?? m);
-    const blurredRules = rules.filter((r) => /(?<![a-z-])backdrop-filter\s*:\s*[^;{}]*\bblur\(/i.test(r.body));
-    const hasUnbackedRule =
-      blurredRules.length > 0
-        ? blurredRules.some((r) => {
-            const expanded = resolveVars(r.body);
-            const hasFill = /(?:rgba|hsla|color-mix)\(/i.test(expanded);
-            const hasEdge = /(?:border(?:-top|-bottom|-left|-right)?\s*:|inset\s+)/i.test(expanded);
-            return !hasFill || !hasEdge;
-          })
-        : !(/(?:rgba|hsla|color-mix)\(/i.test(combinedCss) && /(?:border(?:-top|-bottom|-left|-right)?\s*:|inset\s+)/i.test(combinedCss));
-    if (hasUnbackedRule) {
+  }
+
+  if (activeBlurLayers > 6) {
+    livingMaterial -= 1;
+    addFinding('living_materiality', 'blur-layer-overuse', 'medium', `${activeBlurLayers} active backdrop-filter glass layers exceed 6 GPU compositing cap.`);
+  }
+  if (activeBlurLayers > 0) {
+    const hasUnbackedGlassRule = blurredRules.some((r) => {
+      const expanded = resolveVars(r.body);
+      if (/\bblur\(\s*0(?:px|rem)?\s*\)/i.test(expanded)) return false;
+      const hasFill = /(?:rgba|hsla|color-mix)\(/i.test(expanded);
+      const hasEdge = /(?:border(?:-top|-bottom|-left|-right)?\s*:|inset\s+)/i.test(expanded);
+      return !hasFill || !hasEdge;
+    });
+    if (hasUnbackedGlassRule) {
       livingMaterial -= 2;
       addFinding(
         'living_materiality',
@@ -294,7 +368,7 @@ export function auditLivingCraft({
     const transitionDecls = combinedCss.match(/(?<![a-z-])transition(?:-property)?\s*:\s*[^;{}]+/gi) ?? [];
     const keyframeBlocks = extractBraceBlocks(combinedCss, /@keyframes\s+[^{]+\{/i);
     const keyframeBodyHasThrash = keyframeBlocks.some((kb) =>
-      /(?:^|[{;\s])(?:top|left|right|bottom|width|height|margin|padding)\s*:/i.test(kb.body),
+      /(?:^|[{;\s])(?:top|left|right|bottom|width|min-width|max-width|height|min-height|max-height|margin(?:-(?:top|right|bottom|left))?|padding(?:-(?:top|right|bottom|left))?|gap|font-size)\s*:/i.test(kb.body),
     );
     const transitionHasThrash = transitionDecls.some((decl) => {
       const value = decl.replace(/^[^:]+:/, '');
@@ -302,7 +376,7 @@ export function auditLivingCraft({
     });
     if (keyframeBodyHasThrash || transitionHasThrash) {
       motion -= 2;
-      addFinding('motion_restraint', 'layout-thrashing-motion', 'high', 'Motion animates layout geometry (top/left/width/height/margin/padding/all) instead of compositor transform/opacity.');
+      addFinding('motion_restraint', 'layout-thrashing-motion', 'high', 'Motion animates layout geometry instead of compositor transform/opacity.');
     }
 
     const badLinearRule = rules.some(
@@ -321,22 +395,26 @@ export function auditLivingCraft({
     accessibility -= 1;
     addFinding('apple_hig_accessibility', 'missing-html-lang', 'medium', 'Root <html> element requires an explicit lang attribute.');
   }
-  if (!/<meta\b[^>]*\sname\s*=\s*["']viewport["']/i.test(cleanHtml)) {
+  if (!/<meta\b[^>]*\sname\s*=\s*(?:["']viewport["']|viewport\b)/i.test(cleanHtml)) {
     accessibility -= 1;
     addFinding('apple_hig_accessibility', 'missing-viewport-meta', 'medium', 'Document <head> requires a responsive viewport meta tag.');
   }
   const hasInteractiveControls = /<(?:button|a|input|select|textarea)\b/i.test(htmlWithoutScriptStyle);
-  const focusVisibleRule = rules.some((r) => /:focus-visible\b/i.test(r.selector) && r.body.trim().length > 0);
+  const focusVisibleRule = rules.some((r) => {
+    if (!/:focus-visible\b/i.test(r.selector) || !r.body.trim()) return false;
+    const hidesOutlineOnly = /outline\s*:\s*(?:none|0)\b/i.test(r.body) && !/box-shadow\s*:/i.test(r.body);
+    return !hidesOutlineOnly;
+  });
   if (hasInteractiveControls && !focusVisibleRule) {
     accessibility -= 2;
-    addFinding('apple_hig_accessibility', 'missing-focus-visible', 'high', 'Interactive controls present without non-empty :focus-visible keyboard indicator styles.');
+    addFinding('apple_hig_accessibility', 'missing-focus-visible', 'high', 'Interactive controls present without visible :focus-visible keyboard indicator styles.');
   }
   const imgs = htmlWithoutScriptStyle.match(/<img\b[^>]*>/gi) ?? [];
   if (imgs.some((tag) => !/\salt\s*=/i.test(tag))) {
     accessibility -= 2;
     addFinding('apple_hig_accessibility', 'img-missing-alt', 'high', 'Every <img> element must carry a descriptive or explicitly empty alt attribute.');
   }
-  const interactiveRules = rules.filter((r) => /(?:^|[\s,])(?:button|a|input|\.btn|\.cta)(?=[\s.:,{]|$)/i.test(r.selector));
+  const interactiveRules = rules.filter((r) => /(?:^|[\s,])(?:button|a|input|\.btn(?:-[a-z0-9-]+)?|\.cta(?:-[a-z0-9-]+)?)(?=[\s.:,{]|$)/i.test(r.selector));
   const undersizedTouch = interactiveRules.some((r) => {
     const hMatch = /(?<![a-z-])(?:min-)?height\s*:\s*(\d+(?:\.\d+)?)(px|rem)\b/i.exec(r.body);
     if (!hMatch) return false;
