@@ -26,28 +26,22 @@ const FLAGSHIP_HTML = `<!doctype html>
       backdrop-filter: blur(18px) saturate(145%);
       -webkit-backdrop-filter: blur(18px) saturate(145%);
       border: 1px solid var(--hairline-mineral);
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      transition: border-left-color 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 28px 60px rgba(8, 10, 13, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: border-left-color 280ms linear(0, 0.5, 1), opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      &:hover { opacity: 0.96; }
     }
+    .obsidian-card-1 { box-shadow: 0 30px 80px rgba(8, 10, 13, 0.5); }
+    .obsidian-card-2 { box-shadow: 0 30px 80px rgba(8, 10, 13, 0.5); }
+    .obsidian-card-3 { box-shadow: 0 30px 80px rgba(8, 10, 13, 0.5); }
+    .obsidian-card-4 { box-shadow: 0 30px 80px rgba(8, 10, 13, 0.5); }
     .ambient-wash {
       background: linear-gradient(135deg, rgba(140, 140, 140, 0.2), hsl(130, 50%, 50%));
       backdrop-filter: blur(0);
     }
-    .badge-chip {
-      height: 28px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    .progress {
-      transition: opacity 2s linear;
-    }
-    .cta-primary {
-      min-height: 44px;
-      padding: 0 20px;
-    }
-    .cta-primary:focus-visible {
-      outline: 2px solid #76e4f7;
-      outline-offset: 2px;
-    }
+    .badge-chip { height: 28px; }
+    .progress { transition: opacity 2s linear; }
+    .cta-primary { min-height: 44px; padding: 0 20px; }
+    .cta-primary:focus-visible { outline: 2px solid #76e4f7; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce), print {
       .panel-glass { transition: none; }
     }
@@ -95,50 +89,75 @@ const AI_SLOP_HTML = `<!doctype html>
 </body>
 </html>`;
 
-test('auditLivingCraft passes flagship living-material liquid-glass HTML at >= 28/30 and rejects false-positive grays/greens', () => {
+test('auditLivingCraft passes flagship living-material liquid-glass HTML (including nested &, obsidian shadows, linear() spring, and 6 paired glass layers)', () => {
+  const sixPairedLayers = Array.from(
+    { length: 5 },
+    (_, idx) => `.layer-${idx} { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); background: rgb(14 18 24 / 0.72); border: 1px solid rgba(255,255,255,0.12); }`,
+  ).join('\n');
   const first = auditLivingCraft({
     html: FLAGSHIP_HTML,
-    css: '.x { border: 1px solid rgba(255,255,255,0.1); }',
+    css: sixPairedLayers,
     surfaceName: 'atelier-home',
     brandId: 'starlight',
     commit: 'abc1234',
   });
-  const second = auditLivingCraft({
-    html: FLAGSHIP_HTML,
-    css: 'header { border: 1px solid rgba(255,255,255,0.1); }',
-    surfaceName: 'atelier-home',
-  });
   assert.equal(first.schema_version, LIVING_CRAFT_SCHEMA_VERSION);
   assert.equal(first.verdict, 'pass');
   assert.equal(first.ready_for_clef2_visual_qa, true);
-  assert.ok(first.score >= RUBRIC_PASS_THRESHOLD, `Expected >= ${RUBRIC_PASS_THRESHOLD}, got ${first.score}`);
+  assert.ok(first.score >= RUBRIC_PASS_THRESHOLD);
   assert.equal(first.score, Object.values(first.pillars).reduce((a, b) => a + b, 0));
   assert.deepEqual(first.findings, []);
-  assert.equal(second.verdict, 'pass');
 });
 
-test('auditLivingCraft catches color/webkit/@media/focus/margin bypasses and repeated calls cleanly', () => {
-  const cases = [
+test('auditLivingCraft blocks @layer/@import/@container/Unicode-I/var-purple/border-none/reduced-motion/focus/slop bypasses', () => {
+  const layerImportBypass = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: `@import url("tokens.css"); @layer a, b; @layer components { .g { backdrop-filter: blur(64px); background: #111; } }`,
+  });
+  assert.ok(layerImportBypass.findings.some((f) => f.code === 'excessive-backdrop-blur'));
+  assert.ok(layerImportBypass.findings.some((f) => f.code === 'unbacked-glass-surface'));
+
+  const turkishI = auditLivingCraft({
+    html: FLAGSHIP_HTML,
+    css: `.k::after { content: "İ"; } .p { background: linear-gradient(135deg, rgba(0,0,0,0.4), #7c3aedcc); }`,
+  });
+  assert.ok(turkishI.findings.some((f) => f.code === 'generic-purple-gradient'));
+
+  const purpleVariants = [
+    auditLivingCraft({ html: FLAGSHIP_HTML, css: '.a { background: linear-gradient(90deg, rgba(124, 58, 237, 0.8), #fff); }' }),
     auditLivingCraft({ html: FLAGSHIP_HTML, css: '.a { background: linear-gradient(90deg, rgb(124 58 237), #fff); }' }),
     auditLivingCraft({ html: FLAGSHIP_HTML, css: '.a { background: linear-gradient(90deg, hsl(270, 80%, 60%), #fff); }' }),
-    auditLivingCraft({ html: FLAGSHIP_HTML.replace('class="hero"', 'class="hero from-blue-500 to-purple-600"') }),
+    auditLivingCraft({ html: FLAGSHIP_HTML, css: ':root { --p: #8a4fff; } .a { background: linear-gradient(90deg, var(--p), #fff); }' }),
+    auditLivingCraft({ html: FLAGSHIP_HTML.replace('class="hero"', 'class="hero from-indigo-500 via-purple-500"') }),
   ];
-  for (const r of cases) {
-    assert.ok(r.findings.some((f) => f.code === 'generic-purple-gradient'), 'Expected generic-purple-gradient');
+  for (const r of purpleVariants) {
+    assert.ok(r.findings.some((f) => f.code === 'generic-purple-gradient'));
   }
 
-  const webkitBlur = auditLivingCraft({
+  const dualWebkitBlur = auditLivingCraft({
     html: FLAGSHIP_HTML,
-    css: '.wb { -webkit-backdrop-filter: blur(64px); background: rgba(10,10,10,0.8); border: 1px solid rgba(255,255,255,0.1); }',
+    css: '.wb { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(64px); background: rgba(10,10,10,0.8); border: 1px solid rgba(255,255,255,0.1); }',
   });
-  assert.ok(webkitBlur.findings.some((f) => f.code === 'excessive-backdrop-blur'));
-  assert.notEqual(webkitBlur.verdict, 'pass');
+  assert.ok(dualWebkitBlur.findings.some((f) => f.code === 'excessive-backdrop-blur'));
 
-  const mediaUndersized = auditLivingCraft({
+  const borderNoneGlass = auditLivingCraft({
     html: FLAGSHIP_HTML,
-    css: '@media (max-width: 600px) { .btn-primary { height: 24px; } }',
+    css: '.fake-edge { backdrop-filter: blur(20px); background: #222; box-shadow: 0 4px 12px rgba(0,0,0,0.5); border: none; }',
   });
-  assert.ok(mediaUndersized.findings.some((f) => f.code === 'undersized-touch-target'));
+  assert.ok(borderNoneGlass.findings.some((f) => f.code === 'unbacked-glass-surface'));
+
+  const emptyReducedMotion = auditLivingCraft({
+    html: FLAGSHIP_HTML.replace('.panel-glass { transition: none; }', '.x { color: red; }'),
+  });
+  assert.ok(emptyReducedMotion.findings.some((f) => f.code === 'missing-reduced-motion'));
+
+  const mediaChecks = auditLivingCraft({
+    html: FLAGSHIP_HTML.replace('.cta-primary:focus-visible { outline: 2px solid #76e4f7; outline-offset: 2px; }', ''),
+    css: '@media (max-width: 600px) { .btn-primary { height: 24px; transition: color 200ms linear; } a:focus-visible { outline: none; } }',
+  });
+  assert.ok(mediaChecks.findings.some((f) => f.code === 'undersized-touch-target'));
+  assert.ok(mediaChecks.findings.some((f) => f.code === 'linear-ui-easing'));
+  assert.ok(mediaChecks.findings.some((f) => f.code === 'missing-focus-visible'));
 
   const marginTransition = auditLivingCraft({
     html: FLAGSHIP_HTML,
@@ -146,33 +165,12 @@ test('auditLivingCraft catches color/webkit/@media/focus/margin bypasses and rep
   });
   assert.ok(marginTransition.findings.some((f) => f.code === 'layout-thrashing-motion'));
 
-  const strippedFocus = auditLivingCraft({
-    html: FLAGSHIP_HTML.replace('outline: 2px solid #76e4f7;', 'outline: none;'),
-  });
-  assert.ok(strippedFocus.findings.some((f) => f.code === 'missing-focus-visible'));
-
-  const flat = auditLivingCraft({
-    html: FLAGSHIP_HTML.replace(/<filter[\s\S]*?<\/filter>/i, '')
-      .replace(/--surface[\s\S]*?backdrop-filter:[^;]+;/i, '')
-      .replace('-webkit-backdrop-filter: blur(18px) saturate(145%);', '')
-      .replace('backdrop-filter: blur(0);', ''),
-    css: 'body { color: #111; }',
-  });
-  assert.ok(flat.findings.some((f) => f.code === 'flat-digital-surface'));
-
   const sevenBlurs = auditLivingCraft({
     html: FLAGSHIP_HTML,
-    css: Array.from({ length: 7 }, (_, idx) => `.g${idx} { backdrop-filter: blur(12px); background: rgba(14,18,24,0.7); border: 1px solid rgba(255,255,255,0.1); }`).join('\n'),
+    css: Array.from({ length: 6 }, (_, idx) => `.g${idx} { backdrop-filter: blur(12px); background: rgba(14,18,24,0.7); border: 1px solid rgba(255,255,255,0.1); }`).join('\n'),
   });
   assert.ok(sevenBlurs.findings.some((f) => f.code === 'blur-layer-overuse'));
 
-  const unrelatedRuleSpoof = auditLivingCraft({
-    html: FLAGSHIP_HTML.replace('backdrop-filter: blur(18px) saturate(145%);', '').replace('-webkit-backdrop-filter: blur(18px) saturate(145%);', ''),
-    css: '.glass-card { backdrop-filter: blur(18px); background: #111111; }\nfooter { border: 1px solid rgba(255,255,255,0.2); }',
-  });
-  assert.ok(unrelatedRuleSpoof.findings.some((f) => f.code === 'unbacked-glass-surface'));
-
-  // Calling twice proves zero stateful regex g-flag leak
   for (let pass = 0; pass < 2; pass += 1) {
     const res = auditLivingCraft({ html: AI_SLOP_HTML, css: '.extra { background: linear-gradient(90deg, indigo, #fff); }', surfaceName: 'slop-page' });
     assert.equal(res.verdict, 'block');

@@ -20,7 +20,7 @@ const STYLE_TAG_RE = /<style\b[^>]*>([\s\S]*?)<\/style>/gi;
 const INLINE_STYLE_ATTR_RE = /\bstyle\s*=\s*(?:"([^"]*)"|'([^']*)')/gi;
 const CSS_COMMENT_RE = /\/\*[\s\S]*?\*\//g;
 const HTML_COMMENT_RE = /<!--[\s\S]*?-->/g;
-const PURPLE_NAMED_OR_HEX_RE = /#(?:7c3aed|6366f1|a855f7|8b5cf6|9333ea|4f46e5)(?:[0-9a-f]{2})?\b|\b(?:violet|indigo|purple|fuchsia)\b/i;
+const PURPLE_NAMED_RE = /\b(?:violet|indigo|purple|fuchsia)\b/i;
 const TAILWIND_PURPLE_GRADIENT_RE = /\b(?:from|via|to)-(?:indigo|violet|purple|fuchsia)-\d{2,3}\b/i;
 const LAYOUT_THRASH_PROP_RE =
   /(?<![a-z-])(?:top|left|right|bottom|width|min-width|max-width|height|min-height|max-height|margin(?:-(?:top|right|bottom|left))?|padding(?:-(?:top|right|bottom|left))?|gap|font-size|all)(?![a-z-])/i;
@@ -28,37 +28,49 @@ const REDUCED_MOTION_QUERY_RE = /@media\b[^{}]*\(\s*prefers-reduced-motion\s*:\s
 
 function extractFunctionCalls(text, fnNames) {
   const out = [];
-  const lower = text.toLowerCase();
-  for (const name of fnNames) {
-    const token = `${name}(`;
-    let idx = lower.indexOf(token);
-    while (idx !== -1) {
-      let depth = 0;
-      let end = idx + name.length;
-      for (let i = end; i < text.length; i += 1) {
-        if (text[i] === '(') depth += 1;
-        else if (text[i] === ')') {
-          depth -= 1;
-          if (depth === 0) {
-            out.push(text.slice(idx, i + 1));
-            end = i + 1;
-            break;
-          }
+  const re = new RegExp(`(?<![a-z-])(?:${fnNames.join('|')})\\(`, 'gi');
+  let m;
+  while ((m = re.exec(text)) !== null) {
+    let depth = 0;
+    for (let i = m.index + m[0].length - 1; i < text.length; i += 1) {
+      if (text[i] === '(') depth += 1;
+      else if (text[i] === ')') {
+        depth -= 1;
+        if (depth === 0) {
+          out.push(text.slice(m.index, i + 1));
+          re.lastIndex = i + 1;
+          break;
         }
       }
-      idx = lower.indexOf(token, Math.max(end, idx + token.length));
     }
   }
   return out;
 }
 
+function isPurpleHex(hex) {
+  let raw = hex.slice(1);
+  if (raw.length === 3 || raw.length === 4) {
+    raw = [...raw.slice(0, 3)].map((c) => c + c).join('');
+  } else if (raw.length >= 6) {
+    raw = raw.slice(0, 6);
+  } else {
+    return false;
+  }
+  const r = Number.parseInt(raw.slice(0, 2), 16);
+  const g = Number.parseInt(raw.slice(2, 4), 16);
+  const b = Number.parseInt(raw.slice(4, 6), 16);
+  return b >= 140 && r >= 70 && b - g >= 35;
+}
+
 function hasPurpleSlopColor(str) {
-  if (PURPLE_NAMED_OR_HEX_RE.test(str)) return true;
+  if (PURPLE_NAMED_RE.test(str)) return true;
+  for (const hex of str.match(/#[0-9a-f]{3,8}\b/gi) ?? []) {
+    if (isPurpleHex(hex)) return true;
+  }
   for (const fn of extractFunctionCalls(str, ['rgba', 'rgb'])) {
     const nums = fn.slice(fn.indexOf('(') + 1, -1).trim().split(/[\s,/]+/).map(Number.parseFloat);
     if (nums.length >= 3 && nums.slice(0, 3).every(Number.isFinite)) {
       const [r, g, b] = nums;
-      // Distinct purple/indigo chroma: blue channel dominates green and red is lifted above pure blue
       if (b >= 140 && r >= 70 && b - g >= 35) return true;
     }
   }
@@ -89,13 +101,31 @@ function splitTopLevelCommas(str) {
   return parts.filter(Boolean);
 }
 
+function isLowChromaShadow(layer) {
+  for (const fn of extractFunctionCalls(layer, ['rgba', 'rgb'])) {
+    const nums = fn.slice(fn.indexOf('(') + 1, -1).trim().split(/[\s,/]+/).map(Number.parseFloat);
+    if (nums.length >= 3 && nums.slice(0, 3).every(Number.isFinite)) {
+      const [r, g, b] = nums;
+      if (Math.max(r, g, b) - Math.min(r, g, b) <= 24) return true;
+    }
+  }
+  const hexMatch = /#([0-9a-f]{3,8})\b/i.exec(layer);
+  if (hexMatch) {
+    let h = hexMatch[1];
+    if (h.length === 3 || h.length === 4) h = [...h.slice(0, 3)].map((c) => c + c).join('');
+    if (h.length >= 6) {
+      const r = Number.parseInt(h.slice(0, 2), 16);
+      const g = Number.parseInt(h.slice(2, 4), 16);
+      const b = Number.parseInt(h.slice(4, 6), 16);
+      if (Math.max(r, g, b) - Math.min(r, g, b) <= 24) return true;
+    }
+  }
+  return false;
+}
+
 function isNeonShadowLayer(layer) {
   if (/\binset\b/i.test(layer)) return false;
-  // Ignore neutral obsidian/black/white shadow colors
-  if (/(?:rgba?\(\s*(?:0\s*[, ]\s*0\s*[, ]\s*0|255\s*[, ]\s*255\s*[, ]\s*255)\b|#0{3,8}\b|#f{3,8}\b)/i.test(layer)) {
-    return false;
-  }
-  // Extract length tokens outside color function parens; shadow syntax: [offset-x] [offset-y] [blur] [spread]
+  if (isLowChromaShadow(layer)) return false;
   const noFuncs = layer.replace(/[a-z-]+\([^)]*\)/gi, ' ');
   const lengths = noFuncs
     .trim()
@@ -129,45 +159,80 @@ function extractBraceBlocks(css, headerRegex) {
   return blocks;
 }
 
+function findBalancedBraceEnd(css, openIdx) {
+  let depth = 0;
+  for (let i = openIdx; i < css.length; i += 1) {
+    if (css[i] === '{') depth += 1;
+    else if (css[i] === '}') {
+      depth -= 1;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function stripNestedSubBlocks(body) {
+  let own = '';
+  let i = 0;
+  while (i < body.length) {
+    const open = body.indexOf('{', i);
+    if (open === -1) {
+      own += body.slice(i);
+      break;
+    }
+    const lastSep = Math.max(body.lastIndexOf(';', open), body.lastIndexOf('}', open));
+    own += body.slice(i, lastSep + 1);
+    const close = findBalancedBraceEnd(body, open);
+    if (close === -1) break;
+    i = close + 1;
+  }
+  return own.trim();
+}
+
 function parsePlainCssRules(css) {
   const rules = [];
   let i = 0;
   while (i < css.length) {
-    const ch = css[i];
-    if (ch === '@') {
+    while (i < css.length && /[\s;]/.test(css[i])) i += 1;
+    if (i >= css.length) break;
+    if (css[i] === '@') {
       const open = css.indexOf('{', i);
+      const semi = css.indexOf(';', i);
+      // Block-less statement at-rule (@import ..., @layer a,b;, @charset ...;)
+      if (semi !== -1 && (open === -1 || semi < open)) {
+        i = semi + 1;
+        continue;
+      }
       if (open === -1) break;
       const header = css.slice(i, open).trim();
-      let depth = 0;
-      let j = open;
-      for (; j < css.length; j += 1) {
-        if (css[j] === '{') depth += 1;
-        else if (css[j] === '}') {
-          depth -= 1;
-          if (depth === 0) break;
-        }
-      }
-      if (depth !== 0) break;
-      const inner = css.slice(open + 1, j);
-      // Recurse into @media / @supports so responsive rules cannot hide tiny targets or linear transitions; skip @keyframes
-      if (/^@(?:media|supports)\b/i.test(header)) {
+      const close = findBalancedBraceEnd(css, open);
+      if (close === -1) break;
+      const inner = css.slice(open + 1, close);
+      // Unwrap conditional/cascade at-rules; skip animation keyframe / property blocks
+      if (/^@(?:media|supports|layer|container|scope|starting-style)\b/i.test(header)) {
         rules.push(...parsePlainCssRules(inner));
       }
-      i = j + 1;
+      i = close + 1;
       continue;
     }
-    const nextAt = css.indexOf('@', i);
     const nextOpen = css.indexOf('{', i);
     if (nextOpen === -1) break;
-    if (nextAt !== -1 && nextAt < nextOpen) {
-      i = nextAt;
-      continue;
-    }
     const selector = css.slice(i, nextOpen).trim();
-    const close = css.indexOf('}', nextOpen + 1);
+    const close = findBalancedBraceEnd(css, nextOpen);
     if (close === -1) break;
-    const body = css.slice(nextOpen + 1, close).trim();
-    if (selector) rules.push({ selector, body });
+    const rawBody = css.slice(nextOpen + 1, close);
+    const ownBody = rawBody.includes('{') ? stripNestedSubBlocks(rawBody) : rawBody.trim();
+    if (selector) rules.push({ selector, body: ownBody });
+    // Extract nested child rules (&:hover { ... }) so nested declarations stay visible
+    if (rawBody.includes('{')) {
+      const nestedMatches = rawBody.match(/[^{};]+\{[^{}]*\}/g) ?? [];
+      for (const nm of nestedMatches) {
+        const idx = nm.indexOf('{');
+        const subSel = nm.slice(0, idx).trim();
+        const subBody = nm.slice(idx + 1, -1).trim();
+        if (subSel) rules.push({ selector: `${selector} ${subSel}`.trim(), body: subBody });
+      }
+    }
     i = close + 1;
   }
   return rules;
@@ -258,13 +323,30 @@ export function auditLivingCraft({
   const bodyVisibleText = visibleText(htmlWithoutScriptStyle);
   const rules = parsePlainCssRules(combinedCss);
 
+  const cssVars = new Map();
+  for (const r of rules) {
+    const varRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+)/g;
+    let vm;
+    while ((vm = varRe.exec(r.body)) !== null) {
+      cssVars.set(vm[1], vm[2].trim());
+    }
+  }
+  const resolveVars = (text) => {
+    let out = text;
+    for (let pass = 0; pass < 2; pass += 1) {
+      out = out.replace(/var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,[^)]*)?\)/g, (m, k) => cssVars.get(k) ?? m);
+    }
+    return out;
+  };
+
   const addFinding = (pillar, code, severity, message) => {
     findings.push({ pillar, code, severity, message });
   };
 
   // 1. Anti-Slop Purity (0..6)
   let antiSlop = 6;
-  const gradients = extractFunctionCalls(`${combinedCss}\n${cleanHtml}`, ['linear-gradient', 'radial-gradient', 'conic-gradient']);
+  const resolvedCssForGradient = resolveVars(combinedCss);
+  const gradients = extractFunctionCalls(`${resolvedCssForGradient}\n${cleanHtml}`, ['linear-gradient', 'radial-gradient', 'conic-gradient']);
   if (gradients.some(hasPurpleSlopColor) || TAILWIND_PURPLE_GRADIENT_RE.test(cleanHtml)) {
     antiSlop -= 2;
     addFinding('anti_slop_purity', 'generic-purple-gradient', 'high', 'Banned generic purple/indigo SaaS gradient detected.');
@@ -275,7 +357,7 @@ export function auditLivingCraft({
   }
   const shadowDecls = combinedCss.match(/(?<![a-z-])box-shadow\s*:\s*[^;{}]+/gi) ?? [];
   const neonLayerCount = shadowDecls.reduce((count, decl) => {
-    const val = decl.replace(/^[^:]+:/, '');
+    const val = resolveVars(decl.replace(/^[^:]+:/, ''));
     return count + splitTopLevelCommas(val).filter(isNeonShadowLayer).length;
   }, 0);
   if (neonLayerCount >= 4) {
@@ -286,40 +368,48 @@ export function auditLivingCraft({
 
   // 2. Optical Liquid-Glass & Living Materiality (0..6)
   let livingMaterial = 6;
-  const cssVars = new Map();
-  for (const r of rules) {
-    const varRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+)/g;
-    let vm;
-    while ((vm = varRe.exec(r.body)) !== null) {
-      cssVars.set(vm[1], vm[2].trim());
-    }
-  }
-  const resolveVars = (text) => text.replace(/var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,[^)]*)?\)/g, (m, k) => cssVars.get(k) ?? m);
-
   const blurredRules = rules.filter((r) => /(?:^|[;\s])(?:-webkit-)?backdrop-filter\s*:\s*[^;{}]*\bblur\(/i.test(` ${r.body}`));
   let exceededBlur = false;
   let unboundedBlur = false;
   let activeBlurLayers = 0;
+  let hasUnbackedGlassRule = false;
 
   for (const r of blurredRules) {
     const expanded = resolveVars(r.body);
-    const stdMatch = /(?<![a-z-])backdrop-filter\s*:\s*([^;{}]+)/i.exec(expanded);
-    const webkitMatch = /(?<![a-z-])(?:-webkit-backdrop-filter)\s*:\s*([^;{}]+)/i.exec(expanded);
-    const blurExpr = stdMatch?.[1] ?? webkitMatch?.[1] ?? '';
-    const pxMatch = /\bblur\(\s*(\d+(?:\.\d+)?)px\s*\)/i.exec(blurExpr);
-    const remMatch = /\bblur\(\s*(\d+(?:\.\d+)?)rem\s*\)/i.exec(blurExpr);
-    const zeroMatch = /\bblur\(\s*0(?:px|rem)?\s*\)/i.test(blurExpr);
-    if (zeroMatch) continue;
+    const exprs = [...expanded.matchAll(/(?:^|[;\s])(?:-webkit-)?backdrop-filter\s*:\s*([^;{}]+)/gi)].map((m) => m[1]);
+    let ruleHasNonZeroBlur = false;
+    for (const blurExpr of exprs) {
+      if (/\bblur\(\s*0(?:px|rem)?\s*\)/i.test(blurExpr)) continue;
+      if (!/\bblur\(/i.test(blurExpr)) continue;
+      ruleHasNonZeroBlur = true;
+      const pxMatch = /\bblur\(\s*(\d+(?:\.\d+)?)px\s*\)/i.exec(blurExpr);
+      const remMatch = /\bblur\(\s*(\d+(?:\.\d+)?)rem\s*\)/i.exec(blurExpr);
+      const effectivePx = pxMatch ? Number.parseFloat(pxMatch[1]) : remMatch ? Number.parseFloat(remMatch[1]) * 16 : null;
+      if (effectivePx === null && !unboundedBlur) {
+        unboundedBlur = true;
+        livingMaterial -= 2;
+        addFinding('living_materiality', 'unbounded-backdrop-blur', 'medium', 'Dynamic CSS var/calc backdrop blur cannot guarantee <= 40px optical ceiling.');
+      } else if (effectivePx !== null && effectivePx > 40 && !exceededBlur) {
+        exceededBlur = true;
+        livingMaterial -= 2;
+        addFinding('living_materiality', 'excessive-backdrop-blur', 'medium', `Backdrop blur (${effectivePx}px) exceeds 40px optical-legibility ceiling.`);
+      }
+    }
+    if (!ruleHasNonZeroBlur) continue;
     activeBlurLayers += 1;
-    const effectivePx = pxMatch ? Number.parseFloat(pxMatch[1]) : remMatch ? Number.parseFloat(remMatch[1]) * 16 : null;
-    if (effectivePx === null && !unboundedBlur) {
-      unboundedBlur = true;
-      livingMaterial -= 2;
-      addFinding('living_materiality', 'unbounded-backdrop-blur', 'medium', 'Dynamic CSS var/calc backdrop blur cannot guarantee <= 40px optical ceiling.');
-    } else if (effectivePx !== null && effectivePx > 40 && !exceededBlur) {
-      exceededBlur = true;
-      livingMaterial -= 2;
-      addFinding('living_materiality', 'excessive-backdrop-blur', 'medium', `Backdrop blur (${effectivePx}px) exceeds 40px optical-legibility ceiling.`);
+
+    const bgDecls = expanded.match(/(?<![a-z-])background(?:-color)?\s*:\s*[^;{}]+/gi) ?? [];
+    const bgVals = bgDecls.map((d) => d.replace(/^[^:]+:/, '')).join(' ');
+    const hasTranslucentBg =
+      /(?:rgba|hsla|color-mix)\(/i.test(bgVals) ||
+      /\b(?:rgb|hsl)\([^)]*\/\s*0?\.\d+/i.test(bgVals) ||
+      /#[0-9a-f]{8}\b|#[0-9a-f]{4}\b/i.test(bgVals);
+
+    const borderDecls = expanded.match(/(?<![a-z-])border(?:-(?:top|bottom|left|right))?(?:-width|-style|-color)?\s*:\s*[^;{}]+/gi) ?? [];
+    const hasRealBorder = borderDecls.some((d) => !/:\s*(?:none|0(?:px)?)\s*$/i.test(d));
+    const hasInsetEdge = /(?<![a-z-])box-shadow\s*:[^;{}]*\binset\b/i.test(expanded);
+    if (!hasTranslucentBg || (!hasRealBorder && !hasInsetEdge)) {
+      hasUnbackedGlassRule = true;
     }
   }
 
@@ -327,23 +417,14 @@ export function auditLivingCraft({
     livingMaterial -= 1;
     addFinding('living_materiality', 'blur-layer-overuse', 'medium', `${activeBlurLayers} active backdrop-filter glass layers exceed 6 GPU compositing cap.`);
   }
-  if (activeBlurLayers > 0) {
-    const hasUnbackedGlassRule = blurredRules.some((r) => {
-      const expanded = resolveVars(r.body);
-      if (/\bblur\(\s*0(?:px|rem)?\s*\)/i.test(expanded)) return false;
-      const hasFill = /(?:rgba|hsla|color-mix)\(/i.test(expanded);
-      const hasEdge = /(?:border(?:-top|-bottom|-left|-right)?\s*:|inset\s+)/i.test(expanded);
-      return !hasFill || !hasEdge;
-    });
-    if (hasUnbackedGlassRule) {
-      livingMaterial -= 2;
-      addFinding(
-        'living_materiality',
-        'unbacked-glass-surface',
-        'high',
-        'Each blurred backdrop-filter surface must pair its own translucent RGBA/color-mix fill and hairline/inset edge.',
-      );
-    }
+  if (hasUnbackedGlassRule) {
+    livingMaterial -= 2;
+    addFinding(
+      'living_materiality',
+      'unbacked-glass-surface',
+      'high',
+      'Each blurred backdrop-filter surface must pair its own translucent background fill and real border/inset edge.',
+    );
   }
   const hasMaterialTextureOrDepth =
     /(?:feTurbulence|--surface|--glass|--grain|noise|backdrop-filter|radial-gradient|box-shadow\s*:\s*inset)/i.test(combinedCss) ||
@@ -359,10 +440,12 @@ export function auditLivingCraft({
   const hasMotion = /(?:@keyframes\b|(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?)\s*:)/i.test(combinedCss);
   if (hasMotion) {
     const reducedBlocks = extractBraceBlocks(combinedCss, REDUCED_MOTION_QUERY_RE);
-    const hasNonEmptyReducedMotion = reducedBlocks.some((b) => b.body.trim().length > 0);
-    if (!hasNonEmptyReducedMotion) {
+    const hasEffectiveReducedMotion = reducedBlocks.some((b) =>
+      parsePlainCssRules(b.body).some((r) => /(?:animation(?:-name|-duration)?|transition(?:-property|-duration)?|scroll-behavior)\s*:/i.test(r.body)),
+    );
+    if (!hasEffectiveReducedMotion) {
       motion -= 2;
-      addFinding('motion_restraint', 'missing-reduced-motion', 'high', 'Animations/transitions declared without non-empty @media (prefers-reduced-motion: reduce) fallback.');
+      addFinding('motion_restraint', 'missing-reduced-motion', 'high', 'Animations/transitions declared without effective @media (prefers-reduced-motion: reduce) motion override.');
     }
 
     const transitionDecls = combinedCss.match(/(?<![a-z-])transition(?:-property)?\s*:\s*[^;{}]+/gi) ?? [];
@@ -380,7 +463,7 @@ export function auditLivingCraft({
     }
 
     const badLinearRule = rules.some(
-      (r) => !/\.(?:progress|marquee)\b/i.test(r.selector) && /(?<![a-z-])transition(?:-timing-function)?\s*:[^;{}]*\blinear\b/i.test(r.body),
+      (r) => !/\.(?:progress|marquee)\b/i.test(r.selector) && /(?<![a-z-])transition(?:-timing-function)?\s*:[^;{}]*\blinear\b(?!\s*\()/i.test(r.body),
     );
     if (badLinearRule) {
       motion -= 2;
