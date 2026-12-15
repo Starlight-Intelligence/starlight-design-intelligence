@@ -1,27 +1,15 @@
-# Anime Legends editorial language
+# AnimeLegends Editorial Language
 
-## Reader and decision
+AnimeLegends speaks across three distinct doors defined in `BRAND.md`: **Studio** (cinematic story and character studies), **Atlas** (calm text-led visual scholarship), and **Forge** (plain-technical, inspectable production utilities).
 
-Write for anime fans, visual storytellers, collectors, gamers, and creators drawn to character-led worlds. The reader should feel immediate stakes and curiosity about the character.
+## Door-Specific Rules
 
-## Voice
+1. **Studio:** Grounded atmospheric description earned by a single visible composition or turnaround study. Never use generic viral shonen hype or imitate existing franchises.
+2. **Atlas:** Archival, analytical clarity covering framing, line-weight continuity, lighting studies, and release history. Keep commentary measured and cite verified provenance.
+3. **Forge:** Strictly plain-engineering CLI, pipeline, and verification documentation. Keep Forge copy free of character roleplay and exclude protected mascot canon names from MIT public release notes.
 
-- Cinematic, energetic, character-led, and emotionally sincere.
-- Open inside the scene.
-- Show action, consequence, and desire.
-- Use vivid physical detail.
-- Keep original creations identifiable and document outside inspirations carefully.
+## Mandatory Release-State Integrity
 
-## Avoid
-
-- Empty power-scaling language.
-- Franchise imitation.
-- Adjective chains and lore-wiki exposition.
-- Trailer clichés.
-- Generic claims of destiny or ultimate power.
-
-## Examples
-
-“Kael draws the last blade as the city falls silent. One strike decides which sun rises.”
-
-“Every legend begins with a wound the hero can no longer hide.”
+- Mark every visible creative study, scene, or asset explicitly as `draft`, `study`, or `released`.
+- Keep unshipped tools, checkout flows, and audio assets marked unavailable until inspected live.
+- Every visual output carries source provenance and crop inspection clearance.
