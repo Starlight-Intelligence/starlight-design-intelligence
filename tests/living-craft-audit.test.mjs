@@ -132,9 +132,16 @@ test('auditLivingCraft catches hard medium/high findings (never passes at 28 on 
 
   const sevenBlurs = auditLivingCraft({
     html: FLAGSHIP_HTML,
-    css: Array.from({ length: 7 }, (_, idx) => `.g${idx} { backdrop-filter: blur(12px); }`).join('\n'),
+    css: Array.from({ length: 7 }, (_, idx) => `.g${idx} { backdrop-filter: blur(12px); background: rgba(14,18,24,0.7); border: 1px solid rgba(255,255,255,0.1); }`).join('\n'),
   });
   assert.ok(sevenBlurs.findings.some((f) => f.code === 'blur-layer-overuse'));
+
+  // Unrelated footer glass/border must not mask an opaque unbacked blurred rule
+  const unrelatedRuleSpoof = auditLivingCraft({
+    html: FLAGSHIP_HTML.replace('backdrop-filter: blur(18px) saturate(145%);', ''),
+    css: '.glass-card { backdrop-filter: blur(18px); background: #111111; }\nfooter { border: 1px solid rgba(255,255,255,0.2); }',
+  });
+  assert.ok(unrelatedRuleSpoof.findings.some((f) => f.code === 'unbacked-glass-surface'));
 
   // Calling twice proves no stateful regex g-flag leak
   for (let pass = 0; pass < 2; pass += 1) {

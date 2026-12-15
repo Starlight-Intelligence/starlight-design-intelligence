@@ -242,15 +242,32 @@ export function auditLivingCraft({
       livingMaterial -= 1;
       addFinding('living_materiality', 'blur-layer-overuse', 'medium', `${blurDecls.length} backdrop-filter layers exceed 6 GPU compositing cap.`);
     }
-    const hasTranslucentFill = /(?:rgba|hsla|color-mix)\(/i.test(combinedCss);
-    const hasHairlineOrSpecular = /(?:border(?:-top|-bottom|-left|-right)?\s*:|inset\s+)/i.test(combinedCss);
-    if (!hasTranslucentFill || !hasHairlineOrSpecular) {
+    const cssVars = new Map();
+    for (const r of rules) {
+      const varRe = /(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+)/g;
+      let vm;
+      while ((vm = varRe.exec(r.body)) !== null) {
+        cssVars.set(vm[1], vm[2].trim());
+      }
+    }
+    const resolveVars = (text) => text.replace(/var\(\s*(--[a-zA-Z0-9_-]+)(?:\s*,[^)]*)?\)/g, (m, k) => cssVars.get(k) ?? m);
+    const blurredRules = rules.filter((r) => /(?<![a-z-])backdrop-filter\s*:\s*[^;{}]*\bblur\(/i.test(r.body));
+    const hasUnbackedRule =
+      blurredRules.length > 0
+        ? blurredRules.some((r) => {
+            const expanded = resolveVars(r.body);
+            const hasFill = /(?:rgba|hsla|color-mix)\(/i.test(expanded);
+            const hasEdge = /(?:border(?:-top|-bottom|-left|-right)?\s*:|inset\s+)/i.test(expanded);
+            return !hasFill || !hasEdge;
+          })
+        : !(/(?:rgba|hsla|color-mix)\(/i.test(combinedCss) && /(?:border(?:-top|-bottom|-left|-right)?\s*:|inset\s+)/i.test(combinedCss));
+    if (hasUnbackedRule) {
       livingMaterial -= 2;
       addFinding(
         'living_materiality',
         'unbacked-glass-surface',
         'high',
-        'backdrop-filter blur must pair with translucent RGBA/color-mix surface fill and hairline border or specular inset edge.',
+        'Each blurred backdrop-filter surface must pair its own translucent RGBA/color-mix fill and hairline/inset edge.',
       );
     }
   }
