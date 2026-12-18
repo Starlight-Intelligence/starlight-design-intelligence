@@ -15,11 +15,22 @@ import {
 import { Button, Card, CardContent, CardDescription, CardHeader, CardTitle } from '@starlight/materials/primitives';
 import { CopyButton, DownloadTextButton } from './CopyButton.tsx';
 import { RenderOrnamentSvg } from './StarlightOrnaments.tsx';
+import {
+  BRAND_ICONS_30,
+  BRAND_ICON_UNIVERSE_META,
+  renderBrandIconSvg,
+  renderBrandIconTsx,
+  type BrandIconUniverse,
+} from '../data/brand-icons.ts';
 import { GENERATED_ASSETS, PBR_PACK_RECORDS } from '../data/atlas-runtime.ts';
 
+type DamLayerTab = 'all' | 'masters' | 'pbr' | 'brand-icons' | 'ornaments' | 'stack';
 type AssetKindFilter = 'all' | 'material-macro' | 'universe-hero' | 'studio-object';
 type StackLayerFilter = 'all' | TechStackTool['layer'];
 type OrnamentFilter = 'all' | OrnamentCategory;
+type BrandIconFilter = 'all' | BrandIconUniverse;
+
+const DAM_ORIGIN = 'https://starlight-dam-boilerplates-preview.frankxai.workers.dev';
 
 const LAYER_LABELS: Record<StackLayerFilter, string> = {
   all: 'All software & layers',
@@ -42,7 +53,9 @@ const DAM_VERIFY_COMMAND = 'node apps/material-atlas/scripts/dam-ingest.mjs --ve
 const DAM_PUSH_COMMAND = `STARLIGHT_DAM_TOKEN=$env:STARLIGHT_DAM_TOKEN node apps/material-atlas/scripts/dam-ingest.mjs --push --endpoint https://media.starlightintelligence.ai/ingest`;
 
 export function AssetsDamClient() {
+  const [layerTab, setLayerTab] = React.useState<DamLayerTab>('all');
   const [assetFilter, setAssetFilter] = React.useState<AssetKindFilter>('all');
+  const [brandIconFilter, setBrandIconFilter] = React.useState<BrandIconFilter>('all');
   const [ornamentFilter, setOrnamentFilter] = React.useState<OrnamentFilter>('all');
   const [stackFilter, setStackFilter] = React.useState<StackLayerFilter>('all');
   const [iconSize, setIconSize] = React.useState<16 | 24 | 32 | 64>(32);
@@ -51,6 +64,30 @@ export function AssetsDamClient() {
   const [expandedSlug, setExpandedSlug] = React.useState<string | null>(null);
   const [expandedToolId, setExpandedToolId] = React.useState<string | null>('starlight-materials');
   const [manifestPreview, setManifestPreview] = React.useState<string>('');
+
+  const pbrChannelCount = React.useMemo(
+    () => PBR_PACK_RECORDS.reduce((acc, p) => acc + p.channels.length, 0),
+    []
+  );
+  const totalDamFiles = GENERATED_ASSETS.length + pbrChannelCount;
+
+  const macroCount = React.useMemo(
+    () => GENERATED_ASSETS.filter((a) => a.kind === 'material-macro').length,
+    []
+  );
+  const heroCount = React.useMemo(
+    () => GENERATED_ASSETS.filter((a) => a.kind === 'universe-hero').length,
+    []
+  );
+  const objectCount = React.useMemo(
+    () => GENERATED_ASSETS.filter((a) => a.kind === 'studio-object').length,
+    []
+  );
+
+  const visibleBrandIcons = React.useMemo(() => {
+    if (brandIconFilter === 'all') return BRAND_ICONS_30;
+    return BRAND_ICONS_30.filter((i) => i.universe === brandIconFilter);
+  }, [brandIconFilter]);
 
   React.useEffect(() => {
     fetch('/assets/dam-ingest-manifest.json')
@@ -76,50 +113,97 @@ export function AssetsDamClient() {
     return TECH_STACK_MATRIX.filter((t) => t.layer === stackFilter);
   }, [stackFilter]);
 
+  const showMasters = layerTab === 'all' || layerTab === 'masters';
+  const showPbr = layerTab === 'all' || layerTab === 'pbr';
+  const showBrandIcons = layerTab === 'all' || layerTab === 'brand-icons';
+  const showOrnaments = layerTab === 'all' || layerTab === 'ornaments';
+  const showStack = layerTab === 'all' || layerTab === 'stack';
+
   return (
-    <main className="mx-auto max-w-[1280px] space-y-16 px-4 py-10 md:px-8 md:py-12">
-      <header className="flex flex-col gap-4 border-b border-hairline pb-6 lg:flex-row lg:items-end lg:justify-between">
-        <div className="space-y-3">
-          <p className="font-mono text-xs text-signal">Visual asset library, 24 vector marks & DAM fabric</p>
-          <h1 className="text-headline-lg font-semibold tracking-headline-lg text-balance">
-            22 Tier B image masters, 30 PBR WebP channels, and Cloudflare R2 delivery.
-          </h1>
-          <p className="max-w-[65ch] text-body-md text-on-surface/75">
-            All 52 DAM-indexed files stay under the 350 KB WebP delivery ceiling with SHA-256 provenance sidecars. Lossless 4K–8K Blender ACEScg / EXR archival bakes stay cleanly tracked as pending.
-          </p>
+    <main className="mx-auto max-w-[1280px] space-y-14 px-4 py-10 md:px-8 md:py-12">
+      <header className="space-y-5 border-b border-hairline pb-6">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="space-y-3">
+            <p className="font-mono text-xs text-signal">
+              All-Layers DAM · {totalDamFiles} verified R2 files + 30 Brand Icons + {VECTOR_ORNAMENTS.length} Ornaments
+            </p>
+            <h1 className="text-headline-lg font-semibold tracking-headline-lg text-balance">
+              {GENERATED_ASSETS.length} Tier B visual masters, {pbrChannelCount} PBR WebP channels, and 30 brand icons.
+            </h1>
+            <p className="max-w-[66ch] text-body-md text-on-surface/75">
+              Every DAM-indexed asset passes strict SHA-256 parity and the 350 KB WebP delivery ceiling for Cloudflare R2, Framer, Webflow, v0, Next.js, and Vite boilerplates.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button material="paper" size="sm" className="min-h-11 md:min-h-9" asChild>
+              <a href="/portal-offline.html" target="_blank" rel="noreferrer">
+                Open standalone HTML portal
+              </a>
+            </Button>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button material="paper" size="sm" asChild>
-            <a href="/portal-offline.html" target="_blank" rel="noreferrer">
-              Open standalone HTML portal
-            </a>
-          </Button>
+
+        <div
+          role="tablist"
+          aria-label="DAM asset layers"
+          className="flex flex-wrap gap-1.5 rounded-xl border border-hairline bg-glass-opaque p-1.5"
+        >
+          {(
+            [
+              ['all', `All layers (${totalDamFiles + BRAND_ICONS_30.length + VECTOR_ORNAMENTS.length})`],
+              ['masters', `Masters & WebP (${GENERATED_ASSETS.length})`],
+              ['pbr', `PBR 5-Map Packs (${PBR_PACK_RECORDS.length})`],
+              ['brand-icons', `Brand Vector Icons (${BRAND_ICONS_30.length})`],
+              ['ornaments', `Ornaments (${VECTOR_ORNAMENTS.length})`],
+              ['stack', 'Stack & R2 CLI'],
+            ] as const
+          ).map(([id, label]) => {
+            const active = layerTab === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setLayerTab(id)}
+                className={
+                  active
+                    ? 'min-h-11 md:min-h-9 rounded-lg bg-on-surface px-3 font-mono text-xs font-semibold text-primary'
+                    : 'min-h-11 md:min-h-9 rounded-lg px-3 font-mono text-xs text-on-surface/75 hover:text-on-surface'
+                }
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </header>
 
+      {showMasters && (
       <section aria-labelledby="generated-gallery-heading" className="space-y-5">
         <div className="flex flex-col gap-4 border-b border-hairline pb-4 md:flex-row md:items-end md:justify-between">
           <div>
             <h2 id="generated-gallery-heading" className="text-headline-md font-semibold tracking-headline-md">
-              Tier B Web Masters &amp; Derivatives (22 renders + 30 PBR channels = 52 verified)
+              Tier B Web Masters &amp; Derivatives ({GENERATED_ASSETS.length} renders + {pbrChannelCount} PBR channels = {totalDamFiles} verified)
             </h2>
             <p className="mt-1 text-body-sm text-on-surface/70">
-              1152x864 / 1344x756 inspected images plus 6 derived 1024px PBR texture packs (all WebP files under 326 KB).
+              Covers all 5 universes (Starlight, Arcanea, GenCreator, Agentic Income, Blue Life Commons). All WebP derivatives stay strictly under 350 KB.
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
             {(
               [
-                ['all', 'All (22)'],
-                ['material-macro', 'Material macros (15)'],
-                ['universe-hero', 'Universe heroes (5)'],
-                ['studio-object', 'Object renders (2)'],
+                ['all', `All (${GENERATED_ASSETS.length})`],
+                ['material-macro', `Material macros (${macroCount})`],
+                ['universe-hero', `Universe heroes (${heroCount})`],
+                ['studio-object', `Object renders (${objectCount})`],
               ] as const
             ).map(([val, label]) => (
               <Button
                 key={val}
                 type="button"
                 size="sm"
+                className="min-h-11 md:min-h-9"
                 material={assetFilter === val ? 'paper' : 'ink'}
                 aria-pressed={assetFilter === val}
                 onClick={() => setAssetFilter(val)}
@@ -133,6 +217,9 @@ export function AssetsDamClient() {
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {visibleAssets.map((asset) => {
             const expanded = expandedSlug === asset.slug;
+            const budgetPct = Math.min(100, Math.round((asset.webKb / 350) * 100));
+            const previewUrl = `${DAM_ORIGIN}${asset.webSrc}`;
+            const isConceptOnly = asset.tags.includes('concept-only');
             return (
               <article
                 key={asset.slug}
@@ -147,8 +234,13 @@ export function AssetsDamClient() {
                     className="size-full object-cover"
                   />
                   <span className="absolute top-3 left-3 rounded-full border border-hairline bg-primary/85 px-2.5 py-0.5 font-mono text-[11px] text-signal">
-                    {asset.webKb} KB WebP
+                    {asset.webKb} KB WebP ({budgetPct}% cap)
                   </span>
+                  {isConceptOnly && (
+                    <span className="absolute top-3 right-3 rounded-full border border-accent bg-primary/90 px-2.5 py-0.5 font-mono text-[11px] text-accent-bright">
+                      Concept-only
+                    </span>
+                  )}
                 </div>
                 <div className="flex flex-1 flex-col gap-3 p-4">
                   <div className="flex items-center justify-between gap-2 text-xs text-on-surface/65">
@@ -156,14 +248,28 @@ export function AssetsDamClient() {
                     <span className="font-mono">{asset.dimensions} · {asset.tier}</span>
                   </div>
                   <h3 className="text-body-md font-semibold text-on-surface">{asset.title}</h3>
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-primary">
+                    <div
+                      className="h-full rounded-full bg-signal"
+                      style={{ width: `${budgetPct}%` }}
+                    />
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <CopyButton value={asset.webSrc} label="Copy Path" />
+                    <CopyButton value={previewUrl} label="Copy URL" />
+                    <CopyButton
+                      value={`<img src="${asset.webSrc}" alt="${asset.title}" width={1152} height={864} className="w-full object-cover" />`}
+                      label="Copy <img />"
+                    />
+                  </div>
                   <div className="flex items-center justify-between text-xs text-on-surface/65">
-                    <span>Tier B JPEG: {asset.masterKb} KB ({asset.archivalStatus})</span>
+                    <span>Master: {asset.masterKb} KB ({asset.archivalStatus})</span>
                     <button
                       type="button"
                       onClick={() => setExpandedSlug(expanded ? null : asset.slug)}
                       className="min-h-11 rounded-md px-2 font-mono text-xs text-accent-bright hover:underline focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-focus md:min-h-8"
                     >
-                      {expanded ? 'Hide provenance' : 'Inspect SHA & R2'}
+                      {expanded ? 'Hide SHA' : 'Inspect SHA & R2'}
                     </button>
                   </div>
                   {expanded && (
@@ -180,7 +286,9 @@ export function AssetsDamClient() {
           })}
         </div>
       </section>
+      )}
 
+      {showPbr && (
       <section aria-labelledby="pbr-packs-heading" className="space-y-5">
         <div className="border-b border-hairline pb-4">
           <h2 id="pbr-packs-heading" className="text-headline-md font-semibold tracking-headline-md">
@@ -230,7 +338,97 @@ export function AssetsDamClient() {
           ))}
         </div>
       </section>
+      )}
 
+      {showBrandIcons && (
+      <section aria-labelledby="brand-icons-heading" className="space-y-5">
+        <div className="flex flex-col gap-4 border-b border-hairline pb-4 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <h2 id="brand-icons-heading" className="text-headline-md font-semibold tracking-headline-md">
+              Brand Vector Foundry · 30 Bespoke 24x24 UI Icons (6 per universe)
+            </h2>
+            <p className="mt-1 text-body-sm text-on-surface/70">
+              Precision stroke-width 1.5 SVGs built for Starlight, Arcanea, GenCreator, Agentic Income, and Blue Life Commons: copy raw SVG or React TSX cleanly.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button
+              type="button"
+              size="sm"
+              className="min-h-11 md:min-h-9"
+              material={brandIconFilter === 'all' ? 'paper' : 'ink'}
+              onClick={() => setBrandIconFilter('all')}
+            >
+              All 30 Icons
+            </Button>
+            {(Object.keys(BRAND_ICON_UNIVERSE_META) as BrandIconUniverse[]).map((u) => (
+              <Button
+                key={u}
+                type="button"
+                size="sm"
+                className="min-h-11 md:min-h-9"
+                material={brandIconFilter === u ? 'paper' : 'ink'}
+                onClick={() => setBrandIconFilter(u)}
+              >
+                {BRAND_ICON_UNIVERSE_META[u].label} (6)
+              </Button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {visibleBrandIcons.map((icon) => {
+            const meta = BRAND_ICON_UNIVERSE_META[icon.universe];
+            const boxSurface =
+              iconSurface === 'paper'
+                ? 'bg-surface-paper text-on-paper border-on-paper/20'
+                : 'bg-primary text-on-surface border-hairline';
+            return (
+              <Card key={icon.id} material="ink" className="gap-3">
+                <CardHeader className="flex-row items-center gap-4">
+                  <div className={`flex size-16 shrink-0 items-center justify-center rounded-md border ${boxSurface} ${iconSurface === 'ink' ? meta.accentClass : ''}`}>
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width={iconSize}
+                      height={iconSize}
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-label={icon.name}
+                    >
+                      {icon.paths.map((d) => (
+                        <path key={d} d={d} />
+                      ))}
+                      {(icon.circles ?? []).map((c, idx) => (
+                        <circle key={idx} cx={c.cx} cy={c.cy} r={c.r} />
+                      ))}
+                    </svg>
+                  </div>
+                  <div className="min-w-0">
+                    <CardTitle className="truncate text-body-sm font-semibold">{icon.name}</CardTitle>
+                    <CardDescription className="mt-1 font-mono text-[11px]">
+                      {meta.badgeText} · {icon.id}
+                    </CardDescription>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-3 pt-0 text-xs text-on-surface/75">
+                  <p>{icon.meaning}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <CopyButton value={renderBrandIconSvg(icon, 24)} label="Copy SVG" />
+                    <CopyButton value={renderBrandIconTsx(icon)} label="Copy TSX" />
+                  </div>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+      </section>
+      )}
+
+      {showOrnaments && (
       <section aria-labelledby="vector-bench-heading" className="space-y-5">
         <div className="flex flex-col gap-4 border-b border-hairline pb-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
@@ -333,7 +531,10 @@ export function AssetsDamClient() {
           })}
         </div>
       </section>
+      )}
 
+      {showStack && (
+      <>
       <section aria-labelledby="stack-heading" className="space-y-5">
         <div className="flex flex-col gap-4 border-b border-hairline pb-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
@@ -420,9 +621,9 @@ export function AssetsDamClient() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card material="ink" className="gap-4">
             <CardHeader>
-              <CardTitle className="text-body-lg">Verify 52/52 DAM assets + PBR maps locally (dry check)</CardTitle>
+              <CardTitle className="text-body-lg">Verify {totalDamFiles}/{totalDamFiles} DAM assets + PBR maps locally (dry check)</CardTitle>
               <CardDescription>
-                Confirms 22 core masters/WebP derivatives plus 30 WebP PBR texture maps across 6 material packs for starlight-media-archive and starlight-media-public.
+                Confirms {GENERATED_ASSETS.length} core masters/WebP derivatives plus {pbrChannelCount} WebP PBR texture maps across {PBR_PACK_RECORDS.length} material packs for starlight-media-archive and starlight-media-public.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-3">
@@ -455,13 +656,15 @@ export function AssetsDamClient() {
                 {DAM_PUSH_COMMAND}
               </pre>
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-on-surface/70">
-                <span>Status: starlight-media-public + starlight-media-archive aligned · 52/52 check ready</span>
+                <span>Status: starlight-media-public + starlight-media-archive aligned · {totalDamFiles}/{totalDamFiles} check ready</span>
                 <CopyButton value={DAM_PUSH_COMMAND} label="Copy push command" />
               </div>
             </CardContent>
           </Card>
         </div>
       </section>
+      </>
+      )}
     </main>
   );
 }

@@ -1,0 +1,68 @@
+{
+  "$schema": "https://starlightintelligence.org/schemas/v0-experience-manifests.v1.json",
+  "version": "1.0.0",
+  "registryBaseUrl": "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r",
+  "assetBaseUrl": "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/assets/web",
+  "universes": [
+    {
+      "id": "starlight",
+      "name": "Starlight Optical",
+      "heroAssetUrl": "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/assets/web/optical-glass.webp",
+      "registryComponents": [
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/cinematic-hero-stage.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/glass-surface.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/material-specimen-viewer.json"
+      ],
+      "promptFile": "prompts/starlight-v0.md",
+      "tokens": { "bg": "#080a0f", "accent": "#9dd4ff", "displayFont": "Instrument Serif" }
+    },
+    {
+      "id": "arcanea",
+      "name": "Arcanea Mythic Realism",
+      "heroAssetUrl": "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/assets/web/dragonsteel.webp",
+      "registryComponents": [
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/world-portal-header.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/collector-edition-showcase.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/material-ornaments.json"
+      ],
+      "promptFile": "prompts/arcanea-v0.md",
+      "tokens": { "bg": "#0b0914", "accent": "#d7b2ff", "displayFont": "Cormorant Garamond" }
+    },
+    {
+      "id": "gencreator",
+      "name": "GenCreator Studio",
+      "heroAssetUrl": "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/assets/web/object-studio-monograph.webp",
+      "registryComponents": [
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/living-demo-frame.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/scroll-chapter-reveal.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/material-card.json"
+      ],
+      "promptFile": "prompts/gencreator-v0.md",
+      "tokens": { "bg": "#0d0a08", "accent": "#f2be79", "displayFont": "Instrument Serif" }
+    },
+    {
+      "id": "agentic-income",
+      "name": "Agentic Income",
+      "heroAssetUrl": "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/assets/web/hero-agentic-income.webp",
+      "registryComponents": [
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/brand-atmosphere-rail.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/glass-gate.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/provenance-ribbon.json"
+      ],
+      "promptFile": "prompts/agentic-income-v0.md",
+      "tokens": { "bg": "#080d0b", "accent": "#7ce6b3", "displayFont": "Inter" }
+    },
+    {
+      "id": "blue-life-commons",
+      "name": "Blue Life Commons",
+      "heroAssetUrl": "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/assets/web/hero-bluelife-abyssal.webp",
+      "registryComponents": [
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/cinematic-hero-stage.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/brand-atmosphere-rail.json",
+        "https://starlight-dam-boilerplates-preview.frankxai.workers.dev/r/provenance-ribbon.json"
+      ],
+      "promptFile": "prompts/blue-life-v0.md",
+      "tokens": { "bg": "#061014", "accent": "#7ae2e6", "displayFont": "Instrument Serif" }
+    }
+  ]
+}

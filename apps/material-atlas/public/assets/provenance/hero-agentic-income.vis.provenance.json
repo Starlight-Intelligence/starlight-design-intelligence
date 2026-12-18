@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-hero-agentic-income",
+  "title": "Agentic Income Precision Balance Instrument",
+  "kind": "universe-hero",
+  "universe": "agentic-income",
+  "asset_tier": "Tier B",
+  "concept_only": false,
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "16:9 Dieter Rams matte black anodized aluminum and brushed brass balance instrument resting on warm micro-grid cotton paper with emerald hairline dial.",
+    "generated_at": "2026-12-15T04:24:00Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/hero-agentic-income.jpg",
+      "r2_key": "masters/material-atlas/hero-agentic-income.jpg",
+      "mime": "image/jpeg",
+      "bytes": 543056,
+      "width": 1344,
+      "height": 756,
+      "sha256": "64d8bbf3a243d632f4877d85d7940890c3d44d4b2b3db9d906a20c450c9b063b"
+    },
+    "web": {
+      "relative_path": "/assets/web/hero-agentic-income.webp",
+      "r2_key": "web/material-atlas/hero-agentic-income.webp",
+      "mime": "image/webp",
+      "bytes": 50218,
+      "width": 1344,
+      "height": 756,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "77020289f2e7d18b44b5381f035ebe107c1ed789aaa1fcda6b7d2539ba7db3f8"
+    }
+  },
+  "tags": [
+    "agentic-income",
+    "hardware",
+    "brass",
+    "ledger",
+    "economics"
+  ]
+}

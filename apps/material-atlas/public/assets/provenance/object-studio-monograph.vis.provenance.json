@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-obj-studio-monograph",
+  "title": "GenCreator Territory B Monograph",
+  "kind": "studio-object",
+  "universe": "gencreator",
+  "asset_tier": "Tier B",
+  "concept_only": false,
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 editorial flat-lay of clothbound cream monograph, vermilion linen ribbon bookmark, and brass line gauge on cotton rag paper.",
+    "generated_at": "2026-12-15T04:24:00Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/object-studio-monograph.jpg",
+      "r2_key": "masters/material-atlas/object-studio-monograph.jpg",
+      "mime": "image/jpeg",
+      "bytes": 572002,
+      "width": 1152,
+      "height": 864,
+      "sha256": "1043eecb529a0c14a45a0e2070bd4d8f041c21271e3e9ece9ccb991389da9cc7"
+    },
+    "web": {
+      "relative_path": "/assets/web/object-studio-monograph.webp",
+      "r2_key": "web/material-atlas/object-studio-monograph.webp",
+      "mime": "image/webp",
+      "bytes": 56992,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "b0528a8e33b956443f0e6128f3dddd22671c4f0c97989f7486c754e4cbfece74"
+    }
+  },
+  "tags": [
+    "gencreator",
+    "territory-b",
+    "monograph",
+    "paper",
+    "vermilion"
+  ]
+}

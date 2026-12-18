@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-hero-bluelife-abyssal",
+  "title": "Blue Life Commons Abyssal Observatory",
+  "kind": "universe-hero",
+  "universe": "blue-life-commons",
+  "asset_tier": "Tier B",
+  "concept_only": true,
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Concept-only architectural artwork (never scientific evidence)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "16:9 minimalist dark glass ocean observatory sphere and acoustic hydrophone suspended over teal bathymetric contours in abyssal navy darkness. Zero text.",
+    "generated_at": "2026-12-15T04:24:00Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/hero-bluelife-abyssal.jpg",
+      "r2_key": "masters/material-atlas/hero-bluelife-abyssal.jpg",
+      "mime": "image/jpeg",
+      "bytes": 543824,
+      "width": 1344,
+      "height": 756,
+      "sha256": "a7fd8529dbcdcfeab6b8b5a218f89d2fd5d317e2bd90eb929ea70d4e0eb5d8b9"
+    },
+    "web": {
+      "relative_path": "/assets/web/hero-bluelife-abyssal.webp",
+      "r2_key": "web/material-atlas/hero-bluelife-abyssal.webp",
+      "mime": "image/webp",
+      "bytes": 57702,
+      "width": 1344,
+      "height": 756,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "3a834add1ec0fd56fef3d9dc7e20d8c96afd23b63216d7eb213719153c737c91"
+    }
+  },
+  "tags": [
+    "blue-life-commons",
+    "ocean",
+    "hydrophone",
+    "abyssal",
+    "concept-only"
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schema": "starlight.vis.provenance.v1",
+  "asset_id": "sl-mat-liquid-mercury",
+  "title": "Liquid Mercury & Basalt macro",
+  "kind": "material-macro",
+  "universe": "starlight",
+  "asset_tier": "Tier B",
+  "concept_only": false,
+  "rights": {
+    "status": "owned-generated",
+    "public_release_allowed": true,
+    "license": "Starlight Proprietary Brand Asset (editorial preview in Atlas)"
+  },
+  "generation": {
+    "provider": "antigravity-native",
+    "model": "nano-banana",
+    "prompt": "4:3 overhead macro study of molten optical mercury glass meeting honed volcanic basalt with champagne gold and sapphire refraction caustics.",
+    "generated_at": "2026-12-15T04:24:00Z"
+  },
+  "files": {
+    "master": {
+      "relative_path": "/assets/masters/liquid-mercury.jpg",
+      "r2_key": "masters/material-atlas/liquid-mercury.jpg",
+      "mime": "image/jpeg",
+      "bytes": 803503,
+      "width": 1152,
+      "height": 864,
+      "sha256": "321f723987b494f3d7524068c4eeb4a498cd888318a7f415e81020a35c5d4ee0"
+    },
+    "web": {
+      "relative_path": "/assets/web/liquid-mercury.webp",
+      "r2_key": "web/material-atlas/liquid-mercury.webp",
+      "mime": "image/webp",
+      "bytes": 172716,
+      "width": 1152,
+      "height": 864,
+      "webp_quality": 82,
+      "within_350kb_budget": true,
+      "sha256": "c14908e7e52597f8b5cace819aac1648832d15c7d4443f60063b044f319a88f8"
+    }
+  },
+  "tags": [
+    "liquid-mercury",
+    "starlight",
+    "liquid-glass",
+    "basalt",
+    "macro"
+  ]
+}

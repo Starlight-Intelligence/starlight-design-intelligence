@@ -119,7 +119,7 @@ export function ExperimentsLabClient() {
       registryUrls,
       ``,
       `# 3. Rebrand via app/globals.css CSS variables + enforce quality gates`,
-      `python C:/Users/frank/starlight/repos/starlight-design-intelligence/scripts/verify_anti_slop.py --path ./app`,
+      `python scripts/verify_anti_slop.py --path ./app`,
       `pnpm typecheck && pnpm build`,
       ``,
       `# 4. Ship public non-production Workers preview (EUR 0 marginal cost)`,

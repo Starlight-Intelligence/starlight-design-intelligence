@@ -1,0 +1,15 @@
+{
+  "schema": "starlight.framer-tokens.v1",
+  "colorStyles": {
+    "starlight": { "canvas": "#080a0f", "surface": "#0f131b", "accent": "#9dd4ff", "text": "#f6f7f9" },
+    "arcanea": { "canvas": "#0b0914", "surface": "#151024", "accent": "#d7b2ff", "text": "#f6f7f9" },
+    "gencreator": { "canvas": "#0d0a08", "surface": "#19130f", "accent": "#f2be79", "text": "#f6f7f9" },
+    "agentic-income": { "canvas": "#080d0b", "surface": "#101915", "accent": "#7ce6b3", "text": "#f6f7f9" },
+    "blue-life-commons": { "canvas": "#061014", "surface": "#0c1d24", "accent": "#7ae2e6", "text": "#f6f7f9" }
+  },
+  "textStyles": {
+    "display": { "fontFamily": "Instrument Serif", "lineHeight": 1.05, "letterSpacing": "-0.02em" },
+    "body": { "fontFamily": "Inter", "lineHeight": 1.55 },
+    "mono": { "fontFamily": "JetBrains Mono", "lineHeight": 1.4, "letterSpacing": "0.06em" }
+  }
+}
