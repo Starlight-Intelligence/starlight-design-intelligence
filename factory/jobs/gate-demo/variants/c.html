@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Gate fixture C, which carries a motion defect and generative vocabulary on purpose.">
+<title>Gate fixture C</title>
+<style>
+  :root { --ink: #1a1a1a; --paper: #fbfaf7; --accent: #5b47d6; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Source Serif 4", Georgia, serif;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    padding: 3rem 1.5rem;
+  }
+  h1 { font-size: 2.4rem; margin: 0 0 1rem; }
+  .card {
+    border: 1px solid #e2ddd3;
+    border-radius: 8px;
+    padding: 1.5rem;
+    max-width: 34rem;
+    animation: rise 600ms ease both;
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  button {
+    font: inherit;
+    touch-action: manipulation;
+    background: var(--accent);
+    color: #fff;
+    border: 0;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover { background: #4a39b8; }
+  }
+</style>
+</head>
+<body>
+<h1>A seamless way to unleash your next-gen workspace</h1>
+<div class="card">
+  <p>This fixture animates its card and offers no reduced-motion path, which is
+  the defect it exists to carry.</p>
+  <button type="button">Get started</button>
+</div>
+</body>
+</html>

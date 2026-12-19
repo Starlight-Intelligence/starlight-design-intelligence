@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starlight Intelligence · find your product in three questions</title>
+<meta name="description" content="Starlight Intelligence is the operating layer for agent work. Answer three questions and the index of thirteen products names the one that fits, with the reason and the first step.">
+<style>
+:root{
+  --ink:#070a10;
+  --ivory:#ede6d8;
+  --bright:#fbf6eb;
+  --muted:rgba(237,230,216,.68);
+  --rule:rgba(237,230,216,.14);
+  --rule-2:rgba(237,230,216,.28);
+  --gold:#c9a15c;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans","Segoe UI Variable Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  background:var(--ink);
+}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--ivory);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ivory);outline-offset:3px;border-radius:2px}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.mono{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.07em;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+.skip{position:absolute;left:-9999px;top:0;padding:10px 14px;background:var(--ivory);color:var(--ink);font-size:14px;z-index:9}
+.skip:focus{left:12px;top:12px}
+
+.page{
+  max-width:1080px;
+  margin:0 auto;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(28px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+@media (min-width:760px){
+  .page{
+    padding:
+      max(24px, env(safe-area-inset-top))
+      clamp(24px, 4.6vw, 56px)
+      max(40px, env(safe-area-inset-bottom))
+      clamp(24px, 4.6vw, 56px);
+  }
+}
+
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--rule);
+}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:15px;text-decoration:none;color:var(--ivory)}
+.brand svg{display:block;flex:0 0 auto}
+.bar-note{text-align:right;font-size:11px}
+
+main{flex:1 1 auto}
+.flow{max-width:680px;margin:0 auto}
+
+/* ---------- opening ---------- */
+
+.intro{padding-top:clamp(26px, 6vw, 52px)}
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--rule-2)}
+h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(32px, 7.8vw, 52px);
+  line-height:1.03;
+  letter-spacing:-.018em;
+  color:var(--bright);
+  max-width:20ch;
+  text-wrap:balance;
+}
+h1 em{font-style:italic;letter-spacing:-.01em}
+.lead{
+  margin:16px 0 0;
+  max-width:46ch;
+  font-size:15.5px;
+  line-height:1.6;
+  color:var(--muted);
+}
+
+/* ---------- the steps ---------- */
+
+.stage{
+  margin-top:clamp(28px, 5vw, 44px);
+  padding-top:20px;
+  border-top:1px solid var(--rule-2);
+  scroll-margin-top:18px;
+}
+.progress{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ticks{display:flex;gap:6px;width:120px}
+.ticks span{flex:1 1 0;height:1px;background:var(--rule);transition:background-color .2s var(--ease), height .2s var(--ease)}
+.ticks span.is-done{background:var(--ivory)}
+.ticks span.is-now{background:var(--ivory);height:2px}
+
+.question{
+  margin:22px 0 0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(25px, 6.2vw, 36px);
+  line-height:1.12;
+  letter-spacing:-.014em;
+  color:var(--bright);
+  max-width:22ch;
+}
+.question:focus{outline:none}
+.step-note{margin:10px 0 0;font-size:14px;color:var(--muted);max-width:40ch}
+
+.options{margin-top:26px}
+.opt{
+  display:grid;
+  grid-template-columns:1.5rem minmax(0,1fr) 1.1rem;
+  align-items:center;
+  column-gap:10px;
+  width:100%;
+  min-height:56px;
+  padding:14px 2px;
+  border-top:1px solid var(--rule);
+  cursor:pointer;
+}
+.options .opt:last-child{border-bottom:1px solid var(--rule)}
+.opt-mark{font-size:11px;color:var(--muted);letter-spacing:.04em}
+.opt-label{font-size:16px;line-height:1.35;color:var(--ivory)}
+.opt-tick{
+  width:9px;height:9px;
+  justify-self:end;
+  border:1px solid var(--rule-2);
+  border-radius:50%;
+  transition:background-color .16s var(--ease), border-color .16s var(--ease);
+}
+.opt[aria-pressed="true"] .opt-label{color:var(--bright)}
+.opt[aria-pressed="true"] .opt-mark{color:var(--gold)}
+.opt[aria-pressed="true"] .opt-tick{background:var(--ivory);border-color:var(--ivory)}
+
+.back-row{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.text-btn{
+  display:inline-block;
+  min-height:44px;
+  padding:11px 0 9px;
+  font-size:14.5px;
+  color:var(--muted);
+  border-bottom:1px solid transparent;
+  cursor:pointer;
+}
+
+/* ---------- answers kept ---------- */
+
+.trail{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:2px}
+.trail li{border-top:1px solid var(--rule)}
+.trail button{
+  display:grid;
+  grid-template-columns:1.1rem minmax(0,1fr) auto;
+  align-items:baseline;
+  column-gap:10px;
+  width:100%;
+  padding:9px 0;
+  cursor:pointer;
+}
+.trail .tn{font-size:11px;color:var(--gold);letter-spacing:.04em}
+.trail .tl{font-size:13.5px;color:rgba(237,230,216,.86);line-height:1.4}
+.trail .tc{font-size:10.5px;color:var(--muted);letter-spacing:.08em;border-bottom:1px solid var(--rule-2);padding-bottom:1px}
+
+/* ---------- result ---------- */
+
+.result{margin-top:26px;padding-top:22px;border-top:1px solid var(--rule-2)}
+.rec-top{display:flex;align-items:baseline;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.rec-name{
+  margin:14px 0 0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(30px, 7.4vw, 44px);
+  line-height:1.05;
+  letter-spacing:-.018em;
+  color:var(--bright);
+  max-width:22ch;
+  text-wrap:balance;
+}
+.rec-name:focus{outline:none}
+.rec-clause{
+  margin:10px 0 0;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:19px;
+  line-height:1.3;
+  letter-spacing:-.005em;
+  color:rgba(237,230,216,.82);
+  max-width:34ch;
+}
+.dl{margin:22px 0 0;font-size:10.5px;letter-spacing:.09em;color:var(--gold)}
+.why{margin:7px 0 0;font-size:15.5px;line-height:1.58;color:rgba(237,230,216,.9);max-width:52ch}
+.step-text{margin:7px 0 0;font-size:15.5px;line-height:1.58;color:rgba(237,230,216,.9);max-width:52ch}
+
+.alt{list-style:none;margin:8px 0 0;padding:0}
+.alt li{border-top:1px solid var(--rule)}
+.alt button{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  width:100%;
+  padding:12px 0;
+  cursor:pointer;
+}
+.alt .an{font-size:15px;color:var(--ivory);line-height:1.35}
+.alt .ac{font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+.alt .ar{font-size:10.5px;color:var(--muted);letter-spacing:.08em;margin-top:6px}
+.alt li:last-child{border-bottom:1px solid var(--rule)}
+
+.result-actions{
+  margin-top:24px;
+  padding-top:16px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px 26px;
+}
+
+/* ---------- full index ---------- */
+
+.all{margin-top:clamp(34px, 6vw, 56px);padding-top:16px;border-top:1px solid var(--rule)}
+.disclose{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  width:100%;
+  min-height:52px;
+  padding:14px 0;
+  font-size:15px;
+  color:var(--ivory);
+  cursor:pointer;
+}
+.disclose .chev{position:relative;width:11px;height:11px;flex:0 0 auto}
+.disclose .chev::before,.disclose .chev::after{
+  content:"";position:absolute;left:0;top:5px;width:11px;height:1px;
+  background:var(--muted);
+  transition:transform .2s var(--ease);
+}
+.disclose .chev::after{transform:rotate(90deg)}
+.disclose[aria-expanded="true"] .chev::after{transform:rotate(0)}
+
+.all-list{list-style:none;margin:4px 0 0;padding:0}
+.all-list li{
+  display:grid;
+  grid-template-columns:2.1rem minmax(0,1fr);
+  column-gap:8px;
+  padding:11px 0;
+  border-top:1px solid var(--rule);
+}
+.all-list .ai{font-size:11px;color:var(--muted);padding-top:3px}
+.all-list .an{font-size:14.5px;color:var(--ivory);line-height:1.35}
+.all-list .ac{font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
+
+/* ---------- foot ---------- */
+
+.foot{
+  margin-top:clamp(30px, 6vw, 56px);
+  padding-top:16px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px 20px;
+}
+.foot a{font-size:13px;color:var(--ivory);text-decoration:none;border-bottom:1px solid var(--rule-2);padding-bottom:2px}
+
+/* ---------- desktop ---------- */
+
+@media (min-width:760px){
+  .intro{padding-top:clamp(40px, 8vh, 92px)}
+  .lead{font-size:16px}
+  .opt{padding:16px 2px;min-height:60px}
+  .question{margin-top:26px}
+  .trail .tl{font-size:14px}
+}
+
+/* ---------- hover, only where hover exists ---------- */
+
+@media (hover: hover) and (pointer: fine){
+  .opt:hover .opt-label{color:var(--bright)}
+  .opt:hover .opt-mark{color:var(--ivory)}
+  .opt:hover .opt-tick{border-color:var(--ivory)}
+  .trail button:hover .tl{color:var(--bright)}
+  .trail button:hover .tc{color:var(--ivory);border-bottom-color:var(--ivory)}
+  .alt button:hover .an{color:var(--bright)}
+  .text-btn:hover{color:var(--ivory);border-bottom-color:var(--rule-2)}
+  .disclose:hover{color:var(--bright)}
+  .brand:hover{color:var(--bright)}
+  .foot a:hover{border-bottom-color:var(--ivory)}
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: no-preference){
+  .question,.result,.options,.trail{animation:rise .26s var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .intro{animation:settle .55s var(--ease) both}
+  @keyframes settle{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+  .disclose .chev::after{transform:rotate(90deg)}
+  .disclose[aria-expanded="true"] .chev::after{transform:rotate(0)}
+}
+.noscript-note{margin:22px 0 0;font-size:15px;line-height:1.55;color:var(--muted);max-width:44ch}
+</style>
+<noscript><style>
+  #opts1,#opts2,.step-note,.disclose{display:none !important}
+  #all-list{display:block !important}
+</style></noscript>
+</head>
+<body>
+<a class="skip" href="#stage">Skip to the questions</a>
+<div class="page">
+
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Starlight Intelligence, top of page">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path d="M24 3.5 L28.9 19.1 L44.5 24 L28.9 28.9 L24 44.5 L19.1 28.9 L3.5 24 L19.1 19.1 Z" fill="currentColor"/>
+        <circle cx="37" cy="11" r="2.7" fill="#c9a15c"/>
+      </svg>
+      <span>Starlight Intelligence</span>
+    </a>
+    <span class="mono bar-note">orientation</span>
+  </header>
+
+  <main id="top">
+    <div class="flow">
+
+      <section class="intro">
+        <p class="kicker mono">thirteen products</p>
+        <h1>Thirteen products for running <em>agent systems</em>.</h1>
+        <p class="lead">Starlight Intelligence is the operating layer for agent work: an owner, a memory boundary, a visible record of what ran, and a bill you can read. Three questions name the product that fits.</p>
+      </section>
+
+      <section class="stage" id="stage" aria-labelledby="q">
+        <div class="progress">
+          <p class="mono" id="progress-label">step 1 of 3</p>
+          <div class="ticks" id="ticks" aria-hidden="true"><span class="is-now"></span><span></span><span></span></div>
+        </div>
+
+        <ol class="trail" id="trail" hidden></ol>
+
+        <div id="step-panel">
+          <h2 class="question" id="q" tabindex="-1">Where are you in this work?</h2>
+          <p class="step-note" id="step-note">Answer in any order you like. Every step keeps a way back.</p>
+
+          <div class="options" id="opts1" role="group" aria-labelledby="q">
+            <button class="opt" type="button" data-group="run" aria-pressed="false">
+              <span class="opt-mark mono" aria-hidden="true">a</span>
+              <span class="opt-label">Agents are already running</span>
+              <span class="opt-tick" aria-hidden="true"></span>
+            </button>
+            <button class="opt" type="button" data-group="build" aria-pressed="false">
+              <span class="opt-mark mono" aria-hidden="true">b</span>
+              <span class="opt-label">I am choosing what to build on</span>
+              <span class="opt-tick" aria-hidden="true"></span>
+            </button>
+            <button class="opt" type="button" data-group="make" aria-pressed="false">
+              <span class="opt-mark mono" aria-hidden="true">c</span>
+              <span class="opt-label">I am making something with them</span>
+              <span class="opt-tick" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div class="options" id="opts2" role="group" aria-labelledby="q" hidden></div>
+
+          <div class="back-row">
+            <button class="text-btn" id="back" type="button" hidden>Back</button>
+            <button class="text-btn" id="again" type="button" hidden>See the recommendation</button>
+          </div>
+
+          <noscript>
+            <p class="noscript-note">These three questions need JavaScript. The full index below names all thirteen products and the job each one does.</p>
+          </noscript>
+        </div>
+
+        <div class="result" id="result" hidden></div>
+      </section>
+
+      <section class="all" aria-labelledby="all-heading">
+        <h2 class="sr-only" id="all-heading">The full index</h2>
+        <button class="disclose" id="toggle-all" type="button" aria-expanded="false" aria-controls="all-list">
+          <span>Read the full index</span>
+          <span class="chev" aria-hidden="true"></span>
+        </button>
+        <ol class="all-list" id="all-list" hidden>
+          <li><span class="ai mono">01</span><span><span class="an">Visual Creation Loop</span><span class="ac">repeatable on-brand visual output from agents</span></span></li>
+          <li><span class="ai mono">02</span><span><span class="an">Portfolio architecture audit</span><span class="ac">for an operator holding more domains and repos than they can staff</span></span></li>
+          <li><span class="ai mono">03</span><span><span class="an">Personal OS kit</span><span class="ac">one written authority across several harnesses</span></span></li>
+          <li><span class="ai mono">04</span><span><span class="an">Starlight Academy Operator Lab</span><span class="ac">reviewed proof of judgement, not a certificate</span></span></li>
+          <li><span class="ai mono">05</span><span><span class="an">Build sheet packs</span><span class="ac">before spending four figures on an AI-native stack</span></span></li>
+          <li><span class="ai mono">06</span><span><span class="an">Skills that ship with their evals</span><span class="ac">for someone burned by a skill with no tests</span></span></li>
+          <li><span class="ai mono">07</span><span><span class="an">Starlight Human Roster</span><span class="ac">event ops that need the right humans, not more tools</span></span></li>
+          <li><span class="ai mono">08</span><span><span class="an">Starlight Knowledge Tree Pro &amp; Swarm Canon</span><span class="ac">for architects and swarm engineers</span></span></li>
+          <li><span class="ai mono">09</span><span><span class="an">Starlight Kernel</span><span class="ac">for a team already running two or more coding agents</span></span></li>
+          <li><span class="ai mono">10</span><span><span class="an">Starlight MCP Catalog</span><span class="ac">the canonical list, for a developer or their agent</span></span></li>
+          <li><span class="ai mono">11</span><span><span class="an">Multi-Agent Ops Playbook &amp; Kit</span><span class="ac">running two or more agents without collisions</span></span></li>
+          <li><span class="ai mono">12</span><span><span class="an">Starlight Managed Agent Teams</span><span class="ac">an agent team run for you</span></span></li>
+          <li><span class="ai mono">13</span><span><span class="an">TokenPass</span><span class="ac">per-request model calls without a subscription</span></span></li>
+        </ol>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p class="mono">starlight intelligence</p>
+    <a href="https://starlightintelligence.ai/">starlightintelligence.ai</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var PRODUCTS = [
+    { n: 1, name: "Visual Creation Loop", clause: "repeatable on-brand visual output from agents",
+      step: "Start with one surface you already publish. The loop keeps the source, the brand rules and the output together, so the second asset begins where the first one ended.",
+      why: "You asked for visuals that stay on brand. The loop is the part that keeps the source and the brand rules attached to the output." },
+    { n: 2, name: "Portfolio architecture audit", clause: "for an operator holding more domains and repos than they can staff",
+      step: "List the domains and repos you hold. The audit sorts them into staffed, parked and unowned, then names what to close and what to keep.",
+      why: "A portfolio, not a product, is what you described. The audit sorts what you hold into what to staff and what to close." },
+    { n: 3, name: "Personal OS kit", clause: "one written authority across several harnesses",
+      step: "One written authority across your harnesses: who owns the work, where memory stops, and what a handover has to carry.",
+      why: "Several harnesses and no single authority is the problem the kit answers, in writing." },
+    { n: 4, name: "Starlight Academy Operator Lab", clause: "reviewed proof of judgement, not a certificate",
+      step: "Bring a decision you have already made. What comes back is a reviewed argument with its evidence attached.",
+      why: "You asked for proof of judgement rather than a certificate. The lab reviews a decision you have already made." },
+    { n: 5, name: "Build sheet packs", clause: "before spending four figures on an AI-native stack",
+      step: "Read the sheet for the stack you are considering before the invoice arrives, so the four-figure decision has a parts list.",
+      why: "A stack decision with four figures attached is what the build sheet prices out before the invoice." },
+    { n: 6, name: "Skills that ship with their evals", clause: "for someone burned by a skill with no tests",
+      step: "Every skill arrives with the test that fails when the skill is wrong. Run the test before you install it.",
+      why: "A skill with no test is the failure you named. This is the pack built around the test." },
+    { n: 7, name: "Starlight Human Roster", clause: "event ops that need the right humans, not more tools",
+      step: "Name the event and the roles it needs. The roster matches people to roles instead of tools to problems.",
+      why: "The missing piece is people. The roster matches humans to roles instead of adding another tool." },
+    { n: 8, name: "Starlight Knowledge Tree Pro & Swarm Canon", clause: "for architects and swarm engineers",
+      step: "The tree and the canon behind a swarm: what the system knows, who may cite it, and how a new agent joins.",
+      why: "A swarm needs knowledge it can cite. The tree and the canon are that answer for an architect." },
+    { n: 9, name: "Starlight Kernel", clause: "for a team already running two or more coding agents",
+      step: "Write the boundary once: which agent may touch which files, what runs in parallel, and who signs the merge.",
+      why: "Two agents writing the same files is a boundary problem, and the kernel is where the boundary gets written." },
+    { n: 10, name: "Starlight MCP Catalog", clause: "the canonical list, for a developer or their agent",
+      step: "One list of servers with their owner and version, readable by a developer and by the agent that needs the tool.",
+      why: "Your agent cannot find the tool it needs. The catalog is the list that you and the agent both read." },
+    { n: 11, name: "Multi-Agent Ops Playbook & Kit", clause: "running two or more agents without collisions",
+      step: "The collisions named in advance: shared files, duplicated tasks, and the handover that keeps two agents from overwriting each other.",
+      why: "Duplicated work is an operating problem. The playbook names the collisions before they cost a session." },
+    { n: 12, name: "Starlight Managed Agent Teams", clause: "an agent team run for you",
+      step: "An agent team run for you, with a named operator, a stated scope, and a handover you can read at the end.",
+      why: "You want the team run rather than the rules for running it. Managed teams is that run, with a handover at the end." },
+    { n: 13, name: "TokenPass", clause: "per-request model calls without a subscription",
+      step: "Pay for the call instead of the seat. Per-request model calls with the spend visible before the request goes out.",
+      why: "You are paying for seats you barely use. TokenPass prices the call instead." }
+  ];
+
+  function find(n) {
+    for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].n === n) return PRODUCTS[i];
+    return null;
+  }
+
+  var GROUPS = {
+    run: {
+      label: "Agents are already running",
+      q: "Where does it hurt first?",
+      opts: [
+        { n: 9, label: "Two agents keep writing the same files" },
+        { n: 11, label: "Two agents duplicate each other's work" },
+        { n: 12, label: "Nobody has time to run the team" },
+        { n: 10, label: "My agent cannot find the right tool" },
+        { n: 13, label: "The subscription costs more than the calls" }
+      ]
+    },
+    build: {
+      label: "I am choosing what to build on",
+      q: "What is still undecided?",
+      opts: [
+        { n: 6, label: "Whether the skills hold up" },
+        { n: 8, label: "How the swarm keeps its knowledge" },
+        { n: 5, label: "Which stack earns four figures" },
+        { n: 3, label: "Which authority my harnesses obey" },
+        { n: 2, label: "Which domains and repos to keep" }
+      ]
+    },
+    make: {
+      label: "I am making something with them",
+      q: "What has to come out of it?",
+      opts: [
+        { n: 1, label: "Visuals that stay on brand" },
+        { n: 4, label: "Proof that I can judge, not just attend" },
+        { n: 7, label: "The right people for an event" }
+      ]
+    }
+  };
+
+  var Q3 = {
+    q: "What would make the choice easier to defend?",
+    opts: [
+      { key: "sources", label: "The sources behind it" },
+      { key: "cost", label: "The cost before I commit" },
+      { key: "owner", label: "The person who owns it" }
+    ]
+  };
+
+  var COMPANION = {
+    run: { sources: 11, cost: 13, owner: 12 },
+    build: { sources: 6, cost: 5, owner: 3 },
+    make: { sources: 4, cost: 5, owner: 7 }
+  };
+
+  var ORDER = {
+    run: [9, 11, 12, 10, 13],
+    build: [6, 5, 3, 8, 2],
+    make: [1, 4, 7]
+  };
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var store = null;
+  try { store = window.sessionStorage; } catch (e) { store = null; }
+  var KEY = "si-orientation-v1";
+
+  var stage = document.getElementById("stage");
+  var label = document.getElementById("progress-label");
+  var ticks = document.getElementById("ticks").children;
+  var trail = document.getElementById("trail");
+  var panel = document.getElementById("step-panel");
+  var resultBox = document.getElementById("result");
+  var q = document.getElementById("q");
+  var note = document.getElementById("step-note");
+  var opts1 = document.getElementById("opts1");
+  var opts2 = document.getElementById("opts2");
+  var back = document.getElementById("back");
+  var again = document.getElementById("again");
+
+  var state = { step: 0, group: null, product: null, q3: null };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function save() {
+    if (!store) return;
+    try {
+      store.setItem(KEY, JSON.stringify({ group: state.group, product: state.product, q3: state.q3 }));
+    } catch (e) { /* a private window may refuse the write; the page still works */ }
+  }
+
+  function load() {
+    if (!store) return false;
+    try {
+      var raw = store.getItem(KEY);
+      if (!raw) return false;
+      var data = JSON.parse(raw);
+      if (GROUPS[data.group] && find(data.product) && COMPANION[data.group][data.q3]) {
+        state.group = data.group;
+        state.product = data.product;
+        state.q3 = data.q3;
+        return true;
+      }
+    } catch (e) { /* ignore a partial or old value */ }
+    return false;
+  }
+
+  function scrollToStage() {
+    if (!stage.scrollIntoView) return;
+    stage.scrollIntoView({ behavior: reduce.matches ? "auto" : "smooth", block: "start" });
+  }
+
+  function paintTicks() {
+    var done = state.step >= 3;
+    for (var i = 0; i < ticks.length; i++) {
+      ticks[i].className = done ? "is-done" : (i < state.step ? "is-done" : (i === state.step ? "is-now" : ""));
+    }
+    label.textContent = done ? "recommendation" : "step " + (state.step + 1) + " of 3";
+  }
+
+  function paintTrail() {
+    var rows = [];
+    if (state.group) rows.push({ step: 0, text: GROUPS[state.group].label });
+    if (state.product) {
+      var chosen = null;
+      GROUPS[state.group].opts.forEach(function (o) { if (o.n === state.product) chosen = o; });
+      rows.push({ step: 1, text: chosen ? chosen.label : find(state.product).clause });
+    }
+    if (state.q3) {
+      var picked = null;
+      Q3.opts.forEach(function (o) { if (o.key === state.q3) picked = o; });
+      rows.push({ step: 2, text: picked ? picked.label : "" });
+    }
+    trail.innerHTML = "";
+    rows.forEach(function (row) {
+      var li = document.createElement("li");
+      var btn = el("button");
+      btn.type = "button";
+      btn.appendChild(el("span", "tn mono", String(row.step + 1)));
+      btn.appendChild(el("span", "tl", row.text));
+      btn.appendChild(el("span", "tc mono", "change"));
+      btn.setAttribute("aria-label", "Change answer " + (row.step + 1) + ": " + row.text);
+      btn.addEventListener("click", function () {
+        state.step = row.step;
+        if (row.step === 0) { state.product = null; state.q3 = null; }
+        if (row.step === 1) { state.q3 = null; }
+        save();
+        render(true);
+      });
+      li.appendChild(btn);
+      trail.appendChild(li);
+    });
+    trail.hidden = rows.length === 0;
+  }
+
+  function buildOptions(list, onPick, isPressed) {
+    opts2.innerHTML = "";
+    list.forEach(function (item, i) {
+      var btn = el("button", "opt");
+      btn.type = "button";
+      btn.appendChild(el("span", "opt-mark mono", String.fromCharCode(97 + i)));
+      btn.lastChild.setAttribute("aria-hidden", "true");
+      btn.appendChild(el("span", "opt-label", item.label));
+      var tick = el("span", "opt-tick");
+      tick.setAttribute("aria-hidden", "true");
+      btn.appendChild(tick);
+      btn.setAttribute("aria-pressed", isPressed(item) ? "true" : "false");
+      btn.addEventListener("click", function () { onPick(item); });
+      opts2.appendChild(btn);
+    });
+  }
+
+  function renderStep(focus) {
+    resultBox.hidden = true;
+    resultBox.innerHTML = "";
+    panel.hidden = false;
+    paintTicks();
+    paintTrail();
+
+    back.hidden = state.step === 0;
+    again.hidden = !(state.group && state.product && state.q3);
+
+    if (state.step === 0) {
+      q.textContent = "Where are you in this work?";
+      note.textContent = "Answer in any order you like. Every step keeps a way back.";
+      note.hidden = false;
+      opts1.hidden = false;
+      opts2.hidden = true;
+      Array.prototype.forEach.call(opts1.children, function (btn) {
+        btn.setAttribute("aria-pressed", btn.getAttribute("data-group") === state.group ? "true" : "false");
+      });
+    } else if (state.step === 1) {
+      var group = GROUPS[state.group];
+      q.textContent = group.q;
+      note.hidden = true;
+      opts1.hidden = true;
+      opts2.hidden = false;
+      buildOptions(group.opts, function (item) {
+        state.product = item.n;
+        state.q3 = null;
+        state.step = 2;
+        save();
+        render(true);
+      }, function (item) { return item.n === state.product; });
+    } else {
+      q.textContent = Q3.q;
+      note.hidden = true;
+      opts1.hidden = true;
+      opts2.hidden = false;
+      buildOptions(Q3.opts, function (item) {
+        state.q3 = item.key;
+        state.step = 3;
+        save();
+        render(true);
+      }, function (item) { return item.key === state.q3; });
+    }
+
+    if (focus) {
+      q.focus({ preventScroll: true });
+      scrollToStage();
+    }
+  }
+
+  function renderResult(focus) {
+    panel.hidden = true;
+    resultBox.hidden = false;
+    paintTicks();
+    paintTrail();
+
+    var rec = find(state.product);
+    var companionN = COMPANION[state.group][state.q3];
+
+    if (companionN === rec.n) {
+      companionN = 0;
+      ORDER[state.group].forEach(function (n) {
+        if (!companionN && n !== rec.n) companionN = n;
+      });
+    }
+
+    var companion = companionN ? find(companionN) : null;
+
+    var second = null;
+    ORDER[state.group].forEach(function (n) {
+      if (!second && n !== rec.n && (!companion || n !== companion.n)) second = find(n);
+    });
+
+    resultBox.innerHTML = "";
+
+    var top = el("div", "rec-top");
+    top.appendChild(el("p", "mono", "recommendation · line " + String(rec.n).padStart(2, "0") + " of 13"));
+    top.appendChild(el("p", "mono", "recommended"));
+    resultBox.appendChild(top);
+
+    var h = el("h2", "rec-name", rec.name);
+    h.tabIndex = -1;
+    h.id = "recommendation";
+    resultBox.appendChild(h);
+    resultBox.appendChild(el("p", "rec-clause", rec.clause));
+
+    resultBox.appendChild(el("p", "mono dl", "why this one"));
+    resultBox.appendChild(el("p", "why", rec.why));
+
+    resultBox.appendChild(el("p", "mono dl", "next step"));
+    resultBox.appendChild(el("p", "step-text", rec.step));
+
+    var q3Label = "";
+    Q3.opts.forEach(function (o) { if (o.key === state.q3) q3Label = o.label; });
+
+    var alternatives = [];
+    if (companion) alternatives.push({ product: companion, reason: "close, because you asked for " + q3Label.toLowerCase() });
+    if (second) alternatives.push({ product: second, reason: "the nearest neighbour in this group" });
+
+    if (alternatives.length) {
+      resultBox.appendChild(el("p", "mono dl", "also fits"));
+      var ul = el("ul", "alt");
+      alternatives.forEach(function (entry) {
+        var li = document.createElement("li");
+        var btn = el("button");
+        btn.type = "button";
+        btn.appendChild(el("span", "an", entry.product.name));
+        btn.appendChild(el("span", "ac", entry.product.clause));
+        btn.appendChild(el("span", "ar mono", entry.reason));
+        btn.setAttribute("aria-label", "Read " + entry.product.name + " instead");
+        btn.addEventListener("click", function () {
+          state.product = entry.product.n;
+          save();
+          renderResult(true);
+        });
+        li.appendChild(btn);
+        ul.appendChild(li);
+      });
+      resultBox.appendChild(ul);
+    }
+
+    var actions = el("div", "result-actions");
+    var change = el("button", "text-btn", "Change an answer");
+    change.type = "button";
+    change.addEventListener("click", function () {
+      state.step = 0;
+      render(true);
+    });
+    var restart = el("button", "text-btn", "Start over");
+    restart.type = "button";
+    restart.addEventListener("click", function () {
+      state = { step: 0, group: null, product: null, q3: null };
+      if (store) { try { store.removeItem(KEY); } catch (e) { /* nothing to clear */ } }
+      trail.hidden = true;
+      trail.innerHTML = "";
+      render(true);
+    });
+    actions.appendChild(change);
+    actions.appendChild(restart);
+    resultBox.appendChild(actions);
+
+    if (focus) {
+      h.focus({ preventScroll: true });
+      scrollToStage();
+    }
+  }
+
+  function render(focus) {
+    if (state.step >= 3) renderResult(focus);
+    else renderStep(focus);
+  }
+
+  Array.prototype.forEach.call(opts1.children, function (btn) {
+    btn.addEventListener("click", function () {
+      state.group = btn.getAttribute("data-group");
+      state.product = null;
+      state.q3 = null;
+      state.step = 1;
+      save();
+      render(true);
+    });
+  });
+
+  back.addEventListener("click", function () {
+    if (state.step === 0) return;
+    state.step = state.step - 1;
+    if (state.step < 2) state.q3 = null;
+    if (state.step < 1) { state.product = null; }
+    save();
+    render(true);
+  });
+
+  again.addEventListener("click", function () {
+    if (!(state.group && state.product && state.q3)) return;
+    state.step = 3;
+    render(true);
+  });
+
+  var toggleAll = document.getElementById("toggle-all");
+  var allList = document.getElementById("all-list");
+  toggleAll.addEventListener("click", function () {
+    var open = toggleAll.getAttribute("aria-expanded") === "true";
+    toggleAll.setAttribute("aria-expanded", open ? "false" : "true");
+    allList.hidden = open;
+  });
+
+  if (load()) {
+    state.step = 3;
+    render(false);
+  } else {
+    render(false);
+  }
+})();
+</script>
+</body>
+</html>

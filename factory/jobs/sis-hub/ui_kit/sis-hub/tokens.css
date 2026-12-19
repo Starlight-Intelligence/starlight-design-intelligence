@@ -1,0 +1,15 @@
+/* Extracted from jobs/sis-hub/variants/a.html by the design factory. 12 properties. */
+:root {
+  --ink: #070a10;
+  --raised: #0d1118;
+  --ivory: #ede6d8;
+  --bright: #fbf6eb;
+  --muted: rgba(237,230,216,.68);
+  --rule: rgba(237,230,216,.14);
+  --rule-2: rgba(237,230,216,.28);
+  --gold: #c9a15c;
+  --serif: "Instrument Serif","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans: "Instrument Sans","Segoe UI Variable Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono: "IBM Plex Mono","Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  --ease: cubic-bezier(.2,.8,.2,1);
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "starlight.design_factory_promotion.v1",
+  "job": "gate-demo",
+  "variant": "a",
+  "source": "jobs/gate-demo/variants/a.html",
+  "sourceSha256": "0eac28d9c8ff4c3b665eb210978a06fea93cce2f3b5be341e4494d63456ef9d7",
+  "extractedTokens": 6,
+  "audit": {
+    "gate": "pass",
+    "score": 1,
+    "pass": 17,
+    "total": 17,
+    "blocking": [],
+    "warnings": []
+  },
+  "brief": {
+    "job": "Prove the factory gate separates a compliant surface from three named defects",
+    "audience": "the person reviewing this pipeline",
+    "surface": "landing-page",
+    "brand": "starlight",
+    "referenceBar": [
+      {
+        "name": "Linear",
+        "dimension": "restraint under density"
+      }
+    ],
+    "constraints": [
+      "self-contained HTML",
+      "no remote assets",
+      "one h1"
+    ],
+    "acceptance": [
+      "one variant passes the gate",
+      "two variants fail on named blocking checks"
+    ]
+  },
+  "generator": {
+    "name": "fixture",
+    "kind": "fixture"
+  },
+  "state": "candidate",
+  "note": "Candidate for a person to review and for an owning repo to adopt. Not an approved design, not rendered proof, not adoption.",
+  "createdAt": "2026-12-01T02:41:44.022Z"
+}
