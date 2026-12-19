@@ -2624,7 +2624,7 @@
       "id": "screen-lore-guardians",
       "route": "/lore/guardians",
       "route_kind": "static",
-      "status": "captured",
+      "status": "source-known",
       "states": [
         "default"
       ],
@@ -2635,8 +2635,7 @@
         "apps/web/app/lore/guardians/"
       ],
       "source_blob": "5703ee8a01615b7623ef20f3fb1d104f68c6853d",
-      "figma_status": "unmapped",
-      "capture_ref": "capture-2026-12-08-lore-guardians"
+      "figma_status": "unmapped"
     },
     {
       "id": "screen-lore-guardians-name",
@@ -2931,7 +2930,7 @@
       "id": "screen-pricing",
       "route": "/pricing",
       "route_kind": "static",
-      "status": "captured",
+      "status": "source-known",
       "states": [
         "default"
       ],
@@ -2942,8 +2941,7 @@
         "apps/web/app/pricing/"
       ],
       "source_blob": "c388bb4c07614d16a0fb56c44699c32932756fc2",
-      "figma_status": "unmapped",
-      "capture_ref": "capture-2026-12-08-pricing"
+      "figma_status": "unmapped"
     },
     {
       "id": "screen-privacy",
@@ -3749,7 +3747,7 @@
       "id": "screen-studio",
       "route": "/studio",
       "route_kind": "static",
-      "status": "captured",
+      "status": "source-known",
       "states": [
         "default"
       ],
@@ -3760,8 +3758,7 @@
         "apps/web/app/studio/"
       ],
       "source_blob": "80a388cb9991897b9901a8c7ca080ecec16d6474",
-      "figma_status": "unmapped",
-      "capture_ref": "capture-2026-12-08-studio-login-wall"
+      "figma_status": "unmapped"
     },
     {
       "id": "screen-studio-audio",
@@ -4074,7 +4071,7 @@
       "id": "screen-worlds-create",
       "route": "/worlds/create",
       "route_kind": "static",
-      "status": "captured",
+      "status": "source-known",
       "states": [
         "default"
       ],
@@ -4085,8 +4082,7 @@
         "apps/web/app/worlds/create/"
       ],
       "source_blob": "1f0c887503ed2ac86099b3e6880fe87f177513b2",
-      "figma_status": "unmapped",
-      "capture_ref": "capture-2026-12-08-worlds-create"
+      "figma_status": "unmapped"
     }
   ]
 }

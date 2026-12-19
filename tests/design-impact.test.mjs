@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { planDesignImpact, validateAtlas } from '../scripts/design-impact.mjs';
 
 const fixture = () => ({ schema_version: 'starlight.screen_atlas.v1', repository: 'example/product', brand_id: 'example', source_commit: 'a'.repeat(40), shared_sources: ['app/layout.tsx'], shared_prefixes: ['components/'], screens: [
@@ -64,6 +64,10 @@ test('Arcanea atlas captures carry evidence references and stay Figma-unmapped',
   const a = validateAtlas(JSON.parse(readFileSync(new URL('../portfolio/screen-atlases/arcanea.json', import.meta.url))));
   assert.ok(a.screens.length > 200); assert.ok(a.screens.every(s => s.figma_status === 'unmapped'));
   const captured = a.screens.filter(s => s.status === 'captured');
-  assert.equal(captured.length, 8); assert.ok(captured.every(s => s.capture_ref.startsWith('capture-2026-12-08-')));
+  assert.equal(captured.length, 4);
+  for (const s of captured) {
+    const name = s.capture_ref.replace(/^capture-2026-12-08-/, '');
+    assert.ok(existsSync(new URL(`../brand-packs/arcanea/explorations/2026-12-08-product-architecture/captures/${name}-desktop.jpg`, import.meta.url)), `${s.route} has no committed capture`);
+  }
   assert.ok(a.screens.find(s => s.route === '/worlds/[slug]' && s.route_kind === 'dynamic-template'));
 });
