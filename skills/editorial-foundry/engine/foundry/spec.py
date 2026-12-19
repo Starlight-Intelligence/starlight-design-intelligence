@@ -184,6 +184,15 @@ def run_gates(spec: Spec, systems: dict | None = None) -> list[Finding]:
     page_ids = [p["id"] for p in spec.pages]
     if len(set(page_ids)) != len(page_ids):
         F.append(Finding("ids", "error", "pages", "duplicate page ids"))
+    # the lookup dicts keep the last entry of a repeated id, so check the raw arrays
+    raw = {"sources": d["evidence"]["sources"], "claims": d["evidence"]["claims"], "datasets": d["evidence"].get("datasets", []),
+           "charts": d.get("charts", []), "diagrams": d.get("diagrams", []), "assets": d.get("assets", [])}
+    for name, items in raw.items():
+        seen: set[str] = set()
+        for it in items:
+            if it["id"] in seen:
+                F.append(Finding("ids", "error", it["id"], f"duplicate {name[:-1]} id {it['id']}"))
+            seen.add(it["id"])
     for cid, c in spec.claims.items():
         if c["source"] not in spec.sources:
             F.append(Finding("evidence", "error", cid, f"claim cites unknown source {c['source']}"))
@@ -268,7 +277,7 @@ def run_gates(spec: Spec, systems: dict | None = None) -> list[Finding]:
                 for row in ds["rows"]:
                     universe.add(norm_num(format(Decimal(str(row["value"])), "f")))
                     universe |= numbers_in(row["label"])
-        for s in walk_text(p):
+        for s in list(walk_text(p)) + _diagram_texts(spec, p):
             for n in numbers_in(s):
                 if re.fullmatch(r"(19|20)\d\d", n) or n in universe:
                     continue
@@ -348,6 +357,17 @@ def run_gates(spec: Spec, systems: dict | None = None) -> list[Finding]:
         else:
             F.append(Finding("assets", "warn", aid, "private-review asset: output is stamped review-only"))
     return F
+
+
+def _diagram_texts(spec: Spec, page: dict) -> list[str]:
+    """Strings a referenced diagram draws on the page, so figures get the same checks as prose."""
+    out: list[str] = []
+    for ref in _refs(page, "diagram"):
+        dg = spec.diagrams.get(ref)
+        if dg:
+            out.append(dg["title"])
+            out += list(walk_text(dg["nodes"]))
+    return out
 
 
 def _refs(page: dict, kind: str) -> list[str]:

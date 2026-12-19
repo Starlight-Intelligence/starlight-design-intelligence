@@ -143,6 +143,82 @@ class Evidence(unittest.TestCase):
         self.assertTrue(errors(gates(d), "charts"))
 
 
+class ReviewRegressions(unittest.TestCase):
+    """Defects found by the independent Codex review of #167. Each failed before its fix."""
+
+    def _with_figure(self, label="Quarterly view"):
+        d = load()
+        d["evidence"]["datasets"] = [{"id": "D01", "title": "t", "source": "S01", "unit": "u",
+                                      "rows": [{"label": "a", "value": 2}, {"label": "b", "value": 1}],
+                                      "verification": "verified-quote", "quote": "a 2 b 1"}]
+        d["charts"] = [{"id": "CH1", "type": "bar", "dataset": "D01", "title": "t", "alt": "alt text long enough"}]
+        d["diagrams"] = [{"id": "DG1", "type": "layers", "title": "t", "alt": "alt text long enough",
+                          "nodes": [{"id": "n1", "label": label}, {"id": "n2", "label": "Second layer"}]}]
+        return d
+
+    def test_chart_with_unknown_dataset_returns_findings_not_keyerror(self):
+        from foundry import render
+        d = self._with_figure()
+        d["charts"][0]["dataset"] = "D99"
+        d["pages"][0]["blocks"].append({"t": "chart", "ref": "CH1"})
+        tmp = Path(tempfile.mkdtemp())
+        sp = tmp / "p.json"
+        sp.write_text(json.dumps(d))
+        res = render.build(str(sp), str(tmp / "out"))
+        self.assertFalse(res["ok"])
+        self.assertTrue([f for f in res["findings"] if f["severity"] == "error"])
+        self.assertFalse((tmp / "out").exists())
+
+    def test_all_zero_dataset_draws_instead_of_raising(self):
+        from foundry import layout as L, render
+        sy = S.load_systems()
+        spec = Spec(load(), BASE)
+        fonts.ensure_fonts(sy, render.used_fonts(sy, spec))
+        ctx = render.make_ctx(spec, sy)
+        ds = {"rows": [{"label": "a", "value": 0}, {"label": "b", "value": 0}]}
+        for kind in ("bar", "column", "line"):
+            prims = L.chart_primitives(ctx, "t", {"id": "x", "type": kind}, {"rows": [dict(r, x=i) for i, r in enumerate(ds["rows"])]}, 400, 200)
+            self.assertTrue(prims, kind)
+
+    def test_relative_output_dir_is_resolved_for_the_browser_job(self):
+        from foundry import render
+        seen = {}
+
+        def fake_sh(cmd, **kw):
+            seen["job"] = json.loads(Path(cmd[-1]).read_text())
+            raise RuntimeError("stop after the job is written")
+        real, cwd = render.sh, os.getcwd()
+        tmp = Path(tempfile.mkdtemp())
+        try:
+            render.sh = fake_sh
+            os.chdir(tmp)
+            with self.assertRaises(RuntimeError):
+                render.build(str(BASE), "out")
+        finally:
+            render.sh = real
+            os.chdir(cwd)
+        for k in ("html", "pdf", "pngDir", "result"):
+            self.assertTrue(Path(seen["job"][k]).is_absolute(), k)
+
+    def test_duplicate_evidence_ids_are_errors(self):
+        for key, make in (("claims", lambda d: dict(d["evidence"]["claims"][0], text="Different text. " + d["evidence"]["claims"][0]["text"])),
+                          ("sources", lambda d: dict(d["evidence"]["sources"][0]))):
+            d = load()
+            d["evidence"][key].append(make(d))
+            self.assertTrue(errors(gates(d), "ids"), key)
+        d = self._with_figure()
+        d["evidence"]["datasets"].append(dict(d["evidence"]["datasets"][0]))
+        self.assertTrue(errors(gates(d), "ids"), "datasets")
+
+    def test_numbers_in_a_referenced_diagram_need_evidence(self):
+        d = self._with_figure(label="Revenue grew 98765 percent")
+        d["pages"][0]["blocks"].append({"t": "diagram", "ref": "DG1"})
+        self.assertTrue([f for f in errors(gates(d), "numbers") if "98765" in f.message])
+        ok = self._with_figure()
+        ok["pages"][0]["blocks"].append({"t": "diagram", "ref": "DG1"})
+        self.assertEqual(errors(gates(ok), "numbers"), [])
+
+
 class Language(unittest.TestCase):
     def test_contrast_formula_is_an_error(self):
         for s in ("This is not just a tool.", "It is not about speed, but about trust."):

@@ -171,6 +171,8 @@ def chart_primitives(ctx: Ctx, where: str, ch: dict, ds: dict, w: float, h: floa
     vals = [r["value"] for r in rows]
     vmax, vmin = max(vals), min(vals)
     vmax = ch.get("scale_max", vmax) if not log else vmax
+    if not log and vmax <= 0:
+        vmax = 1.0  # an all-zero series still needs an axis
     if ch["type"] == "bar":
         lw = max(F.text_width_pt(r["label"], sans, lab_pt) for r in rows) + 24
         lw = min(lw, w * 0.42)

@@ -124,7 +124,7 @@ def build(spec_path: str, out_root: str, formats=None, scale=1.5, quiet=False) -
 
     systems = load_systems()
     spec, findings = check(spec_path, systems)
-    if spec is None:
+    if spec is None or any(f.severity == "error" for f in findings):
         return {"ok": False, "findings": [f.as_dict() for f in findings], "outputs": []}
     t = lap("gates", t0)
     ctx = make_ctx(spec, systems)
@@ -140,7 +140,7 @@ def build(spec_path: str, out_root: str, formats=None, scale=1.5, quiet=False) -
         if sid not in spec.cites.order:
             spec.cites.order.append(sid)
 
-    out = Path(out_root) / spec.data["id"]
+    out = Path(out_root).resolve() / spec.data["id"]
     if out.exists():
         shutil.rmtree(out)
     (out / "fonts").mkdir(parents=True)
