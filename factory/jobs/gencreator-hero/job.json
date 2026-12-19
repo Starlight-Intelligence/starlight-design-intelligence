@@ -2,7 +2,7 @@
   "schema": "starlight.design_factory_job.v1",
   "id": "gencreator-hero",
   "created": "2026-12-01T02:56:19.400Z",
-  "updated": "2026-12-06T04:04:45.577Z",
+  "updated": "2026-12-19T12:53:57.645Z",
   "stage": "audit",
   "brief": {
     "job": "Give a creator one reason to sign up in the first viewport, and a second screen that proves it works",
@@ -71,8 +71,82 @@
   ],
   "winner": "a",
   "render": {
-    "status": "pending",
-    "captures": []
+    "status": "done",
+    "reason": "",
+    "captures": [
+      {
+        "variant": "a",
+        "width": 390,
+        "height": 844,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/a-390.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "a",
+        "width": 768,
+        "height": 1024,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/a-768.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "a",
+        "width": 1440,
+        "height": 900,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/a-1440.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "b",
+        "width": 390,
+        "height": 844,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/b-390.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "b",
+        "width": 768,
+        "height": 1024,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/b-768.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "b",
+        "width": 1440,
+        "height": 900,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/b-1440.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "c",
+        "width": 390,
+        "height": 844,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/c-390.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "c",
+        "width": 768,
+        "height": 1024,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/c-768.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "c",
+        "width": 1440,
+        "height": 900,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/c-1440.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      }
+    ]
   },
   "promotion": {
     "uiKit": "C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/gencreator-hero/ui_kit/gencreator-hero",

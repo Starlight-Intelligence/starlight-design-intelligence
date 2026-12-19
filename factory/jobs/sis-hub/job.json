@@ -2,7 +2,7 @@
   "schema": "starlight.design_factory_job.v1",
   "id": "sis-hub",
   "created": "2026-12-01T03:30:02.291Z",
-  "updated": "2026-12-06T04:04:45.770Z",
+  "updated": "2026-12-19T12:54:08.476Z",
   "stage": "audit",
   "brief": {
     "job": "Let a stranger name what Starlight Intelligence does and reach any of its thirteen products in one step",
@@ -73,10 +73,82 @@
   ],
   "winner": "a",
   "render": {
-    "status": "blocked",
-    "reason": "playwright is not installed in this checkout",
-    "fix": "npm ci && node factory/factory.mjs render --job <id>",
-    "captures": []
+    "status": "done",
+    "reason": "",
+    "captures": [
+      {
+        "variant": "a",
+        "width": 390,
+        "height": 844,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/a-390.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "a",
+        "width": 768,
+        "height": 1024,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/a-768.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "a",
+        "width": 1440,
+        "height": 900,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/a-1440.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "b",
+        "width": 390,
+        "height": 844,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/b-390.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "b",
+        "width": 768,
+        "height": 1024,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/b-768.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "b",
+        "width": 1440,
+        "height": 900,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/b-1440.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "c",
+        "width": 390,
+        "height": 844,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/c-390.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "c",
+        "width": 768,
+        "height": 1024,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/c-768.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      },
+      {
+        "variant": "c",
+        "width": 1440,
+        "height": 900,
+        "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/sis-hub/captures/c-1440.png",
+        "consoleErrors": 0,
+        "failedRequests": 0
+      }
+    ]
   },
   "promotion": {
     "uiKit": "C:/Users/frank/starlight/worktrees/sdi-factory-20261201/factory/jobs/sis-hub/ui_kit/sis-hub",
