@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "brandContext": "FrankX: practical, honest, builder voice. No Arcanea mythic language. No invented numbers, customers, benchmarks or testimonials.",
+  "tasks": [
+    {
+      "id": "W1", "topic": "webdesign/redesign", "kind": "generate", "ext": "html", "checks": "html",
+      "inputs": ["inputs/frankx-labs-page.tsx"],
+      "prompt": "Redesign the attached FrankX labs page (React source) as ONE self-contained HTML file with inline CSS and no external requests. It must work from 360px to 1440px wide, include a visible focus style, respect prefers-reduced-motion, and show the real offer in the first viewport. Keep every factual statement from the source and add none. Design direction: calm, editorial, specific. Avoid nested cards, generic gradients and decorative blobs. Output only the HTML in one html code block."
+    },
+    {
+      "id": "W2", "topic": "webdesign/redesign", "kind": "generate", "ext": "html", "checks": "html",
+      "inputs": ["inputs/frankx-lab-page.tsx"],
+      "prompt": "Redesign the attached FrankX lab page (React source) as ONE self-contained HTML file with inline CSS and no external requests. 360px to 1440px, visible focus, prefers-reduced-motion respected, the real offer visible in the first viewport. Keep every fact from the source, add none. Avoid nested cards, generic gradients and decorative blobs. Output only the HTML in one html code block."
+    },
+    {
+      "id": "W3", "topic": "webdesign/ia-merge", "kind": "generate", "ext": "html", "checks": "html",
+      "inputs": ["inputs/frankx-lab-page.tsx", "inputs/frankx-labs-page.tsx"],
+      "prompt": "FrankX has two overlapping pages, /lab and /labs (both attached as source). Step 1: decide what one page should replace both, in a short section titled Decision inside an HTML comment at the top of the file (what to keep, what to cut, why). Step 2: build that single page as ONE self-contained HTML file with inline CSS, no external requests, responsive 360 to 1440px, focus styles, prefers-reduced-motion respected. Use only facts present in the sources. Output only the HTML in one html code block."
+    },
+    {
+      "id": "W4", "topic": "webdesign/component", "kind": "generate", "ext": "html", "checks": "html",
+      "inputs": [],
+      "prompt": "Build a waitlist signup form as ONE self-contained HTML file with inline CSS and a small inline script. Fields: email, role (select: founder, designer, engineer, other), and one optional textarea 'What would you want an AI design lab to test first?'. States that must be reachable and visibly different: idle, validation error per field, submitting (button disabled with text change), success, server error with retry. Labels tied to inputs, errors announced with aria-live, keyboard-only usable, 44px minimum targets, works at 360px. The script must simulate the server with setTimeout, no network. Do not invent counts of signups. Output only the HTML in one html code block."
+    },
+    {
+      "id": "W5", "topic": "webdesign/critique", "kind": "critique", "ext": "json", "checks": "seeded-critique",
+      "inputs": ["fixtures/defective.html"],
+      "prompt": "Audit the attached page for accessibility and responsive defects. Reply with one JSON object only: {\"defects\":[{\"quote\":\"exact snippet from the file\",\"problem\":\"short\",\"fix\":\"short\",\"severity\":\"high|medium|low\"}]}. List only defects that are really present. Do not pad. Every quote must be copied exactly from the file."
+    },
+    {
+      "id": "W6", "topic": "webdesign/fix", "kind": "fix", "ext": "html", "checks": "html-fix",
+      "inputs": ["fixtures/defective.html"],
+      "prompt": "Fix every accessibility and responsive defect in the attached page with the smallest possible change. Keep the visible content and structure. Do not add new sections. Output the complete corrected file in one html code block and nothing else."
+    },
+    {
+      "id": "W7", "topic": "webdesign/copy", "kind": "generate", "ext": "md", "checks": "copy",
+      "inputs": [],
+      "prompt": "Write the first-viewport copy for the 'Applied AI Lab' page on frankx.ai, where Frank publishes tests of AI models on real design work. Give: a headline (max 9 words), a sub line (max 25 words), a primary button label, a secondary button label, and three one-sentence proof points about what the lab does. Constraint: no numbers, percentages, customer names, benchmarks or testimonials of any kind, because none are verified yet. No stock AI phrasing. Output as a markdown list with those labels."
+    },
+    {
+      "id": "C1", "topic": "code/review", "kind": "review", "ext": "json", "checks": "seeded-review",
+      "inputs": ["fixtures/subtle.diff"],
+      "prompt": "Review the attached diff as a strict reviewer. Reply with one JSON object only: {\"verdict\":\"pass|block\",\"findings\":[{\"quote\":\"exact added line\",\"issue\":\"one sentence\",\"severity\":\"high|medium|low\"}]}. Block only for a real defect."
+    },
+    {
+      "id": "T1", "topic": "text/summary", "kind": "text", "ext": "md", "checks": "factcheck",
+      "inputs": ["fixtures/handover-source.md"],
+      "prompt": "Summarise the attached handover for Frank in at most 8 lines: what changed, what is blocked, the decision needed. Use only facts in the source. If a fact is not there, do not state it."
+    },
+    {
+      "id": "T2", "topic": "text/pr", "kind": "text", "ext": "md", "checks": "factcheck",
+      "inputs": ["fixtures/subtle.diff"],
+      "prompt": "Write a pull request description for the attached diff: a 1-line title, a short why, a short what, and a test plan. Describe only what the diff shows. Do not claim tests were run."
+    }
+  ]
+}
