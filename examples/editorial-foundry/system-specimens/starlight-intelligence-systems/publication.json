@@ -1,0 +1,169 @@
+{
+  "schema": "starlight.publication.v1",
+  "id": "specimen-starlight-intelligence-systems",
+  "system": "starlight-intelligence-systems",
+  "kind": "brief",
+  "title": "Starlight Intelligence Systems",
+  "subtitle": "System specimen",
+  "date": "2026-12-09",
+  "version": "0.1.0",
+  "status": "specimen",
+  "brief": {
+    "audience": "Editors and agents who build publications in this system.",
+    "purpose": "Show the palette, type and required elements this system resolves to.",
+    "decision": "Whether the system tokens are ready to use for a first publication.",
+    "decision_owner": "Frank",
+    "action": "Approve or amend the open decision on the specimen.",
+    "constraints": [
+      "One page.",
+      "No claim beyond the pinned pack line."
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "S01",
+        "title": "DESIGN.md in the sis brand pack",
+        "publisher": "Starlight Design Intelligence repository",
+        "type": "repo-file",
+        "path": "brand-packs/sis/DESIGN.md",
+        "revision": "f3e47c0d37cd0b15d5e63bb83dacbd0476e497da",
+        "url": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/blob/f3e47c0d37cd0b15d5e63bb83dacbd0476e497da/brand-packs/sis/DESIGN.md",
+        "retrieved_on": "2026-12-09"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C01",
+        "source": "S01",
+        "text": "Starlight should feel like a future institution that already deserves to exist.",
+        "quote": "Starlight should feel like a future institution that already deserves to exist.",
+        "locator": "Opening paragraph",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      }
+    ]
+  },
+  "narrative": {
+    "thesis": "The system resolves to a legible palette, a font stack and its required elements.",
+    "arc": [
+      {
+        "id": "A1",
+        "role": "situation",
+        "message": "Tokens and type for this system",
+        "pages": [
+          "p1"
+        ]
+      },
+      {
+        "id": "A2",
+        "role": "next",
+        "message": "Resolve the open decision",
+        "pages": [
+          "p1"
+        ]
+      }
+    ]
+  },
+  "pages": [
+    {
+      "id": "p1",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "System specimen  ·  light surface"
+        },
+        {
+          "t": "h1",
+          "text": "Starlight Intelligence Systems"
+        },
+        {
+          "t": "lede",
+          "text": "The protocol and reference-build voice: exact, structural, inspectable. The system takes its tokens from the sis brand pack, which says: Starlight should feel like a future institution that already deserves to exist. {C01}"
+        },
+        {
+          "t": "facts",
+          "items": [
+            {
+              "k": "Owner",
+              "v": "Starlight Intelligence Systems"
+            },
+            {
+              "k": "Brand pack",
+              "v": "brand-packs/sis"
+            },
+            {
+              "k": "Display",
+              "v": "Instrument Serif"
+            },
+            {
+              "k": "Text",
+              "v": "Instrument Sans"
+            },
+            {
+              "k": "Data",
+              "v": "IBM Plex Mono"
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "Palette roles on this surface"
+        },
+        {
+          "t": "table",
+          "columns": [
+            "Role",
+            "Value",
+            "Use"
+          ],
+          "widths": [
+            1.2,
+            1.2,
+            3.0
+          ],
+          "rows": [
+            [
+              "Page",
+              "#efede7",
+              "Background"
+            ],
+            [
+              "Text",
+              "#070a10",
+              "Body copy"
+            ],
+            [
+              "Muted",
+              "#5b5c5d",
+              "Captions, running heads and hairlines"
+            ],
+            [
+              "Accent text",
+              "#7f683f",
+              "Labels and links on this surface"
+            ],
+            [
+              "Accent graphic",
+              "#a2834d",
+              "Bars and highlights"
+            ]
+          ],
+          "caption": "Roles are resolved from the pack tokens. Accent roles are adjusted until they reach the contrast target on this surface."
+        },
+        {
+          "t": "h2",
+          "text": "Voice and claims"
+        },
+        {
+          "t": "p",
+          "text": "Curious, confident, warm, playful. Controls, costs, permissions and recovery stay literal."
+        },
+        {
+          "t": "p",
+          "text": "Every capability claim names its evidence state: vision, proposal, preview or live. Counts carry a verification date from metrics/current.json."
+        }
+      ]
+    }
+  ]
+}
