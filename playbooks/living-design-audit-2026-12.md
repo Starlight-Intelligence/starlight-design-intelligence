@@ -2,7 +2,7 @@
 
 Scope: the production pages this session could reach, read against the FrankX and SIS brand packs, `taste.md`, the anti-slop checklist and the editorial gate. It follows the [November brand estate audit](brand-estate-audit-2026-11.md), which reached the same verdict for logos: the doctrine is ahead of the shipped surfaces. This audit approves nothing. Findings are inputs for each brand's decision owner.
 
-Evidence: [1440 px first viewports](../docs/evidence/living-design-audit-2026-12/) and [per-page metrics](../docs/evidence/living-design-audit-2026-12/metrics.json) from [capture.js](../docs/evidence/living-design-audit-2026-12/capture.js) (Playwright, 375 / 768 / 1440, network idle plus 1.5 s).
+Evidence: [1440 px first viewports](../docs/evidence/living-design-audit-2026-12/) and [per-page metrics](../docs/evidence/living-design-audit-2026-12/metrics.json) from [capture.cjs](../docs/evidence/living-design-audit-2026-12/capture.cjs) (Playwright, 375 / 768 / 1440, network idle plus 1.5 s).
 
 ## Coverage
 
