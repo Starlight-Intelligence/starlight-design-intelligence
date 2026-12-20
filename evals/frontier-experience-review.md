@@ -81,6 +81,34 @@ A label can add a review. Removing it cannot exempt a covered path. Protect the 
 
 For the protected scope of a major experience, set `design-decision` to the product-relative decision path in the scoped caller. Include the implementation and its direct dependencies in `surface-paths`. Validate and land the selection first in a decision-only change, outside those implementation paths. A covered implementation must pass the pinned decision validator against both base and head with the same receipt. To supersede the selection, review and land its replacement before the next implementation change. For an external-evidence caller, reference private artifacts through authorized observation receipts. Follow the [preflight](../playbooks/design-decision.md) and keep both the caller and the required check under owning-repository control.
 
+## Metadata-only fast track
+
+The scoped caller can settle a strictly nonvisual metadata change without the three-role Frontier review when the destination base branch opts the exact files in. Everything else still runs: the full PR inventory, the pinned classifier fixtures, the existing build, deployment, security and branch-protection checks, and any design-decision validation. The fast-track scope output is `true` only when every condition below is proven from the actual PR diff and repository contents.
+
+The destination base branch carries `.starlight/frontier-fast-track.json` with exact keys `schema_version` and `paths`:
+
+```json
+{
+  "schema_version": "starlight.frontier_fast_track.v1",
+  "paths": ["app/page.tsx", "app/layout.tsx"]
+}
+```
+
+`paths` lists literal `.ts`, `.tsx`, `.js` or `.jsx` files, up to twenty. The manifest is read from the PR base revision, never the candidate. A candidate that edits, removes or replaces the manifest, or any workflow file, is not fast-tracked because that path is outside the opt-in list.
+
+The pinned classifier fails closed unless all of these hold:
+
+- The inventory is complete and contains only in-place modifications (`status: modified`) of opted-in paths. Added, removed, renamed and copied files, and any unlisted path, force normal review. One metadata-only change can be accompanied by formatting-only changes inside the same metadata literal, but files whose contents are identical in base and head do not qualify.
+- The PR has at most 5 changed files, at most 120 changed lines across the complete inventory, and each base and head file is at most 256 KiB of UTF-8 bytes. Base and head file contents must differ.
+- Base and head each contain exactly one top-level `export const metadata` with a plain static object literal. Values may use only string, number, boolean, null, array and nested object literals; identifiers, calls, spreads, template expressions and computed keys force normal review.
+- The declaration prefix, type annotation, opening header, closing suffix and every byte outside the metadata object literal are identical between base and head.
+- The changed top-level keys of the metadata object are all nonvisual: `verification`, `title`, `description`, `keywords`, `alternates`, `robots`, `authors`, `creator`, `publisher`, `category`, `applicationName`, `referrer` and `formatDetection`. Changes beneath those roots are allowed because the whole subtree is nonvisual. Any change to `openGraph`, `twitter`, `icons`, `themeColor`, `viewport`, `metadataBase` or any other key forces normal review.
+- The `frontier-review` label forces normal review when present. An unconfigured, unreadable, malformed or missing manifest or file content resolves to normal review.
+
+When fast-track succeeds, the scope job emits `fast_track=true`, the `frontier` job is skipped, and the verdict accepts `covered=true/fast_track=true/frontier=skipped`. Every other combination requires the canonical review result. The fast-track result is a diff classification, not a release authorization: the owning repository's required build, preview, security and promotion checks still decide release.
+
+Adoption is a policy change. Before enabling the manifest in an owning repository, obtain independent design, technical and identity review of the contract and negative cases plus named owner authorization for the exact design-kernel commit (issue #178). Protect the manifest and the calling workflow with repository rules or CODEOWNERS independent of the candidate, confirm a passing and failing run on real PRs, and record adoption and rollback in the owning repository. Do not enable the manifest as an exception for an open PR or to bypass a failing gate.
+
 ## Instruction coverage
 
 Run the audit from a trusted design-kernel checkout. Supply the full constitution commit selected by the owning maintainer and the candidate checkout. The input pin identifies the selected policy. The audit compares references to that pin. Resolve the policy itself from the authority before choosing the pin.
