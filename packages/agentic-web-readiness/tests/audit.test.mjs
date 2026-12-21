@@ -241,6 +241,9 @@ test('source citations: every check id maps to its grounded spec URL', async () 
     assert.ok(check.source.title.length > 0);
   }
   assert.equal(uniqueSourceUrls().length, 12); // 15 checks, WCAG shared by 4
+  for (const source of uniqueSourceUrls()) {
+    assert.match(source.contentHash, /^sha256:[0-9a-f]{64}$/, `missing content hash for ${source.url}`);
+  }
 });
 
 // -- page-layer edge cases --------------------------------------------------

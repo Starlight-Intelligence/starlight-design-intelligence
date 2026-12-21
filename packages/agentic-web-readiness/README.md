@@ -120,9 +120,9 @@ Weights: `pass = 2`, `warn = 1`, `fail = 0`; `not-applicable` checks are exclude
 | A10 | agent | WebMCP signal (experimental; absence is expected → N/A) | WebMCP — <https://webmachinelearning.github.io/webmcp/> |
 
 Grounding: every source was measured live on **2026-12-21** (HTTP 200) and is recorded with
-title, url, publisher, timestamp and status in `src/sources.mjs`. The audit never re-fetches
-sources at runtime; `scripts/verify-sources.mjs` re-fetches them and exits non-zero on any
-non-200.
+title, url, publisher, timestamp, status and a measured SHA-256 content hash in `src/sources.mjs`.
+The audit never re-fetches sources at runtime; `scripts/verify-sources.mjs` re-fetches them with
+up to 3 attempts, reports hash match or drift, and exits non-zero on any non-200.
 
 Check-specific conventions (mirroring the grounded sources):
 
