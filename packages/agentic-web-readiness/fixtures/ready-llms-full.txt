@@ -1,0 +1,13 @@
+# Ready Example — full llms.txt
+
+The complete, expanded companion to /llms.txt with every section inline.
+
+## About
+
+Ready Example is a fixture site used by the readiness audit test suite.
+
+## Docs
+
+- [Home](https://ready.example/)
+- [Docs](https://ready.example/docs)
+- [Audit guide](https://ready.example/audit.md)

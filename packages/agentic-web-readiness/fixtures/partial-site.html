@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, user-scalable=no">
+<title>Partial Example</title>
+<meta name="description" content="A fixture site with degraded readiness signals.">
+<style>
+body { font-size: 16px; }
+.tiny { font-size: 10px; }
+a:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org"}
+</script>
+</head>
+<body>
+<h1>Partial Example</h1>
+<p>Fixture homepage of the partially ready site.</p>
+<script>
+document.querySelectorAll('.token-host').forEach(function (el) { el.style.setProperty('--brand-color', '#7c3aed'); });
+</script>
+</body>
+</html>

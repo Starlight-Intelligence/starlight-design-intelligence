@@ -1,0 +1,4 @@
+{
+  "resource": "https://ready.example/",
+  "authorization_servers": ["https://auth.ready.example/"]
+}

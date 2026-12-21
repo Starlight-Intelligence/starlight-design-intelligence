@@ -1,0 +1,9 @@
+{
+  "name": "Partial Example Agent",
+  "description": "Fixture card missing the required skills field.",
+  "supportedInterfaces": [{ "url": "https://partial.example/api/mcp" }],
+  "version": "0.9.0",
+  "capabilities": {},
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"]
+}

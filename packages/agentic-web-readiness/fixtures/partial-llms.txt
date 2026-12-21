@@ -1,0 +1,3 @@
+Partial Example fixture site notes.
+
+No headings or markdown links here, so the llms.txt format hints are absent even though the file exists.
