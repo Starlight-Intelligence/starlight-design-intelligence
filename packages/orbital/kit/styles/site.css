@@ -37,6 +37,8 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
   .orb-masthead-row { grid-template-columns: minmax(0, 1fr) auto; }
   .orb-masthead nav { display: none; }
   .orb-masthead-end { gap: 0; }
+  /* The first screen has its own buttons. The one in the bar comes when they have gone by. */
+  .orb-masthead:not([data-over]) .orb-masthead-end > .orb-button:not(.orb-masthead-menu) { visibility: hidden; }
   .orb-masthead-menu { display: inline-flex; margin-inline-end: -0.9rem; }
 }
 

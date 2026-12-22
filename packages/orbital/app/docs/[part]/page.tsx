@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
-import { readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import parts from '../../../kit/parts.json'
+import { source } from '../source'
 import { Code, Stage } from '../Stage'
 
 type Props = { params: Promise<{ part: string }> }
@@ -14,9 +13,6 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const part = await find(props)
   return { title: `${part.title}, an Orbital part`, description: part.what }
 }
-
-/** The code on this page is read from the file that is running above it, so the two cannot drift apart. */
-const source = (name: string) => readFileSync(join(process.cwd(), 'app/docs/demos', `${name}.tsx`), 'utf8').replaceAll('../../../kit/', '@/components/orbital/').replaceAll('../../../content/', '@/content/').trimEnd()
 
 export default async function Part(props: Props) {
   const part = await find(props)

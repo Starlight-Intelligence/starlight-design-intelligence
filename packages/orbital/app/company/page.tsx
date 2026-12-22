@@ -30,11 +30,11 @@ export default function Home() {
         <section id="run" className="orb-section orb-frame">
           <h2 className="orb-head" data-at="before">Watch it read a lease</h2>
           <p className="orb-lead" data-at="after">The real interface, on a sample case. Say no, or pull the plug and see what it tells you.</p>
-          <LiveRun ahead={3} />
+          <LiveRun ahead={5} />
         </section>
 
         <section className="orb-section orb-frame" data-expression="porcelain">
-          <h2 className="orb-display" data-at="wide">Every answer points to its line</h2>
+          <h2 className="orb-display" data-at="wide">Every answer shows its source</h2>
           <Passage findings={FINDINGS} page={PAGE} />
         </section>
 
@@ -66,7 +66,7 @@ export default function Home() {
         </section>
       </main>
       <Footer name={NAME} groups={FOOTER}>
-        <p>Caldane is an example company, made to show what Orbital can build. It has no customers and sells nothing.</p>
+        <p>Caldane is an example company, made to show what <a href="/">Orbital</a> can build. It has no customers and sells nothing.</p>
       </Footer>
     </>
   )

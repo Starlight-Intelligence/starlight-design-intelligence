@@ -17,7 +17,7 @@ export default function Yours() {
       </header>
 
       <section>
-        <h2 className="orb-title">Let your agent ask</h2>
+        <h2 className="orb-title">Let your coding agent ask you</h2>
         <p className="orb-text">Paste this into Claude Code, Codex, Gemini or any other coding agent, inside your project.</p>
         <Prompt />
       </section>

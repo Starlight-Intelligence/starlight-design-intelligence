@@ -21,7 +21,7 @@ export function Hero() {
       )}
     >
       <h1 className="orb-display">Build AI that people trust at first sight</h1>
-      <p className="orb-lead">Orbital is a design kit for AI companies: five finished sites, the screens your agents work in, and three looks. All of it in code you own.</p>
+      <p className="orb-lead">Orbital is a design kit for AI companies: five finished sites, the screens your agents work in, and three looks. All of it in React code you own.</p>
       <div className="orb-row">
         <ButtonLink href="#working">Watch it work</ButtonLink>
         <ButtonLink href="/docs/" tone="line">Read the docs</ButtonLink>

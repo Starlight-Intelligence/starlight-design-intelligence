@@ -73,7 +73,7 @@ export default function Founder() {
         </section>
       </main>
       <Footer name={FOUNDER} groups={[{ title: 'Here', places: PLACES }, { title: 'Elsewhere', places: [{ href: '/company/', label: 'Caldane' }, { href: '/private/', label: 'Caldane Private' }] }]}>
-        <p>Mara is a made-up founder, written to show what Orbital can build. The essays are titles only.</p>
+        <p>Mara is a made-up founder, written to show what <a href="/">Orbital</a> can build. The essays are titles only.</p>
       </Footer>
     </div>
   )

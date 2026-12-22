@@ -18,23 +18,23 @@ export const ACTION = { href: '/#name', label: 'Put your name on it' }
 export const PROOF = ['It reads every page', 'It shows you the line', 'It waits for your yes'] as const
 
 export const SITES = {
-  company: { href: '/company/', title: 'Your company site', text: 'Home, product, pricing, about and contact. The product runs on the first page.', open: 'Open the company', alt: 'The Caldane home page. The headline Know before you sign is threaded through a glass ring on a dark ground.' },
-  workspace: { href: '/workspace/', title: 'The app behind it', text: 'Questions, sources, letters and approvals, for people and agents together.', open: 'Open the workspace', alt: 'The Caldane workspace. A list of questions, an answer with its sources, and a letter with an approval in front of it.' },
-  private: { href: '/private/', title: 'A private office', text: 'The light moves through one day and stops at the page that needs a signature.', open: 'Open the private office', alt: 'Caldane Private. Window light falls across a porcelain disc, with one unsigned page on the ledge.' },
-  founder: { href: '/founder/', title: 'A page of your own', text: 'A letter that answers. Readers ask, and the line that replies lights up.', open: 'Open the founder’s page', alt: 'The site of Mara Elzinga. A serif headline on warm paper beside a clear glass ring.' },
-  docs: { href: '/docs/', title: 'Docs with everything running', text: 'Every part, live, in all three looks, beside the code that made it.', open: 'Open the docs', alt: 'A documentation page showing a working part, with its code beside it.' },
+  company: { href: '/company/', name: 'Company', title: 'Your company site', text: 'Home, product, pricing, about and contact. The product runs on the first page.', open: 'Open the company', alt: 'The Caldane home page. The headline Know before you sign is threaded through a glass ring on a dark ground.' },
+  workspace: { href: '/workspace/', name: 'Workspace', title: 'The app behind it', text: 'Questions, sources, letters and approvals, for people and agents together.', open: 'Open the workspace', alt: 'The Caldane workspace. A list of questions, an answer with its sources, and a letter with an approval in front of it.' },
+  private: { href: '/private/', name: 'Private office', title: 'A private office', text: 'The light moves through one day and stops at the page that needs a signature.', open: 'Open the private office', alt: 'Caldane Private. Window light falls across a porcelain disc, with one unsigned page on the ledge.' },
+  founder: { href: '/founder/', name: 'Founder', title: 'A page of your own', text: 'A letter that answers. Readers ask, and the line that replies lights up.', open: 'Open the founder’s page', alt: 'The site of Mara Elzinga. A serif headline on warm paper beside a clear glass ring.' },
+  docs: { href: '/docs/', name: 'Docs', title: 'Docs with everything running', text: 'Every part, live, in all three looks, beside the code that made it.', open: 'Open the docs', alt: 'A documentation page showing a working part, with its code beside it.' },
 }
 
 export const HOLDS = [
   { state: 'verified', say: 'Checked by someone else', how: 'An agent that says it is done gets one ring. The second ring needs a second reader, and it goes away when the work changes.' },
   { state: 'paused', say: 'Stopped at your limit', how: 'You set what a question may cost. At the limit it keeps what it has and asks.' },
-  { state: 'interrupted', say: 'Honest when the line drops', how: 'It names what nobody knows yet, and looks that up before it tries again.' },
+  { state: 'interrupted', say: 'Honest when the connection drops', how: 'It names what nobody knows yet, and looks that up before it tries again.' },
 ] as const
 
 export const TERMS = [
   { title: 'You get', items: ['The code, copied into your project', 'Three looks for CSS, Tailwind and Figma', 'The agent parts, with their tests', 'Five sites, and twelve questions that make them yours', 'The films, and the scenes they came from'] },
   { title: 'You bring', items: ['Your agents, through one adapter', 'A server that checks each approval', 'Your name and your own mark'] },
-  { title: 'Better elsewhere', items: ['Charts, tables and text editors', 'Sign-in, payment and booking', 'Models, keys and databases'] },
+  { title: 'Not included', items: ['Charts, tables and text editors', 'Sign-in, payment and booking', 'Models, keys and databases'] },
 ]
 
 export const ASKED = [

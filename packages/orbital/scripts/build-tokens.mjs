@@ -38,7 +38,7 @@ const css = `/* Written by scripts/build-tokens.mjs from kit/tokens.json. Edit t
   --font-mono: var(--font-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace;
 ${entries(t.type).map(([k, v]) => `  --text-${k}: ${fluid(v)};`).join('\n')}
 ${entries(t.space).map(([k, v]) => `  --space-${k}: ${v / 16}rem;`).join('\n')}
-  --space-section: clamp(5rem, 3.2rem + 8vw, 10.5rem);
+  --space-section: clamp(4.5rem, 3rem + 6.2vw, 8.5rem);
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --measure: 77.5rem;
 ${entries(t.radius).map(([k, v]) => `  --radius-${k}: ${v}px;`).join('\n')}

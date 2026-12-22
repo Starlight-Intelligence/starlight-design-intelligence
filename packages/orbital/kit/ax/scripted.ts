@@ -50,7 +50,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
   const active = () => run.state === 'working' || run.state === 'checking'
   /** Would the next beat cost more than the person allowed? Asked before it runs, never after. */
   const tooDear = () => run.spent + (script.beats[next]?.events ?? []).reduce((sum, e) => sum + (e.type === 'spend' ? e.amount : 0), 0) > run.limit
-  const limited = (): RunEvent => ({ type: 'state', state: 'stopped', halt: { cause: 'limit', reason: 'The next step would pass your limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
+  const limited = (): RunEvent => ({ type: 'state', state: 'stopped', halt: { cause: 'limit', reason: 'The next step would go over your spending limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
 
   const request = (item: Ask, print: string, id = item.id): Request => ({ id, by: item.by, intent: item.intent(run), print, why: item.why, ifNot: item.ifNot, undo: item.undo, yes: item.yes, state: 'open' })
 

@@ -18,7 +18,7 @@ Mara Elzinga`
 const PARTIES: Party[] = [{ id: 'writer', name: 'Writer', does: 'Prepares letters', kind: 'agent' }]
 const letter = (body: string): Intent => ({ journey: 'letters', action: 'Send this letter', lines: [{ label: 'To', value: 'Ms J. de Vries' }, { label: 'How', value: 'By email, today' }], data: { to: 'j.devries@example.com', body } })
 
-/** The promise of the approval, in the reader's own hands: say yes, change a word, and the yes is gone. */
+/** The promise of the approval, in the reader's own hands: say yes, change a word, and your yes is gone. */
 export function Seal() {
   const [body, setBody] = useState(FIRST)
   const [print, setPrint] = useState('')

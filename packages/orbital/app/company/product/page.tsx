@@ -53,7 +53,7 @@ export default function Product() {
           </div>
         </section>
       </main>
-      <Footer name={NAME} groups={FOOTER}><p>Caldane is an example company, made to show what Orbital can build. It has no customers and sells nothing.</p></Footer>
+      <Footer name={NAME} groups={FOOTER}><p>Caldane is an example company, made to show what <a href="/">Orbital</a> can build. It has no customers and sells nothing.</p></Footer>
     </>
   )
 }

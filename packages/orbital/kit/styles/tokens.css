@@ -4,7 +4,7 @@
   --font-sans: var(--font-instrument-sans, 'Instrument Sans'), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif, 'Instrument Serif'), ui-serif, Georgia, serif;
   --font-mono: var(--font-plex-mono, 'IBM Plex Mono'), ui-monospace, monospace;
-  --text-note: 0.8125rem;
+  --text-note: 0.875rem;
   --text-ui: 0.9375rem;
   --text-body: 1.0625rem;
   --text-lead: clamp(1.1875rem, 1.1042rem + 0.370vw, 1.4375rem);
@@ -20,7 +20,7 @@
   --space-7: 3rem;
   --space-8: 4.5rem;
   --space-9: 7rem;
-  --space-section: clamp(5rem, 3.2rem + 8vw, 10.5rem);
+  --space-section: clamp(4.5rem, 3rem + 6.2vw, 8.5rem);
   --gutter: clamp(1.25rem, 5vw, 4.5rem);
   --measure: 77.5rem;
   --radius-cut: 3px;
@@ -41,7 +41,7 @@
   --sunken: #020409;
   --ink: #eef3fb;
   --ink-soft: #aeb9cc;
-  --ink-faint: #8492a9;
+  --ink-faint: #95a2b8;
   --line: #1c2638;
   --edge: #5f7090;
   --pearl: #8fe0f5;
@@ -70,7 +70,7 @@
   --sunken: #dedbd2;
   --ink: #0b0d12;
   --ink-soft: #474a52;
-  --ink-faint: #5c5f67;
+  --ink-faint: #54575f;
   --line: #d2cec4;
   --edge: #7c7f86;
   --pearl: #4fa7ab;
@@ -99,7 +99,7 @@
   --sunken: #dac3b0;
   --ink: #1c1410;
   --ink-soft: #54443a;
-  --ink-faint: #624f44;
+  --ink-faint: #5b493e;
   --line: #d3bba8;
   --edge: #836d5e;
   --pearl: #237a77;

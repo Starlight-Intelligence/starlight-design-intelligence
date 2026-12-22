@@ -72,9 +72,9 @@
       "type": "COLOR",
       "css": "--ink-faint",
       "values": {
-        "meridian": "#8492a9",
-        "porcelain": "#5c5f67",
-        "first-light": "#624f44"
+        "meridian": "#95a2b8",
+        "porcelain": "#54575f",
+        "first-light": "#5b493e"
       }
     },
     {

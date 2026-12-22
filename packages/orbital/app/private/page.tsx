@@ -69,7 +69,7 @@ export default function Private() {
         </section>
       </main>
       <Footer name={OFFICE} groups={[{ title: 'Private', places: ROOMS }, { title: 'Caldane', places: [{ href: '/company/', label: 'The company' }, { href: '/founder/', label: 'The founder' }] }]}>
-        <p>An example office, made to show what Orbital can build. It has no clients and holds no papers.</p>
+        <p>An example office, made to show what <a href="/">Orbital</a> can build. It has no clients and holds no papers.</p>
       </Footer>
     </div>
   )

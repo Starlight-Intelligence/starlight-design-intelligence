@@ -7,6 +7,7 @@ import { Masthead } from '../kit/site/Masthead'
 import { Questions } from '../kit/site/Questions'
 import { ButtonLink } from '../kit/ui/Button'
 import { Clip } from './Clip'
+import { Files } from './Files'
 import { Hero } from './Hero'
 import { Looks } from './Looks'
 import { Seal } from './Seal'
@@ -37,7 +38,7 @@ export default function Storefront() {
         <Hero />
 
         <section id="yes" className="orb-section orb-frame orb-yes" data-expression="porcelain">
-          <h2 className="orb-display" data-at="wide">Change one word and the yes is gone</h2>
+          <h2 className="orb-display" data-at="wide">Change one word and your yes is gone</h2>
           <p className="orb-lead">Approve this letter. Then change anything in it.</p>
           <Seal />
           <ul className="orb-holds">
@@ -56,6 +57,7 @@ export default function Storefront() {
         <section id="sites" aria-labelledby="sites-title">
           <div className="orb-section orb-frame orb-sites-head">
             <h2 id="sites-title" className="orb-display" data-at="wide">Five sites, finished to the last word</h2>
+            <ul className="orb-sites-index">{ROOMS.map(({ site }) => <li key={site}><a href={SITES[site].href}>{SITES[site].name}</a></li>)}</ul>
           </div>
           {ROOMS.map(({ site, look, shape }) => {
             const s = SITES[site]
@@ -73,6 +75,7 @@ export default function Storefront() {
         </section>
 
         <Wall />
+        <Files />
 
         <section id="box" className="orb-section orb-frame orb-tone">
           <h2 className="orb-head" data-at="wide">What comes with it, and what does not</h2>
