@@ -3,7 +3,7 @@
 These are the pictures a buyer may use. They carry the orbit and the pearl.
 They never carry the four-point star, because the star is Starlight's own mark.
 
-blender -b -P scenes.py -- --scene orbit --out out --scale 0.35 --samples 96
+blender -b -P scenes.py -- --scene eclipse --frame tall --out out --scale 0.35 --samples 96
 """
 
 import argparse
@@ -20,6 +20,7 @@ LIGHT = 23.5  # degrees; the one light angle used by the whole kit
 
 args = argparse.ArgumentParser()
 args.add_argument("--scene", required=True)
+args.add_argument("--frame", choices=["wide", "tall"], default="wide")
 args.add_argument("--out", default="out")
 args.add_argument("--scale", type=float, default=1.0)
 args.add_argument("--samples", type=int, default=256)
@@ -238,53 +239,63 @@ def light_field(lobes, seen=(0, 0, 0), streak=0.0):
     S.world = w
 
 
-def night(seen=(0, 0, 0), k=1.0):
-    strip = [((x, 0.42, 0.88), 120, (0.80, 0.91, 1.0), 9 * k) for x in (-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75)]
-    edge = [((-0.92, y, 0.16), 150, (1.0, 0.70, 0.44), 11 * k) for y in (-0.5, -0.25, 0, 0.25, 0.5)]
+def night(seen=(0, 0, 0), k=1.0, low=1.0):
+    """`low` dims the lights near the horizon, which a floor would otherwise mirror as a blue haze."""
+    strip = [((x, 0.30, 0.92), 150, (0.78, 0.90, 1.0), 6 * k) for x in (-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75)]
+    edge = [((-0.93, y, 0.22), 190, (1.0, 0.66, 0.38), 9 * k) for y in (-0.5, -0.25, 0, 0.25)]
     light_field([
-        ((-1, -0.30, 0.34), 8, (1.0, 0.57, 0.29), 3.6 * k),
-        ((1, -0.20, 0.10), 4.5, (0.05, 0.22, 1.0), 4.8 * k),
-        ((0.35, -1, -0.55), 7, (0.03, 0.15, 0.85), 2.0 * k),
-        ((0.55, 0.9, 0.05), 16, (0.10, 0.36, 1.0), 3.0 * k),
-        ((0.1, 0.1, 1), 10, (0.66, 0.84, 1.0), 2.4 * k),
-        ((-0.36, -0.62, 0.72), 320, (1, 1, 1), 34 * k),
-        ((0.72, -0.55, 0.48), 240, (0.86, 0.95, 1.0), 20 * k),
+        ((-1, -0.35, 0.40), 14, (1.0, 0.55, 0.26), 2.2 * k),
+        ((1, -0.35, 0.30), 6, (0.04, 0.20, 1.0), 5.2 * k * low),
+        ((0.45, -0.75, 0.62), 9, (0.04, 0.20, 1.0), 3.4 * k),
+        ((0.30, -1, -0.60), 7, (0.02, 0.12, 0.85), 2.4 * k * low),
+        ((0.55, 0.9, 0.05), 16, (0.08, 0.34, 1.0), 3.2 * k * low),
+        ((0.1, 0.1, 1), 12, (0.50, 0.76, 1.0), 1.7 * k),
+        ((-0.36, -0.62, 0.72), 420, (1, 1, 1), 30 * k),
+        ((0.72, -0.55, 0.48), 320, (0.80, 0.93, 1.0), 26 * k),
         *strip, *edge,
-    ], seen, 0.85)
+    ], seen, 0.9)
+
+
+NIGHT = ((0.10, 0.34, 1.0), 2.6, 0.010, 250.0)  # cobalt through the body, clear at the edges
+
+
+def night_ring(radius, incline, at=(0, 0, 0)):
+    """A solid glass bar bent into a ring: narrow, thick, and softly squared so its edges catch a line of light."""
+    r = radius / 3.3
+    ring = band("ribbon", radius, radius, 0.47 * r, 0.235 * r, lean=44, sway=16, phase=35, swell=0.16, swell_at=-75, square=0.56)
+    frame = orbit_frame(incline, at=at)
+    ring.matrix_world = frame
+    ring.data.materials.append(glass("night", *NIGHT[:2], NIGHT[2], NIGHT[3]))
+    u = math.radians(56)
+    sphere("pearl", 0.225 * r, frame @ Vector((radius * math.cos(u), radius * math.sin(u), 0.40 * r)), pearl_material((0.62, 0.90, 1.0), 0.30))
+    return ring
 
 
 def scene_orbit():
     """The ring on black. Light on black is additive, so it lifts off cleanly and can circle a headline."""
-    size = (2400, 1240)
     night()
-    ring = band("ribbon", 3.3, 3.3, 0.56, 0.15, lean=26, sway=15, phase=40, swell=0.18, swell_at=-80, square=0.5)
-    ring.matrix_world = orbit_frame(21)
-    ring.data.materials.append(glass("night", (0.40, 0.62, 1.0), 0.75))
-    spot = orbit_frame(21) @ Vector((3.3 * math.cos(math.radians(50)), 3.3 * math.sin(math.radians(50)), 0.66))
-    sphere("pearl", 0.2, spot, pearl_material((0.62, 0.90, 1.0), 0.25))
-    camera((0, -20.5, 0.0), (0, 0, 0.12), 86)
-    return size
+    night_ring(3.3, 27)
+    camera((0, -20.5, 0.05), (0, 0, 0.05), 80)
+    return (2400, 1500)
 
 
 def scene_meridian():
-    """Midnight Meridian: the ring standing on a still black floor."""
-    size = (2400, 1500)
-    night((0.0011, 0.0021, 0.0043), 1.0)
-    at = (1.75, 0, 1.92)
-    ring = band("ribbon", 2.35, 2.35, 0.54, 0.15, lean=24, sway=16, phase=30, swell=0.2, swell_at=-70, square=0.5)
-    ring.matrix_world = orbit_frame(25, at=at)
-    ring.data.materials.append(glass("night", (0.38, 0.61, 1.0), 0.85))
-    sphere("pearl", 0.185, orbit_frame(25, at=at) @ Vector((2.35 * math.cos(math.radians(54)), 2.35 * math.sin(math.radians(54)), 0.56)), pearl_material((0.62, 0.90, 1.0), 0.3))
-    floor = principled("floor", **{"Base Color": (0.004, 0.006, 0.010, 1), "Roughness": 0.30, "Specular IOR Level": 0.16})
-    noise_bump(floor, 2.6, 0.05)
+    """Midnight Meridian: the ring standing over a still black floor."""
+    night((0.0011, 0.0021, 0.0043), 1.0, 0.16)
+    at = (1.75, 0, 1.78)
+    night_ring(2.35, 26, at)
+    floor = principled("floor", **{"Base Color": (0.0016, 0.0026, 0.0048, 1), "Roughness": 0.19, "Specular IOR Level": 0.34})
+    noise_bump(floor, 2.2, 0.035)
     plane("floor", 80, (0, 0, 0), (0, 0, 0), floor)
-    camera((-0.1, -15.6, 2.3), (0.0, 0, 1.72), 62, 3.2, (1.75, -2.0, 1.1))
-    return size
+    if opt.frame == "tall":
+        camera((1.72, -17.5, 3.3), (1.72, 0, 3.05), 62, 3.6, (1.75, -2.0, 1.1))
+        return (1200, 2000)
+    camera((-0.1, -15.6, 2.1), (0.0, 0, 1.70), 62, 3.2, (1.75, -2.0, 1.1))
+    return (2400, 1500)
 
 
 def scene_eclipse():
     """Porcelain Eclipse: one body passing in front of another, in daylight."""
-    size = (2400, 1500)
     world((0.93, 0.915, 0.885), 0.42)
     wall = principled("plaster", **{"Base Color": (0.875, 0.838, 0.775, 1), "Roughness": 0.94, "Specular IOR Level": 0.15})
     noise_bump(wall, 46, 0.12, 0.006)
@@ -303,13 +314,15 @@ def scene_eclipse():
     sphere("pearl", 0.155, frame @ Vector((2.28 * math.cos(math.radians(-46)), 2.28 * math.sin(math.radians(-46)), 0.0)), pearl_material((0.10, 0.50, 0.51)))
     area("sun", (-8.6, -8.6, 8.0), (1.5, 0.9, 0), (0.8, 0.8), 4700, (1.0, 0.955, 0.89))
     area("window", (-3.0, -8.5, 1.0), (1.5, 0, 0), (5.0, 7.0), 240, (0.95, 0.97, 1.0))
+    if opt.frame == "tall":
+        camera((1.62, -19.0, 1.75), (1.72, 0, 1.55), 72, 4.4, (1.6, 0.1, 0.1))
+        return (1200, 2000)
     camera((-0.1, -17.0, 0.35), (0.0, 0, 0.12), 72, 4.0, (1.6, 0.1, 0.1))
-    return size
+    return (2400, 1500)
 
 
 def scene_lens():
     """First Light: glass on champagne paper, early sun, light bent onto the page."""
-    size = (2400, 1600)
     world((1.0, 0.93, 0.86), 0.30)
     paper = principled("paper", **{"Base Color": (0.80, 0.648, 0.522, 1), "Roughness": 0.95, "Specular IOR Level": 0.10})
     noise_bump(paper, 90, 0.16, 0.004)
@@ -338,19 +351,21 @@ def scene_lens():
         obj.cycles.is_caustics_caster = True
     ground.cycles.is_caustics_receiver = True
     area("sky", (3, -6, 9), (0, 0, 0), (9, 9), 190, (0.88, 0.93, 1.0))
+    if opt.frame == "tall":
+        camera((1.25, -9.6, 9.6), (1.40, 2.35, 0.25), 56, 5.6, (1.4, 0.2, 0.6))
+        return (1200, 2000)
     camera((-0.15, -9.8, 7.8), (-0.1, 0.05, 0.25), 58, 5.6, (1.4, 0.2, 0.6))
-    return size
+    return (2400, 1600)
 
 
 def scene_ribbon():
     """A close study of the material, for backgrounds and swatches."""
-    size = (2000, 1250)
     night((0.0008, 0.0016, 0.0034), 0.9)
     ring = band("ribbon", 3.3, 3.3, 1.15, 0.24, lean=38, sway=20, phase=70, swell=0.10, square=0.5)
     ring.matrix_world = orbit_frame(27)
     ring.data.materials.append(glass("night", (0.36, 0.60, 1.0), 0.6, 0.006, 420.0))
     camera((0.4, -9.8, 1.9), (0.9, -2.6, -0.75), 72, 2.0, (0.9, -3.1, -1.0))
-    return size
+    return (2400, 1500)
 
 
 SCENES = {"orbit": scene_orbit, "meridian": scene_meridian, "eclipse": scene_eclipse, "lens": scene_lens, "ribbon": scene_ribbon}
@@ -374,10 +389,11 @@ S.view_settings.view_transform = "Standard" if opt.scene == "orbit" else "AgX"
 S.view_settings.look = "None" if opt.scene == "orbit" else ("AgX - Base Contrast" if opt.scene in ("eclipse", "lens") else "AgX - Medium High Contrast")
 S.view_settings.exposure = {"orbit": -0.6, "meridian": 0.0, "eclipse": 0.42, "lens": 0.3, "ribbon": 0.0}[opt.scene]
 os.makedirs(opt.out, exist_ok=True)
-R.filepath = os.path.abspath(os.path.join(opt.out, f"{opt.scene}.png"))
+name = opt.scene if opt.frame == "wide" else f"{opt.scene}-tall"
+R.filepath = os.path.abspath(os.path.join(opt.out, f"{name}.png"))
 start = time.monotonic()
 bpy.ops.render.render(write_still=True)
-receipt = {"scene": opt.scene, "renderer": f"Blender {bpy.app.version_string} Cycles CPU", "width": round(size[0] * opt.scale), "height": round(size[1] * opt.scale), "samples": opt.samples, "seconds": round(time.monotonic() - start, 1), "lightAngle": LIGHT, "generativeModel": None}
-with open(os.path.join(opt.out, f"{opt.scene}.json"), "w") as f:
+receipt = {"scene": name, "renderer": f"Blender {bpy.app.version_string} Cycles CPU", "width": round(size[0] * opt.scale), "height": round(size[1] * opt.scale), "samples": opt.samples, "seconds": round(time.monotonic() - start, 1), "lightAngle": LIGHT, "generativeModel": None}
+with open(os.path.join(opt.out, f"{name}.json"), "w") as f:
     json.dump(receipt, f, indent=2)
 print(json.dumps(receipt))

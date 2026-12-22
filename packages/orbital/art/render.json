@@ -1,1 +1,5 @@
-{ "scale": 0.4, "samples": 160 }
+{
+  "scale": 0.4,
+  "samples": 160,
+  "frames": ["orbit", "meridian", "meridian-tall", "eclipse-tall", "lens-tall"]
+}

@@ -12,13 +12,23 @@ concurrency:
 env:
   BLENDER: blender-4.5.18-linux-x64
 jobs:
-  render:
+  plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 5
+    outputs: { frames: '${{ steps.read.outputs.frames }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: packages/orbital/art }
+      - id: read
+        run: echo "frames=$(jq -c .frames packages/orbital/art/render.json)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        scene: [orbit, meridian, eclipse, lens, ribbon]
+        name: ${{ fromJSON(needs.plan.outputs.frames) }}
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: packages/orbital/art }
@@ -31,12 +41,14 @@ jobs:
           curl -fsSL "https://download.blender.org/release/Blender4.5/$BLENDER.tar.xz" | tar -xJ -C ~/blender --strip-components=1
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 > /dev/null
       - working-directory: packages/orbital/art
+        env: { NAME: '${{ matrix.name }}' }
         run: |
           scale=$(jq -r .scale render.json); samples=$(jq -r .samples render.json)
-          ~/blender/blender -b --factory-startup -P scenes.py -- --scene ${{ matrix.scene }} --out out --scale "$scale" --samples "$samples" 2>&1 | grep -vE '^Fra:.*(Sample|Rendering)' | tail -40
-          test -s out/${{ matrix.scene }}.png
+          frame=wide; case "$NAME" in *-tall) frame=tall;; esac
+          ~/blender/blender -b --factory-startup -P scenes.py -- --scene "${NAME%-tall}" --frame "$frame" --out out --scale "$scale" --samples "$samples" 2>&1 | grep -vE '^Fra:.*(Sample|Rendering)' | tail -40
+          test -s "out/$NAME.png"
       - uses: actions/upload-artifact@v4
         with:
-          name: orbital-art-${{ matrix.scene }}
+          name: orbital-art-${{ matrix.name }}
           path: packages/orbital/art/out/
           retention-days: 14
