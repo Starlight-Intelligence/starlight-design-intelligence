@@ -11,6 +11,7 @@
     "dev": "next dev",
     "build": "next build",
     "tokens": "node scripts/build-tokens.mjs",
+    "registry": "node scripts/build-registry.mjs",
     "test": "node --import ./tests/ts.mjs --test --test-reporter=spec \"tests/*.test.mjs\"",
     "typecheck": "next typegen && tsc --noEmit",
     "preview": "node scripts/serve.mjs",

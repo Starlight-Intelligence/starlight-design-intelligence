@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "picture",
+  "type": "registry:block",
+  "title": "Picture",
+  "description": "Ten-bit pictures in two sizes, with a separate composition for phones.",
+  "docs": "Needs the styles item. Use it: For the first picture on a page and for full-width art. Avoid: Small images that a plain img serves better.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "kit/site/Picture.tsx",
+      "type": "registry:file",
+      "target": "~/components/orbital/site/Picture.tsx",
+      "content": "type Props = {\n  /** File name without its size, for example \"/orbital/art/eclipse\". */\n  src: string\n  /** A second picture composed for phones, not a crop of the wide one. */\n  tall?: string\n  alt: string\n  wide?: [number, number]\n  /** Set on the first picture of a page only. */\n  first?: boolean\n  className?: string\n}\n\nconst set = (src: string, sizes: number[], type: string) => sizes.map((w) => `${src}-${w}.${type} ${w}w`).join(', ')\n\nexport function Picture({ src, tall, alt, wide = [2000, 1250], first, className }: Props) {\n  return (\n    <picture className={['orb-picture', className].filter(Boolean).join(' ')}>\n      {tall && <source media=\"(width < 56rem)\" type=\"image/avif\" srcSet={set(tall, [640, 1000], 'avif')} sizes=\"100vw\" />}\n      {tall && <source media=\"(width < 56rem)\" type=\"image/webp\" srcSet={set(tall, [640, 1000], 'webp')} sizes=\"100vw\" />}\n      <source type=\"image/avif\" srcSet={set(src, [1200, 2000], 'avif')} sizes=\"100vw\" />\n      <img src={`${src}-1200.webp`} srcSet={set(src, [1200, 2000], 'webp')} sizes=\"100vw\" width={wide[0]} height={wide[1]} alt={alt} decoding=\"async\" {...(first ? { fetchPriority: 'high' as const } : { loading: 'lazy' as const })} />\n    </picture>\n  )\n}\n"
+    }
+  ]
+}

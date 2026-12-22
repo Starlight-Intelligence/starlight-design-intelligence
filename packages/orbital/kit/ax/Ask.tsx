@@ -32,7 +32,7 @@ export function Ask({ question, files, parties, limit: first, currency, note, on
           {files.map((f) => (
             <li key={f.id}>
               <label>
-                <Checkbox className="orb-check" checked={open.includes(f.id)} onCheckedChange={(on: boolean) => setOpen((now) => (on ? [...now, f.id] : now.filter((x) => x !== f.id)))}>
+                <Checkbox className="orb-check" checked={open.includes(f.id)} onCheckedChange={(on) => setOpen((now) => (on === true ? [...now, f.id] : now.filter((x) => x !== f.id)))}>
                   <CheckboxIndicator aria-hidden="true" />
                 </Checkbox>
                 <span>{f.name}</span>

@@ -1,0 +1,44 @@
+# Orbital 0.1.0
+
+> A design kit for companies that put agents to work. React 19, plain CSS, Vercel UI SDK underneath. Three expressions of one language: meridian (dark, products), porcelain (ivory, institutions), first-light (champagne, people).
+
+Install a part: `npx shadcn add <host>/r/<name>.json`. Install `styles` first and import `components/orbital/styles/index.css` once.
+Choose an expression with `data-expression="meridian | porcelain | first-light"` on any element.
+Machine-readable list with states, uses and limits: /r/parts.json
+
+## Rules that matter
+- An approval is tied to a fingerprint of the exact text. If the text changes, ask again. Your server must check the fingerprint too.
+- Never show an agent's own "done" as checked. Use the standing() function, which knows the difference.
+- After a lost connection, say what is unknown and look it up before trying again.
+- Keep `data-agent-confirm` on every button that sends, signs, pays, books or deletes.
+- Sentence case everywhere. No capitals for labels, no gradient text, no glass where nothing passes behind.
+- The four-pointed star is Starlight's own signature. Do not use it for another company. Use the orbit and the pearl.
+
+## Identity
+- [Orbit](/r/orbit.json): A status instrument. The far side of the path is work nobody has to watch, the near side is the part that needs a person, and a second orbit means someone else checked it. Use: Beside anything that runs, waits or has been checked. Avoid: As a logo or a loading spinner for ordinary page loads.
+- [Light pass](/r/light-pass.json): One pass of light over a finished picture, at the kit's angle of 23.5 degrees. Use: Once per page, on the picture that carries the brand. Avoid: On photographs of people, on more than one picture at a time, or in a loop.
+
+## Controls
+- [Button](/r/button.json): Four tones and two sizes, plus a link that looks the same and stays a link. Use: Name what happens: Send it, Release, Raise the limit. Avoid: Two action tones side by side, or a label like Submit.
+- [Write](/r/write.json): A short form with labels, hints and errors. An agent may fill it in, and a person presses the button. Use: Contact, requests and applications of up to five fields. Avoid: Payment details, passwords, or anything longer than one screen.
+- [Questions](/r/questions.json): Questions that open to their answers. Use: Four to eight real questions, answered in two sentences. Avoid: Hiding something a person must know before paying.
+
+## Agents
+- [Ask](/r/ask.json): A question, the files that may be opened for it, a spending limit and the expected cost, before anything starts. Use: At the start of any run that opens files or costs money. Avoid: For a chat message that needs no permission.
+- [Run head](/r/run-head.json): Where the work is, in one sentence, with pause and stop. Includes the spend line, where the estimate is a mark and never the bar. Use: At the top of every run. Avoid: More than one per screen, because it owns the live region.
+- [Steps and crew](/r/steps.json): What was asked, what ran and what came back, as three separate facts. Crew adds who did it, the estimate and the real cost. Use: When a person may want to know how an answer came about. Avoid: As the main thing on a screen that already has an answer.
+- [Findings](/r/findings.json): The answer, how far it can be trusted, and every claim with the passage it rests on. Not found is a finding. Use: For any answer that somebody will act on. Avoid: For opinions or creative writing that has no source.
+- [Approval and receipt](/r/approval.json): One decision about one exact action, tied to a fingerprint of the text a person is reading. The receipt keeps the moment of approval apart from the moment it happened. Use: Before anything is sent, signed, paid, booked or deleted. Avoid: For reading or drafting. If everything asks, nobody reads.
+- [Halted](/r/halted.json): After any stop: what is safe, what did not happen, and what nobody knows yet. Use: Lost connections, limits, errors and a person pressing stop. Avoid: Offering to try again before saying whether anything went out.
+- [Letter and notes](/r/letter.json): The thing being made, with every version, its author and the changed words. Notes shows what is remembered, who said it, and a way to take it back. Use: For documents that a person may edit before they go out. Avoid: For source code, which needs a real editor.
+- [Run list](/r/run-list.json): Questions sorted by who has to act: waiting for you, working, finished. Use: As the way into a workspace with more than two runs. Avoid: Sorting by time alone.
+- [Desk](/r/desk.json): A whole run on one sheet: what is happening, what it found, what needs you. Use: To embed a live run in a page. Avoid: Inside a narrow column. Use the parts instead.
+- [Contract and sample runtime](/r/runtime.json): The types, the reducer and a runtime with no server that plays a script through the same contract. Swap it for an adapter to go live. Use: For prototypes, tests and client demonstrations. Avoid: Trusting it for security. Your server must check the fingerprint again.
+- [Vercel AI SDK adapter](/r/ai-sdk.json): Turns the messages of an AI SDK chat into the events of the contract. Use: When your agent already streams through the AI SDK. Avoid: As a place for policy. It only translates.
+
+## Pages
+- [Masthead and footer](/r/masthead.json): Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet. Use: On every page of a site. Avoid: More than five places.
+- [Crossing](/r/crossing.json): A headline threaded through a glass ring. The near half tints the words it covers. Use: Once, on the first screen of the first page. Avoid: Headlines longer than four words, or on a light ground.
+- [Passage](/r/passage.json): Choose a finding and the page lights up at the line it came from. Use: Contracts, letters, policies and research. Avoid: Text you may not reproduce.
+- [Stages](/r/stages.json): One instrument keeps its place while the stages of a process pass it. Use: Three to six stages in a true order. Avoid: A list of features that has no order.
+- [Picture](/r/picture.json): Ten-bit pictures in two sizes, with a separate composition for phones. Use: For the first picture on a page and for full-width art. Avoid: Small images that a plain img serves better.
