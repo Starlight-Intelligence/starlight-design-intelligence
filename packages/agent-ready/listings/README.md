@@ -14,7 +14,7 @@ Written by Claude on 22 December 2026. The owner approved €79 for one develope
 
 | Claim | Proof |
 | --- | --- |
-| Three pages, eight states each | `kit/journeys/`, `kit/react/ActionBar.tsx`, `kit/react/ReceiptCard.tsx` |
+| Three pages, seven states each | `kit/journeys/`, `kit/react/ActionBar.tsx`, `kit/react/ReceiptCard.tsx` |
 | A yes covers one exact request and works once | `tests/core.test.mjs`, attacks 3, 4 and 5 in `e2e/attacks.spec.ts` |
 | A script on the page cannot approve | attacks 2, 6 and 7 |
 | Ten attempts per page to get past the approval | `e2e/attacks.spec.ts`, the numbered tests |
@@ -29,4 +29,4 @@ Not claimed, because it is not proven: that a real AI model completes the pages,
 
 ## Images
 
-`e2e/listing.spec.ts` takes them from the running kit, so they show the real product. CI keeps them with the test evidence. `phones.png` places three of those screens side by side.
+`e2e/listing.spec.ts` takes them from the running kit, so they show the real product. CI keeps them with the test evidence. `phones.png` and `thumbnail.png` are cut from those screens.

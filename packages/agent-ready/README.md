@@ -16,7 +16,7 @@ UI SDK lets an agent read and operate components, and can ask a person before a 
 - **An agent cannot approve for itself.** The answer buttons are hidden from it, and a click made by script does not count.
 - **Some things are for people only.** An agent cannot see "Close account".
 - **Every order ends in a receipt** that says who decided, with a fingerprint that shows later edits.
-- **Every state is designed:** empty, blocked, waiting, declined, changed, sending, failed and done.
+- **Every state is designed:** blocked, waiting, declined, changed, sending, failed and done.
 
 ## What it cannot do
 

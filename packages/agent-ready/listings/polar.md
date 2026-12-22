@@ -18,7 +18,7 @@ Buy a product, book a table, change a plan. An agent sets the fields and presses
 
 **What you get**
 
-- **Three complete pages for React.** Each one covers empty, blocked, waiting, declined, changed, sending, failed and done.
+- **Three complete pages for React.** Each one covers blocked, waiting, declined, changed, sending, failed and done.
 - **A yes that covers one exact request.** Change the quantity while the question is open and the question closes. A yes works once.
 - **A receipt.** It says who decided and what was agreed, with a fingerprint that shows later edits.
 - **Two looks.** Starlight glass, or your own shadcn colours.
@@ -50,7 +50,7 @@ Sales tax may be added at checkout, depending on your country. Starlight is not 
 ## Images, in this order
 
 1. `cover.png`: a lamp order waiting for the customer's approval
-2. `book.png`: a table booking waiting for approval
+2. `book.png`: a table, day and time chosen by an agent
 3. `receipt.png`: the receipt after an approved order
 4. `your-colours.png`: the account page in the plain look
 5. `phones.png`: all three pages on a phone
