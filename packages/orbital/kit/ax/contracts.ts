@@ -1,0 +1,186 @@
+/**
+ * What a person and a group of agents need to show each other. Nothing here knows which model,
+ * framework or server is on the other side: an adapter turns its events into these.
+ *
+ * Intent, Money and Receipt keep the field names of packages/agent-ready, so the two kits compose.
+ */
+export type Money = { amount: number; currency: string; per?: 'month' }
+
+export type Party = { id: string; name: string; does: string; kind: 'agent' | 'person'; now?: string }
+
+export type Source = {
+  id: string
+  title: string
+  kind: 'document' | 'web' | 'data'
+  /** Where in it: a clause, a page, a cell. */
+  where: string
+  excerpt: string
+  readAt: string
+  url?: string
+}
+
+export type Claim = {
+  id: string
+  text: string
+  /**
+   * stated: a source says it. derived: worked out from sources, and `working` shows how.
+   * disputed: sources disagree. missing: looked for and not found.
+   */
+  support: 'stated' | 'derived' | 'disputed' | 'missing'
+  sources: string[]
+  working?: string
+}
+
+export type Step = {
+  id: string
+  by: string
+  title: string
+  detail?: string
+  state: 'waiting' | 'running' | 'done' | 'failed'
+}
+
+export type Intent = {
+  journey: string
+  action: string
+  lines: { label: string; value: string }[]
+  total?: Money
+  data: Record<string, string | number | boolean | null>
+}
+
+export type Request = {
+  id: string
+  by: string
+  intent: Intent
+  /** Fingerprint of the intent the person is reading. Approving anything else is refused. */
+  print: string
+  why: string
+  ifNot: string
+  state: 'open' | 'approved' | 'declined' | 'changed'
+}
+
+export type Receipt = { intent: Intent; by: 'person' | 'agent-with-approval'; approvedAt: string; completedAt: string; reference: string; fingerprint: string | null }
+
+export type Memory = { id: string; text: string; from: string; keeps: 'this question' | 'this desk'; used: number }
+
+export type Check = { by: string; state: 'waiting' | 'running' | 'passed' | 'fixed'; notes: string[] }
+
+export type Version = { id: string; label: string; by: string; at: string; body: string }
+
+export type RunState = 'ready' | 'working' | 'needs-you' | 'checking' | 'done' | 'verified' | 'interrupted' | 'failed' | 'stopped'
+
+export type Run = {
+  id: string
+  question: string
+  state: RunState
+  parties: Party[]
+  steps: Step[]
+  sources: Source[]
+  claims: Claim[]
+  requests: Request[]
+  receipts: Receipt[]
+  memory: Memory[]
+  check: Check | null
+  draft: { title: string; versions: Version[] } | null
+  answer: string | null
+  spent: number
+  limit: number
+  currency: string
+  /** Said in the interface when work stops for a reason: what is safe, what did not happen. */
+  halt: { reason: string; saved: string; notDone: string } | null
+}
+
+export type RunEvent =
+  | { type: 'begin'; question: string }
+  | { type: 'step'; step: Step }
+  | { type: 'party'; id: string; now: string }
+  | { type: 'source'; source: Source }
+  | { type: 'claim'; claim: Claim }
+  | { type: 'answer'; text: string }
+  | { type: 'spend'; amount: number }
+  | { type: 'limit'; amount: number }
+  | { type: 'remember'; memory: Memory }
+  | { type: 'forget'; id: string }
+  | { type: 'draft'; title: string; version: Version }
+  | { type: 'ask'; request: Request }
+  | { type: 'decide'; id: string; decision: 'approved' | 'declined' | 'changed' }
+  | { type: 'receipt'; receipt: Receipt }
+  | { type: 'check'; check: Check }
+  | { type: 'state'; state: RunState; halt?: Run['halt'] }
+
+export function emptyRun(id: string, parties: Party[], limit: number, currency = 'EUR'): Run {
+  return { id, question: '', state: 'ready', parties, steps: [], sources: [], claims: [], requests: [], receipts: [], memory: [], check: null, draft: null, answer: null, spent: 0, limit, currency, halt: null }
+}
+
+const put = <T extends { id: string }>(list: T[], item: T) => (list.some((x) => x.id === item.id) ? list.map((x) => (x.id === item.id ? item : x)) : [...list, item])
+
+/** The only place a run changes. Pure, so a saved list of events replays to the same screen. */
+export function reduce(run: Run, event: RunEvent): Run {
+  switch (event.type) {
+    case 'begin': return { ...emptyRun(run.id, run.parties, run.limit, run.currency), memory: run.memory, question: event.question, state: 'working' }
+    case 'step': return { ...run, steps: put(run.steps, event.step) }
+    case 'party': return { ...run, parties: run.parties.map((p) => (p.id === event.id ? { ...p, now: event.now } : p)) }
+    case 'source': return { ...run, sources: put(run.sources, event.source) }
+    case 'claim': return { ...run, claims: put(run.claims, event.claim) }
+    case 'answer': return { ...run, answer: event.text }
+    case 'spend': return { ...run, spent: Math.round((run.spent + event.amount) * 100) / 100 }
+    case 'limit': return { ...run, limit: event.amount }
+    case 'remember': return { ...run, memory: put(run.memory, event.memory) }
+    case 'forget': return { ...run, memory: run.memory.filter((m) => m.id !== event.id) }
+    case 'draft': return { ...run, draft: { title: event.title, versions: [...(run.draft?.versions ?? []).filter((v) => v.id !== event.version.id), event.version] } }
+    case 'ask': return { ...run, state: 'needs-you', requests: put(run.requests, event.request) }
+    case 'decide': return { ...run, requests: run.requests.map((r) => (r.id === event.id ? { ...r, state: event.decision } : r)) }
+    case 'receipt': return { ...run, receipts: [...run.receipts, event.receipt] }
+    case 'check': return { ...run, check: event.check }
+    case 'state': return { ...run, state: event.state, halt: event.halt ?? null }
+  }
+}
+
+/** What a runtime has to offer the interface. The scripted demo and the AI SDK adapter both do. */
+export interface Runtime {
+  get(): Run
+  subscribe(listener: () => void): () => void
+  begin(question: string): void
+  decide(requestId: string, print: string, decision: 'approved' | 'declined'): void
+  stop(): void
+  resume(): void
+  setLimit(amount: number): void
+  forget(memoryId: string): void
+  edit(body: string): void
+}
+
+export function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
+  if (value && typeof value === 'object') {
+    const pairs = Object.entries(value).filter(([, v]) => v !== undefined).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    return `{${pairs.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`
+  }
+  return JSON.stringify(value) ?? 'null'
+}
+
+export async function fingerprint(value: unknown): Promise<string | null> {
+  if (!globalThis.crypto?.subtle) return null
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(value)))
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+export function money({ amount, currency, per }: Money, locale = 'en-IE'): string {
+  const text = new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount)
+  return per ? `${text} a ${per}` : text
+}
+
+/** One plain sentence about where a run is. Used for the live region, the tab title and the orbit label. */
+export function describe(run: Run): string {
+  const done = run.steps.filter((s) => s.state === 'done').length
+  const now = run.steps.findLast((s) => s.state === 'running')
+  switch (run.state) {
+    case 'ready': return 'Ready for a question'
+    case 'working': return now ? now.title : `${done} steps done`
+    case 'needs-you': return `Waiting for you: ${run.requests.findLast((r) => r.state === 'open')?.intent.action ?? 'a decision'}`
+    case 'checking': return 'A second reader is checking the answer'
+    case 'done': return 'Finished'
+    case 'verified': return 'Finished and checked by a second reader'
+    case 'interrupted': return 'The connection dropped. Nothing was lost'
+    case 'failed': return run.halt?.reason ?? 'Stopped by an error'
+    case 'stopped': return 'Stopped by you'
+  }
+}
