@@ -10,9 +10,9 @@ Files live in `components/agent-ready/`. Read `react/use-journey.ts` and `react/
 ## Install
 
 1. Check for React 19 and a `components.json`. Without shadcn, run `npx shadcn@latest init` first.
-2. Add the registry item, then import `components/agent-ready/agent-ready.css` once in the root layout.
+2. In the kit folder run `pnpm install && pnpm registry:build`. In the project run `npx shadcn@latest add <kit folder>/public/r/agent-ready.json`, then import `components/agent-ready/agent-ready.css` once in the root layout.
 3. Render `Buy`, `Book` or `Account` from a client component. Pass real data and an `onComplete` that calls the server.
-4. On the server, work out the price from your own catalogue, compare it with the request, and store `idempotencyKey` so a retry cannot charge twice.
+4. On the server, work out the price from your own catalogue, compare it with the request, and store `idempotencyKey` so a retry cannot charge twice. `app/api/complete/route.ts` in the kit folder is a working sample.
 
 ## Rebrand
 

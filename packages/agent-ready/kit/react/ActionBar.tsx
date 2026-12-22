@@ -33,6 +33,8 @@ export function ActionBar({ journey, intent, ask, ready = true, blocked }: Actio
           {intent.action}
         </Button>
       </div>
+      {/* For the eyes only: the button itself tells a screen reader. */}
+      {status === 'sending' ? <p className="ar-hint ar-sending" aria-hidden="true">Sending…</p> : null}
       {!ready && blocked ? <p className="ar-hint">{blocked}</p> : null}
       {/* Hidden from the agent: it can ask the question and cannot see or press the answer. */}
       <div data-agent-hidden aria-live="polite">

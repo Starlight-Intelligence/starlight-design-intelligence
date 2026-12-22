@@ -40,6 +40,23 @@ for (const c of CASES) {
       expect(sent[1]!.idempotencyKey).toBe(sent[0]!.idempotencyKey)
     })
 
+    test('while it sends, the page says so and a second press does nothing', async ({ page }) => {
+      let answer = () => {}
+      const held = new Promise<void>((resolve) => { answer = resolve })
+      await page.route('**/api/complete', async (route) => { await held; await route.continue() })
+      const { sent } = await open(page, c.path)
+      await act(page, c.fill)
+      const button = page.getByRole('button', { name: c.action })
+      await button.click()
+      await expect(page.getByText('Sending…')).toBeVisible()
+      await expect(button).toHaveAttribute('aria-busy', 'true')
+      await button.click({ force: true })
+      expect(sent).toHaveLength(1)
+      answer()
+      await expect(page.getByRole('heading', { name: c.done })).toBeVisible()
+      expect(sent).toHaveLength(1)
+    })
+
     test('nothing is wider than the screen and nothing is broken', async ({ page }) => {
       const problems: string[] = []
       page.on('console', (m) => { if (m.type() === 'error') problems.push(m.text()) })

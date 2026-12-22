@@ -1,0 +1,6 @@
+# Kept out of the ZIP a buyer downloads.
+listings export-ignore
+release export-ignore
+e2e/listing.spec.ts export-ignore
+tests/package.sh export-ignore
+.gitattributes export-ignore

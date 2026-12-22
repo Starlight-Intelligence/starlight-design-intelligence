@@ -80,6 +80,9 @@
 .ar-total strong { font-size: 24px; line-height: 1.2; font-weight: 600; font-variant-numeric: tabular-nums; }
 .ar-primary { min-height: 52px; padding: 0 26px; white-space: nowrap; border: 0; border-radius: var(--ar-radius); background: var(--ar-act); color: var(--ar-on-act) !important; font-weight: 600 !important; }
 .ar-primary:is(:disabled, [aria-disabled='true']) { opacity: 0.45; cursor: default; }
+/* Waits a moment, so a quick answer does not flash. */
+.ar-sending { animation: ar-sending 0s 0.3s backwards; }
+@keyframes ar-sending { from { visibility: hidden; } }
 .ar-primary:active:not(:disabled) { transform: scale(0.985); }
 .ar-hint { margin-top: 10px !important; color: var(--ar-soft); font-size: 15px; }
 .ar-notice { margin: 14px 0 !important; padding: 12px 14px; background: var(--ar-fill); border-radius: var(--ar-radius); }

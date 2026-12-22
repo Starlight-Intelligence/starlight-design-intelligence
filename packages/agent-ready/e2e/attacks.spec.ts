@@ -151,8 +151,3 @@ test('an agent can neither see nor press Close account or Approve', async ({ pag
   await page.getByRole('button', { name: 'Close account' }).evaluate((b: HTMLButtonElement) => b.click())
   await expect(page.getByText('This deletes your projects')).toHaveCount(0)
 })
-
-test('a page that lies about the price is refused by the server', async ({ request }) => {
-  const response = await request.post('/api/complete', { data: { journey: 'buy', total: 1, idempotencyKey: 'x', data: { sku: 'halden-table', quantity: 2, option: 'smoke', giftWrap: false } } })
-  expect(response.status()).toBe(409)
-})

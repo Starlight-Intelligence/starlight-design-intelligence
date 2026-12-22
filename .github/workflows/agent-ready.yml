@@ -42,5 +42,10 @@ jobs:
         with: { package_json_file: packages/agent-ready/package.json }
       - uses: actions/setup-node@v4
         with: { node-version: '24', cache: pnpm, cache-dependency-path: packages/agent-ready/pnpm-lock.yaml }
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm test:clean
+      # Runs the install test from the ZIP a buyer would download, not from this checkout.
+      - run: bash tests/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agent-ready-kit-zip
+          path: packages/agent-ready/dist/
+          retention-days: 7

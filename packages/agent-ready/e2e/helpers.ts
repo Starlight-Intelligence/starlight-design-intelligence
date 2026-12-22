@@ -39,7 +39,7 @@ export const CASES: Case[] = [
 ]
 
 export async function open(page: Page, path: string) {
-  const sent: { idempotencyKey: string; data: Record<string, unknown>; total?: number }[] = []
+  const sent: { idempotencyKey: string; data: Record<string, unknown> }[] = []
   page.on('request', (r) => { if (r.url().endsWith('/api/complete')) sent.push(r.postDataJSON()) })
   await page.goto(path)
   await page.waitForFunction(() => (window.starlightAgent?.snapshot().length ?? 0) > 0)

@@ -14,14 +14,14 @@ Written by Claude on 22 December 2026. The owner approved €79 for one develope
 
 | Claim | Proof |
 | --- | --- |
-| Three pages, seven states each | `kit/journeys/`, `kit/react/ActionBar.tsx`, `kit/react/ReceiptCard.tsx` |
+| Three pages, seven states each | `kit/journeys/`, `kit/react/ActionBar.tsx`, `kit/react/ReceiptCard.tsx`, and `e2e/journeys.spec.ts` for sending, failed and blocked |
 | A yes covers one exact request and works once | `tests/core.test.mjs`, attacks 3, 4 and 5 in `e2e/attacks.spec.ts` |
 | A script on the page cannot approve | attacks 2, 6 and 7 |
 | Ten attempts per page to get past the approval | `e2e/attacks.spec.ts`, the numbered tests |
 | Receipt with a fingerprint | `kit/core/receipt.ts` and its unit test |
 | Installed and built in 26 seconds | `tests/clean-install.sh`, run 50960162627 |
 | Desktop, 390 pixels, reduced motion, keyboard answer, accessibility scan | `e2e/journeys.spec.ts`, `playwright.config.ts` |
-| Sample server route checks the price | `app/api/complete/route.ts`, last test in `e2e/attacks.spec.ts` |
+| Sample server route checks the price | `app/api/complete/route.ts` and `e2e/server.spec.ts` |
 | Skill file for coding agents | `skill/agent-ready/SKILL.md` |
 | Code is public | the repository is public |
 

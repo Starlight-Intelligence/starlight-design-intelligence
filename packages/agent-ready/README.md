@@ -22,17 +22,22 @@ UI SDK lets an agent read and operate components, and can ask a person before a 
 
 A program that moves the real mouse, or drives the browser from outside, looks like a person to any web page. The kit cannot tell them apart. For costly actions, confirm again on your server, for example with a passkey or your payment provider.
 
-The page is never the authority on price. `app/api/complete/route.ts` shows a server that works out the price itself and answers a repeated request with its first result.
+The page is never the authority on price. `app/api/complete/route.ts` shows a server that works out the price itself and answers a repeated request with its first result. It takes the same body as the example below. Store `idempotencyKey` on your own server too: after a failure the page tells people that trying again is safe, and that is only true if you do.
 
 The fingerprint shows edits. It is not a signature.
 
 ## Install
 
-Until the first release, from a checkout of this folder:
+In this folder:
 
 ```bash
 pnpm install && pnpm registry:build
-npx shadcn@latest add ./public/r/agent-ready.json
+```
+
+Then in your own project, with the path to this folder:
+
+```bash
+npx shadcn@latest add path/to/this-folder/public/r/agent-ready.json
 ```
 
 Import the stylesheet once, in your root layout:
