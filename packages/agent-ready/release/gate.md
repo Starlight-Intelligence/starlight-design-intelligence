@@ -6,12 +6,12 @@ Prepared by Claude, who also built the kit, on 22 December 2026. The maker canno
 
 | Gate | Status | Evidence, or what is missing |
 | --- | --- | --- |
-| G0 Claims are true | Open | Every product claim has a proof in `listings/README.md`. The licence, refund, updates and help are not approved, so those claims are not true yet. |
+| G0 Claims are true | Open | Every product claim has a proof in `listings/README.md`. The owner approved the refund, updates and help on 22 December 2026. The licence text is a draft, so the claims about what a buyer may do are not true yet. |
 | G1 It works, checked by machine | Passed, for the reviewer to confirm | Commit `f90b67a`, run 51041652607: 13 of 13 unit tests, 132 of 132 browser and server tests, types and build. The ZIP was made, opened in an empty folder, installed in a new Next.js app and built in 20 seconds. The UI SDK link answers. |
 | G2 A buyer can use it | Not run | The test is ready in `buyer-test.md`. It needs paid model calls. |
 | G3 Someone else checked | Not run | No reviewer from another AI provider has read this pull request. |
 | G4 After the purchase | Not started | No shop, receipt email, support address or refund path exists. |
-| G5 The price is right | Open | The owner chose €79 for one developer. The terms, tax display and signature are open, and no buyer has confirmed the price. |
+| G5 The price is right | Open | The owner chose €79 for one developer. The refund, updates and help are approved too. The tax display and the owner's signature on this gate are open, and no buyer has confirmed the price. |
 
 ## Defects found while preparing this
 
@@ -27,7 +27,7 @@ Found by reading the kit as a stranger would, at commit `fd6691b`. All five are 
 
 ## Still open
 
-1. The ZIP has no licence file, and `package.json` says `UNLICENSED`. The README says "not on sale". All three change when the owner approves the terms.
+1. The ZIP has no licence file, and `package.json` says `UNLICENSED`. The README says "not on sale". All three change when the owner approves the text in `licence-draft.md`.
 2. The licence must also cover the two sample pictures, `public/dusk.webp` and `public/terrace.webp`.
 3. The kit pins UI SDK `0.1.0-beta.24`. On 22 December 2026 the newest version was `0.1.0-beta.26`. Nobody has tested the kit with it.
 4. The failure message tells people that trying again is safe. That is only true when the buyer's server stores `idempotencyKey`. The README says so.
@@ -36,4 +36,4 @@ Found by reading the kit as a stranger would, at commit `fd6691b`. All five are 
 
 ## What the owner decides
 
-Terms, seller name, support address, tax display, licence text, and the sale itself.
+Seller name, support address, tax display, licence text, and the sale itself.

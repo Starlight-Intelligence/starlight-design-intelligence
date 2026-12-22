@@ -1,12 +1,12 @@
 # Listings for the agent-ready kit
 
-Written by Claude on 22 December 2026. The owner approved €79 for one developer on that day, for preparing these listings. Nothing here is published and no checkout exists.
+Written by Claude on 22 December 2026. On that day the owner approved €79 for one developer, a 14 day refund, 12 months of updates and 30 days of help. Nothing here is published and no checkout exists.
 
 ## Before either listing goes live
 
 1. **Outside review.** A reviewer from another AI provider reads the code and this copy.
 2. **Release gate.** The state of each step is in `release/gate.md`. The kit needs a fresh pass on every step of the estate's product release gate. That includes a buyer test with three AI models, ready to run in `release/buyer-test.md`.
-3. **Terms.** The owner approves the licence, the 14 day refund, 12 months of updates and 30 days of help. The listings use the terms proposed in `examples/sis-living-library/docs/COMMERCIAL-LICENSE-DRAFT.md`. That draft must also name this kit.
+3. **Licence.** The refund, updates and help are approved. The owner still has to approve the licence text in `release/licence-draft.md`.
 4. **Seller details.** Seller name, support address and how tax is shown.
 5. **One €79 offer.** Glass Core Essential is drafted at the same price. The plan is to launch this kit alone.
 
