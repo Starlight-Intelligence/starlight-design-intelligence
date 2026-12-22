@@ -6,7 +6,7 @@ const open = Boolean(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_RE
 const closed = () => Response.json({ error: open ? 'We could not confirm your place. Send it again: the same address is only counted once.' : 'The list is not open yet, and nothing was saved. Please come back soon.' }, { status: 503 })
 
 /** Below the public threshold the size of the list stays private, so nothing that reveals it leaves here. */
-function quiet<T extends object>(body: T) {
+function quiet(body: object) {
   const out: Record<string, unknown> = { ...body }
   if ('publicCount' in out && out.publicCount === null) for (const k of ['count', 'foundingSeatsLeft', 'foundingCohort']) delete out[k]
   return out

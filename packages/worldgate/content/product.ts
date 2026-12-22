@@ -37,8 +37,8 @@ export const duties: Duty[] = [
 ]
 
 export const plans: Plan[] = [
-  { name: 'Lantern', for: 'One team that wants to sleep.', base: 49, each: 6, included: 5, has: ['Watches every night', 'Written handover', 'Approvals by message'], action: { label: 'Try Lantern for a month', href: '#start' } },
-  { name: 'Watchtower', for: 'Several teams on one rota.', base: 190, each: 4, included: 30, has: ['Everything in Lantern', 'Rota and escalation', 'Its own limits for each team', 'A record you can export'], action: { label: 'Try Watchtower for a month', href: '#start' } },
+  { name: 'Lantern', for: 'One team that wants to sleep.', base: 49, each: 6, included: 5, has: ['Watches every night', 'Written handover', 'Approvals by message'], action: { label: 'Try Lantern for a month', href: '/product#start' } },
+  { name: 'Watchtower', for: 'Several teams on one rota.', base: 190, each: 4, included: 30, has: ['Everything in Lantern', 'Rota and escalation', 'Its own limits for each team', 'A record you can export'], action: { label: 'Try Watchtower for a month', href: '/product#start' } },
 ]
 
 export const questions = [
