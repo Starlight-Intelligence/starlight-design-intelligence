@@ -1,0 +1,39 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:19857c96bb3b53e6",
+    "media_type": "image",
+    "sha256": "19857c96bb3b53e690a45aa501326e701929d84dfebc180dacfd1d71685a496b",
+    "relative_path": "packages/worldgate/public/art/relic-eye.webp",
+    "derived_from_sha256": "e29315d0fea6c1ae7acc2aadb1c9d208e6d5d779b33f60188cbdd2469988ed4c"
+  },
+  "generation": {
+    "provider": "google",
+    "model": "not recorded (Gemini app export)",
+    "prompt": "Not recorded. The owner supplied the finished picture on 2026-12-22.",
+    "negative_prompt": null,
+    "seed": null,
+    "settings": {
+      "edit": "Cropped and resized."
+    },
+    "output_paths": [
+      "[local file, not published]"
+    ],
+    "created_at": "2026-12-22T02:33:45Z"
+  },
+  "agent": {
+    "coding_agent": "claude-code",
+    "session_ref": null,
+    "summary": "Cut from an owner-supplied picture for the Worldgate templates"
+  },
+  "evaluation": {
+    "brand": "arcanea",
+    "status": "inspected-by-maker",
+    "notes": "Awaiting review by someone other than the maker"
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Demo use only. Not licensed to kit buyers."
+  }
+}
