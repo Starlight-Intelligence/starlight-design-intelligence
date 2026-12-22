@@ -2,7 +2,7 @@ name: Orbital art
 on:
   push:
     branches: ['agent/claude/orbital-kit']
-    paths: ['packages/orbital/art/**', '.github/workflows/orbital-art.yml']
+    paths: ['packages/orbital/art/render.json']
   workflow_dispatch:
 permissions:
   contents: read

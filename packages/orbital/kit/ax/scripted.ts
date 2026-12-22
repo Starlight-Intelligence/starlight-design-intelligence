@@ -50,18 +50,22 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
   const tooDear = () => run.spent + (script.beats[next]?.events ?? []).reduce((sum, e) => sum + (e.type === 'spend' ? e.amount : 0), 0) > run.limit
   const limited = (): RunEvent => ({ type: 'state', state: 'stopped', halt: { cause: 'limit', reason: 'The next step would pass your limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
 
+  const request = (item: Ask, print: string, id = item.id): Request => ({ id, by: item.by, intent: item.intent(run), print, why: item.why, ifNot: item.ifNot, undo: item.undo, yes: item.yes, state: 'open' })
+
   let asleep = ahead > 0
   if (asleep) {
     run = [{ type: 'begin' as const, question: script.question }, ...script.beats.slice(0, ahead).flatMap((b) => b.events)].reduce<Run>(reduce, run)
     next = ahead
-    if (!script.beats[next - 1]?.ask && tooDear()) run = reduce(run, limited())
+    const waiting = script.beats[next - 1]?.ask
+    if (waiting) run = reduce(run, { type: 'ask', request: request(waiting, '') })
+    else if (tooDear()) run = reduce(run, limited())
   }
 
   const ask = async (item: Ask, id = item.id) => {
     const mine = turn
-    const intent = item.intent(run)
-    const print = (await fingerprint(intent)) ?? 'unavailable'
-    if (mine === turn) send({ type: 'ask', request: { id, by: item.by, intent, print, why: item.why, ifNot: item.ifNot, undo: item.undo, yes: item.yes, state: 'open' } })
+    const asked = request(item, '', id)
+    const print = (await fingerprint(asked.intent)) ?? 'unavailable'
+    if (mine === turn) send({ type: 'ask', request: { ...asked, print } })
   }
 
   const play = () => {
@@ -78,9 +82,9 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
 
   const finish = async () => {
     if (!sending) return
-    const { request, ask: item, at } = sending
+    const { request: asked, ask: item, at } = sending
     const mine = turn
-    const body: Omit<Receipt, 'fingerprint'> = { intent: request.intent, by: 'agent-with-approval', approvedAt: at, completedAt: now().toISOString(), reference: request.print.slice(0, 8) }
+    const body: Omit<Receipt, 'fingerprint'> = { intent: asked.intent, by: 'agent-with-approval', approvedAt: at, completedAt: now().toISOString(), reference: asked.print.slice(0, 8) }
     const receipt = { ...body, fingerprint: await fingerprint(body) }
     if (mine !== turn || !sending) return
     sending = null
@@ -102,17 +106,17 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
     },
     begin(question) { asleep = false; clearTimeout(timer); turn++; next = 0; sending = null; send({ type: 'begin', question }); play() },
     decide(id, print, decision) {
-      const request = run.requests.find((r) => r.id === id)
+      const asked = run.requests.find((r) => r.id === id)
       const item = script.beats[next - 1]?.ask
-      if (!request || request.state !== 'open' || !item) return
+      if (!asked || !asked.print || asked.state !== 'open' || !item) return
       const mine = turn
       void (async () => {
-        const same = print === request.print && ((await fingerprint(item.intent(run))) ?? 'unavailable') === print
+        const same = print === asked.print && ((await fingerprint(item.intent(run))) ?? 'unavailable') === print
         if (mine !== turn || run.requests.find((r) => r.id === id)?.state !== 'open') return
         if (!same) { send({ type: 'decide', id, decision: 'changed' }); await ask(item, `${id}+`); return }
         send({ type: 'decide', id, decision }, { type: 'state', state: 'working' })
         if (decision === 'declined') { send(...item.declined); play(); return }
-        sending = { request, ask: item, at: now().toISOString() }
+        sending = { request: asked, ask: item, at: now().toISOString() }
         send(...item.doing)
         wait(item.takes, () => void finish())
       })()

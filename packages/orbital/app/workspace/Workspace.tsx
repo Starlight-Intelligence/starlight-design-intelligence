@@ -2,7 +2,7 @@
 
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog'
 import { Tabs, TabsList, TabsPanel, TabsTab } from '@ui-sdk/react/tabs'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { NAME } from '../../content/caldane'
 import { FILES, LIMITED, LISBON, LIVE, PAST } from '../../content/desk'
 import { LEASE, PARTIES } from '../../content/lease'
@@ -77,6 +77,15 @@ function Question({ runtime }: { runtime: Runtime }) {
   const run = useRun(runtime)
   const request = openRequest(run)
   const letter = !!run.draft
+  const due = !!request || !!run.halt
+  const paper = useRef<HTMLElement>(null)
+  const [near, setNear] = useState(false)
+  useEffect(() => {
+    if (!due || !paper.current) return
+    const seen = new IntersectionObserver(([e]) => setNear(e!.isIntersecting), { rootMargin: '0px 0px -25% 0px' })
+    seen.observe(paper.current)
+    return () => seen.disconnect()
+  }, [due])
   return (
     <div className="orb-space-question" data-letter={letter || undefined}>
       <h1 className="orb-hidden">{run.question}</h1>
@@ -94,10 +103,11 @@ function Question({ runtime }: { runtime: Runtime }) {
         <TabsPanel value="work"><Steps run={run} /></TabsPanel>
         <TabsPanel value="cost"><Spend run={run} /><Crew run={run} /></TabsPanel>
         <TabsPanel value="notes"><Notes run={run} runtime={runtime} /></TabsPanel>
-        {(request || run.halt) && <div className="orb-space-jump"><ButtonLink href="#decision">{run.halt ? 'See why it stopped' : 'Read the letter and decide'}</ButtonLink></div>}
+        {due && !near && <div className="orb-space-jump"><ButtonLink href="#decision">{run.halt ? 'See why it stopped' : 'Read the letter and decide'}</ButtonLink></div>}
       </Tabs>
       {(letter || run.halt || run.receipts.length > 0) && (
-        <section id="decision" className="orb-space-paper" aria-label="Letter and decision">
+        <section id="decision" ref={paper} className="orb-space-paper" aria-labelledby="decision-title">
+          <h2 id="decision-title" className="orb-hidden">{letter ? 'Letter and decision' : 'What needs you'}</h2>
           {letter && <Letter run={run} runtime={runtime} locked={!request} />}
           <div className="orb-space-front">
             {run.halt

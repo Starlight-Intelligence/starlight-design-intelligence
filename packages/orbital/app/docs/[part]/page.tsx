@@ -28,7 +28,10 @@ export default async function Part(props: Props) {
         <h1 className="orb-head">{part.title}</h1>
         <p className="orb-lead">{part.what}</p>
       </header>
-      <Stage><Demo /></Stage>
+      <section aria-labelledby="running">
+        <h2 id="running" className="orb-hidden">The part, running</h2>
+        <Stage><Demo /></Stage>
+      </section>
       <section>
         <dl className="orb-now">
           <div><dt>Use it</dt><dd>{part.use}</dd></div>
@@ -42,7 +45,7 @@ export default async function Part(props: Props) {
         <p className="orb-note">The files are copied to components/orbital. Add <a href="/docs/#styles">the styles</a> once, before the first part.{'art' in part && part.art ? ` This part also needs these pictures in public/orbital/art: ${part.art.join(', ')}.` : ''}</p>
       </section>
       <section id="code">
-        <h2 className="orb-title">The code above</h2>
+        <h2 className="orb-title">The code</h2>
         <Code>{source(part.name)}</Code>
         <p className="orb-note">Source of the part: <a href={`/r/${part.name}.json`}>kit/{part.entry}</a>. Next: <a href={`/docs/${next.name}/`}>{next.title.toLowerCase()}</a>.</p>
       </section>

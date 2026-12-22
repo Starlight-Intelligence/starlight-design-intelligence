@@ -1,0 +1,727 @@
+{
+  "about": "Every mark and picture in this package. Written by scripts/record_art.mjs, so do not edit it by hand.",
+  "boards": [
+    {
+      "name": "Starlight Orbital Glass Identity Board.png",
+      "size": "1672 x 941",
+      "shows": "The full mark system: signature, companion, micro, lockups",
+      "use": "Reference for the vectors. Not shipped",
+      "sha256": "01607e003cb270da0d626af087bb32a0ce9793b57dc3099e170a882331e70c69",
+      "madeWith": "ChatGPT image model, by its signed content credentials",
+      "status": "approved by Frank as the identity, 22 December 2026"
+    },
+    {
+      "name": "Luminous Glass Orbital Emblem Board.png",
+      "size": "1536 x 1024",
+      "shows": "The emblem on several grounds and materials",
+      "use": "Reference for material and light. Not shipped",
+      "sha256": "53cd9502576156c453401c1b98c7326f03d49b5d8f09f17d99fb675782ff15e9",
+      "madeWith": "ChatGPT image model, by its signed content credentials",
+      "status": "approved by Frank as the identity, 22 December 2026"
+    },
+    {
+      "name": "Blue orbital glass emblem.png",
+      "size": "1254 x 1254",
+      "shows": "One emblem in cobalt on black",
+      "use": "Cut out as emblem-alpha",
+      "sha256": "98541324423b1fc1d7572759fc6fd1da254d137a775c2a65a3b965e358d543f8",
+      "madeWith": "ChatGPT image model, by its signed content credentials",
+      "status": "approved by Frank as the identity, 22 December 2026"
+    },
+    {
+      "name": "Orbital Glass - Porcelain Eclipse.png",
+      "size": "1122 x 1402",
+      "shows": "Clear glass star with two orbits on champagne paper",
+      "use": "First light as it is, Porcelain after a colour grade",
+      "sha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63",
+      "madeWith": "ChatGPT image model, by its signed content credentials",
+      "status": "approved by Frank as the identity, 22 December 2026"
+    },
+    {
+      "name": "Orbital Glass - Midnight Meridian.png",
+      "size": "1254 x 1254",
+      "shows": "Cobalt and copper star on a black floor",
+      "use": "Midnight",
+      "sha256": "d6caff6d0edb41dc371621d25cd515e778e2535d27f7a2d24890925488e6ec5e",
+      "madeWith": "ChatGPT image model, by its signed content credentials",
+      "status": "approved by Frank as the identity, 22 December 2026"
+    },
+    {
+      "name": "Orbital Glass - First Light.png",
+      "size": "1672 x 941",
+      "shows": "The star on a dark stage",
+      "use": "Wide dark stage",
+      "sha256": "44950f0c7be24a74bbb5b879a94096251a09ef2e53083246f3a5d7b3feb14169",
+      "madeWith": "ChatGPT image model, by its signed content credentials",
+      "status": "approved by Frank as the identity, 22 December 2026"
+    }
+  ],
+  "assets": [
+    {
+      "file": "public/orbital/brand/companion-ink.svg",
+      "sha256": "5b34789dbefaffdd5024a17e3a6291794c61b2f8ec30bf8536dfcbbb365e9199",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/companion-reverse.svg",
+      "sha256": "34a5e468aa983852affd85d020a8835be84ab3a8312ad38689f385f9143f17fa",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/icon-192.png",
+      "sha256": "a7401f9d6d57bde1cd3cb29b9cf91610892891f27791a35ba1360add2339d6e8",
+      "kind": "Starlight app icon",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/icon-512.png",
+      "sha256": "c7fdaa4763f183d47d56ce722c43599088573811c9b3165ed2978e88cfc9f3da",
+      "kind": "Starlight app icon",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/lockup-horizontal-ink.svg",
+      "sha256": "09a18cea6d2c9717e3f24334ab05419802843bb2162e22ef77bb855db95d8ff4",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/lockup-horizontal-reverse.svg",
+      "sha256": "3173bc30de276bb9360b0eed6a748079ccf2123339e791e7d8c128e583f2dc74",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/lockup-stacked-ink.svg",
+      "sha256": "3fe282431515e969e90f03320b9efb77eb9a4759bc658073dfddb6bff3918c1a",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/lockup-stacked-reverse.svg",
+      "sha256": "9f8455406e3a24839ec359e4e2bcc045833666990de548e10f28decd99224789",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/micro.svg",
+      "sha256": "cd2e0528ee6b6ac8f8bb09df09992a1ffce56100c8da372a416a47b10c16540d",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/orbit-ink.svg",
+      "sha256": "506cabef673e046d10e8677effbf7bf8013923b0d19e25100652af3f86c58224",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/orbit-reverse.svg",
+      "sha256": "1b7e814a7e583e70f24e883d1ea5eaf649a093d5e80ff6c6bab00582224db252",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/brand/wordmark-ink.svg",
+      "sha256": "0ed00654990ce7c86c7f46778a6d21911c83375ad3006a984d447838e20c17c2",
+      "kind": "Starlight mark, vector",
+      "goesOutWithTheKit": false,
+      "because": "It is Starlight’s signature",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/art/eclipse-1200.avif",
+      "sha256": "b6f68524295c248c5018038997d9255730f7893ff6e76b6ae8ab5353428f4631",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene eclipse",
+      "sourceSha256": "19bb07109f27db81a3cad016dde759eb8bd72a6f1192a2f72bfce6f9e5920f97"
+    },
+    {
+      "file": "public/orbital/art/eclipse-1200.webp",
+      "sha256": "810b6da519e87711e3146a73feef7eb901bd1dc8abe34d32dae3307e8f6f29fb",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene eclipse",
+      "sourceSha256": "19bb07109f27db81a3cad016dde759eb8bd72a6f1192a2f72bfce6f9e5920f97"
+    },
+    {
+      "file": "public/orbital/art/eclipse-2000.avif",
+      "sha256": "f667150576833ba1306296df3cba384b4add66cc6a09805859ed8864d0b0c0ea",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene eclipse",
+      "sourceSha256": "19bb07109f27db81a3cad016dde759eb8bd72a6f1192a2f72bfce6f9e5920f97"
+    },
+    {
+      "file": "public/orbital/art/eclipse-2000.webp",
+      "sha256": "bd65a2f0c93eaaeecd15ccfeca1add24e395eb88b1654a90e5f564e1530215c9",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene eclipse",
+      "sourceSha256": "19bb07109f27db81a3cad016dde759eb8bd72a6f1192a2f72bfce6f9e5920f97"
+    },
+    {
+      "file": "public/orbital/art/eclipse-tall-1000.avif",
+      "sha256": "3604d78414330d8694896c12ff2eebcc46155a689eee16f77912b4cdf996b9ec",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene eclipse",
+      "sourceSha256": "19ac5536e2da07716e66019bf69f2c3f1070eaf48e0c0423bbc4ed8742c8e70d"
+    },
+    {
+      "file": "public/orbital/art/eclipse-tall-1000.webp",
+      "sha256": "7673d68f3b075a206a12346aecf5bb170f282a59baf5e2f5debfa5a4c5e639b2",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene eclipse",
+      "sourceSha256": "19ac5536e2da07716e66019bf69f2c3f1070eaf48e0c0423bbc4ed8742c8e70d"
+    },
+    {
+      "file": "public/orbital/art/eclipse-tall-640.avif",
+      "sha256": "d38a3a79b4d44e947c82e0969de1ccc725c2fbe47c6fc8713ad219f203ba8b92",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene eclipse",
+      "sourceSha256": "19ac5536e2da07716e66019bf69f2c3f1070eaf48e0c0423bbc4ed8742c8e70d"
+    },
+    {
+      "file": "public/orbital/art/eclipse-tall-640.webp",
+      "sha256": "7864d32def72eecd8b181f12a39dcb6196d99d394df6bff1cab4522817243b6e",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene eclipse",
+      "sourceSha256": "19ac5536e2da07716e66019bf69f2c3f1070eaf48e0c0423bbc4ed8742c8e70d"
+    },
+    {
+      "file": "public/orbital/art/emblem-alpha-1254.webp",
+      "sha256": "92ca0ca86fdae42a6ac5e7b5f85cdfc20ba2374c2db8158743267a8723b91f18",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Blue orbital glass emblem.png",
+      "sourceSha256": "98541324423b1fc1d7572759fc6fd1da254d137a775c2a65a3b965e358d543f8"
+    },
+    {
+      "file": "public/orbital/art/emblem-alpha-560.webp",
+      "sha256": "5a2c291d4ea6fbb4f59faf16fc1e2b6e433be93a70a74397b7a5fab856d1c43c",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Blue orbital glass emblem.png",
+      "sourceSha256": "98541324423b1fc1d7572759fc6fd1da254d137a775c2a65a3b965e358d543f8"
+    },
+    {
+      "file": "public/orbital/art/lens-1200.avif",
+      "sha256": "90a21e3f9d4a72b77937b264c1d49a7453ea37954591251eb237a3a35f27ce57",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene lens",
+      "sourceSha256": "6ffafdebf3ae81af7eee7bafe9c6545290bf11dd739d5d55b433b8e6d588566c"
+    },
+    {
+      "file": "public/orbital/art/lens-1200.webp",
+      "sha256": "65d9926976c1dd20eac9a90bf3f07fc94015953b8db1a4841afdaf589f4b0bdb",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene lens",
+      "sourceSha256": "6ffafdebf3ae81af7eee7bafe9c6545290bf11dd739d5d55b433b8e6d588566c"
+    },
+    {
+      "file": "public/orbital/art/lens-2000.avif",
+      "sha256": "a9857fdb6c95c378c1ec87ff6183c7fdfe7ab42d7366929b630ca0bfb1784615",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene lens",
+      "sourceSha256": "6ffafdebf3ae81af7eee7bafe9c6545290bf11dd739d5d55b433b8e6d588566c"
+    },
+    {
+      "file": "public/orbital/art/lens-2000.webp",
+      "sha256": "ce0f605922fa240ef2a8de83bbe4a978d2d774d58bd6a0db179bfab1b46e1d24",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene lens",
+      "sourceSha256": "6ffafdebf3ae81af7eee7bafe9c6545290bf11dd739d5d55b433b8e6d588566c"
+    },
+    {
+      "file": "public/orbital/art/lens-tall-1000.avif",
+      "sha256": "4d1a84015586020e2352bb8b6ead5133902121368d37ceb5f0ec453c99cc2814",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene lens",
+      "sourceSha256": "42c84a054126e83d99bd4bea9255317d731de737fff344f9bd5a74ce17bcf90e"
+    },
+    {
+      "file": "public/orbital/art/lens-tall-1000.webp",
+      "sha256": "b951175bd26ff1383a78e0a80f0d0747be56fd5d817933fc0c2b0ee705c7abd6",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene lens",
+      "sourceSha256": "42c84a054126e83d99bd4bea9255317d731de737fff344f9bd5a74ce17bcf90e"
+    },
+    {
+      "file": "public/orbital/art/lens-tall-640.avif",
+      "sha256": "700f13106c98af630bae64263bc30579b9e2f6416c8e0ed0da5e2205fe1e1c4c",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene lens",
+      "sourceSha256": "42c84a054126e83d99bd4bea9255317d731de737fff344f9bd5a74ce17bcf90e"
+    },
+    {
+      "file": "public/orbital/art/lens-tall-640.webp",
+      "sha256": "d6908b7ecf362da1a1bee4a80b70b4acdefd0a6c936280f1ac98468c131beb9e",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene lens",
+      "sourceSha256": "42c84a054126e83d99bd4bea9255317d731de737fff344f9bd5a74ce17bcf90e"
+    },
+    {
+      "file": "public/orbital/art/meridian-1200.avif",
+      "sha256": "aba155f79abe3b2dc4d9e2e72ed933b2cf70152bee440c51dd8c83af3912f2e1",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene meridian",
+      "sourceSha256": "6f06e7838a91f2fbfba1efb8cff77ba64e7c8ac09a1a727ad37bf05b39e25830"
+    },
+    {
+      "file": "public/orbital/art/meridian-1200.webp",
+      "sha256": "cf97798364a5e9f240770a87af6e634aa54c4426edbb05c6a1c491ec7bde5178",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene meridian",
+      "sourceSha256": "6f06e7838a91f2fbfba1efb8cff77ba64e7c8ac09a1a727ad37bf05b39e25830"
+    },
+    {
+      "file": "public/orbital/art/meridian-2000.avif",
+      "sha256": "ef5b7fd5a67fb7c7152f7238e39b85d64e72ee7dbdd22bb37bd524d8f9df41fd",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene meridian",
+      "sourceSha256": "6f06e7838a91f2fbfba1efb8cff77ba64e7c8ac09a1a727ad37bf05b39e25830"
+    },
+    {
+      "file": "public/orbital/art/meridian-2000.webp",
+      "sha256": "a9a30dceba93ab991d05afd8a42a84b15946a7c5f81725c97552e2f79102c1e6",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene meridian",
+      "sourceSha256": "6f06e7838a91f2fbfba1efb8cff77ba64e7c8ac09a1a727ad37bf05b39e25830"
+    },
+    {
+      "file": "public/orbital/art/meridian-tall-1000.avif",
+      "sha256": "39eae75572e92733ca7a38cdf94c228cb41fb614ee277d454caa563a4904c1b6",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene meridian",
+      "sourceSha256": "478accd1cac1e7759629d858c4a3a760f8c00f2ddb93d767689710f630346a93"
+    },
+    {
+      "file": "public/orbital/art/meridian-tall-1000.webp",
+      "sha256": "d0f867b082869a08e984dc361f9b7eef5d2eaa49214cd11187ce865a49c77e96",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene meridian",
+      "sourceSha256": "478accd1cac1e7759629d858c4a3a760f8c00f2ddb93d767689710f630346a93"
+    },
+    {
+      "file": "public/orbital/art/meridian-tall-640.avif",
+      "sha256": "a2c3ff9dafd89e341f1c6c89ec01cc4d283b52a8626b6b776ec84fe8c463ce8a",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene meridian",
+      "sourceSha256": "478accd1cac1e7759629d858c4a3a760f8c00f2ddb93d767689710f630346a93"
+    },
+    {
+      "file": "public/orbital/art/meridian-tall-640.webp",
+      "sha256": "797728fa7a1d8e7cc0a1f0aa5147e85282c2a101dc24b670f7e85596ee549658",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene meridian",
+      "sourceSha256": "478accd1cac1e7759629d858c4a3a760f8c00f2ddb93d767689710f630346a93"
+    },
+    {
+      "file": "public/orbital/art/midnight-1254.webp",
+      "sha256": "e009f0fb46d7ff46f0ca10c16304239d2ddf4485527384de982aecd789a02af7",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Orbital Glass - Midnight Meridian.png",
+      "sourceSha256": "d6caff6d0edb41dc371621d25cd515e778e2535d27f7a2d24890925488e6ec5e"
+    },
+    {
+      "file": "public/orbital/art/midnight-760.webp",
+      "sha256": "865c2bf93fbb2d5b4a5b571748075b4c1510bd2e8d67a7ece47690791aa4cb11",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Orbital Glass - Midnight Meridian.png",
+      "sourceSha256": "d6caff6d0edb41dc371621d25cd515e778e2535d27f7a2d24890925488e6ec5e"
+    },
+    {
+      "file": "public/orbital/art/paper-1122.webp",
+      "sha256": "42c182ff0d5f59aaa5b2ca1647303defba31d563daab477ec1b3cbda103d6b0f",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Orbital Glass - Porcelain Eclipse.png",
+      "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63"
+    },
+    {
+      "file": "public/orbital/art/paper-720.webp",
+      "sha256": "dcbbfc167eedd5a4e64f13ee4bbc64af7104c8afe1c1f83e7a9e6897c7a60ac1",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Orbital Glass - Porcelain Eclipse.png",
+      "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63"
+    },
+    {
+      "file": "public/orbital/art/porcelain-1122.webp",
+      "sha256": "5570d469385f9201955c01f498920aef2e013da07f37ced1aababe7ac95b307a",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Orbital Glass - Porcelain Eclipse.png",
+      "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63"
+    },
+    {
+      "file": "public/orbital/art/porcelain-720.webp",
+      "sha256": "07bc37c22ecc979dbf7bbe69675bb003cbf9549214138bb08560ff323dcc10d1",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Orbital Glass - Porcelain Eclipse.png",
+      "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63"
+    },
+    {
+      "file": "public/orbital/art/ribbon-1200.avif",
+      "sha256": "c62d73e2c138ec4adb90a24510d9220abeae32d57dfa68fa0748d98589b38223",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene ribbon",
+      "sourceSha256": "99c2a50f11ec798b319a44e5e7d23be953dd44b8dd2919027d7d0a6531f0a365"
+    },
+    {
+      "file": "public/orbital/art/ribbon-1200.webp",
+      "sha256": "4597bc1a069f35342a8aebe643749a4e58b6a8ee4bc5ddeb443e7ee1b1b21b36",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene ribbon",
+      "sourceSha256": "99c2a50f11ec798b319a44e5e7d23be953dd44b8dd2919027d7d0a6531f0a365"
+    },
+    {
+      "file": "public/orbital/art/ribbon-2000.avif",
+      "sha256": "4610760fcf68f1ca31065a083df766e94b777119606cf83c03742b5f78c0048e",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene ribbon",
+      "sourceSha256": "99c2a50f11ec798b319a44e5e7d23be953dd44b8dd2919027d7d0a6531f0a365"
+    },
+    {
+      "file": "public/orbital/art/ribbon-2000.webp",
+      "sha256": "37adf21d0b979ed2af6170f9bd661d83c3fe2ad6528800ae1dfc5d1b06bf3335",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene ribbon",
+      "sourceSha256": "99c2a50f11ec798b319a44e5e7d23be953dd44b8dd2919027d7d0a6531f0a365"
+    },
+    {
+      "file": "public/orbital/art/ring-light-1100.webp",
+      "sha256": "022bfaeb93aed9301d30775234b30c74ef79baa5c1e5e0856359613b6b024c0f",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene orbit",
+      "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65"
+    },
+    {
+      "file": "public/orbital/art/ring-light.webp",
+      "sha256": "494ee14dae65a77a076356b11d0f403a7d2995fd962e2dd5cd03925296b7d4fc",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene orbit",
+      "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65"
+    },
+    {
+      "file": "public/orbital/art/ring-shape-1100.webp",
+      "sha256": "b41c765c5ae3e9969c02eb8ec2b7e47fa17a102e13a012c2643e1385588c03a4",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene orbit",
+      "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65"
+    },
+    {
+      "file": "public/orbital/art/ring-shape.webp",
+      "sha256": "0a925af783c12c880aa83c4b0fb4536c5829753297f6d1574b612ad4f3fcb3eb",
+      "kind": "Glass scene, rendered from our own Blender file",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene orbit",
+      "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65"
+    },
+    {
+      "file": "public/orbital/art/stage-1672.webp",
+      "sha256": "d814ce81a2e7309cba6e56a12838a53a013f7175c7372a4bbe9cebcdfe53d193",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Orbital Glass - First Light.png",
+      "sourceSha256": "44950f0c7be24a74bbb5b879a94096251a09ef2e53083246f3a5d7b3feb14169"
+    },
+    {
+      "file": "public/orbital/art/stage-960.webp",
+      "sha256": "9e7c2c25f4cc9880fc5feaeccb45b52ace4d10a9e314e80230860af397460b5b",
+      "kind": "Glass star, cut from an approved board",
+      "goesOutWithTheKit": false,
+      "because": "It shows Starlight’s mark",
+      "from": "Orbital Glass - First Light.png",
+      "sourceSha256": "44950f0c7be24a74bbb5b879a94096251a09ef2e53083246f3a5d7b3feb14169"
+    },
+    {
+      "file": "public/orbital/shots/company-1200.avif",
+      "sha256": "94e9e80c0926bfbea2cd9fd12cd18c571c47657db120c7c8e5f1fbd4fe799cab",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/company-1200.webp",
+      "sha256": "e87e8f46108a963f9a98d7b160c3310e41960a749feb0e86e2e12c2fce960d7f",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/company-2400.avif",
+      "sha256": "de47334d504329412c373fb694037472134a1c91e2acfca340abdb64859e4e3b",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/company-2400.webp",
+      "sha256": "d2ab1a2844b4eb7275415e4944f20ace8afae8f2686f609af36de308e16f4276",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/docs-1200.avif",
+      "sha256": "a1a2b5a0da2b0192904fbb5ccb52649e0522ce1e34abf5cd346e7b777b855d2f",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/docs-1200.webp",
+      "sha256": "e3d9e8339be8af01a653d98293b941e424785d8851274b948b97840eff064b9e",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/docs-2400.avif",
+      "sha256": "d2de6cd4c3607daba7686c7428ac2f620f922ef73a122751a39ec8a1dafca122",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/docs-2400.webp",
+      "sha256": "512a0e0a3c72060b2299a3066fff0081968b6058766ec985362a7b56d2fd13fc",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/founder-phone-480.avif",
+      "sha256": "70a89b2e9a3595fb4f63bcebc93ceef40f9b5b4050d4161663227c3a1f43159c",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/founder-phone-480.webp",
+      "sha256": "60a6a9f14da6bcca3b9a2643b32db1c50affd3fc2dde879d9b14616f6f030268",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/founder-phone-960.avif",
+      "sha256": "0b30ae682f2fa8583ac4cf55ae2807def5a2a1bf508c5764675aaae9cb8fa0f3",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/founder-phone-960.webp",
+      "sha256": "8c814a7fef6cd0fad4a4c9520dc71a5e6c4d91fc84dad48855ba5ef4ddc2c4b6",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/private-phone-480.avif",
+      "sha256": "669569d4d2d0cc9d8d07d8fcbaa7da6643fe73499abddc2a1dc423ef93de2047",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/private-phone-480.webp",
+      "sha256": "ca3c7ea8d91745c10c3cec0d455f5de30682c398ae61650143165f6026c6de14",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/private-phone-960.avif",
+      "sha256": "193e13a285e0754c9ebc13bffc388cf41585e5cce16e2014127cce6a2cf0ea91",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/private-phone-960.webp",
+      "sha256": "a4f97ebaea8bf84afba302537e0f4517981721fa28d70ae8abca5221da74e93d",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/workspace-1200.avif",
+      "sha256": "5af324fed500ea39b255289d99b4a4ead59da9cf2129f045389215ea07080649",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/workspace-1200.webp",
+      "sha256": "b9e031e2ad4fb6b2273c799122e8eaa023d866b93371357db5283850d534e85a",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/workspace-2400.avif",
+      "sha256": "c04ca6e1af4a291c6d0ffb7cf14de355d28ea7de5f707c9cd850b3768fd2c771",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/shots/workspace-2400.webp",
+      "sha256": "f60e89a83ce0e0d93bb8b859fdf2ffeabace97938753be340a7642a3868aaa48",
+      "kind": "Screenshot of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    }
+  ]
+}

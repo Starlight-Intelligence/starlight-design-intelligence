@@ -10,6 +10,9 @@ import type { ReactNode } from 'react'
 export function Crossing({ behind, front, children }: { behind: string; front: string; children: ReactNode }) {
   return (
     <section className="orb-crossing">
+      {/* The ring lives in the stylesheet, so the browser is told about it early. */}
+      <link rel="preload" as="image" href="/orbital/art/ring-light-1100.webp" media="(width < 56rem)" fetchPriority="high" />
+      <link rel="preload" as="image" href="/orbital/art/ring-light.webp" media="(width >= 56rem)" fetchPriority="high" />
       <div className="orb-crossing-stage">
         <i className="orb-ring" data-side="far" aria-hidden="true" />
         <i className="orb-ring" data-side="far" data-light="" aria-hidden="true" />

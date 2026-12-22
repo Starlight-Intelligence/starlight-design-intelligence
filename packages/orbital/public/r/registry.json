@@ -6,7 +6,7 @@
     {
       "name": "styles",
       "title": "Styles and tokens",
-      "description": "The three expressions, the type, and the look of every part. Import components/orbital/styles/index.css once.",
+      "description": "The three expressions, the type, and the look of every part. Import components/orbital/styles/index.css once. With Tailwind, import tailwind.css from the same folder as well.",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.24"
       ],
@@ -41,6 +41,11 @@
           "path": "kit/styles/space.css",
           "type": "registry:file",
           "target": "~/components/orbital/styles/space.css"
+        },
+        {
+          "path": "kit/styles/tailwind.css",
+          "type": "registry:file",
+          "target": "~/components/orbital/styles/tailwind.css"
         },
         {
           "path": "kit/styles/tokens.css",

@@ -32,7 +32,7 @@ export default function Start() {
         <h2 className="orb-title">Add the styles once</h2>
         <Code short>{'npx shadcn@latest add {HOST}/r/styles.json'}</Code>
         <Code short>{"/* in your global stylesheet */\n@import '@ui-sdk/core/layer.css';\n@import '../components/orbital/styles/index.css';"}</Code>
-        <p className="orb-text">Everything sits in cascade layers, so your own styles win without a fight. If you use Tailwind, add <code>kit/styles/tailwind.css</code> and the colour names become utilities.</p>
+        <p className="orb-text">Everything sits in cascade layers, so your own styles win without a fight. If you use Tailwind, import <code>tailwind.css</code> from the same folder and the colour names become utilities.</p>
       </section>
 
       <section>

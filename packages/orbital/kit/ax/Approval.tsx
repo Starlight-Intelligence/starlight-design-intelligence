@@ -32,12 +32,13 @@ export function Approval({ request, run, runtime, className }: Props) {
         <Button tone="line" onClick={() => runtime.decide(request.id, request.print, 'declined')}>Not now</Button>
         <Button
           data-agent-confirm={`${intent.action}${intent.total ? ` for ${money(intent.total)}` : ''}`}
+          disabled={!request.print}
           onClick={() => runtime.decide(request.id, request.print, 'approved')}
         >
           {request.yes}{intent.total && <span className="orb-figures">{money(intent.total)}</span>}
         </Button>
       </div>
-      <p className="orb-note">Good for this exact version, once. Fingerprint <code>{request.print.slice(0, 8)}</code></p>
+      <p className="orb-note">Good for this exact version, once. Fingerprint <code>{request.print.slice(0, 8) || 'on its way'}</code></p>
     </section>
   )
 }

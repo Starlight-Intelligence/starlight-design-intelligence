@@ -59,7 +59,8 @@
   .orb-space-question[data-letter] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; height: auto; }
   .orb-space-main { overflow-y: auto; }
   /* The decision is below the answer here, so the way to it stays in reach. */
-  .orb-space-jump { display: grid; position: sticky; bottom: 0; z-index: 3; padding: 0.75rem clamp(1.25rem, 2.6vw, 2.75rem) max(0.75rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--ground) 40%); }
+  .orb-space-jump { display: grid; position: sticky; bottom: 0; z-index: 3; padding: 0.75rem clamp(1.25rem, 2.6vw, 2.75rem) max(0.75rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--ground) 40%); pointer-events: none; }
+  .orb-space-jump > * { pointer-events: auto; }
   .orb-space-work > [data-slot='tabs-panel'] { padding-bottom: 2rem; }
   .orb-space-paper, .orb-space-question:not([data-letter]) .orb-space-paper { grid-column: 1; grid-row: auto; overflow: visible; border-inline-start: 0; border-top: 1px solid var(--line); padding-top: 1.35rem; }
 }

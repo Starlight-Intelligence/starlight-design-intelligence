@@ -39,11 +39,11 @@ function closure(entries) {
 
 const target = (file) => `~/components/orbital/${file}`
 const file = (path) => ({ path: `kit/${path}`, type: 'registry:file', target: target(path), content: readFileSync(join(kit, path), 'utf8').replaceAll('\r\n', '\n') })
-const styles = readdirSync(join(kit, 'styles')).filter((f) => f.endsWith('.css') && f !== 'tailwind.css').sort().map((f) => `styles/${f}`)
+const styles = readdirSync(join(kit, 'styles')).filter((f) => f.endsWith('.css')).sort().map((f) => `styles/${f}`)
 const pin = (names) => names.map((n) => `${n}@${dependencies[n] ?? 'latest'}`)
 
 const items = [
-  { name: 'styles', title: 'Styles and tokens', description: 'The three expressions, the type, and the look of every part. Import components/orbital/styles/index.css once.', files: styles.map(file), dependencies: pin(['@ui-sdk/core']) },
+  { name: 'styles', title: 'Styles and tokens', description: 'The three expressions, the type, and the look of every part. Import components/orbital/styles/index.css once. With Tailwind, import tailwind.css from the same folder as well.', files: styles.map(file), dependencies: pin(['@ui-sdk/core']) },
   ...parts.map((p) => {
     const { files, packages } = closure([p.entry, ...(p.extra ?? [])])
     const needs = packages.includes('@ui-sdk/react') ? [...packages, '@ui-sdk/core'] : packages
