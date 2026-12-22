@@ -32,7 +32,7 @@ export function Price() {
           <div><dt>One desk</dt><dd>{euro(DESK)}</dd></div>
           <div><dt>First {INCLUDED} questions</dt><dd>Included</dd></div>
           <div><dt>{extra} more at {euro(EACH)}</dt><dd>{euro(extra * EACH)}</dd></div>
-          <div data-total=""><dt>A month</dt><dd role="status">{euro(DESK + extra * EACH)}</dd></div>
+          <div data-total=""><dt>A month</dt><dd><span role="status">{euro(DESK + extra * EACH)}</span></dd></div>
         </dl>
         <ButtonLink href={ACTION.href}>{ACTION.label}</ButtonLink>
         <p className="orb-note">Sample prices, before tax. A family or a principal can ask for <a href="/private/">a private desk</a>.</p>

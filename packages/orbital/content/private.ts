@@ -42,6 +42,6 @@ export const HAND: { parties: Party[]; events: RunEvent[] } = {
     { type: 'begin', question: 'Is the second payment for the roof due?' },
     { type: 'answer', text: 'Yes. The inspector signed off the slate on 4 December, and the contract releases the second part on that day.' },
     { type: 'check', check: { by: 'Second reader', of: 'answer', state: 'passed', notes: ['The amount matches clause 4 of the contract.'] } },
-    { type: 'ask', request: { id: 'roof', by: 'desk', intent: ROOF, print: '7c1e40b2d95f6a08', why: 'The contract releases this part once the slate has been inspected. It was, on 4 December.', ifNot: 'Nothing is paid. The next reminder is on 11 December.', undo: 'A payment can be recalled until 17:00 on the same day.', yes: 'Release', state: 'open' } },
+    { type: 'ask', request: { id: 'roof', by: 'desk', intent: ROOF, print: 'b5bd7af1e921054dd0dd9a8468aa37cc9079cdcd76ef7a3abc72260a9db31bf9', why: 'The contract releases this part once the slate has been inspected. It was, on 4 December.', ifNot: 'Nothing is paid. The next reminder is on 11 December.', undo: 'A payment can be recalled until 17:00 on the same day.', yes: 'Release', state: 'open' } },
   ],
 }

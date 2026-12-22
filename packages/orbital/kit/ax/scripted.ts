@@ -41,16 +41,21 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
   let timer: ReturnType<typeof setTimeout> | undefined
   let sending: { request: Request; ask: Ask; at: string } | null = null
   const listeners = new Set<() => void>()
-  let asleep = ahead > 0
-  if (asleep) {
-    run = [{ type: 'begin' as const, question: script.question }, ...script.beats.slice(0, ahead).flatMap((b) => b.events)].reduce<Run>(reduce, run)
-    next = ahead
-  }
 
   const send = (...events: RunEvent[]) => { run = events.reduce(reduce, run); listeners.forEach((l) => l()) }
   const wait = (ms: number, then: () => void) => { clearTimeout(timer); timer = setTimeout(then, ms * pace) }
   const kept = () => { const n = run.steps.filter((s) => s.state === 'done').length; return `${n} finished ${n === 1 ? 'step is' : 'steps are'} kept` }
   const active = () => run.state === 'working' || run.state === 'checking'
+  /** Would the next beat cost more than the person allowed? Asked before it runs, never after. */
+  const tooDear = () => run.spent + (script.beats[next]?.events ?? []).reduce((sum, e) => sum + (e.type === 'spend' ? e.amount : 0), 0) > run.limit
+  const limited = (): RunEvent => ({ type: 'state', state: 'stopped', halt: { cause: 'limit', reason: 'The next step would pass your limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
+
+  let asleep = ahead > 0
+  if (asleep) {
+    run = [{ type: 'begin' as const, question: script.question }, ...script.beats.slice(0, ahead).flatMap((b) => b.events)].reduce<Run>(reduce, run)
+    next = ahead
+    if (!script.beats[next - 1]?.ask && tooDear()) run = reduce(run, limited())
+  }
 
   const ask = async (item: Ask, id = item.id) => {
     const mine = turn
@@ -63,11 +68,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
     const beat = script.beats[next]
     if (!beat) return
     wait(beat.after, () => {
-      const cost = beat.events.reduce((sum, e) => sum + (e.type === 'spend' ? e.amount : 0), 0)
-      if (run.spent + cost > run.limit) {
-        send({ type: 'state', state: 'stopped', halt: { cause: 'limit', reason: 'The next step would pass your limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
-        return
-      }
+      if (tooDear()) { send(limited()); return }
       next++
       send(...beat.events)
       if (beat.ask) void ask(beat.ask)
@@ -95,7 +96,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
         asleep = false
         const last = script.beats[next - 1]
         if (last?.ask) void ask(last.ask)
-        else play()
+        else if (active()) play()
       }
       return () => { listeners.delete(listener) }
     },

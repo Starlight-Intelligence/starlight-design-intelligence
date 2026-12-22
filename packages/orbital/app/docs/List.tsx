@@ -1,0 +1,25 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
+import parts from '../../kit/parts.json'
+
+const groups = [...new Set(parts.map((p) => p.group))]
+
+export function List() {
+  const at = usePathname()
+  const link = (href: string, label: string) => <li key={href}><a href={href} aria-current={at === href || `${at}/` === href ? 'page' : undefined}>{label}</a></li>
+  return (
+    <nav className="orb-docs-list" aria-label="Docs">
+      <div>
+        <h2>Kit</h2>
+        <ul>{link('/docs/', 'Start here')}</ul>
+      </div>
+      {groups.map((g) => (
+        <div key={g}>
+          <h2>{g}</h2>
+          <ul>{parts.filter((p) => p.group === g).map((p) => link(`/docs/${p.name}/`, p.title))}</ul>
+        </div>
+      ))}
+    </nav>
+  )
+}

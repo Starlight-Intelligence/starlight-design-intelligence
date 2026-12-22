@@ -1,7 +1,7 @@
 'use client'
 
 import { Dialog, DialogBackdrop, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@ui-sdk/react/dialog'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { Orbit } from '../identity/Orbit'
 import { ButtonLink } from '../ui/Button'
 
@@ -12,11 +12,27 @@ type Props = { name: string; home: string; places: Place[]; action: Place; curre
 export function Masthead({ name, home, places, action, current, mark }: Props) {
   const top = useRef<HTMLSpanElement>(null)
   const [over, setOver] = useState(false)
+  const [open, setOpen] = useState(false)
+  const goal = useRef<string>(undefined)
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setOver(!e!.isIntersecting))
     seen.observe(top.current!)
     return () => seen.disconnect()
   }, [])
+  // A place on this same page: close the sheet first, because the page behind it cannot move while it is open.
+  const leave = (event: MouseEvent<HTMLElement>) => {
+    const hash = (event.target as Element).closest('a')?.hash
+    if (!hash || !document.querySelector(hash)) return
+    event.preventDefault()
+    goal.current = hash
+    setOpen(false)
+  }
+  const arrive = (still: boolean) => {
+    if (still || !goal.current) return
+    history.replaceState(null, '', goal.current)
+    document.querySelector(goal.current)?.scrollIntoView()
+    goal.current = undefined
+  }
   const list = places.map((p) => <li key={p.href}><a href={p.href} aria-current={p.href === current ? 'page' : undefined}>{p.label}</a></li>)
   return (
     <>
@@ -30,10 +46,10 @@ export function Masthead({ name, home, places, action, current, mark }: Props) {
           <div className="orb-masthead-end">
             <nav aria-label="Main"><ul>{list}</ul></nav>
             <ButtonLink href={action.href} size="small" tone={over ? 'action' : 'line'}>{action.label}</ButtonLink>
-            <Dialog>
+            <Dialog open={open} onOpenChange={(next: boolean) => setOpen(next)} onOpenChangeComplete={arrive}>
               <DialogTrigger className="orb-button orb-masthead-menu" data-tone="quiet" data-size="small">Menu</DialogTrigger>
               <DialogBackdrop className="orb-backdrop" />
-              <DialogContent className="orb-sheet orb-glass">
+              <DialogContent className="orb-sheet orb-glass" onClick={leave}>
                 <div className="orb-sheet-top">
                   <DialogTitle className="orb-masthead-name">{name}</DialogTitle>
                   <DialogClose className="orb-button" data-tone="quiet" data-size="small">Close</DialogClose>

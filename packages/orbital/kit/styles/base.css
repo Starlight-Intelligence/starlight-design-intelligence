@@ -84,4 +84,6 @@ html:has(.orb) {
 
 @media (prefers-reduced-motion: no-preference) {
   html:has(.orb) { scroll-behavior: smooth; }
+  /* One page hands over to the next, in browsers that can. */
+  @view-transition { navigation: auto; }
 }

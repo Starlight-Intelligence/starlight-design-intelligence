@@ -1,4 +1,5 @@
 import type { Party, RunEvent, Source } from '../kit/ax/contracts'
+import type { Script } from '../kit/ax/scripted'
 import { PARTIES, QUESTION } from './lease'
 
 /** The other questions on the sample desk. Each one is a plain list of events, so it replays to a real screen. */
@@ -9,22 +10,51 @@ const read = '7 December 2026'
 
 export const LIVE = { id: 'lease', title: QUESTION, when: 'Just now' }
 
-export const PAST: Past[] = [
-  {
-    id: 'lisbon', title: 'Can we hire in Lisbon without opening a company there?', when: '40 minutes ago', limit: 2, parties: PARTIES,
-    events: [
-      { type: 'begin', question: 'Can we hire in Lisbon without opening a company there?' },
-      { type: 'step', step: { id: 'a', by: 'reader', title: 'Read the labour ministry’s guidance', asked: 'Hiring from another EU country', result: '2 pages kept', state: 'done' } },
-      { type: 'step', step: { id: 'b', by: 'analyst', title: 'Comparing two ways of doing it', asked: 'Registering as a foreign employer, or using a local employer', state: 'waiting' } },
-      { type: 'spend', by: 'reader', amount: 1.12 },
+const LISBON_QUESTION = 'Can we hire in Lisbon without opening a company there?'
+export const LIMITED = { id: 'lisbon', title: LISBON_QUESTION, when: '40 minutes ago' }
+
+/** Stopped by its limit. Raise it and the work goes on from where it stood. */
+export const LISBON: Script = {
+  question: LISBON_QUESTION,
+  parties: PARTIES,
+  limit: 2,
+  currency: 'EUR',
+  beats: [
+    { after: 600, events: [
+      { type: 'step', step: { id: 'a', by: 'reader', title: 'Read the guidance for foreign employers', asked: 'Hiring from another EU country', result: '2 pages kept', state: 'done' } },
+      { type: 'spend', by: 'reader', amount: 1.02 },
+      { type: 'party', id: 'reader', now: 'Finished' },
+      src({ id: 's1', title: 'Guidance for foreign employers', kind: 'web', where: 'Section 2', excerpt: 'An employer without an office in the country may register and pay contributions directly.', readAt: read }),
+      { type: 'claim', claim: { id: 'c1', text: 'You can register as an employer without a local office', support: 'stated', sources: ['s1'] } },
+    ] },
+    { after: 900, events: [
       { type: 'spend', by: 'analyst', amount: 0.61 },
-      src({ id: 's1', title: 'Social security guidance for foreign employers', kind: 'web', where: 'Section 2', excerpt: 'A foreign employer without an establishment in Portugal may register for social security and pay contributions directly.', readAt: read }),
-      { type: 'claim', claim: { id: 'c1', text: 'A foreign company can register as an employer without a local office', support: 'stated', sources: ['s1'] } },
+      { type: 'party', id: 'analyst', now: 'Waiting for your limit' },
+      { type: 'step', step: { id: 'b', by: 'analyst', title: 'Comparing it with using a local employer', asked: 'What each way costs, and who carries the risk', state: 'waiting' } },
       { type: 'claim', claim: { id: 'c2', text: 'What a local employer would charge each month', support: 'missing', sources: [], working: 'Three providers were found. None of them publishes a price.' } },
-      { type: 'answer', text: 'Yes, by registering directly as a foreign employer. The comparison with a local employer is not finished.' },
-      { type: 'state', state: 'stopped', halt: { cause: 'limit', reason: 'The next step would pass your limit', kept: '1 finished step is kept', notDone: 'Nobody was contacted' } },
-    ],
-  },
+      { type: 'answer', text: 'Yes, by registering directly. The comparison with a local employer is not finished.' },
+    ] },
+    { after: 1600, events: [
+      { type: 'spend', by: 'analyst', amount: 0.42 },
+      { type: 'party', id: 'analyst', now: 'Finished' },
+      { type: 'step', step: { id: 'b', by: 'analyst', title: 'Compared it with using a local employer', asked: 'What each way costs, and who carries the risk', result: 'One question left, for the three providers', state: 'done' } },
+      { type: 'answer', text: 'Yes, by registering directly. For one person that is the simpler way. Ask the three local employers for a price before you hire a second.' },
+      { type: 'party', id: 'second', now: 'Reading the guidance again' },
+      { type: 'step', step: { id: 'c', by: 'second', title: 'Checking the answer against the guidance', asked: 'Find anything the pages do not support', state: 'running' } },
+      { type: 'check', check: { by: 'Second reader', of: 'answer', state: 'running', notes: [] } },
+      { type: 'state', state: 'checking' },
+    ] },
+    { after: 2200, events: [
+      { type: 'spend', by: 'second', amount: 0.48 },
+      { type: 'party', id: 'second', now: 'Finished' },
+      { type: 'step', step: { id: 'c', by: 'second', title: 'Checked the answer against the guidance', asked: 'Find anything the pages do not support', result: 'It holds. The missing prices are named as missing', state: 'done' } },
+      { type: 'check', check: { by: 'Second reader', of: 'answer', state: 'passed', notes: ['Section 2 was read again and says the same.', 'The missing prices are named as missing.'] } },
+      { type: 'state', state: 'done' },
+    ] },
+  ],
+}
+
+export const PAST: Past[] = [
   {
     id: 'accountants', title: 'Which of these three accountants should do our 2026 books?', when: '12 minutes ago', limit: 6, parties: PARTIES, progress: 0.35,
     events: [

@@ -29,7 +29,9 @@
 .orb-space-paper { position: relative; grid-column: 2; grid-row: 1 / 3; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 1.35rem clamp(1rem, 1.6vw, 1.75rem) 0; background: var(--ground-alt); border-inline-start: 1px solid var(--line); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
 .orb-space-question:not([data-letter]) .orb-space-paper { grid-column: 1; grid-row: 3; overflow: visible; border: 0; background: none; padding-block: 0; }
 .orb-space-front { position: sticky; bottom: 0; z-index: 2; display: grid; gap: 1rem; margin-top: 1.25rem; padding-bottom: max(1.1rem, env(safe-area-inset-bottom)); }
-.orb-space-front > .orb-glass { border-radius: var(--radius-cut); }
+/* White paper passes behind this sheet, so it is mostly solid: small print has to stay readable. */
+.orb-space-front > .orb-glass { border-radius: var(--radius-cut); background: color-mix(in oklab, var(--raised) 93%, transparent); }
+.orb-space-jump { display: none; }
 .orb-space-front .orb-halted { border: 0; }
 .orb-space-front .orb-approval { gap: 0.85rem; padding: 1.25rem 1.35rem; }
 .orb-space-front .orb-approval-facts { font-size: var(--text-note); }
@@ -56,6 +58,8 @@
   .orb-space { grid-template-columns: 16rem minmax(0, 1fr); }
   .orb-space-question[data-letter] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; height: auto; }
   .orb-space-main { overflow-y: auto; }
+  /* The decision is below the answer here, so the way to it stays in reach. */
+  .orb-space-jump { display: grid; position: sticky; bottom: 0; z-index: 3; padding: 0.75rem clamp(1.25rem, 2.6vw, 2.75rem) max(0.75rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--ground) 40%); }
   .orb-space-work > [data-slot='tabs-panel'] { padding-bottom: 2rem; }
   .orb-space-paper, .orb-space-question:not([data-letter]) .orb-space-paper { grid-column: 1; grid-row: auto; overflow: visible; border-inline-start: 0; border-top: 1px solid var(--line); padding-top: 1.35rem; }
 }

@@ -30,7 +30,10 @@ We would like to stay for another ${years}, on two conditions: rent of €6,228.
 
 Please confirm by 15 January, so that we can decide before the notice date of 31 January.
 
-Kind regards,`
+Kind regards,
+Mara Elzinga`
+
+const words = (text: string) => text.split(/\s+/).length
 
 export const DRAFTS: Version[] = [
   { id: 'v1', label: 'First draft', by: 'Writer', at: '10:42', body: letter('three years') },
@@ -82,7 +85,7 @@ export const LEASE: Script = {
       { type: 'spend', by: 'writer', amount: 0.44 },
       { type: 'draft', title: LETTER, version: DRAFTS[0]! },
       { type: 'party', id: 'writer', now: 'Finished' },
-      { type: 'step', step: { id: 'draft', by: 'writer', title: 'Drafted a letter to the landlord', asked: 'One page that asks for both', result: 'First draft, 101 words', state: 'done' } },
+      { type: 'step', step: { id: 'draft', by: 'writer', title: 'Drafted a letter to the landlord', asked: 'One page that asks for both', result: `First draft, ${words(DRAFTS[0]!.body)} words`, state: 'done' } },
       { type: 'party', id: 'second', now: 'Working the sums out again from the invoices' },
       { type: 'step', step: { id: 'check', by: 'second', title: 'Checking the letter against the files', asked: 'Find anything the files do not support', state: 'running' } },
       { type: 'check', check: { by: 'Second reader', of: 'v1', state: 'running', notes: [] } },
@@ -111,7 +114,7 @@ export const LEASE: Script = {
             action: 'Send this letter by registered post',
             lines: [
               { label: 'To', value: 'Maasbrug Vastgoed, at the address in the lease' },
-              { label: 'Letter', value: `${version.label}, ${version.body.split(/\s+/).length} words` },
+              { label: 'Letter', value: `${version.label}, ${words(version.body)} words` },
               { label: 'Delivery', value: 'Registered, signed for on arrival' },
             ],
             total: { amount: 12.4, currency: 'EUR' },

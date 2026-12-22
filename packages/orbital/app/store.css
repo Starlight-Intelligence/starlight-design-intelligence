@@ -1,0 +1,126 @@
+/* Starlight's own page about the kit. None of this ships with the kit. */
+
+/* The three pictures show one object, so its centre and its size stay put while everything around it changes. */
+.orb-voices { --w: clamp(34rem, 62vw, 68rem); position: relative; display: grid; min-height: min(100svh, 66rem); margin-top: -4.75rem; padding-top: 4.75rem; overflow: clip; isolation: isolate; }
+.orb-voices-art { position: absolute; z-index: -1; right: calc(var(--w) * -0.055); top: calc(50% + 1.25rem); width: var(--w); -webkit-mask: linear-gradient(90deg, transparent 2%, #000 34%), linear-gradient(transparent, #000 12%, #000 84%, transparent); mask: linear-gradient(90deg, transparent 2%, #000 34%), linear-gradient(transparent, #000 12%, #000 84%, transparent); -webkit-mask-composite: source-in; mask-composite: intersect; }
+.orb-voices-art :is(img, .orb-pass) { width: 100%; height: auto; }
+.orb-page[data-expression='meridian'] .orb-voices-art { translate: 0 -45.1%; mix-blend-mode: screen; }
+.orb-page:not([data-expression='meridian']) .orb-voices-art { translate: 0 -44.6%; }
+.orb-voices-words { position: relative; display: grid; align-content: center; justify-items: start; gap: 1.75rem; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: 3rem var(--gutter) 4.5rem; }
+.orb-voices-words > * { max-width: 27.5rem; }
+.orb-voices-words > h1 { max-width: min(100%, calc(39rem * var(--display-scale))); font-size: calc(clamp(2.875rem, 1.75rem + 3.7vw, 5.375rem) * var(--display-scale)); }
+.orb-voices-pick { display: grid; gap: 0.5rem; margin-top: 0.5rem; }
+
+/* Three stops on one line. The pearl travels to the voice that is speaking. */
+.orb-voice { position: relative; display: inline-flex; gap: 0; padding-top: 0.55rem; }
+.orb-voice::before { content: ''; position: absolute; inset: 0.55rem 0 auto; height: 1px; background: var(--edge); }
+.orb-voice [data-slot='segmented-control-item'] { min-width: 6.5rem; min-height: 2.75rem; padding: 0.75rem 1.5rem 0 0; font-size: var(--text-ui); font-weight: 500; line-height: 1.3; text-align: start; color: var(--ink-faint); }
+.orb-voice [data-slot='segmented-control-item'][aria-checked='true'] { color: var(--ink); }
+.orb-voice [data-slot='segmented-control-indicator'] { position: absolute; top: 0; left: var(--segmented-control-indicator-left); width: 1.15rem; height: 1.15rem; border-radius: 50%; background: radial-gradient(circle at 34% 30%, color-mix(in oklab, var(--pearl) 38%, white), var(--pearl) 62%); box-shadow: 0 0 0 0.3rem var(--ground); pointer-events: none; }
+.orb-voice [data-slot='segmented-control-indicator']:not([data-visible]) { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .orb-voice [data-slot='segmented-control-item']:hover { color: var(--ink); } }
+@media (prefers-reduced-motion: no-preference) {
+  .orb-voice [data-slot='segmented-control-indicator']:not([data-activation-direction='none']) { transition: left var(--time-arc) var(--ease-arc); }
+}
+
+@media (width < 56rem) {
+  .orb-voices { --w: 116vw; min-height: 0; margin-top: -4rem; padding-top: 4rem; }
+  .orb-voices-art { right: -8vw; top: calc(4rem + 44vw); -webkit-mask: linear-gradient(transparent 4%, #000 20%, #000 62%, transparent 92%); mask: linear-gradient(transparent 4%, #000 20%, #000 62%, transparent 92%); }
+  .orb-voices-words { padding-top: 88vw; padding-bottom: 3rem; }
+}
+
+/* Changing the voice: one pass of light crosses the page and leaves it in the new material. */
+@property --orb-sweep { syntax: '<percentage>'; inherits: false; initial-value: 130%; }
+html[data-sweep]::view-transition-old(root) { animation: none; }
+html[data-sweep]::view-transition-new(root) {
+  -webkit-mask: linear-gradient(calc(90deg + var(--light)), #000 calc(var(--orb-sweep) - 26%), transparent var(--orb-sweep));
+  mask: linear-gradient(calc(90deg + var(--light)), #000 calc(var(--orb-sweep) - 26%), transparent var(--orb-sweep));
+  mix-blend-mode: normal;
+  animation: orb-sweep 1.25s var(--ease-arc) both;
+}
+@keyframes orb-sweep { from { --orb-sweep: 0%; } to { --orb-sweep: 130%; } }
+
+/* The sites. Sizes follow how much there is to see, so no two rows are the same. */
+.orb-sites { row-gap: clamp(4rem, 9vw, 9rem); }
+.orb-shot { display: block; overflow: clip; border-radius: var(--radius-cut); background: var(--sunken); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent), 1.4rem 3.2rem 5rem -2.6rem color-mix(in oklab, black 46%, transparent); }
+.orb-shot img { width: 100%; height: auto; }
+.orb-site-words { display: grid; justify-items: start; align-content: start; gap: 0.75rem; }
+.orb-site-words .orb-button { margin-top: 0.6rem; }
+.orb-site[data-shape='wide'] { display: grid; gap: 2rem; width: 100%; max-width: 100rem; margin-inline: auto; padding-inline: clamp(0rem, 3vw, 4rem); }
+.orb-site[data-shape='wide'] .orb-site-words { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 0; width: 100%; max-width: var(--measure); margin-inline: auto; padding-inline: clamp(0rem, 2vw, 1rem); }
+.orb-site[data-shape='wide'] .orb-site-words > .orb-button { grid-column: 2; }
+.orb-site[data-shape='edge'] { display: grid; grid-template-columns: minmax(var(--gutter), 1fr) minmax(0, calc(var(--measure) * 0.31)) minmax(0, calc(var(--measure) * 0.69)) minmax(0, 1fr); align-items: center; }
+.orb-site[data-shape='edge'] .orb-site-words { grid-column: 2; padding-inline-end: clamp(1.5rem, 4vw, 4rem); }
+.orb-site[data-shape='edge'] .orb-shot { grid-column: 3 / 5; border-start-end-radius: 0; border-end-end-radius: 0; }
+.orb-site[data-shape='pair'] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 6rem); }
+.orb-site[data-shape='pair'] > div { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); align-items: end; gap: clamp(1.25rem, 2.6vw, 2.5rem); }
+.orb-site[data-shape='pair'] .orb-shot { border-radius: 1.5rem; }
+@media (width < 56rem) {
+  .orb-site[data-shape='wide'] { padding-inline: 0; }
+  .orb-site[data-shape='wide'] .orb-shot { border-radius: 0; }
+  .orb-site[data-shape='wide'] .orb-site-words { display: grid; grid-template-columns: minmax(0, 1fr); padding-inline: var(--gutter); }
+  .orb-site[data-shape='wide'] .orb-site-words > .orb-button { grid-column: 1; }
+  .orb-site[data-shape='edge'] { grid-template-columns: var(--gutter) minmax(0, 1fr); gap: 1.75rem 0; }
+  .orb-site[data-shape='edge'] .orb-shot { grid-column: 2; grid-row: 1; }
+  .orb-site[data-shape='pair'] { grid-template-columns: minmax(0, 1fr); gap: 4rem; }
+  .orb-site[data-shape='pair'] > div { grid-template-columns: minmax(0, 1fr); }
+  .orb-site[data-shape='pair'] .orb-shot { max-width: 64vw; }
+}
+
+.orb-seal { display: grid; gap: 1.5rem; }
+.orb-seal-text { display: grid; gap: 0.75rem; }
+.orb-seal-text [data-slot='field-label'] { font-size: var(--text-ui); font-weight: 520; }
+.orb-seal-text [data-slot='field-description'] { font-size: var(--text-note); color: var(--ink-faint); }
+.orb-seal-text textarea.orb-letter-body { min-height: 0; font-size: 1.0625rem; }
+.orb-seal > .orb-approval { background: var(--raised); }
+.orb-seal-state { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1.5rem; min-height: 11rem; --orbit-ground: var(--raised); }
+.orb-seal-state .orb-text { margin-top: 0.35rem; }
+.orb-seal-state .orb-approval-act { grid-column: 1 / -1; }
+.orb-seal-state ins { padding-inline: 0.15em; text-decoration: none; color: var(--ink); background: color-mix(in oklab, var(--danger) 26%, transparent); }
+.orb-seal-state[data-holds] { border-color: var(--pearl); }
+.orb-holds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 0 clamp(2rem, 5vw, 5rem); margin-top: var(--space-9); }
+.orb-holds > div { display: grid; align-content: start; gap: 0.6rem; padding-block: 1.75rem 2.5rem; border-top: 1px solid var(--edge); }
+.orb-box ul { display: flex; flex-wrap: wrap; gap: 0.15rem 1.35rem; }
+.orb-box li a { display: inline-flex; align-items: center; min-height: 2rem; }
+
+/* The docs. */
+.orb-docs { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) var(--space-section); }
+.orb-docs-list { position: sticky; top: 6rem; align-self: start; display: grid; gap: 1.5rem; max-height: calc(100svh - 7rem); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.orb-docs-list h2 { font-size: var(--text-note); font-weight: 500; color: var(--ink-faint); }
+.orb-docs-list a { display: flex; align-items: center; min-height: 2.125rem; font-size: var(--text-ui); color: var(--ink-soft); text-decoration: none; }
+.orb-docs-list a:is(:hover, [aria-current]) { color: var(--ink); }
+.orb-docs-list a[aria-current]::before { content: ''; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.55rem; border-radius: 50%; background: var(--pearl); }
+.orb-docs-body { display: grid; align-content: start; gap: clamp(3rem, 6vw, 5rem); min-width: 0; }
+.orb-docs-body > header { display: grid; gap: 1.25rem; }
+.orb-docs-body section { display: grid; gap: 1.25rem; min-width: 0; }
+.orb-docs-body .orb-head { font-size: calc(clamp(2.5rem, 1.9rem + 2vw, 3.75rem) * var(--display-scale)); }
+.orb-docs-body p a, .orb-docs-body li a { text-decoration-color: var(--pearl-text); }
+.orb-demo { display: grid; gap: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-cut); }
+.orb-demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.9rem clamp(1rem, 2.4vw, 1.75rem); border-bottom: 1px solid var(--line); }
+.orb-demo-stage { min-width: 0; padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1rem, 3.2vw, 2.5rem); overflow-x: clip; }
+.orb-demo-stage .orb-passage, .orb-demo-stage .orb-stages { margin-top: 0; }
+.orb-code { position: relative; min-width: 0; }
+.orb-code pre { margin: 0; padding: 1.25rem clamp(1rem, 2.4vw, 1.75rem); overflow-x: auto; background: var(--ground-alt); border: 1px solid var(--line); border-radius: var(--radius-cut); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.7; tab-size: 2; color: var(--ink-soft); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.orb-code .orb-button { position: absolute; top: 0.55rem; inset-inline-end: 0.55rem; background: var(--ground-alt); }
+.orb-code[data-short] pre { padding-inline-end: 6.5rem; }
+.orb-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 2.25rem 1.5rem; }
+.orb-states li { display: grid; justify-items: start; gap: 0.75rem; }
+.orb-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius-cut); overflow: clip; box-shadow: 0 0 0 1px var(--line); }
+.orb-swatches > div { display: grid; align-content: start; gap: 1.5rem; padding: 1.5rem clamp(1rem, 2.4vw, 1.75rem) 1.75rem; }
+.orb-swatches ul { display: flex; gap: 0; }
+.orb-swatches ul i { display: block; width: 1.6rem; height: 1.6rem; border-radius: 50%; box-shadow: 0 0 0 2px var(--ground); }
+.orb-swatches ul li + li { margin-inline-start: -0.45rem; }
+.orb-rules { counter-reset: rule; }
+.orb-rules > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.4rem 2rem; padding-block: 1.1rem 1.3rem; border-top: 1px solid var(--line); }
+.orb-rules > li:last-child { border-bottom: 1px solid var(--line); }
+.orb-rules h3 { font-weight: 540; line-height: 1.35; }
+.orb-rules p { color: var(--ink-soft); }
+@media (width < 56rem) {
+  .orb-docs { grid-template-columns: minmax(0, 1fr); }
+  .orb-docs-list { position: static; max-height: none; overflow: visible; order: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 2rem; border-top: 1px solid var(--line); }
+  .orb-docs-list a { min-height: 2.75rem; }
+  .orb-swatches { grid-template-columns: minmax(0, 1fr); }
+  .orb-rules > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+.orb-lost { display: grid; justify-items: start; align-content: center; gap: 1.5rem; min-height: 100svh; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: 4rem var(--gutter); }
