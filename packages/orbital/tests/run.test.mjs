@@ -1,9 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { setTimeout as sleep } from 'node:timers/promises'
-import { canonical, describe, emptyRun, fingerprint, openRequest, reduce, standing } from '../kit/ax/contracts.ts'
-import { scripted } from '../kit/ax/scripted.ts'
-import { LEASE } from '../content/lease.ts'
+import './ts.mjs'
+
+// Loaded after the helper above, so these files also run on their own with a plain `node --test`.
+const { canonical, describe, emptyRun, fingerprint, openRequest, reduce, standing } = await import('../kit/ax/contracts.ts')
+const { scripted } = await import('../kit/ax/scripted.ts')
+const { LEASE } = await import('../content/lease.ts')
 
 const until = async (runtime, ready) => {
   for (let i = 0; i < 400; i++) {

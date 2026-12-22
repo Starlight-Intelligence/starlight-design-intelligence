@@ -1,8 +1,5 @@
 name: Orbital kit
 on:
-  push:
-    branches: ['agent/claude/orbital-kit']
-    paths: ['packages/orbital/**', '!packages/orbital/art/**', '!packages/orbital/docs/**', '.github/workflows/orbital.yml']
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
     paths: ['packages/orbital/**', '.github/workflows/orbital.yml']

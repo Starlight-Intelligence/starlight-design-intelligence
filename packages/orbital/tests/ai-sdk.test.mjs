@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { canonical, emptyRun, openRequest, reduce } from '../kit/ax/contracts.ts'
-import { events } from '../kit/adapters/ai-sdk.ts'
+import './ts.mjs'
+
+// Loaded after the helper above, so these files also run on their own with a plain `node --test`.
+const { canonical, emptyRun, openRequest, reduce } = await import('../kit/ax/contracts.ts')
+const { events } = await import('../kit/adapters/ai-sdk.ts')
 
 const options = {
   parties: [{ id: 'writer', name: 'Writer', does: 'Writes', kind: 'agent' }],
