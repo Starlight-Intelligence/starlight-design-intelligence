@@ -24,7 +24,7 @@ const W = 1000
 const H = 620
 
 /** A drawn chart. Islands come from numbers, so you can lay out a world without an illustrator. */
-export function WorldMap({ places, routes, title, detail }: { places: Place[]; routes: Route[]; title: string; detail?: (place: Place) => ReactNode }) {
+export function WorldMap({ places, routes, title, detail, missing = 0 }: { places: Place[]; routes: Route[]; title: string; /** Places the server kept back. */ missing?: number; detail?: (place: Place) => ReactNode }) {
   const { level, steps } = useProgress()
   const known = places.filter((p) => (p.after ?? 0) <= level)
   const [picked, setPicked] = useState<string | null>(null)
@@ -36,7 +36,7 @@ export function WorldMap({ places, routes, title, detail }: { places: Place[]; r
       ? `translate(${Math.min(0, Math.max((1 - zoom) * 100, 50 - (place.x / W) * 100 * zoom))}%, ${Math.min(0, Math.max((1 - zoom) * 100, 50 - (place.y / H) * 100 * zoom))}%) scale(${zoom})`
       : 'none',
   } as CSSProperties
-  const hiddenCount = places.length - known.length
+  const hiddenCount = places.length - known.length + missing
 
   return (
     <section className="wg-map" aria-label={title}>

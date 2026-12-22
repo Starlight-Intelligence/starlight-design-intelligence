@@ -1,5 +1,5 @@
 'use client'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Sigil, type SigilName } from '../brand/sigil'
 import { Spoiler, useProgress } from './spoiler'
 
@@ -11,17 +11,25 @@ export type CodexEntry = {
   /** The whole entry stays out of the list until this step. */
   after?: number
   /** Text in the order a reader learns it. `after: 0` is safe for everyone. */
+  /** An empty text means the words are still on the server. */
   layers: { after: number; text: string }[]
   see?: string[]
 }
 
 /** An encyclopedia that grows as the reader does. */
-export function Codex({ entries }: { entries: CodexEntry[] }) {
+export function Codex({ entries, peek }: { entries: CodexEntry[]; peek?: (id: string, after: number) => Promise<string> }) {
   const { level } = useProgress()
   const [query, setQuery] = useState('')
   const [kind, setKind] = useState('All')
   const known = useMemo(() => entries.filter((e) => (e.after ?? 0) <= level), [entries, level])
   const [picked, setPicked] = useState(entries[0]?.id)
+  const heading = useRef<HTMLHeadingElement>(null)
+  const followed = useRef(false)
+  // The link that was pressed is gone after a jump, so the keyboard goes to the new heading.
+  useEffect(() => {
+    if (followed.current) heading.current?.focus()
+    followed.current = false
+  }, [picked])
   const kinds = ['All', ...new Set(known.map((e) => e.kind))]
   const list = known.filter((e) => (kind === 'All' || e.kind === kind) && `${e.name} ${e.kind}`.toLowerCase().includes(query.trim().toLowerCase()))
   const entry = known.find((e) => e.id === picked) ?? known[0]
@@ -47,11 +55,15 @@ export function Codex({ entries }: { entries: CodexEntry[] }) {
       {entry ? (
         <article className="wg-codex-entry" key={entry.id}>
           <Sigil name={entry.sigil} />
-          <h3>{entry.name}</h3>
-          {entry.layers.map((l) => (l.after === 0 ? <p key={l.text}>{l.text}</p> : <Spoiler key={l.text} after={l.after}><p>{l.text}</p></Spoiler>))}
+          <h3 ref={heading} tabIndex={-1}>{entry.name}</h3>
+          {entry.layers.map((l, i) => {
+            if (l.after === 0) return <p key={i}>{l.text}</p>
+            if (!l.text && level >= l.after) return <p key={i} className="wg-note">Opening this passage</p>
+            return <Spoiler key={i} after={l.after} load={l.text ? undefined : () => peek ? peek(entry.id, l.after) : Promise.resolve('')}><p>{l.text}</p></Spoiler>
+          })}
           {entry.see?.length ? (
             <p className="wg-see">See also {entry.see.map((id) => known.find((e) => e.id === id)).filter((e) => e !== undefined).map((e, i) => (
-              <span key={e.id}>{i ? ', ' : ''}<button type="button" className="wg-link" onClick={() => setPicked(e.id)}>{e.name}</button></span>
+              <span key={e.id}>{i ? ', ' : ''}<button type="button" className="wg-link" onClick={() => { followed.current = true; setPicked(e.id) }}>{e.name}</button></span>
             ))}</p>
           ) : null}
         </article>

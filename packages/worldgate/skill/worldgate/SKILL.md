@@ -5,7 +5,7 @@ description: Use when building or changing a website for a story world, a game o
 
 # Worldgate
 
-1. Find out which buyer this is: author, game studio or AI product. Open that site in `app/` and its file in `content/`.
+1. Find out which buyer this is: author, game studio or AI product. Run `node scripts/make.mjs <author|game|product> <new folder>` and work there.
 2. Ask for the real material before writing any: book titles, shop links, dates, specs, a recorded agent run. Do not invent reviews, sales figures, dates or quotes.
 3. Edit the content file first. Change layout only when the content does not fit.
 4. Set the look with `data-world` and the tokens in `worldgate.css`. Keep text pairs at 4.5 to 1 or better. `pnpm test` checks this.

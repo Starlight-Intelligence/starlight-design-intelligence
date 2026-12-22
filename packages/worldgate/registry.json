@@ -84,6 +84,11 @@
           "target": "~/components/worldgate/game/quiz.tsx"
         },
         {
+          "path": "kit/game/road.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/game/road.tsx"
+        },
+        {
           "path": "kit/game/roster.tsx",
           "type": "registry:file",
           "target": "~/components/worldgate/game/roster.tsx"
@@ -147,6 +152,16 @@
           "path": "kit/world/map.tsx",
           "type": "registry:file",
           "target": "~/components/worldgate/world/map.tsx"
+        },
+        {
+          "path": "kit/world/slice.ts",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/slice.ts"
+        },
+        {
+          "path": "kit/world/source.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/source.tsx"
         },
         {
           "path": "kit/world/spoiler.tsx",

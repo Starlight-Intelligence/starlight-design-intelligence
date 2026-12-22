@@ -6,6 +6,7 @@ import { test } from 'node:test'
 import { BASES, crestFor, FRAMES, HEARTS } from '../kit/brand/crest-parts.ts'
 import { isle } from '../kit/world/isle.ts'
 import { allowed, search } from '../kit/world/find.ts'
+import { sliceWorld } from '../kit/world/slice.ts'
 import * as author from '../content/author.ts'
 import * as game from '../content/game.ts'
 import * as product from '../content/product.ts'
@@ -18,6 +19,20 @@ test('no answer source holds text a reader has not reached', () => {
     const known = JSON.stringify(allowed(author.codex, level))
     for (const e of author.codex) for (const l of e.layers) assert.equal(known.includes(JSON.stringify(l.text).slice(1, -1)), l.after <= level && (e.after ?? 0) <= level, `${e.name} at ${level}`)
   })
+})
+
+test('the page never carries a chapter the reader has not reached', () => {
+  const { codex, places, routes, family } = author.world
+  const has = (sent, text) => sent.includes(JSON.stringify(text).slice(1, -1))
+  author.steps.forEach((_, level) => {
+    const sent = JSON.stringify(sliceWorld(author.world, level))
+    for (const e of codex) for (const l of e.layers) if (l.after > level) assert.ok(!has(sent, l.text), `${e.name}, layer ${l.after}, at ${level}`)
+    for (const x of [...codex, ...places, ...routes, ...family]) if ((x.after ?? 0) > level) for (const t of [x.name, x.note]) if (t) assert.ok(!has(sent, t), `${t} at ${level}`)
+    for (const p of family) if ((p.parentsAfter ?? 0) > level) assert.ok(!has(sent, p.note), `${p.note} at ${level}`)
+  })
+  const all = sliceWorld(author.world, author.steps.length - 1)
+  assert.equal(all.missing, 0)
+  assert.deepEqual(all.codex, codex.map((e) => ({ ...e, see: e.see })))
 })
 
 test('asking about a later character finds nothing for a new reader', () => {

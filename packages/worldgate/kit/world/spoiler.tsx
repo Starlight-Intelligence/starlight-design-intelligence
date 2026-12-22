@@ -1,6 +1,6 @@
 'use client'
 import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
-import { createContext, type ReactNode, use, useCallback, useEffect, useMemo, useState } from 'react'
+import { createContext, type ReactNode, use, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 
 type Progress = { level: number; setLevel: (n: number) => void; steps: string[] }
 const Ctx = createContext<Progress | null>(null)
@@ -39,17 +39,30 @@ export function ProgressControl({ label = 'How far have you read?' }: { label?: 
 }
 
 /**
- * Hides its children until the reader has got that far. This is a courtesy to readers, not a lock:
- * the words are still in the page data. Keep real secrets on your server.
+ * Hides its children until the reader has got that far. Children passed in directly are still in the
+ * page data. Give it `load` instead and the words stay on your server until somebody asks for them.
  */
-export function Spoiler({ after, children }: { after: number; children: ReactNode }) {
+export function Spoiler({ after, children, load }: { after: number; children: ReactNode; load?: () => Promise<string> }) {
   const { level, steps } = useProgress()
   const [open, setOpen] = useState(false)
-  if (level >= after || open) return <div className="wg-revealed">{children}</div>
+  const [text, setText] = useState('')
+  const [failed, setFailed] = useState(false)
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => { if (open) box.current?.focus() }, [open])
+  const reveal = async () => {
+    setFailed(false)
+    try {
+      if (load) setText(await load())
+      setOpen(true)
+    } catch {
+      setFailed(true)
+    }
+  }
+  if (level >= after || open) return <div className="wg-revealed" ref={box} tabIndex={-1}>{text && level < after ? <p>{text}</p> : children}</div>
   return (
     <div className="wg-hidden">
       <p>Hidden until you finish {steps[after]}.</p>
-      <button type="button" className="wg-link" onClick={() => setOpen(true)}>Show it anyway</button>
+      <button type="button" className="wg-link" onClick={() => void reveal()}>{failed ? 'It did not load. Try again' : 'Show it anyway'}</button>
     </div>
   )
 }
