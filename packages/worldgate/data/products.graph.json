@@ -1,0 +1,16 @@
+{
+  "note": "Copy of one proposed row. The estate registry (graph/products.graph.json) is the authority once the row is accepted there.",
+  "products": [
+    {
+      "id": "worldgate",
+      "name": "Worldgate",
+      "brand": "Arcanea",
+      "stage": "building",
+      "listType": "template",
+      "priceHypothesis": { "band": "99-199", "currency": "EUR", "evidence": "none yet - the waitlist price_band field is the evidence" },
+      "buyer": "Fantasy authors and their designers, indie game studios, founders of AI products",
+      "mustBeat": ["React Bits Pro Ultimate", "Aceternity Pro", "Foxglove for Framer (free)", "Press Start for Framer", "BookBub Pro author sites"],
+      "waitlist": { "enabled": true, "publicCountThreshold": 50, "foundingCohort": 100 }
+    }
+  ]
+}
