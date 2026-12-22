@@ -7,7 +7,6 @@ orbit    a loop: the pearl travels once round the ring
 through  the ring opens like an eye and the camera goes through it
 day      a private office from first light to dusk, with the orbit as its sundial
 sun      a loop: early light moves through clear glass on paper
-star     a loop: Starlight's own mark, turning. This one never goes out with the kit
 """
 
 import argparse
@@ -82,7 +81,7 @@ def film_orbit():
 
 def film_through():
     """The page behind shows through the ring, so the inner edge is written down for every frame."""
-    night(glow=1.0)
+    night(glow=0.34)
     ring, pearl, place = orbit_ring(3.3)
     cam = camera((0, -14, 0), (0, 0, 0), 60 if TALL else 36)
     cam.data.sensor_fit = "HORIZONTAL"
@@ -194,8 +193,7 @@ def film_day():
     frame = orbit_frame(19, at=(x + 0.02, 0.30, 1.30))
     ring.matrix_world = frame
     ring.data.materials.append(graphite)
-    u = math.radians(-46)
-    pearl = sphere("pearl", 0.125, frame @ Vector((1.72 * math.cos(u), 1.72 * math.sin(u), 0)), pearl_material((0.10, 0.50, 0.51)))
+    pearl = sphere("pearl", 0.125, (0, 0, 0), pearl_material((0.10, 0.50, 0.51)))
 
     # The page that needs a person, with a line left open for a name.
     at = Matrix.Translation((x - (1.05 if TALL else 2.35), -1.55, 0.012)) @ Matrix.Rotation(math.radians(11), 4, "Z")
@@ -225,7 +223,7 @@ def film_day():
     for hidden in (shut, leaves):
         hidden.visible_camera = hidden.visible_diffuse = hidden.visible_glossy = hidden.visible_transmission = False
     lamp = area("lamp", (x - 3.4, -2.6, 3.1), (x - 2.2, -1.5, 0), (0.5, 0.5), 0, (1.0, 0.74, 0.46), 95)
-    fill = area("fill", (-5, -9, 5), (0, 1, 1), (8, 6), 0, (0.80, 0.88, 1.0))
+    fill = area("fill", (-5, -9, 5), (0, 1, 1), (8, 6), 0, (0.98, 0.96, 0.95))
 
     if TALL:
         camera((0.0, -12.5, 2.2), (0, 0.4, 2.15), 48, 4.0, (0, 0.2, 1.2))
@@ -233,20 +231,22 @@ def film_day():
         camera((-0.2, -11.2, 1.95), (0.0, 0.6, 1.42), 50, 4.0, (x, 0.2, 1.2))
 
     def pose(t):
+        u = math.radians(mix(-166, -16, smooth(t)))
+        pearl.location = frame @ Vector((1.72 * math.cos(u), 1.72 * math.sin(u), 0))
         side = math.radians(between([(0, -58.0), (0.5, 0.0), (1, 56.0)], t))
         high = math.radians(between([(0, 13.0), (0.46, 44.0), (0.86, 12.0), (1, 4.0)], t))
         toward = Vector((math.sin(side) * math.cos(high), -math.cos(side) * math.cos(high), math.sin(high)))
         data.color = between([(0, (1.0, 0.70, 0.44)), (0.22, (1.0, 0.90, 0.78)), (0.5, (1.0, 0.965, 0.92)), (0.74, (1.0, 0.80, 0.58)), (0.9, (1.0, 0.50, 0.26)), (1, (1.0, 0.40, 0.20))], t)
-        data.energy = between([(0, 4.6), (0.46, 5.4), (0.8, 4.4), (0.93, 1.3), (1, 0.0)], t)
+        data.energy = between([(0, 5.6), (0.46, 6.2), (0.8, 5.0), (0.93, 1.6), (1, 0.0)], t)
         sun.rotation_euler = toward.to_track_quat("Z", "Y").to_euler()
         # The window travels against the sun, the way its light really crosses a wall.
         middle = Vector((mix(x * 0.5 + 2.4, x * 0.5 - 2.4, smooth(t)), 2.6, between([(0, 2.0), (0.46, 0.9), (0.9, 2.1), (1, 2.1)], t)))
         turn = toward.to_track_quat("Z", "Y").to_matrix().to_4x4()
         shut.matrix_world = Matrix.Translation(middle + toward * 17) @ turn
         leaves.matrix_world = Matrix.Translation(middle + toward * 19) @ turn @ Matrix.Rotation(math.radians(2.2 * math.sin(t * 19)), 4, "Z")
-        sky.inputs["Color"].default_value = (*between([(0, (0.62, 0.70, 0.90)), (0.3, (0.86, 0.90, 0.98)), (0.7, (0.90, 0.89, 0.90)), (0.9, (0.42, 0.46, 0.72)), (1, (0.20, 0.27, 0.56))], t), 1)
-        sky.inputs["Strength"].default_value = between([(0, 0.26), (0.3, 0.46), (0.7, 0.42), (0.9, 0.17), (1, 0.115)], t)
-        fill.data.energy = between([(0, 90.0), (0.5, 170.0), (0.88, 60.0), (1, 26.0)], t)
+        sky.inputs["Color"].default_value = (*between([(0, (0.94, 0.92, 0.92)), (0.3, (1.0, 0.965, 0.90)), (0.7, (1.0, 0.95, 0.87)), (0.9, (0.48, 0.48, 0.70)), (1, (0.20, 0.27, 0.56))], t), 1)
+        sky.inputs["Strength"].default_value = between([(0, 0.52), (0.3, 0.74), (0.7, 0.62), (0.9, 0.19), (1, 0.115)], t)
+        fill.data.energy = between([(0, 150.0), (0.5, 210.0), (0.88, 60.0), (1, 26.0)], t)
         lamp.data.energy = 62 * smooth(t, 0.80, 0.94)
 
     return {"size": (1000, 2000) if TALL else (2400, 1500), "clear": False, "exposure": 0.35, "pose": pose, "bounce": 7}
@@ -268,60 +268,7 @@ def film_sun():
     return {"size": (1000, 1670) if TALL else (2400, 1600), "clear": False, "exposure": 0.3, "pose": pose, "sharp": True}
 
 
-def star_mesh(name, a, b, c, pinch=3.25, round_=1.12, steps=(720, 260)):
-    """A four-pointed body: concave from the front, softly rounded from the side."""
-    def power(v, e):
-        return math.copysign(abs(v) ** e, v)
-
-    nu, nv = steps
-    verts, faces = [], []
-    for j in range(nv + 1):
-        v = -math.pi / 2 + math.pi * j / nv
-        cv, sv = power(math.cos(v), round_), power(math.sin(v), round_)
-        for i in range(nu):
-            # Denser near the points, where the surface turns fastest.
-            q = 2 * math.pi * i / nu
-            u = q - 0.232 * math.sin(4 * q)
-            verts.append((a * cv * power(math.cos(u), pinch), -c * sv, b * cv * power(math.sin(u), pinch)))
-    for j in range(nv):
-        for i in range(nu):
-            k = (i + 1) % nu
-            faces.append((j * nu + i, j * nu + k, (j + 1) * nu + k, (j + 1) * nu + i))
-    mesh = bpy.data.meshes.new(name)
-    mesh.from_pydata(verts, [], faces)
-    mesh.validate()
-    mesh.shade_smooth()
-    mesh.update()
-    return link(bpy.data.objects.new(name, mesh))
-
-
-def film_star(kind="solid"):
-    """Starlight's own mark as an object, after the approved Midnight Meridian board."""
-    night((0, 0, 0), 1.0, 0.5, 1.0)
-    body = glass("body", (0.10, 0.30, 1.0), 1.1, 0.008, 300.0)
-    star = star_mesh("star", 2.15, 2.65, 0.92)
-    star.data.materials.append(body)
-    parts = [star]
-    if kind != "solid":
-        # A hollow body: the inside surface is a smaller star, so the light runs along the edges.
-        inner = star_mesh("inner", 2.15 * 0.80, 2.65 * 0.80, 0.92 * 0.66)
-        inner.data.flip_normals()
-        inner.data.materials.append(body)
-        parts.append(inner)
-    ring, pearl, place = orbit_ring(2.72)
-    camera((0, -20.5, 0.0), (0, 0, 0.0), 86)
-    frame = orbit_frame(24, at=(0, 0, -0.05))
-
-    def pose(t):
-        turn = Matrix.Rotation(math.radians(13 * math.sin(2 * math.pi * t)), 4, "Z") @ Matrix.Rotation(math.radians(3 * math.cos(2 * math.pi * t)), 4, "X")
-        for part in parts:
-            part.matrix_world = turn
-        place(frame, 56 - 360 * t)
-
-    return {"size": (2000, 1900), "clear": True, "exposure": -0.55, "pose": pose}
-
-
-FILMS = {"orbit": film_orbit, "through": film_through, "day": film_day, "star": film_star, "starhollow": lambda: film_star("hollow")}
+FILMS = {"orbit": film_orbit, "through": film_through, "day": film_day, "sun": film_sun}
 
 film = FILMS[opt.film]()
 name = opt.film + ("-tall" if TALL else "")
