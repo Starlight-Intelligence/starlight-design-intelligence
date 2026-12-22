@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 import { test } from 'node:test'
@@ -73,6 +75,25 @@ test('islands are closed, finite and repeatable', () => {
   const d = isle(7, 100, 100, 50, 30)
   assert.equal(d, isle(7, 100, 100, 50, 30))
   assert.ok(d.startsWith('M') && d.endsWith('Z') && !d.includes('NaN'))
+})
+
+test('an exported site has no trace of the other two', () => {
+  const sites = ['author', 'game', 'product']
+  for (const site of sites) {
+    const out = mkdtempSync(path.join(tmpdir(), 'worldgate-'))
+    try {
+      execFileSync(process.execPath, [path.join(root, 'scripts/make.mjs'), site, out])
+      const code = ['app', 'content'].flatMap((d) => readdirSync(path.join(out, d), { recursive: true }).map((f) => path.join(out, d, String(f)))).filter((f) => /\.tsx?$/.test(f))
+      for (const f of code) {
+        const text = readFileSync(f, 'utf8')
+        for (const s of sites) assert.ok(!new RegExp(`["'\`(]/${s}["'\`/?#)]`).test(text), `${site}: ${f} still points at /${s}`)
+        for (const s of sites) if (s !== site) assert.ok(!text.includes(`content/${s}'`), `${site}: ${f} still imports ${s}`)
+        assert.ok(!/["'`(]\/\/\w/.test(text) && !text.includes('A Worldgate template'), f)
+      }
+    } finally {
+      rmSync(out, { recursive: true, force: true })
+    }
+  }
 })
 
 test('a deletion always asks', () => {

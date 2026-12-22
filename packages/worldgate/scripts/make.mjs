@@ -26,12 +26,13 @@ if (site === 'author') { copy('app/api/ask'); copy('app/api/world') }
 
 // The site moves to the front of its own address, and the demo strip goes.
 const files = (dir) => readdirSync(path.join(out, dir), { recursive: true }).map((f) => path.join(dir, String(f))).filter((f) => statSync(path.join(out, f)).isFile())
-const links = new RegExp(`(["'\`(])/${site}(/?)(?=[^\\w-])`, 'g')
+const links = new RegExp(`(["'\`(])/${site}(?=([/?#"'\`)]))`, 'g')
 for (const f of [...files('app'), ...files('content')].filter((x) => /\.tsx?$/.test(x))) {
   const text = readFileSync(path.join(out, f), 'utf8')
     .replace(/\s*\{\/\* demo strip \*\/\}[\s\S]*?\{\/\* end demo strip \*\/\}/, '')
-    .replace(new RegExp(`(["'\`(])/${site}/`, 'g'), '$1/')
-    .replace(links, '$1/')
+    .replace(links, (_, quote, next) => (next === '/' ? quote : `${quote}/`))
+    .replace('const LIVE = false', 'const LIVE = Boolean(process.env.NEXT_PUBLIC_SITE_URL)')
+    .replace(/\/\/ The products here are invented.*\n/, '// Nothing is offered to search engines until you set your address.\n')
   writeFileSync(path.join(out, f), text)
 }
 
@@ -74,11 +75,28 @@ put('README.md', `# My ${site} site
 1. \`pnpm install\`, then \`pnpm dev\`.
 2. Put your own words in \`content/${site}.ts\`. Headlines that belong to one page are in that page, under \`app/(site)\`.
 3. Replace every picture below. They are demo art and are not licensed to you. Keep the file name and the shape.
-4. Give each \`<Signup>\` an \`endpoint\`: an address that takes a JSON post and answers 200. Until then each form says it is a demo.
+4. Give each \`<Signup>\` an \`endpoint\`: an address that takes a JSON post and answers 200. Until then each form says it is a demo. There is an example for Resend below.
 5. Set \`NEXT_PUBLIC_SITE_URL\` when you go live. Search engines are kept out until you do.
 
 | Picture | Pixels |
 |---|---|
 ${used.map((a) => `| \`public${a}\` | ${size(path.join(root, 'public', a))} |`).join('\n')}
+
+## A sign-up that sends to Resend
+
+Save this as \`app/api/letter/route.ts\`, set \`RESEND_API_KEY\` and \`RESEND_AUDIENCE_ID\`, and put \`endpoint="/api/letter"\` on the form. Try it with your own address first.
+
+\`\`\`ts
+export async function POST(req: Request) {
+  const { email, consent } = await req.json()
+  if (!consent || typeof email !== 'string' || !/^\\S+@\\S+\\.\\S+$/.test(email)) return new Response(null, { status: 400 })
+  const res = await fetch(\`https://api.resend.com/audiences/\${process.env.RESEND_AUDIENCE_ID}/contacts\`, {
+    method: 'POST',
+    headers: { Authorization: \`Bearer \${process.env.RESEND_API_KEY}\`, 'content-type': 'application/json' },
+    body: JSON.stringify({ email, unsubscribed: false }),
+  })
+  return new Response(null, { status: res.ok ? 200 : 502 })
+}
+\`\`\`
 `)
 console.log(`${site} site written to ${out}: ${files('app').length} app files, ${used.length} pictures to replace`)

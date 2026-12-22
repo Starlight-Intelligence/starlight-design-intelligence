@@ -32,7 +32,7 @@ That writes one site to its own folder: no other templates, no demo strip, its p
 
 Then put your words in `content/`, and the headlines that belong to one page in that page. Change the look in `kit/worldgate.css`: each world is one block of tokens, and the shadcn names are mapped, so shadcn parts follow.
 
-A `<Signup>` without an `endpoint` is a demo and says so. Give it any address that takes a JSON post and answers 200.
+A `<Signup>` without an `endpoint` is a demo and says so. Give it any address that takes a JSON post and answers 200. The README of an exported site has an example.
 
 To add only the parts to a Next.js 16 project: `node scripts/registry.mjs && pnpm registry:build`, then `npx shadcn@latest add ./public/r/worldgate.json`.
 

@@ -38,12 +38,14 @@ export function WorldSource({ first, endpoint, children }: { first: WorldSlice; 
     load(endpoint, level).then((w) => { if (live) setWorld(w) }, () => { if (live) setFailed(true) })
     return () => { live = false }
   }, [level, endpoint, first, tries])
+  // A lower step is always safe to show while the next one loads. A higher one never is.
+  const shown = world.level <= level ? world : first
   const peek = useCallback(async (id: string, after: number) => {
     const later = await load(endpoint, after)
     return later.codex.find((e) => e.id === id)?.layers.find((l) => l.after === after)?.text ?? ''
   }, [endpoint])
   return (
-    <Ctx value={{ world, peek }}>
+    <Ctx value={{ world: shown, peek }}>
       {failed ? <p role="alert">The next part of the world did not load. <button type="button" className="wg-link" onClick={() => setTries((n) => n + 1)}>Try again</button></p> : null}
       {children}
     </Ctx>

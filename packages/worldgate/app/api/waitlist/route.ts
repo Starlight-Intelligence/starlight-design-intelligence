@@ -8,7 +8,7 @@ const closed = () => Response.json({ error: open ? 'We could not confirm your pl
 /** Below the public threshold the size of the list stays private, so nothing that reveals it leaves here. */
 function quiet(body: object) {
   const out: Record<string, unknown> = { ...body }
-  if ('publicCount' in out && out.publicCount === null) for (const k of ['count', 'foundingSeatsLeft', 'foundingCohort']) delete out[k]
+  if (typeof out.publicCount !== 'number') for (const k of ['count', 'foundingSeatsLeft', 'foundingCohort']) delete out[k]
   return out
 }
 

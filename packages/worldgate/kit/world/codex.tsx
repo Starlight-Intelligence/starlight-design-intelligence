@@ -63,7 +63,7 @@ export function Codex({ entries, peek }: { entries: CodexEntry[]; peek?: (id: st
           })}
           {entry.see?.length ? (
             <p className="wg-see">See also {entry.see.map((id) => known.find((e) => e.id === id)).filter((e) => e !== undefined).map((e, i) => (
-              <span key={e.id}>{i ? ', ' : ''}<button type="button" className="wg-link" onClick={() => { followed.current = true; setPicked(e.id) }}>{e.name}</button></span>
+              <span key={e.id}>{i ? ', ' : ''}<button type="button" className="wg-link" onClick={() => { if (e.id === picked) heading.current?.focus(); else { followed.current = true; setPicked(e.id) } }}>{e.name}</button></span>
             ))}</p>
           ) : null}
         </article>

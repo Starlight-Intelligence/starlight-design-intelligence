@@ -12,6 +12,7 @@ export function AskTheWorld({ endpoint, suggestions, onSource }: { endpoint: str
   const { level, steps } = useProgress()
   const [question, setQuestion] = useState('')
   const [asked, setAsked] = useState('')
+  const [at, setAt] = useState({ level, turn: 0 })
   const [answer, setAnswer] = useState('')
   const [sources, setSources] = useState<Source[]>([])
   const [state, setState] = useState<'idle' | 'reading' | 'done' | 'failed'>('idle')
@@ -28,7 +29,8 @@ export function AskTheWorld({ endpoint, suggestions, onSource }: { endpoint: str
   }
   // An answer belongs to the step it was asked at. Going back a book must not leave it on the page.
   useEffect(() => clear, [level])
-  useEffect(() => { if (asked) box.current?.focus() }, [asked])
+  useEffect(() => { if (at.turn) box.current?.focus() }, [at.turn])
+  const open = state !== 'idle' && at.level === level
 
   const ask = async (q: string) => {
     const text = q.trim()
@@ -37,6 +39,7 @@ export function AskTheWorld({ endpoint, suggestions, onSource }: { endpoint: str
     const control = new AbortController()
     abort.current = control
     setAsked(text)
+    setAt((a) => ({ level, turn: a.turn + 1 }))
     setQuestion('')
     setAnswer('')
     setSources([])
@@ -68,7 +71,7 @@ export function AskTheWorld({ endpoint, suggestions, onSource }: { endpoint: str
         <label className="wg-field"><span>Ask about this world</span><input ref={field} value={question} maxLength={240} onChange={(e) => setQuestion(e.target.value)} /></label>
         <button type="submit" className="wg-button">Ask</button>
       </form>
-      {state === 'idle' ? (
+      {!open ? (
         <ul className="wg-suggest">{suggestions.map((s) => <li key={s}><button type="button" onClick={() => void ask(s)}>{s}</button></li>)}</ul>
       ) : (
         <div className="wg-answer" ref={box} tabIndex={-1} aria-live="polite" aria-busy={state === 'reading'}>

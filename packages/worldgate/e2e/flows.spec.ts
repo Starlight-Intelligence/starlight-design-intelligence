@@ -42,6 +42,18 @@ test('an agent can use the world page through the bridge', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Saltless' })).toHaveCount(0)
 })
 
+test('putting it back also closes what the agent opened', async ({ page }) => {
+  await page.goto('/author/world')
+  await page.getByRole('radio', { name: 'The Falling Country' }).or(page.getByRole('button', { name: 'The Falling Country' })).first().click()
+  await page.getByRole('button', { name: 'Hallowmere' }).click()
+  await page.getByRole('button', { name: 'Watch it use this page' }).click()
+  await expect(page.getByRole('heading', { name: 'Saltless' }).first()).toBeVisible()
+  await page.getByRole('button', { name: 'Put it back' }).click()
+  await expect(page.getByText('Your settings are back as they were.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Hallowmere', pressed: true })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Saltless', pressed: false }).first()).toBeVisible()
+})
+
 test('an agent can prepare a mandate, and the page reads it back', async ({ page }) => {
   await page.goto('/product')
   await page.getByRole('button', { name: 'Watch it use this page' }).click()

@@ -24,9 +24,9 @@ export const game = {
 }
 
 export const phases: Phase[] = [
-  { id: 'announced', name: 'Announcement', headline: 'Coming to PC in 2027', action: { label: 'Wishlist on Steam', href: '#wishlist' }, second: { label: 'Join a playtest', href: '#playtest' }, note: 'A wishlist sends you one email, on the day it is out.', stop: 1 },
-  { id: 'demo', name: 'Demo week', headline: 'The first night is free to play', action: { label: 'Play the demo', href: '#wishlist' }, second: { label: 'Wishlist on Steam', href: '#wishlist' }, note: 'About ninety minutes. Your save carries over to the full game.', stop: 2 },
-  { id: 'launch', name: 'Launch', headline: 'Out now on PC', action: { label: 'Buy on Steam', href: '#wishlist' }, second: { label: 'Read the patch notes', href: '/game/devlog' }, note: 'One purchase covers all four players in your house.', stop: 3 },
+  { id: 'announced', name: 'Announcement', headline: 'Coming to PC in 2027', action: { label: 'Wishlist on Steam', href: '/game#wishlist' }, second: { label: 'Join a playtest', href: '/game#playtest' }, note: 'A wishlist sends you one email, on the day it is out.', stop: 1 },
+  { id: 'demo', name: 'Demo week', headline: 'The first night is free to play', action: { label: 'Play the demo', href: '/game#wishlist' }, second: { label: 'Wishlist on Steam', href: '/game#wishlist' }, note: 'About ninety minutes. Your save carries over to the full game.', stop: 2 },
+  { id: 'launch', name: 'Launch', headline: 'Out now on PC', action: { label: 'Buy on Steam', href: '/game#wishlist' }, second: { label: 'Read the patch notes', href: '/game/devlog' }, note: 'One purchase covers all four players in your house.', stop: 3 },
 ]
 
 export const heroes: Hero[] = [

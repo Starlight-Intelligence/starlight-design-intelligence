@@ -80,9 +80,9 @@ export const drafts: Draft[] = [
 ]
 
 export const editions: Edition[] = [
-  { name: 'Hardback', price: '€24', when: '14 October 2027', href: '#stores', action: 'Pre-order hardback', has: { 'Map endpapers': true, 'Signed by the author': false, 'Sprayed edges': false, 'New short story': false, 'Your name in the book': false } },
-  { name: 'Tidewright edition', price: '€49', when: 'Ships October 2027', href: '#stores', action: 'Reserve this edition', has: { 'Map endpapers': 'In foil', 'Signed by the author': true, 'Sprayed edges': 'Sea to sky', 'New short story': true, 'Your name in the book': false } },
-  { name: 'Patron edition', price: '€140', when: 'Ships November 2027', href: '#stores', action: 'Become a patron', has: { 'Map endpapers': 'In foil', 'Signed by the author': 'With a line of your choice', 'Sprayed edges': 'Painted by hand', 'New short story': true, 'Your name in the book': true } },
+  { name: 'Hardback', price: '€24', when: '14 October 2027', href: '/author/books/the-last-dry-season#stores', action: 'Pre-order hardback', has: { 'Map endpapers': true, 'Signed by the author': false, 'Sprayed edges': false, 'New short story': false, 'Your name in the book': false } },
+  { name: 'Tidewright edition', price: '€49', when: 'Ships October 2027', href: '/author/books/the-last-dry-season#stores', action: 'Reserve this edition', has: { 'Map endpapers': 'In foil', 'Signed by the author': true, 'Sprayed edges': 'Sea to sky', 'New short story': true, 'Your name in the book': false } },
+  { name: 'Patron edition', price: '€140', when: 'Ships November 2027', href: '/author/books/the-last-dry-season#stores', action: 'Become a patron', has: { 'Map endpapers': 'In foil', 'Signed by the author': 'With a line of your choice', 'Sprayed edges': 'Painted by hand', 'New short story': true, 'Your name in the book': true } },
 ]
 export const editionRows = ['Map endpapers', 'Signed by the author', 'Sprayed edges', 'New short story', 'Your name in the book']
 
