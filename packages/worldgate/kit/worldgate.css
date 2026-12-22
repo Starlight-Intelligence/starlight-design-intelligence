@@ -120,7 +120,7 @@
 .wg-lineage { margin: 0; }
 .wg-lineage figcaption { font: var(--wg-weight) 1.5rem/1.2 var(--wg-display); margin-bottom: 1rem; }
 .wg-lineage-scroll { overflow-x: auto; }
-.wg-lineage svg { width: 100%; height: auto; display: block; }
+.wg-lineage svg { width: 100%; height: auto; display: block; margin-inline: auto; }
 .wg-line { fill: none; stroke: var(--wg-metal); stroke-width: 1.6; }
 .wg-plate { fill: var(--wg-surface); stroke: var(--wg-metal); stroke-width: 1.2; }
 .wg-name { font: 700 17px var(--wg-body); fill: var(--wg-ink); }
@@ -135,7 +135,7 @@
 .wg-asked { font: var(--wg-weight) 1.35rem/1.25 var(--wg-display); }
 .wg-agent { display: grid; gap: 0.9rem; justify-items: start; padding: clamp(1.2rem, 3vw, 2rem); color: var(--wg-ink); background: color-mix(in oklab, var(--wg-glow) 13%, var(--wg-surface)); }
 .wg-agent-ask { font: var(--wg-weight) 1.3rem/1.3 var(--wg-display); }
-.wg-agent ol { margin: 0; padding-left: 1.3rem; min-height: 6.6em; }
+.wg-agent ol { margin: 0; padding-left: 1.3rem; }
 .wg-agent li { animation: wg-ink 400ms ease-out; }
 
 /* Books */
@@ -190,8 +190,8 @@
 .wg-launch { display: grid; gap: 0.9rem; animation: wg-ink 500ms ease-out; }
 .wg-launch-line { font: var(--wg-weight) 1.7rem/1.2 var(--wg-display); }
 .wg-roster { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(1.4rem, 5vw, 4.5rem); align-items: center; }
-.wg-roster-stage { position: relative; aspect-ratio: 5 / 8; max-height: 46rem; justify-self: end; width: 100%; -webkit-mask: radial-gradient(ellipse 62% 60% at 50% 50%, #000 62%, transparent 100%); mask: radial-gradient(ellipse 62% 60% at 50% 50%, #000 62%, transparent 100%); }
-.wg-roster-stage img { object-fit: cover; opacity: 0; transform: translateX(4%); transition: opacity 500ms, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.wg-roster-stage { position: relative; aspect-ratio: 5 / 8; max-height: 46rem; justify-self: end; width: 100%; mask: linear-gradient(0deg, transparent, #000 20% 95%, transparent), linear-gradient(90deg, transparent, #000 16% 84%, transparent); mask-composite: intersect; }
+.wg-roster-stage img { object-fit: cover; object-position: 50% 0; opacity: 0; transform: translateX(4%); transition: opacity 500ms, transform 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 .wg-roster-stage img[data-on] { opacity: 1; transform: none; }
 .wg-roster-text > div { display: grid; gap: 0.8rem; margin-top: 1.8rem; }
 .wg-roster-text h3 { font-size: clamp(2.4rem, 1.6rem + 2.8vw, 4rem); line-height: 1; }
@@ -233,7 +233,7 @@
 .wg-mandate li > div:first-child { flex: 1 1 18rem; }
 .wg-mandate li p { color: var(--wg-muted); }
 .wg-locked { flex: 0 1 17rem; font-weight: 600; }
-.wg-mandate-read { max-width: none; padding: 1.4rem clamp(1.1rem, 3vw, 2rem); background: var(--wg-ink); color: var(--wg-bg); font-size: 1.15em; }
+.wg-mandate .wg-mandate-read { max-width: none; padding: 1.4rem clamp(1.1rem, 3vw, 2rem); background: var(--wg-ink); color: var(--wg-bg); font-size: 1.15em; }
 .wg-pricing { display: grid; gap: 1.6rem; }
 .wg-pricing-ask label { display: block; font: var(--wg-weight) 1.35rem/1.3 var(--wg-display); font-stretch: var(--wg-wide); }
 .wg-pricing-ask output { color: var(--wg-accent); font-variant-numeric: tabular-nums; }
@@ -261,6 +261,8 @@
 /* Crest */
 .wg-forge { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: 1px solid var(--wg-line); }
 .wg-forge-stage { display: grid; place-items: center; align-content: center; gap: 1.4rem; padding: clamp(1.6rem, 5vw, 4rem); background: radial-gradient(circle at 50% 42%, #27304f, #0c1020 70%); color: #f4f0e8; text-align: center; }
+/* Obsidian is nearly black, so it needs a lighter room to stand in. */
+.wg-forge-stage[data-material='obsidian'] { background: radial-gradient(circle at 50% 42%, #7280ad, #232b4a 72%); }
 .wg-forge-stage .wg-crest { max-width: 21rem; }
 .wg-forge-stage p { font: 400 clamp(1.5rem, 1rem + 1.8vw, 2.5rem)/1.15 var(--font-marcellus), serif; overflow-wrap: anywhere; }
 .wg-forge-controls { padding: clamp(1.4rem, 4vw, 3rem); display: grid; gap: 1.3rem; align-content: center; background: var(--wg-surface); }
@@ -270,6 +272,7 @@
 .wg-swatches label { position: relative; display: grid; justify-items: center; gap: 0.3rem; font-size: 0.88rem; cursor: pointer; padding: 0.6rem 0.2rem; }
 .wg-swatches input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
 .wg-swatches .wg-crest { width: 3rem; }
+.wg-swatches input[value='obsidian'] + .wg-crest { filter: drop-shadow(0 0 1px #d8bd8a) drop-shadow(0 0 7px #8fa0d8); }
 .wg-swatches label:has(:checked) { background: var(--wg-raised); box-shadow: inset 0 -3px var(--wg-accent); }
 .wg-swatches label:has(:focus-visible) { outline: 3px solid var(--wg-accent); }
 

@@ -4,10 +4,11 @@ import { useProgress } from './spoiler'
 export type Person = { id: string; name: string; note: string; row: number; col: number; parents?: string[]; after?: number; parentsAfter?: number }
 
 /** A family tree that keeps its secrets. Hidden links are drawn as unknown until the reader gets there. */
-export function Lineage({ people, columns, title }: { people: Person[]; columns: number; title: string }) {
+export function Lineage({ people, title }: { people: Person[]; title: string }) {
   const { level } = useProgress()
   const cw = 200
   const rh = 128
+  const columns = Math.max(...people.map((p) => p.col)) + 1
   const rows = Math.max(...people.map((p) => p.row)) + 1
   const known = people.filter((p) => (p.after ?? 0) <= level)
   const at = (p: Person) => ({ x: p.col * cw + cw / 2, y: p.row * rh + 40 })
@@ -15,7 +16,7 @@ export function Lineage({ people, columns, title }: { people: Person[]; columns:
     <figure className="wg-lineage">
       <figcaption>{title}</figcaption>
       <div className="wg-lineage-scroll" tabIndex={0} role="group" aria-label={title}>
-        <svg viewBox={`0 0 ${columns * cw} ${rows * rh}`} style={{ minWidth: columns * 140 }} role="list">
+        <svg viewBox={`0 0 ${columns * cw} ${rows * rh}`} style={{ minWidth: columns * 140, maxWidth: columns * cw }} role="list">
           {known.flatMap((p) => {
             if (!p.parents || (p.parentsAfter ?? 0) > level) return []
             const b = at(p)

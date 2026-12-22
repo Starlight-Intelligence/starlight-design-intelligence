@@ -20,7 +20,8 @@ export function Shell({ world, name, home, crest, material, nav, over, children,
       <div style={{ position: 'relative' }}>
         <header className="bar" data-over={over ? '' : undefined}>
           <Link className="brand" href={home}><Crest name={name} spec={crest} material={material} role="presentation" aria-label={undefined} />{name}</Link>
-          <nav aria-label={name}><NavLinks items={nav} /></nav>
+          <button type="button" className="menu-button" popoverTarget="site-menu">Menu</button>
+          <nav id="site-menu" popover="auto" aria-label={name}><NavLinks items={nav} /></nav>
         </header>
         <main id="main">{children}</main>
       </div>

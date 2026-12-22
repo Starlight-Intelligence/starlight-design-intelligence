@@ -13,8 +13,8 @@ for (const url of PAGES) {
     await expect(page.locator('h1')).toHaveCount(1)
     // Walk down the page so lazy pictures load before the picture is taken.
     await page.evaluate(async () => {
-      for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)) }
-      window.scrollTo(0, 0)
+      for (let y = 0; y < document.body.scrollHeight; y += 700) { window.scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 60)) }
+      window.scrollTo({ top: 0, behavior: 'instant' })
     })
     await page.waitForLoadState('networkidle')
     const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)

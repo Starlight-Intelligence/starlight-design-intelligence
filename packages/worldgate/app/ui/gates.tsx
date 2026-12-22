@@ -42,7 +42,7 @@ export function Gates() {
         </div>
       </div>
       <ul className="gate-stack">
-        {GATES.map((g) => <li key={g.href}><Link href={g.href}><Image src={g.art} alt="" width={722} height={1050} sizes="(max-width: 760px) 100vw, 1px" /><span>{g.label}</span></Link></li>)}
+        {GATES.map((g) => <li key={g.href}><Link href={g.href}><Image src={g.art} alt="" width={722} height={1050} sizes="(max-width: 760px) 33vw, 240px" /><span>{g.label}</span></Link></li>)}
       </ul>
     </section>
   )
