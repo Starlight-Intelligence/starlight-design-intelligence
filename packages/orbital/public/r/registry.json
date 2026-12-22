@@ -6,7 +6,7 @@
     {
       "name": "styles",
       "title": "Styles and tokens",
-      "description": "The three expressions, the type, and the look of every part. Import components/orbital/styles/index.css once. With Tailwind, import tailwind.css from the same folder as well.",
+      "description": "The three looks, the type, and the style of every part. Import components/orbital/styles/index.css once. With Tailwind, import tailwind.css from the same folder as well.",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.24"
       ],
@@ -21,6 +21,11 @@
           "path": "kit/styles/base.css",
           "type": "registry:file",
           "target": "~/components/orbital/styles/base.css"
+        },
+        {
+          "path": "kit/styles/film.css",
+          "type": "registry:file",
+          "target": "~/components/orbital/styles/film.css"
         },
         {
           "path": "kit/styles/index.css",
@@ -511,17 +516,121 @@
       ]
     },
     {
+      "name": "gate",
+      "title": "Gate",
+      "description": "The first screen is a ring of glass. Scrolling takes a visitor through it and into a product that is already working.",
+      "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with orbit or through. Use it: Once, on the first page of something you can show at work. Avoid: On a page people come back to every day, or with nothing real behind the ring.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/site/Gate.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/Gate.tsx"
+        },
+        {
+          "path": "kit/site/Loop.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/Loop.tsx"
+        },
+        {
+          "path": "kit/site/film.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/film.ts"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "film",
+      "title": "Film",
+      "description": "A film that keeps its place and moves with the scroll, while short lines come and go beside it.",
+      "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with day. Use it: For one thing that happens over time, such as a day, a journey or a build. Avoid: For a list of features, or for more than four moments.",
+      "dependencies": [],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/site/Film.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/Film.tsx"
+        },
+        {
+          "path": "kit/site/film.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/film.ts"
+        }
+      ]
+    },
+    {
+      "name": "loop",
+      "title": "Loop",
+      "description": "A still that comes to life while somebody is looking at it.",
+      "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with sun. Use it: For slow light, or for a short recording of a product at work. Avoid: Two on one screen, or anything a person has to follow to understand the page.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/site/Loop.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/Loop.tsx"
+        },
+        {
+          "path": "kit/site/film.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/film.ts"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
+        }
+      ]
+    },
+    {
       "name": "crossing",
       "title": "Crossing",
-      "description": "A headline threaded through a glass ring. The near half tints the words it covers.",
-      "docs": "Needs the styles item. Copy these pictures from public/orbital/art: ring-light.webp, ring-light-1100.webp, ring-shape.webp, ring-shape-1100.webp. Use it: Once, on the first screen of the first page. Avoid: Headlines longer than four words, or on a light ground.",
-      "dependencies": [],
+      "description": "A headline threaded through a glass ring. The near half tints the words it covers, and the pearl travels round.",
+      "docs": "Needs the styles item. Copy these pictures from public/orbital/art: ring-light.webp, ring-light-1100.webp, ring-shape.webp, ring-shape-1100.webp. Copy the films from public/orbital/film: every file whose name starts with orbit. Use it: Once, on the first screen of the first page. Avoid: Headlines longer than four words, or on a light ground.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
       "type": "registry:block",
       "files": [
         {
           "path": "kit/site/Crossing.tsx",
           "type": "registry:file",
           "target": "~/components/orbital/site/Crossing.tsx"
+        },
+        {
+          "path": "kit/site/CrossingFilm.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/CrossingFilm.tsx"
+        },
+        {
+          "path": "kit/site/Loop.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/Loop.tsx"
+        },
+        {
+          "path": "kit/site/film.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/site/film.ts"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
         }
       ]
     },
