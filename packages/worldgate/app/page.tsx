@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { codex, steps } from '@/content/author'
+import { steps, world } from '@/content/author'
 import { CrestForge } from '@/kit/brand/crest-forge'
 import { Sigil } from '@/kit/brand/sigil'
-import { Codex } from '@/kit/world/codex'
+import { sliceWorld } from '@/kit/world/slice'
+import { SourcedCodex, WorldSource } from '@/kit/world/source'
 import { ProgressControl, ProgressProvider } from '@/kit/world/spoiler'
 import { PARTS } from './parts/list'
 import { Gates } from './ui/gates'
@@ -12,8 +13,8 @@ import { WaitlistForm } from './waitlist/WaitlistForm'
 
 const doors = [
   { title: 'For the author with a series', art: '/art/gate-castle.webp', w: 722, h: 1088, alt: 'A stone arch opening on a castle above waterfalls', href: '/author', go: 'Visit Odile Brandt’s site', text: 'Readers arrive in the middle of a story. This site finds out how far they have read, then shows them a world that stops exactly there.', has: ['A map and codex that hide spoilers', 'Two reading orders, first pages, three editions', 'Press page with copy-ready bios and advance-reader sign-up'] },
-  { title: 'For the studio with a game to announce', art: '/art/gate-forest.webp', w: 732, h: 1019, alt: 'A stone arch opening on a forest with glowing crystals', href: '/game', go: 'Visit Wyrmroot', text: 'Announcement, demo and launch are the same site on three different days. Change one setting and every button follows.', has: ['Characters, system requirements and a road to launch', 'A sorting quiz players can share', 'Devlog, studio page and a press kit without an email chain'] },
-  { title: 'For the product that acts on its own', art: '/art/gate-city.webp', w: 727, h: 1009, alt: 'A stone arch opening on a city at night', href: '/product', go: 'Visit Wardline', text: 'People have been burned by software that promised too much. Show them one real night of work, including the part where it stopped and asked.', has: ['A run log with evidence for every step', 'A mandate the buyer sets, read back in plain words', 'Pricing that shows the sum'] },
+  { title: 'For the studio with a game to announce', art: '/art/gate-forest.webp', w: 732, h: 1019, alt: 'A stone arch opening on a forest with glowing crystals', href: '/game', go: 'Visit Wyrmroot', text: 'Announcement, demo and launch are the same site on three different days. Change one setting and the buttons, the road and the sign-up follow.', has: ['Characters, system requirements and a road to launch', 'A sorting quiz players can share', 'Devlog, studio page and a press kit without an email chain'] },
+  { title: 'For the product that acts on its own', art: '/art/gate-city.webp', w: 727, h: 1009, alt: 'A stone arch opening on a city at night', href: '/product', go: 'Visit Wardline', text: 'People have been burned by software that promised too much. Show them a night of work, including the part where it stopped and asked.', has: ['A run log with evidence for every step', 'A mandate the buyer sets, read back in plain words', 'Pricing that shows the sum'] },
 ]
 
 export default function Home() {
@@ -38,7 +39,7 @@ export default function Home() {
             <p className="lede">Tell the codex how far you have read and it grows with you. Change the setting and watch entries appear, and old ones gain a second meaning.</p>
           </div>
           <ProgressProvider steps={steps} storageKey="wg-home">
-            <div className="stack"><ProgressControl /><div className="wide"><Codex entries={codex} /></div></div>
+            <WorldSource first={sliceWorld(world, 0)} endpoint="/api/world"><div className="stack"><ProgressControl /><div className="wide"><SourcedCodex /></div></div></WorldSource>
           </ProgressProvider>
         </div>
       </section>

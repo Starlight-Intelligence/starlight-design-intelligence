@@ -15,9 +15,8 @@ import { Mandate } from '@/kit/product/mandate'
 import { Pricing } from '@/kit/product/pricing'
 import { RunLog } from '@/kit/product/run-log'
 import { AskTheWorld } from '@/kit/world/ask'
-import { Codex } from '@/kit/world/codex'
-import { Lineage } from '@/kit/world/lineage'
-import { WorldMap } from '@/kit/world/map'
+import { sliceWorld } from '@/kit/world/slice'
+import { SourcedCodex, SourcedLineage, SourcedMap, WorldSource } from '@/kit/world/source'
 import { ProgressControl, ProgressProvider, Spoiler } from '@/kit/world/spoiler'
 import { KitShell } from '../ui/kit-shell'
 import { PARTS } from './list'
@@ -27,9 +26,9 @@ export const metadata: Metadata = { title: 'Every part, working | Worldgate' }
 const sample = author.books[0]!
 const stage: Record<string, { world: string; show: ReactNode }> = {
   progress: { world: 'castle', show: <div className="stack"><ProgressControl /><Spoiler after={1}><p>He puts it down in chapter one, and does not pick it up again.</p></Spoiler></div> },
-  map: { world: 'castle', show: <WorldMap title="Hallow" places={author.places} routes={author.routes} /> },
-  codex: { world: 'castle', show: <Codex entries={author.codex} /> },
-  lineage: { world: 'castle', show: <Lineage title="The Orrin line" people={author.family} /> },
+  map: { world: 'castle', show: <SourcedMap title="Hallow" /> },
+  codex: { world: 'castle', show: <SourcedCodex /> },
+  lineage: { world: 'castle', show: <SourcedLineage title="The Orrin line" /> },
   ask: { world: 'castle', show: <AskTheWorld endpoint="/api/ask" suggestions={['Who is Master Teague?', 'What is the Stair?']} /> },
   order: { world: 'castle', show: <ReadingOrder books={author.books} paths={author.paths} /> },
   sampler: { world: 'castle', show: <Sampler title={sample.title} chapter={sample.sample!.chapter} paragraphs={sample.sample!.paragraphs} /> },
@@ -46,7 +45,7 @@ const stage: Record<string, { world: string; show: ReactNode }> = {
 export default function Parts() {
   return (
     <KitShell>
-      <ProgressProvider steps={author.steps} storageKey="wg-parts">
+      <ProgressProvider steps={author.steps} storageKey="wg-parts"><WorldSource first={sliceWorld(author.world, 0)} endpoint="/api/world">
         <div className="wrap section">
           <div className="head">
             <h1>Every part, working</h1>
@@ -62,9 +61,9 @@ export default function Parts() {
               </div>
             </section>
           ))}
-          <CopyBlock title="Install everything" text="npx shadcn@latest add ./public/r/worldgate.json" />
+          <CopyBlock count={false} title="Install everything" text="npx shadcn@latest add ./public/r/worldgate.json" />
         </div>
-      </ProgressProvider>
+      </WorldSource></ProgressProvider>
     </KitShell>
   )
 }

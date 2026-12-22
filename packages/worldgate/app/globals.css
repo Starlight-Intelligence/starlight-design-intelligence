@@ -80,7 +80,7 @@ a { color: inherit; }
 .shops { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.7rem; }
 
 /* Game site */
-.wood { position: relative; min-height: max(100svh, 44rem); display: grid; grid-template-rows: auto 1fr; overflow: hidden; isolation: isolate; }
+.wood { position: relative; min-height: max(100svh - 4rem, 42rem); display: grid; grid-template-rows: auto 1fr; overflow: hidden; isolation: isolate; }
 .wood-art { position: absolute; inset: clamp(5rem, 9vw, 11rem) 0 0; z-index: -1; -webkit-mask: linear-gradient(180deg, transparent, #000 26%); mask: linear-gradient(180deg, transparent, #000 26%); }
 .wood-art img { object-fit: cover; object-position: 50% 0; }
 .wood-art::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, var(--wg-bg) 6%, rgb(4 25 27 / 0.82) 24%, transparent 48%), linear-gradient(rgb(8 60 56 / 0.24), rgb(8 60 56 / 0.24)); }

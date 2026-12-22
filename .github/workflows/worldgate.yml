@@ -21,7 +21,7 @@ jobs:
         with: { package_json_file: packages/worldgate/package.json }
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
-      - run: pnpm install --no-frozen-lockfile && mkdir -p evidence && cp pnpm-lock.yaml evidence/
+      - run: pnpm install --frozen-lockfile && mkdir -p evidence
       - run: node scripts/registry.mjs && git diff --exit-code registry.json
       - run: pnpm test
       - run: pnpm exec next typegen && pnpm typecheck
@@ -29,6 +29,7 @@ jobs:
       - run: pnpm registry:build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
+      - run: (pnpm start -p 3221 > /dev/null 2>&1 &) && node scripts/links.mjs http://127.0.0.1:3221
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -37,3 +38,24 @@ jobs:
             packages/worldgate/test-results/
             packages/worldgate/evidence/
           retention-days: 14
+  single-site:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix: { site: [author, game, product] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/worldgate/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: node scripts/make.mjs ${{ matrix.site }} "$RUNNER_TEMP/site"
+      - name: Install, build and follow every link
+        run: |
+          cp scripts/links.mjs "$RUNNER_TEMP/links.mjs"
+          cd "$RUNNER_TEMP/site"
+          pnpm install --frozen-lockfile
+          pnpm build
+          (pnpm start -p 3230 > /dev/null 2>&1 &)
+          node "$RUNNER_TEMP/links.mjs" http://127.0.0.1:3230
