@@ -179,106 +179,177 @@ def pearl_material(colour, glow=0.0):
     return principled("pearl", **{"Base Color": (*colour, 1), "Roughness": 0.08, "Transmission Weight": 0.45, "IOR": 1.5, "Coat Weight": 1.0, "Coat Roughness": 0.02, "Subsurface Weight": 0.25, "Emission Color": (*colour, 1), "Emission Strength": glow})
 
 
-def night_lights(k=1.0):
-    area("bronze", (-6.2, -2.4, 2.6), (0, 0, 0), (0.7, 5.5), 620 * k, (1.0, 0.63, 0.34))
-    area("cobalt", (5.6, -2.2, 1.4), (0.6, 0, 0), (2.6, 5.0), 820 * k, (0.10, 0.32, 1.0))
-    area("sky", (1.2, 0.4, 6.4), (0, 0, 0), (7.0, 0.5), 540 * k, (0.78, 0.90, 1.0))
-    area("rim", (0.4, 6.4, 1.2), (0, 0, 0), (9.0, 0.35), 460 * k, (0.55, 0.78, 1.0))
-    area("low", (-1.0, -3.4, -4.4), (0, 0, 0), (6.0, 0.3), 180 * k, (0.35, 0.60, 1.0))
+def light_field(lobes, seen=(0, 0, 0), streak=0.0):
+    """A studio made only of soft lights. Each lobe is (direction, tightness, colour, power).
+    The camera sees `seen` instead, so glass is lit by the field while the page behind it stays flat."""
+    w = bpy.data.worlds.new("field")
+    w.use_nodes = True
+    tree, n = w.node_tree, w.node_tree.nodes
+    link_up = tree.links.new
+    coord = n.new("ShaderNodeTexCoord")
+    total = None
+    for direction, tight, colour, power in lobes:
+        dot = n.new("ShaderNodeVectorMath")
+        dot.operation = "DOT_PRODUCT"
+        dot.inputs[1].default_value = Vector(direction).normalized()
+        link_up(coord.outputs["Generated"], dot.inputs[0])
+        fall = n.new("ShaderNodeMath")
+        fall.operation = "MULTIPLY_ADD"
+        fall.inputs[1].default_value, fall.inputs[2].default_value = tight, -tight
+        link_up(dot.outputs["Value"], fall.inputs[0])
+        lobe = n.new("ShaderNodeMath")
+        lobe.operation = "EXPONENT"
+        link_up(fall.outputs[0], lobe.inputs[0])
+        tint = n.new("ShaderNodeVectorMath")
+        tint.operation = "SCALE"
+        tint.inputs[0].default_value = [c * power for c in colour]
+        link_up(lobe.outputs[0], tint.inputs["Scale"])
+        if total is None:
+            total = tint
+        else:
+            add = n.new("ShaderNodeVectorMath")
+            add.operation = "ADD"
+            link_up(total.outputs[0], add.inputs[0])
+            link_up(tint.outputs[0], add.inputs[1])
+            total = add
+    if streak:
+        stretch = n.new("ShaderNodeMapping")
+        stretch.inputs["Scale"].default_value = (1.6, 1.6, 7.5)
+        stretch.inputs["Rotation"].default_value = (0.35, 0.2, 0)
+        noise = n.new("ShaderNodeTexNoise")
+        noise.inputs["Scale"].default_value, noise.inputs["Detail"].default_value = 2.1, 3
+        span = n.new("ShaderNodeMapRange")
+        span.inputs["From Min"].default_value, span.inputs["From Max"].default_value = 0.34, 0.68
+        span.inputs["To Min"].default_value, span.inputs["To Max"].default_value = 1 - streak, 1 + streak
+        link_up(coord.outputs["Generated"], stretch.inputs["Vector"])
+        link_up(stretch.outputs["Vector"], noise.inputs["Vector"])
+        link_up(noise.outputs["Fac"], span.inputs["Value"])
+        shape = n.new("ShaderNodeVectorMath")
+        shape.operation = "SCALE"
+        link_up(total.outputs[0], shape.inputs[0])
+        link_up(span.outputs[0], shape.inputs["Scale"])
+        total = shape
+    path, mix = n.new("ShaderNodeLightPath"), n.new("ShaderNodeMix")
+    mix.data_type = "RGBA"
+    link_up(path.outputs["Is Camera Ray"], mix.inputs["Factor"])
+    link_up(total.outputs[0], mix.inputs[6])
+    mix.inputs[7].default_value = (*seen, 1)
+    link_up(mix.outputs[2], n["Background"].inputs["Color"])
+    S.world = w
+
+
+def night(seen=(0, 0, 0), k=1.0):
+    strip = [((x, 0.42, 0.88), 120, (0.80, 0.91, 1.0), 9 * k) for x in (-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75)]
+    edge = [((-0.92, y, 0.16), 150, (1.0, 0.70, 0.44), 11 * k) for y in (-0.5, -0.25, 0, 0.25, 0.5)]
+    light_field([
+        ((-1, -0.30, 0.34), 8, (1.0, 0.57, 0.29), 3.6 * k),
+        ((1, -0.20, 0.10), 4.5, (0.05, 0.22, 1.0), 4.8 * k),
+        ((0.35, -1, -0.55), 7, (0.03, 0.15, 0.85), 2.0 * k),
+        ((0.55, 0.9, 0.05), 16, (0.10, 0.36, 1.0), 3.0 * k),
+        ((0.1, 0.1, 1), 10, (0.66, 0.84, 1.0), 2.4 * k),
+        ((-0.36, -0.62, 0.72), 320, (1, 1, 1), 34 * k),
+        ((0.72, -0.55, 0.48), 240, (0.86, 0.95, 1.0), 20 * k),
+        *strip, *edge,
+    ], seen, 0.85)
 
 
 def scene_orbit():
     """The ring on black. Light on black is additive, so it lifts off cleanly and can circle a headline."""
     size = (2400, 1240)
-    world((0, 0, 0))
-    ring = band("ribbon", 3.3, 3.3, 0.62, 0.085, lean=24, sway=13, phase=40, swell=0.16, swell_at=-80)
+    night()
+    ring = band("ribbon", 3.3, 3.3, 0.56, 0.15, lean=26, sway=15, phase=40, swell=0.18, swell_at=-80, square=0.5)
     ring.matrix_world = orbit_frame(21)
-    ring.data.materials.append(glass("night", (0.42, 0.64, 1.0), 0.9))
-    spot = orbit_frame(21) @ Vector((3.3 * math.cos(math.radians(58)), 3.3 * math.sin(math.radians(58)), 0.62))
-    sphere("pearl", 0.235, spot, pearl_material((0.62, 0.90, 1.0), 0.35))
-    night_lights()
-    camera((0, -17, 0.0), (0, 0, 0.02), 82)
+    ring.data.materials.append(glass("night", (0.40, 0.62, 1.0), 0.75))
+    spot = orbit_frame(21) @ Vector((3.3 * math.cos(math.radians(50)), 3.3 * math.sin(math.radians(50)), 0.66))
+    sphere("pearl", 0.2, spot, pearl_material((0.62, 0.90, 1.0), 0.25))
+    camera((0, -20.5, 0.0), (0, 0, 0.12), 86)
     return size
 
 
 def scene_meridian():
     """Midnight Meridian: the ring standing on a still black floor."""
     size = (2400, 1500)
-    world((0.0012, 0.0022, 0.0045))
-    ring = band("ribbon", 2.6, 2.6, 0.56, 0.08, lean=22, sway=16, phase=30, swell=0.18, swell_at=-70)
-    ring.matrix_world = orbit_frame(24, at=(1.5, 0, 1.75))
-    ring.data.materials.append(glass("night", (0.40, 0.62, 1.0), 1.0))
-    frame = orbit_frame(24, at=(1.5, 0, 1.75))
-    sphere("pearl", 0.21, frame @ Vector((2.6 * math.cos(math.radians(62)), 2.6 * math.sin(math.radians(62)), 0.55)), pearl_material((0.62, 0.90, 1.0), 0.45))
-    floor = principled("floor", **{"Base Color": (0.006, 0.008, 0.012, 1), "Roughness": 0.23, "Specular IOR Level": 0.62})
-    noise_bump(floor, 3.2, 0.06)
-    plane("floor", 60, (0, 0, 0), (0, 0, 0), floor)
-    night_lights(1.15)
-    camera((-0.2, -13.5, 2.05), (0.0, 0, 1.55), 62, 2.8, (1.5, -2.2, 1.0))
+    night((0.0011, 0.0021, 0.0043), 1.0)
+    at = (1.75, 0, 1.92)
+    ring = band("ribbon", 2.35, 2.35, 0.54, 0.15, lean=24, sway=16, phase=30, swell=0.2, swell_at=-70, square=0.5)
+    ring.matrix_world = orbit_frame(25, at=at)
+    ring.data.materials.append(glass("night", (0.38, 0.61, 1.0), 0.85))
+    sphere("pearl", 0.185, orbit_frame(25, at=at) @ Vector((2.35 * math.cos(math.radians(54)), 2.35 * math.sin(math.radians(54)), 0.56)), pearl_material((0.62, 0.90, 1.0), 0.3))
+    floor = principled("floor", **{"Base Color": (0.004, 0.006, 0.010, 1), "Roughness": 0.30, "Specular IOR Level": 0.16})
+    noise_bump(floor, 2.6, 0.05)
+    plane("floor", 80, (0, 0, 0), (0, 0, 0), floor)
+    camera((-0.1, -15.6, 2.3), (0.0, 0, 1.72), 62, 3.2, (1.75, -2.0, 1.1))
     return size
 
 
 def scene_eclipse():
     """Porcelain Eclipse: one body passing in front of another, in daylight."""
     size = (2400, 1500)
-    world((0.86, 0.875, 0.90), 0.34)
-    wall = principled("plaster", **{"Base Color": (0.80, 0.775, 0.735, 1), "Roughness": 0.92, "Specular IOR Level": 0.2})
-    noise_bump(wall, 46, 0.10, 0.006)
-    plane("wall", 60, (0, 1.6, 0), (90, 0, 0), wall)
-    silver = principled("silver", **{"Base Color": (0.80, 0.81, 0.83, 1), "Metallic": 1.0, "Roughness": 0.16})
-    graphite = principled("graphite", **{"Base Color": (0.018, 0.019, 0.023, 1), "Roughness": 0.34, "Coat Weight": 0.6, "Coat Roughness": 0.08})
-    porcelain = principled("porcelain", **{"Base Color": (0.86, 0.845, 0.81, 1), "Roughness": 0.20, "Subsurface Weight": 0.12, "Coat Weight": 0.7, "Coat Roughness": 0.05})
-    back = disc("silver", 2.05, 0.10, 0.045, silver)
-    back.location, back.rotation_euler = (1.85, 1.05, 0.28), (math.radians(90), 0, 0)
-    front = disc("porcelain", 1.86, 0.34, 0.15, porcelain)
-    front.location, front.rotation_euler = (1.55, 0.35, 0.05), (math.radians(90), 0, 0)
-    ring = band("hoop", 2.62, 2.62, 0.09, 0.035, lean=0, segments=720, profile=32)
-    ring.matrix_world = orbit_frame(19, at=(1.62, 0.1, 0.12))
+    world((0.93, 0.915, 0.885), 0.42)
+    wall = principled("plaster", **{"Base Color": (0.875, 0.838, 0.775, 1), "Roughness": 0.94, "Specular IOR Level": 0.15})
+    noise_bump(wall, 46, 0.12, 0.006)
+    plane("wall", 80, (0, 3.1, 0), (90, 0, 0), wall)
+    silver = principled("silver", **{"Base Color": (0.72, 0.725, 0.74, 1), "Metallic": 1.0, "Roughness": 0.20})
+    graphite = principled("graphite", **{"Base Color": (0.016, 0.017, 0.021, 1), "Roughness": 0.30, "Coat Weight": 0.7, "Coat Roughness": 0.06})
+    porcelain = principled("porcelain", **{"Base Color": (0.90, 0.872, 0.825, 1), "Roughness": 0.18, "Subsurface Weight": 0.10, "Coat Weight": 0.8, "Coat Roughness": 0.04})
+    back = disc("silver", 1.80, 0.10, 0.045, silver)
+    back.location, back.rotation_euler = (1.98, 1.35, 0.30), (math.radians(90), 0, 0)
+    front = disc("porcelain", 1.63, 0.34, 0.15, porcelain)
+    front.location, front.rotation_euler = (1.70, 0.35, 0.06), (math.radians(90), 0, 0)
+    ring = band("hoop", 2.28, 2.28, 0.085, 0.036, lean=0, segments=720, profile=32)
+    frame = orbit_frame(19, at=(1.74, 0.1, 0.10))
+    ring.matrix_world = frame
     ring.data.materials.append(graphite)
-    at = orbit_frame(19, at=(1.62, 0.1, 0.12)) @ Vector((2.62 * math.cos(math.radians(-52)), 2.62 * math.sin(math.radians(-52)), 0.0))
-    sphere("pearl", 0.17, at, pearl_material((0.13, 0.55, 0.56)))
-    area("sun", (-7.5, -8.2, 7.4), (1.5, 0.6, 0), (1.1, 1.1), 3300, (1.0, 0.965, 0.915))
-    area("window", (-3.0, -7.5, 1.0), (1.5, 0, 0), (5.0, 7.0), 260, (0.90, 0.95, 1.0))
-    camera((-0.15, -15.5, 0.35), (0.0, 0, 0.12), 72, 4.0, (1.5, 0.1, 0.1))
+    sphere("pearl", 0.155, frame @ Vector((2.28 * math.cos(math.radians(-46)), 2.28 * math.sin(math.radians(-46)), 0.0)), pearl_material((0.10, 0.50, 0.51)))
+    area("sun", (-8.6, -8.6, 8.0), (1.5, 0.9, 0), (0.8, 0.8), 4700, (1.0, 0.955, 0.89))
+    area("window", (-3.0, -8.5, 1.0), (1.5, 0, 0), (5.0, 7.0), 240, (0.95, 0.97, 1.0))
+    camera((-0.1, -17.0, 0.35), (0.0, 0, 0.12), 72, 4.0, (1.6, 0.1, 0.1))
     return size
 
 
 def scene_lens():
     """First Light: glass on champagne paper, early sun, light bent onto the page."""
     size = (2400, 1600)
-    world((1.0, 0.93, 0.86), 0.36)
-    paper = principled("paper", **{"Base Color": (0.80, 0.655, 0.535, 1), "Roughness": 0.95, "Specular IOR Level": 0.12})
+    world((1.0, 0.93, 0.86), 0.30)
+    paper = principled("paper", **{"Base Color": (0.80, 0.648, 0.522, 1), "Roughness": 0.95, "Specular IOR Level": 0.10})
     noise_bump(paper, 90, 0.16, 0.004)
-    ground = plane("paper", 60, (0, 0, 0), (0, 0, 0), paper)
-    clear = glass("clear", (1.0, 0.975, 0.94), 0.10, 0.0, 300.0)
-    ring = band("ribbon", 1.75, 1.75, 0.40, 0.075, lean=20, sway=14, phase=20, swell=0.16, swell_at=-60)
-    place = Matrix.Translation((1.55, 0.7, 0.86)) @ Matrix.Rotation(math.radians(26), 4, "Z") @ Matrix.Rotation(math.radians(-LIGHT), 4, "Y") @ Matrix.Rotation(math.radians(9), 4, "X")
+    ground = plane("paper", 80, (0, 0, 0), (0, 0, 0), paper)
+
+    def clear(name, colour):
+        m = bpy.data.materials.new(name)
+        m.use_nodes = True
+        t = m.node_tree
+        g = t.nodes.new("ShaderNodeBsdfGlass")
+        g.inputs["Color"].default_value, g.inputs["Roughness"].default_value, g.inputs["IOR"].default_value = (*colour, 1), 0.0, 1.47
+        t.links.new(g.outputs[0], t.nodes["Material Output"].inputs["Surface"])
+        return m
+
+    ring = band("ribbon", 1.62, 1.62, 0.42, 0.17, lean=22, sway=14, phase=20, swell=0.16, swell_at=-60, square=0.62)
+    place = Matrix.Translation((1.45, 0.75, 0.88)) @ Matrix.Rotation(math.radians(26), 4, "Z") @ Matrix.Rotation(math.radians(-LIGHT), 4, "Y") @ Matrix.Rotation(math.radians(9), 4, "X")
     ring.matrix_world = place
-    ring.data.materials.append(clear)
-    bead = sphere("pearl", 0.27, place @ Vector((1.75 * math.cos(math.radians(200)), 1.75 * math.sin(math.radians(200)), 0.40)), glass("bead", (0.10, 0.62, 0.60), 3.2, 0.0, 0.0))
-    sun = bpy.data.lights.new("sun", "SPOT")
-    sun.energy, sun.color, sun.spot_size, sun.shadow_soft_size = 60000, (1.0, 0.86, 0.69), math.radians(38), 0.10
+    ring.data.materials.append(clear("clear", (0.995, 0.985, 0.97)))
+    bead = sphere("pearl", 0.25, place @ Vector((1.62 * math.cos(math.radians(205)), 1.62 * math.sin(math.radians(205)), 0.42)), clear("bead", (0.30, 0.80, 0.77)))
+    sun = bpy.data.lights.new("sun", "POINT")
+    sun.energy, sun.color, sun.shadow_soft_size = 52000, (1.0, 0.85, 0.67), 0.16
     lamp = link(bpy.data.objects.new("sun", sun))
-    lamp.location = (-15.5, 8.0, 8.4)
-    aim(lamp, (1.0, 0.2, 0.3))
+    lamp.location = (-13.5, 7.4, 8.0)
     sun.cycles.is_caustics_light = True
     for obj in (ring, bead):
         obj.cycles.is_caustics_caster = True
     ground.cycles.is_caustics_receiver = True
-    area("sky", (3, -6, 9), (0, 0, 0), (9, 9), 210, (0.86, 0.92, 1.0))
-    camera((-0.1, -9.2, 7.3), (-0.05, 0.25, 0.25), 58, 5.6, (1.4, 0.2, 0.6))
+    area("sky", (3, -6, 9), (0, 0, 0), (9, 9), 190, (0.88, 0.93, 1.0))
+    camera((-0.15, -9.8, 7.8), (-0.1, 0.05, 0.25), 58, 5.6, (1.4, 0.2, 0.6))
     return size
 
 
 def scene_ribbon():
     """A close study of the material, for backgrounds and swatches."""
     size = (2000, 1250)
-    world((0.0008, 0.0016, 0.0034))
-    ring = band("ribbon", 3.3, 3.3, 0.95, 0.13, lean=30, sway=20, phase=70, swell=0.10)
-    ring.matrix_world = orbit_frame(17)
-    ring.data.materials.append(glass("night", (0.38, 0.61, 1.0), 0.8, 0.008, 420.0))
-    night_lights(0.9)
-    camera((1.0, -9.4, 1.0), (1.5, -2.2, -0.35), 100, 1.8, (1.6, -3.0, -0.6))
+    night((0.0008, 0.0016, 0.0034), 0.9)
+    ring = band("ribbon", 3.3, 3.3, 1.15, 0.24, lean=38, sway=20, phase=70, swell=0.10, square=0.5)
+    ring.matrix_world = orbit_frame(27)
+    ring.data.materials.append(glass("night", (0.36, 0.60, 1.0), 0.6, 0.006, 420.0))
+    camera((0.4, -9.8, 1.9), (0.9, -2.6, -0.75), 72, 2.0, (0.9, -3.1, -1.0))
     return size
 
 
@@ -296,12 +367,12 @@ C.max_bounces, C.transmission_bounces, C.glossy_bounces, C.diffuse_bounces = 28,
 C.transparent_max_bounces, C.volume_bounces = 16, 0
 C.caustics_refractive = C.caustics_reflective = True
 C.blur_glossy = 0.35
-C.sample_clamp_indirect = 12
+C.sample_clamp_indirect = 0 if opt.scene == "lens" else 14
 R.resolution_x, R.resolution_y, R.resolution_percentage = size[0], size[1], round(opt.scale * 100)
 R.image_settings.file_format, R.image_settings.color_mode, R.image_settings.color_depth = "PNG", "RGB", "8"
 S.view_settings.view_transform = "Standard" if opt.scene == "orbit" else "AgX"
 S.view_settings.look = "None" if opt.scene == "orbit" else ("AgX - Base Contrast" if opt.scene in ("eclipse", "lens") else "AgX - Medium High Contrast")
-S.view_settings.exposure = {"orbit": -0.35, "meridian": 0.1, "eclipse": 0.25, "lens": 0.15, "ribbon": 0.1}[opt.scene]
+S.view_settings.exposure = {"orbit": -0.6, "meridian": 0.0, "eclipse": 0.42, "lens": 0.3, "ribbon": 0.0}[opt.scene]
 os.makedirs(opt.out, exist_ok=True)
 R.filepath = os.path.abspath(os.path.join(opt.out, f"{opt.scene}.png"))
 start = time.monotonic()

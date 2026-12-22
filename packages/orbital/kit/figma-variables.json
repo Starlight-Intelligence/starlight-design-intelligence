@@ -1,0 +1,331 @@
+{
+  "$comment": "Written by scripts/build-tokens.mjs. One Figma variable collection, one mode per expression.",
+  "collection": "Orbital",
+  "modes": [
+    "meridian",
+    "porcelain",
+    "first-light"
+  ],
+  "variables": [
+    {
+      "name": "color/ground",
+      "type": "COLOR",
+      "css": "--ground",
+      "values": {
+        "meridian": "#04070e",
+        "porcelain": "#efede7",
+        "first-light": "#ecdacb"
+      }
+    },
+    {
+      "name": "color/ground-alt",
+      "type": "COLOR",
+      "css": "--ground-alt",
+      "values": {
+        "meridian": "#080d18",
+        "porcelain": "#e5e2da",
+        "first-light": "#e2ccba"
+      }
+    },
+    {
+      "name": "color/raised",
+      "type": "COLOR",
+      "css": "--raised",
+      "values": {
+        "meridian": "#0c1322",
+        "porcelain": "#f9f8f4",
+        "first-light": "#f8efe4"
+      }
+    },
+    {
+      "name": "color/sunken",
+      "type": "COLOR",
+      "css": "--sunken",
+      "values": {
+        "meridian": "#020409",
+        "porcelain": "#dedbd2",
+        "first-light": "#dac3b0"
+      }
+    },
+    {
+      "name": "color/ink",
+      "type": "COLOR",
+      "css": "--ink",
+      "values": {
+        "meridian": "#eef3fb",
+        "porcelain": "#0b0d12",
+        "first-light": "#1c1410"
+      }
+    },
+    {
+      "name": "color/ink-soft",
+      "type": "COLOR",
+      "css": "--ink-soft",
+      "values": {
+        "meridian": "#aeb9cc",
+        "porcelain": "#474a52",
+        "first-light": "#54443a"
+      }
+    },
+    {
+      "name": "color/ink-faint",
+      "type": "COLOR",
+      "css": "--ink-faint",
+      "values": {
+        "meridian": "#8492a9",
+        "porcelain": "#5c5f67",
+        "first-light": "#624f44"
+      }
+    },
+    {
+      "name": "color/line",
+      "type": "COLOR",
+      "css": "--line",
+      "values": {
+        "meridian": "#1c2638",
+        "porcelain": "#d2cec4",
+        "first-light": "#d3bba8"
+      }
+    },
+    {
+      "name": "color/edge",
+      "type": "COLOR",
+      "css": "--edge",
+      "values": {
+        "meridian": "#5f7090",
+        "porcelain": "#7c7f86",
+        "first-light": "#836d5e"
+      }
+    },
+    {
+      "name": "color/pearl",
+      "type": "COLOR",
+      "css": "--pearl",
+      "values": {
+        "meridian": "#8fe0f5",
+        "porcelain": "#4fa7ab",
+        "first-light": "#237a77"
+      }
+    },
+    {
+      "name": "color/pearl-ink",
+      "type": "COLOR",
+      "css": "--pearl-ink",
+      "values": {
+        "meridian": "#04222b",
+        "porcelain": "#02191b",
+        "first-light": "#f4fffd"
+      }
+    },
+    {
+      "name": "color/pearl-text",
+      "type": "COLOR",
+      "css": "--pearl-text",
+      "values": {
+        "meridian": "#8fe0f5",
+        "porcelain": "#0c6469",
+        "first-light": "#0b5a59"
+      }
+    },
+    {
+      "name": "color/action",
+      "type": "COLOR",
+      "css": "--action",
+      "values": {
+        "meridian": "#eef3fb",
+        "porcelain": "#15171c",
+        "first-light": "#1c1410"
+      }
+    },
+    {
+      "name": "color/action-ink",
+      "type": "COLOR",
+      "css": "--action-ink",
+      "values": {
+        "meridian": "#060a13",
+        "porcelain": "#f9f8f4",
+        "first-light": "#f8efe4"
+      }
+    },
+    {
+      "name": "color/action-hover",
+      "type": "COLOR",
+      "css": "--action-hover",
+      "values": {
+        "meridian": "#ffffff",
+        "porcelain": "#2b2e36",
+        "first-light": "#3a2b23"
+      }
+    },
+    {
+      "name": "color/warm",
+      "type": "COLOR",
+      "css": "--warm",
+      "values": {
+        "meridian": "#d8b088",
+        "porcelain": "#b89a72",
+        "first-light": "#c98a4e"
+      }
+    },
+    {
+      "name": "color/cool",
+      "type": "COLOR",
+      "css": "--cool",
+      "values": {
+        "meridian": "#3f86ff",
+        "porcelain": "#8d97a6",
+        "first-light": "#7f9aa0"
+      }
+    },
+    {
+      "name": "color/danger",
+      "type": "COLOR",
+      "css": "--danger",
+      "values": {
+        "meridian": "#ff8d84",
+        "porcelain": "#a8322a",
+        "first-light": "#9c2f22"
+      }
+    },
+    {
+      "name": "color/danger-ink",
+      "type": "COLOR",
+      "css": "--danger-ink",
+      "values": {
+        "meridian": "#2b0503",
+        "porcelain": "#fff6f4",
+        "first-light": "#fff4f0"
+      }
+    },
+    {
+      "name": "color/danger-text",
+      "type": "COLOR",
+      "css": "--danger-text",
+      "values": {
+        "meridian": "#ff9d95",
+        "porcelain": "#9a2a22",
+        "first-light": "#8f2a1e"
+      }
+    },
+    {
+      "name": "space/1",
+      "type": "FLOAT",
+      "css": "--space-1",
+      "values": {
+        "meridian": 4,
+        "porcelain": 4,
+        "first-light": 4
+      }
+    },
+    {
+      "name": "space/2",
+      "type": "FLOAT",
+      "css": "--space-2",
+      "values": {
+        "meridian": 8,
+        "porcelain": 8,
+        "first-light": 8
+      }
+    },
+    {
+      "name": "space/3",
+      "type": "FLOAT",
+      "css": "--space-3",
+      "values": {
+        "meridian": 12,
+        "porcelain": 12,
+        "first-light": 12
+      }
+    },
+    {
+      "name": "space/4",
+      "type": "FLOAT",
+      "css": "--space-4",
+      "values": {
+        "meridian": 16,
+        "porcelain": 16,
+        "first-light": 16
+      }
+    },
+    {
+      "name": "space/5",
+      "type": "FLOAT",
+      "css": "--space-5",
+      "values": {
+        "meridian": 24,
+        "porcelain": 24,
+        "first-light": 24
+      }
+    },
+    {
+      "name": "space/6",
+      "type": "FLOAT",
+      "css": "--space-6",
+      "values": {
+        "meridian": 32,
+        "porcelain": 32,
+        "first-light": 32
+      }
+    },
+    {
+      "name": "space/7",
+      "type": "FLOAT",
+      "css": "--space-7",
+      "values": {
+        "meridian": 48,
+        "porcelain": 48,
+        "first-light": 48
+      }
+    },
+    {
+      "name": "space/8",
+      "type": "FLOAT",
+      "css": "--space-8",
+      "values": {
+        "meridian": 72,
+        "porcelain": 72,
+        "first-light": 72
+      }
+    },
+    {
+      "name": "space/9",
+      "type": "FLOAT",
+      "css": "--space-9",
+      "values": {
+        "meridian": 112,
+        "porcelain": 112,
+        "first-light": 112
+      }
+    },
+    {
+      "name": "radius/cut",
+      "type": "FLOAT",
+      "css": "--radius-cut",
+      "values": {
+        "meridian": 3,
+        "porcelain": 3,
+        "first-light": 3
+      }
+    },
+    {
+      "name": "radius/sheet",
+      "type": "FLOAT",
+      "css": "--radius-sheet",
+      "values": {
+        "meridian": 14,
+        "porcelain": 14,
+        "first-light": 14
+      }
+    },
+    {
+      "name": "radius/round",
+      "type": "FLOAT",
+      "css": "--radius-round",
+      "values": {
+        "meridian": 999,
+        "porcelain": 999,
+        "first-light": 999
+      }
+    }
+  ]
+}
