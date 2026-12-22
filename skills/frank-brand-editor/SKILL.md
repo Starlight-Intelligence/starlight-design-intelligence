@@ -19,8 +19,9 @@ Preserve exact quotations, code, legal wording, data, partner names, approved pr
 2. Resolve the primary brand from an explicit brand, repository, domain, document metadata, product ownership, or publishing path.
 3. Read `editorial/shared-editorial-standard.md`.
 4. Read exactly one primary profile: the `profile` path the registry names for that brand (`brand-packs/<pack>/COPY.md`).
-5. For co-branded work, read one secondary profile. The publishing domain controls the primary voice.
-6. When routing remains unresolved, preserve existing copy and report `brand_resolution_required`. Do not silently publish under FrankX.
+5. For an About page, manifesto, essay, talk, film, book or hiring page, or any page that states a belief, also read `editorial/worldview-language.md` and name the level each section is written at.
+6. For co-branded work, read one secondary profile. The publishing domain controls the primary voice.
+7. When routing remains unresolved, preserve existing copy and report `brand_resolution_required`. Do not silently publish under FrankX.
 
 ## Write or revise
 

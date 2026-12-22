@@ -17,6 +17,10 @@ This repo is the owned premium design-intelligence layer for FrankX, Starlight I
   - Arcanea: mythic creative intelligence, worlds, rituals, cinematic reveal, creator magic.
 - Do not leak Arcanea mythic language into FrankX or enterprise Starlight surfaces unless explicitly requested.
 
+## Public language
+
+Before writing public copy, read `editorial/shared-editorial-standard.md` and the brand's `COPY.md`. `editorial/worldview-language.md` holds the four levels of language and the words that need evidence beside them. This repository is public, so unapproved brand lines and notes on other companies stay in the private agent configuration. Extend these files. Do not start another voice guide.
+
 ## Safety
 
 - Do not add private memory, credentials, client secrets, unreleased deal material, or protected IP that should not be published.
