@@ -4,7 +4,15 @@ import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import { VOICES } from '../content/orbital'
 import { Picture } from '../kit/site/Picture'
 
-const ART = { meridian: ['meridian'], porcelain: ['eclipse'], 'first-light': ['lens', [2000, 1334]] } as const
+const ART = {
+  meridian: (
+    <picture className="orb-picture orb-look-art">
+      <img src="/orbital/art/ring-light-1100.webp" srcSet="/orbital/art/ring-light-1100.webp 1100w, /orbital/art/ring-light.webp 1920w" sizes="100vw" width={1920} height={1200} alt="" loading="lazy" decoding="async" />
+    </picture>
+  ),
+  porcelain: <Picture src="/orbital/art/eclipse" tall="/orbital/art/eclipse-tall" alt="" className="orb-look-art" />,
+  'first-light': <Picture src="/orbital/art/lens" tall="/orbital/art/lens-tall" wide={[2000, 1334]} alt="" className="orb-look-art" />,
+}
 const LEAST = 14 // the narrowest a look may get, in percent of the stage
 
 /** One stage, three looks, and two edges of light between them. Take an edge and move it. */
@@ -35,18 +43,15 @@ export function Looks() {
         <p className="orb-lead" data-at="after">Every part works in all three.<span> Take an edge of light and move it.</span></p>
       </div>
       <div className="orb-looks-stage" style={{ '--a': edges[0], '--b': edges[1] } as CSSProperties} onPointerDown={down} onPointerMove={drag} onPointerUp={() => { held.current = null }} onPointerCancel={() => { held.current = null }}>
-        {VOICES.map((v) => {
-          const [name, wide] = ART[v.id]
-          return (
-            <div key={v.id} className="orb-look" data-expression={v.id}>
-              <Picture src={`/orbital/art/${name}`} tall={`/orbital/art/${name}-tall`} wide={wide ? [...wide] : undefined} alt="" className="orb-look-art" />
-              <div className="orb-look-words">
-                <h3 className="orb-display">{v.name}</h3>
-                <p>{v.use}</p>
-              </div>
+        {VOICES.map((v) => (
+          <div key={v.id} className="orb-look" data-expression={v.id}>
+            {ART[v.id]}
+            <div className="orb-look-words">
+              <h3 className="orb-display">{v.name}</h3>
+              <p>{v.use}</p>
             </div>
-          )
-        })}
+          </div>
+        ))}
         {([['Midnight', 'Porcelain'], ['Porcelain', 'First light']] as const).map(([one, other], i) => (
           <div key={one} className="orb-look-edge" data-edge={i}>
             <input type="range" min={LEAST} max={100 - LEAST} value={Math.round(edges[i]!)} aria-label={`Edge between ${one} and ${other}`} aria-valuetext={`${Math.round(edges[i]!)} percent from the left`} onChange={(event) => move(i as 0 | 1, Number(event.currentTarget.value))} />

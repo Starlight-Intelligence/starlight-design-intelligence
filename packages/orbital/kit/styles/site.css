@@ -59,7 +59,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
   94% { opacity: 1; }
   100% { opacity: 0; -webkit-mask-position: 0 0; mask-position: 0 0; }
 }
-.orb-crossing-foot { position: relative; z-index: 3; display: grid; gap: 1.75rem; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter) clamp(2rem, 6svh, 4.5rem); }
+.orb-crossing-foot { position: relative; z-index: 3; display: grid; justify-items: start; gap: 1.75rem; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter) clamp(2rem, 6svh, 4.5rem); }
 .orb-crossing-foot > * { max-width: 28rem; }
 @media (width < 56rem) {
   .orb-crossing { --ring: 168vw; }

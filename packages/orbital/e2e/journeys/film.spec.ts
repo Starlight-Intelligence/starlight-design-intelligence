@@ -10,7 +10,7 @@ test('the day passes with the scroll and ends at the page that needs a signature
     await jump(page, track * at)
     await page.waitForTimeout(900)
     if (says) await expect(page.getByText(says)).toBeInViewport()
-    await page.screenshot({ path: `e2e/.shots/day-${String(at * 100).padStart(3, '0')}-${info.project.name}.png` })
+    await page.screenshot({ path: `e2e/.shots/day-${String(Math.round(at * 100)).padStart(3, '0')}-${info.project.name}.png` })
   }
   const release = page.getByRole('button', { name: 'Release' })
   await release.scrollIntoViewIfNeeded()

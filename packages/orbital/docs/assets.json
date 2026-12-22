@@ -491,39 +491,39 @@
     },
     {
       "file": "public/orbital/art/ring-light-1100.webp",
-      "sha256": "022bfaeb93aed9301d30775234b30c74ef79baa5c1e5e0856359613b6b024c0f",
+      "sha256": "0d1ad3be6d2bd129e5828e2c510423c37c2fb4d7998e4245b99fe97a4e022f1a",
       "kind": "Glass scene, rendered from our own Blender file",
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
       "from": "packages/orbital/art/scenes.py --scene orbit",
-      "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65"
+      "sourceSha256": "c5c94ad401ae591600b04196b57e69b8900d9442db975386225906f236d234ff"
     },
     {
       "file": "public/orbital/art/ring-light.webp",
-      "sha256": "494ee14dae65a77a076356b11d0f403a7d2995fd962e2dd5cd03925296b7d4fc",
+      "sha256": "2fd180c6c2017ad11cc1cffa049b8f4fad07cde29988075d6b7568a807c60d32",
       "kind": "Glass scene, rendered from our own Blender file",
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
       "from": "packages/orbital/art/scenes.py --scene orbit",
-      "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65"
+      "sourceSha256": "c5c94ad401ae591600b04196b57e69b8900d9442db975386225906f236d234ff"
     },
     {
       "file": "public/orbital/art/ring-shape-1100.webp",
-      "sha256": "b41c765c5ae3e9969c02eb8ec2b7e47fa17a102e13a012c2643e1385588c03a4",
+      "sha256": "16fb1901b7fad79e03259bea17a6e9001ab03ba8ce89c1f1b49b5d11f3b26e74",
       "kind": "Glass scene, rendered from our own Blender file",
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
       "from": "packages/orbital/art/scenes.py --scene orbit",
-      "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65"
+      "sourceSha256": "c5c94ad401ae591600b04196b57e69b8900d9442db975386225906f236d234ff"
     },
     {
       "file": "public/orbital/art/ring-shape.webp",
-      "sha256": "0a925af783c12c880aa83c4b0fb4536c5829753297f6d1574b612ad4f3fcb3eb",
+      "sha256": "6316585bf2188b3ea09407c358237d43b890312c448129ed1bf17d1340b1fcf4",
       "kind": "Glass scene, rendered from our own Blender file",
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
       "from": "packages/orbital/art/scenes.py --scene orbit",
-      "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65"
+      "sourceSha256": "c5c94ad401ae591600b04196b57e69b8900d9442db975386225906f236d234ff"
     },
     {
       "file": "public/orbital/art/stage-1672.webp",
@@ -542,6 +542,42 @@
       "because": "It shows Starlight’s mark",
       "from": "Orbital Glass - First Light.png",
       "sourceSha256": "44950f0c7be24a74bbb5b879a94096251a09ef2e53083246f3a5d7b3feb14169"
+    },
+    {
+      "file": "public/orbital/film/orbit-first.avif",
+      "sha256": "16149726d9534040d091b433fc03f513b7cbf90fe4972b4237cc79ae46084f24",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene orbit",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/orbit-first.webp",
+      "sha256": "72059f9f46274037130a74b2af7f5d759553fd44023689ca3d9cff36e38abc74",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/scenes.py --scene orbit",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/through-tall.film",
+      "sha256": "8e947cdec8951745e33f5212d03fdb6774932992c40c84a5b193b54ed534c946",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film through --frame tall",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/through.film",
+      "sha256": "b263cded8d2d67d6366d59ecd1fc4178c8f555d740c0cb57f95f849de26cc6e0",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film through --frame wide",
+      "sourceSha256": null
     },
     {
       "file": "public/orbital/shots/company-1200.avif",

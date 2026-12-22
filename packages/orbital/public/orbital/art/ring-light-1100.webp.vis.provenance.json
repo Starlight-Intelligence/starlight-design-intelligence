@@ -11,11 +11,11 @@
     "width": 2400,
     "height": 1500,
     "samples": 384,
-    "seconds": 250.0,
+    "seconds": 344.4,
     "lightAngle": 23.5,
     "generativeModel": null
   },
-  "sourceSha256": "47b31ef20daa2e1bdf4e8f1c343791751e9ff397d0220041174bf1490b115d65",
+  "sourceSha256": "c5c94ad401ae591600b04196b57e69b8900d9442db975386225906f236d234ff",
   "derivation": "Light on black, and the silhouette as transparency",
   "agent": {
     "coding_agent": "Claude Code"

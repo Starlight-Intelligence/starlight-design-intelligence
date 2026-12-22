@@ -36,6 +36,7 @@ export function LightPass({ className, ...img }: Props) {
       if (!gl) return false
       canvas.width = image.naturalWidth
       canvas.height = image.naturalHeight
+      gl.viewport(0, 0, canvas.width, canvas.height)
       const program = gl.createProgram()!
       for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]] as const) {
         const shader = gl.createShader(type)!

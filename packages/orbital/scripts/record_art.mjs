@@ -59,15 +59,20 @@ const PLACES = [
   { test: /^brand\/icon-/, kind: 'Starlight app icon', goesOut: false, why: 'It is Starlight’s signature' },
   { test: /^art\/(emblem|midnight|paper|porcelain|stage)/, kind: 'Glass star, cut from an approved board', goesOut: false, why: 'It shows Starlight’s mark' },
   { test: /^art\/(meridian|eclipse|lens|ribbon|ring)/, kind: 'Glass scene, rendered from our own Blender file', goesOut: true, why: 'No mark in it, and the scene file goes with it' },
+  { test: /^film\//, kind: 'Film, rendered from our own Blender scene', goesOut: true, why: 'No mark in it, and the scene file goes with it' },
+  { test: /^clips\//, kind: 'Recording of a page in this package', goesOut: false, why: 'Only the page about the kit uses it' },
   { test: /^shots\//, kind: 'Screenshot of a page in this package', goesOut: false, why: 'Only the page about the kit uses it' },
 ]
 
-const files = ['brand', 'art', 'shots'].flatMap((d) => readdirSync(join(root, 'public/orbital', d)).map((f) => `${d}/${f}`)).filter((f) => ['.svg', '.png', '.webp', '.avif'].includes(extname(f)))
+const list = (d) => existsSync(join(root, 'public/orbital', d)) ? readdirSync(join(root, 'public/orbital', d)).map((f) => `${d}/${f}`) : []
+const files = ['brand', 'art', 'film', 'clips', 'shots'].flatMap(list).filter((f) => ['.svg', '.png', '.webp', '.avif', '.film', '.webm', '.mp4'].includes(extname(f)))
+/** One film is several files, so its record names them. */
+const films = list('film').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(root, 'public/orbital', f), 'utf8')))
 const assets = files.map((file) => {
   const place = PLACES.find((p) => p.test.test(file))
   if (!place) throw new Error(`${file} has no entry in PLACES`)
   const record = join(root, 'public/orbital', `${file}.vis.provenance.json`)
-  const origin = existsSync(record) ? JSON.parse(readFileSync(record, 'utf8')) : null
+  const origin = existsSync(record) ? JSON.parse(readFileSync(record, 'utf8')) : films.find((f) => file.startsWith('film/') && file.slice(5) in f.files) ?? null
   return { file: `public/orbital/${file}`, sha256: sha(join(root, 'public/orbital', file)), kind: place.kind, goesOutWithTheKit: place.goesOut, because: place.why, from: origin?.scene ?? origin?.source ?? null, sourceSha256: origin?.sourceSha256 ?? null }
 })
 put(join(root, 'docs/assets.json'), {

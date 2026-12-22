@@ -38,7 +38,7 @@ for (const [name, parts] of films) {
   } else {
     const [type, ext, how] = SCRUBBED[name.replace('-tall', '')]
     const queue = [...frames]
-    await Promise.all(Array.from({ length: availableParallelism() }, async () => {
+    await Promise.all(Array.from({ length: Number(process.env.JOBS) || availableParallelism() }, async () => {
       for (let f; (f = queue.shift());) await run('ffmpeg', ['-v', 'error', '-y', '-i', join(from, `${name}-${f}.png`), ...how, '-frames:v', '1', join(work, `${name}-${f}.${ext}`)])
     }))
     const bytes = frames.map((f) => readFileSync(join(work, `${name}-${f}.${ext}`)))
@@ -58,7 +58,20 @@ for (const [name, parts] of films) {
     made.push(`${name}-first.${ext}`)
   }
   const seconds = Math.round(parts.reduce((s, p) => s + p.seconds, 0))
-  writeFileSync(join(out, `${name}.json`), `${JSON.stringify({ film: name, width, height, frames: count, samples, renderer, renderSeconds: seconds, lightAngle, generativeModel: null, files: Object.fromEntries(made.map((f) => [f, statSync(join(out, f)).size])) }, null, 2)}\n`)
+  const [film, tall] = name.split('-')
+  writeFileSync(join(out, `${name}.vis.provenance.json`), `${JSON.stringify({
+    asset: name,
+    provider: 'Blender',
+    model: renderer,
+    prompt: null,
+    generativeModel: null,
+    scene: `packages/orbital/art/films.py --film ${film} --frame ${tall ?? 'wide'}`,
+    render: { width, height, frames: count, samples, lightAngle, seconds },
+    files: Object.fromEntries(made.map((f) => [f, statSync(join(out, f)).size])),
+    derivation: 'Frames compressed and joined by packages/orbital/scripts/pack_films.mjs',
+    agent: { coding_agent: 'Claude Code' },
+    rights_status: 'generated-owned',
+  }, null, 2)}\n`)
   console.log(name, made.map((f) => `${f} ${Math.round(statSync(join(out, f)).size / 1024)} kB`).join(', '))
 }
 rmSync(work, { recursive: true })

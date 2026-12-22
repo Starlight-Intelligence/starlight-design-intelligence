@@ -10,7 +10,7 @@ test('scrolling goes through the ring and arrives at a product that is already w
   for (const at of [0, 0.12, 0.25, 0.4, 0.55, 0.75, 1]) {
     await jump(page, track * at)
     await page.waitForTimeout(700)
-    await page.screenshot({ path: `e2e/.shots/gate-${String(at * 100).padStart(3, '0')}-${info.project.name}.png` })
+    await page.screenshot({ path: `e2e/.shots/gate-${String(Math.round(at * 100)).padStart(3, '0')}-${info.project.name}.png` })
   }
   await expect(page.locator('.orb-live').getByRole('status').first()).toBeInViewport()
   await expect(page.getByRole('button', { name: /^Send it/ }).first()).toBeVisible({ timeout: 25_000 })

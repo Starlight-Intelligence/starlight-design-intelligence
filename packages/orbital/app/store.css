@@ -37,9 +37,9 @@
 .orb-look-art { position: absolute; inset: 0; translate: clamp(var(--to) * 1cqw - 100cqw, (var(--from) + var(--to)) * 0.5cqw - 70cqw, var(--from) * 1cqw) 0; }
 .orb-look[data-expression='meridian'] .orb-look-art { mix-blend-mode: screen; }
 .orb-look-words { position: absolute; top: clamp(1.75rem, 7%, 4rem); left: calc(var(--from) * 1cqw + var(--slant) * 0.86 + clamp(1rem, 1.6vw, 2rem)); width: max(12rem, (var(--to) - var(--from)) * 1cqw - 4rem); }
-.orb-look:first-child .orb-look-words { left: var(--gutter); }
+.orb-look:first-child .orb-look-words { left: max(var(--gutter), 50cqw - var(--measure) / 2); }
 .orb-look-words h3 { font-size: calc(clamp(2.25rem, 1rem + 3.2vw, 4.25rem) * var(--display-scale)); white-space: nowrap; }
-.orb-look-words p { max-width: 14rem; margin-top: 0.6rem; color: var(--ink-soft); }
+.orb-look-words p { max-width: 11rem; margin-top: 0.6rem; color: var(--ink-soft); }
 .orb-look-edge { --x: var(--a); position: absolute; inset: 0; pointer-events: none; }
 .orb-look-edge[data-edge='1'] { --x: var(--b); }
 .orb-look-edge > i { position: absolute; inset: 0; background: linear-gradient(transparent, #fff 24%, #fff 76%, transparent); clip-path: polygon(calc(var(--x) * 1% + var(--slant) - 1px) 0, calc(var(--x) * 1% + var(--slant) + 1px) 0, calc(var(--x) * 1% - var(--slant) + 1px) 100%, calc(var(--x) * 1% - var(--slant) - 1px) 100%); }
@@ -56,6 +56,7 @@
   .orb-look:nth-child(2) .orb-look-art { top: calc(33% - 26vw); }
   .orb-look:nth-child(3) .orb-look-art { top: calc(66% - 24vw); }
   .orb-look-art > img { object-position: 50% 78%; }
+  .orb-look[data-expression='meridian'] .orb-look-art > img { object-position: 86% 50%; }
   .orb-look-words, .orb-look:first-child .orb-look-words { top: 14vw; left: var(--gutter); width: 46vw; }
   .orb-look:nth-child(2) .orb-look-words { top: calc(33% + 21vw); }
   .orb-look:nth-child(3) .orb-look-words { top: calc(66% + 21vw); }
@@ -95,12 +96,11 @@
 .orb-wall-band > section { min-width: 0; }
 .orb-wall .orb-ask { margin-top: 0; }
 @media (width < 72rem) {
-  .orb-wall { grid-template-columns: repeat(3, min(86vw, 30rem)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .orb-wall { position: relative; grid-template-columns: repeat(3, min(86vw, 30rem)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .orb-wall-band { scroll-snap-align: center; }
 }
 
 /* The visitor's own name, in the glass. */
-.orb-name { content-visibility: auto; contain-intrinsic-size: auto 100svh; }
 .orb-name .orb-crossing { margin-top: 0; padding-top: 0; }
 .orb-name .orb-crossing-title { font-size: min(clamp(3.5rem, 0.9rem + 8.9vw, 9.25rem), 60vw / (var(--letters) * 0.5)); overflow-wrap: anywhere; }
 .orb-name .orb-crossing-foot > .orb-field { width: 100%; }
@@ -109,7 +109,7 @@
 
 .orb-maker { align-items: center; padding-block: var(--space-section) 0; overflow: clip; }
 .orb-maker .orb-text { margin-top: 0.75rem; max-width: 24rem; }
-.orb-maker .orb-pass { width: min(100%, 40rem); margin-inline: auto; mix-blend-mode: screen; -webkit-mask: linear-gradient(#000 70%, transparent); mask: linear-gradient(#000 70%, transparent); }
+.orb-maker .orb-pass { width: min(100%, 40rem); margin-inline: auto; mix-blend-mode: screen; --round: radial-gradient(closest-side, #000 74%, transparent 98%); -webkit-mask: var(--round); mask: var(--round); }
 
 /* Three stops on one line. The pearl travels to the look that is on. */
 .orb-voice { position: relative; justify-self: start; display: inline-flex; gap: 0; padding-top: 0.55rem; }

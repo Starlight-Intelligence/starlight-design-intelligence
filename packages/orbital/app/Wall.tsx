@@ -5,12 +5,13 @@ import Ask from './docs/demos/ask'
 import Findings from './docs/demos/findings'
 import Halted from './docs/demos/halted'
 import RunHead from './docs/demos/run-head'
+import Steps from './docs/demos/steps'
 
 /** The same parts the docs run, side by side in the three looks. Nothing here is a picture. */
 const BANDS = [
   { look: 'meridian', shows: { 'run-head': RunHead, approval: Approval } },
   { look: 'porcelain', shows: { findings: Findings, halted: Halted } },
-  { look: 'first-light', shows: { ask: Ask } },
+  { look: 'first-light', shows: { ask: Ask, steps: Steps } },
 ]
 
 export function Wall() {
@@ -23,7 +24,7 @@ export function Wall() {
           <ButtonLink href="/docs/" tone="line">See every part</ButtonLink>
         </div>
       </div>
-      <div className="orb-wall" role="group" aria-label="Five parts, running" tabIndex={0}>
+      <div className="orb-wall" role="group" aria-label="Six parts, running" tabIndex={0}>
         {BANDS.map(({ look, shows }) => (
           <div key={look} className="orb-wall-band" data-expression={look}>
             {Object.entries(shows).map(([name, Demo]) => (

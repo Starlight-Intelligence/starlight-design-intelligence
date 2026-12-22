@@ -30,6 +30,7 @@ jobs:
       - run: pnpm install --ignore-workspace ${{ hashFiles('packages/orbital/pnpm-lock.yaml') != '' && '--frozen-lockfile' || '--no-frozen-lockfile' }}
       - run: node scripts/build-tokens.mjs --check
       - run: node scripts/build-registry.mjs --check
+      - run: node scripts/record_art.mjs --check
       - run: pnpm test
       - run: pnpm typecheck
       - run: pnpm build
