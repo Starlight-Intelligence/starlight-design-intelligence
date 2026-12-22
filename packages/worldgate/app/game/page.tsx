@@ -14,14 +14,14 @@ export default function GameHome() {
     <LaunchProvider phases={phases} current="announced">
       <JsonLd data={{ '@context': 'https://schema.org', '@type': 'VideoGame', name: game.name, description: game.about, gamePlatform: 'PC', author: { '@type': 'Organization', name: game.studio }, numberOfPlayers: { '@type': 'QuantitativeValue', minValue: 1, maxValue: 4 } }} />
       <section className="wood">
-        <Image src="/art/grove.webp" alt="A huge tree over a waterfall, with violet crystals at its roots and a small dragon in the air" fill priority sizes="100vw" />
-        <div className="wrap stack">
-          <h1>{game.name}</h1>
+        <div className="wood-art"><Image src="/art/company.webp" alt="Four travellers and a crystal-maned lynx stand together in a dark stone hall" fill priority sizes="(max-width: 760px) 260vw, 100vw" /></div>
+        <h1>{game.name}</h1>
+        <div className="wrap wood-foot">
           <p className="lede">{game.line} Survive the night with up to three friends, and see what grows back.</p>
           <div id="wishlist"><LaunchActions /></div>
         </div>
       </section>
-      <section className="section"><div className="wrap stack"><h2>Dark grows. That is the whole trouble.</h2><p className="lede">{game.about}</p><p>By day you gather oil, open paths and argue about the map. By night you choose what to keep. A lit path is still there in the morning. Everything else is forest again, and the forest has had an idea.</p><div className="wide"><PhasePreview /></div></div></section>
+      <section className="section"><div className="wrap split" data-align="center"><div className="stack"><h2>Dark grows. That is the whole trouble.</h2><p className="lede">{game.about}</p><p>By day you gather oil, open paths and argue about the map. By night you choose what to keep. A lit path is still there in the morning. Everything else is forest again, and the forest has had an idea.</p><div className="wide"><PhasePreview /></div></div><Image className="grove" src="/art/grove.webp" alt="A huge tree over a waterfall, with violet crystals at its roots and a small dragon in the air" width={356} height={771} sizes="(max-width: 900px) 100vw, 352px" /></div></section>
       <section className="section band" id="company"><div className="wrap"><Roster title="Choose who holds the lantern" heroes={heroes} /></div></section>
       <section className="section" id="quiz"><div className="wrap"><FactionQuiz title="Which lantern are you?" questions={questions} factions={factions} /></div></section>
       <section className="section band"><div className="wrap split" data-align="center">

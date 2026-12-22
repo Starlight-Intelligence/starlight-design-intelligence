@@ -22,7 +22,7 @@ export default function AuthorHome() {
             <div><h3>{next.title}</h3><p>The third and last book is out on {next.when}. <Link href={next.href}>Pre-order it</Link></p></div>
           </div>
         </div>
-        <div className="window"><Image src="/art/isle.webp" alt="A white castle on a floating rock, with waterfalls dropping into cloud" fill priority sizes="(max-width: 900px) 100vw, 45vw" /></div>
+        <div className="window" data-stone><Image src="/art/gate-castle.webp" alt="A stone arch opening on a white castle above the clouds, with waterfalls below it" fill priority sizes="(max-width: 900px) 100vw, 45vw" /></div>
       </section>
       <section className="section band" id="books"><div className="wrap"><div className="head"><h2>Two good ways in</h2></div><ReadingOrder books={books} paths={paths} /></div></section>
       <section className="section">

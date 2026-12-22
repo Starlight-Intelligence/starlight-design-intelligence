@@ -20,7 +20,7 @@ export default function ProductHome() {
       <section className="section band" id="mandate"><div className="wrap"><div className="head"><h2>You decide how far it goes</h2><p className="lede">Set each duty once. The dark panel reads your choices back, so there is no doubt about what you agreed to.</p></div><Mandate agent={product.name} duties={duties} /></div></section>
       <section className="section"><div className="wrap split">
         <div className="stack"><h2>Let your own assistant fill it in</h2><p>Your AI can prepare the mandate on this page. The duty that deletes data has no switch for it to press.</p></div>
-        <AgentDemo request="Set this up so it never adds machines, but may roll back on its own." moves={[
+        <AgentDemo asker="A visitor" request="Set this up so it never adds machines, but may roll back on its own." moves={[
           { say: 'Sets Add more machines to Never.', step: { ref: 'Add more machines', action: 'setValue', args: ['never'] } },
           { say: 'Sets Roll back a release to Go ahead.', step: { ref: 'Roll back a release', action: 'setValue', args: ['alone'] } },
         ]} />

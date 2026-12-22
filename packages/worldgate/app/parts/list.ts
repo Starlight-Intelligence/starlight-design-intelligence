@@ -6,7 +6,7 @@ export const PARTS: Part[] = [
   { id: 'progress', name: 'Spoiler gate', sigil: 'eye', does: 'Asks how far a reader has got and hides the rest.', agent: 'An assistant can set the reader’s progress.', use: `<ProgressProvider steps={['New here', 'Book one', 'Book two']}>\n  <ProgressControl />\n  <Spoiler after={1}><p>He puts it down in chapter one.</p></Spoiler>\n</ProgressProvider>` },
   { id: 'map', name: 'World map', sigil: 'compass', does: 'Draws islands from numbers, with places that unlock.', agent: 'An assistant can open any place the reader may see.', use: `<WorldMap title="Hallow" places={places} routes={routes} />` },
   { id: 'codex', name: 'Codex', sigil: 'book', does: 'An encyclopedia whose entries grow with the reader.', use: `<Codex entries={entries} />` },
-  { id: 'lineage', name: 'Family tree', sigil: 'tree', does: 'Keeps a secret parent secret until the right book.', use: `<Lineage title="The Orrin line" columns={3} people={people} />` },
+  { id: 'lineage', name: 'Family tree', sigil: 'tree', does: 'Keeps a secret parent secret until the right book.', use: `<Lineage title="The Orrin line" people={people} />` },
   { id: 'ask', name: 'Ask the world', sigil: 'moon', does: 'Answers questions from your codex and stops at the reader’s page.', use: `<AskTheWorld endpoint="/api/ask" suggestions={['What is the Stair?']} />` },
   { id: 'order', name: 'Reading order', sigil: 'gate', does: 'More than one right way into a series.', use: `<ReadingOrder books={books} paths={paths} />` },
   { id: 'sampler', name: 'First pages', sigil: 'lamp', does: 'A reader with type size and a night page.', use: `<Sampler title={book.title} chapter="Chapter one" paragraphs={paragraphs} />` },

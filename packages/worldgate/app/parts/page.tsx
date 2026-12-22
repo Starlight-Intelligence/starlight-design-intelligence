@@ -29,7 +29,7 @@ const stage: Record<string, { world: string; show: ReactNode }> = {
   progress: { world: 'castle', show: <div className="stack"><ProgressControl /><Spoiler after={1}><p>He puts it down in chapter one, and does not pick it up again.</p></Spoiler></div> },
   map: { world: 'castle', show: <WorldMap title="Hallow" places={author.places} routes={author.routes} /> },
   codex: { world: 'castle', show: <Codex entries={author.codex} /> },
-  lineage: { world: 'castle', show: <Lineage title="The Orrin line" columns={3} people={author.family} /> },
+  lineage: { world: 'castle', show: <Lineage title="The Orrin line" people={author.family} /> },
   ask: { world: 'castle', show: <AskTheWorld endpoint="/api/ask" suggestions={['Who is Master Teague?', 'What is the Stair?']} /> },
   order: { world: 'castle', show: <ReadingOrder books={author.books} paths={author.paths} /> },
   sampler: { world: 'castle', show: <Sampler title={sample.title} chapter={sample.sample!.chapter} paragraphs={sample.sample!.paragraphs} /> },

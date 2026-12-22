@@ -28,7 +28,7 @@ export default function World() {
           </div>
         </div>
       </section>
-      <section className="section band"><div className="wrap"><Lineage title="The Orrin line, with its gaps" columns={3} people={family} /></div></section>
+      <section className="section band"><div className="wrap split" data-align="center"><div className="stack"><h2>Who was her mother?</h2><p className="lede">Some parents are missing. The tree draws a dotted line where a later book answers the question.</p></div><Lineage title="The Orrin line, with its gaps" people={family} /></div></section>
     </ProgressProvider>
   )
 }

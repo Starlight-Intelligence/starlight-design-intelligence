@@ -21,11 +21,11 @@ jobs:
         with: { package_json_file: packages/worldgate/package.json }
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
-      - run: pnpm install --no-frozen-lockfile && mkdir -p test-results && cp pnpm-lock.yaml test-results/
+      - run: pnpm install --no-frozen-lockfile && mkdir -p evidence && cp pnpm-lock.yaml evidence/
       - run: node scripts/registry.mjs && git diff --exit-code registry.json
       - run: pnpm test
       - run: pnpm exec next typegen && pnpm typecheck
-      - run: set -o pipefail; pnpm build 2>&1 | tee test-results/build.txt
+      - run: set -o pipefail; pnpm build 2>&1 | tee evidence/build.txt
       - run: pnpm registry:build
       - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm test:e2e
@@ -33,5 +33,7 @@ jobs:
         if: always()
         with:
           name: worldgate-evidence
-          path: packages/worldgate/test-results/
+          path: |
+            packages/worldgate/test-results/
+            packages/worldgate/evidence/
           retention-days: 14
