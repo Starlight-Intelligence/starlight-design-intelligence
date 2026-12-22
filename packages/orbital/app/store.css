@@ -35,7 +35,7 @@
 .orb-look:nth-child(3) { --from: var(--b); --to: 100; }
 .orb-look:nth-child(n + 2) { clip-path: polygon(calc(var(--from) * 1% + var(--slant)) 0, 100% 0, 100% 100%, calc(var(--from) * 1% - var(--slant)) 100%); }
 .orb-look-art { --down: 0%; position: absolute; inset: 0; translate: clamp(var(--to) * 1cqw - 100cqw, (var(--from) + var(--to)) * 0.5cqw - 70cqw, var(--from) * 1cqw) var(--down); }
-.orb-look[data-expression='meridian'] .orb-look-art { --down: 15%; mix-blend-mode: screen; }
+.orb-look[data-expression='meridian'] .orb-look-art { --down: 27%; mix-blend-mode: screen; }
 .orb-look-words { position: absolute; top: clamp(1.75rem, 7%, 4rem); left: calc(var(--from) * 1cqw + var(--slant) * 0.86 + clamp(1rem, 1.6vw, 2rem)); width: max(12rem, (var(--to) - var(--from)) * 1cqw - 4rem); }
 .orb-look:first-child .orb-look-words { left: max(var(--gutter), 50cqw - var(--measure) / 2); }
 .orb-look-words h3 { font-size: calc(clamp(2.25rem, 1rem + 3.2vw, 4.25rem) * var(--display-scale)); white-space: nowrap; }

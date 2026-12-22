@@ -23,6 +23,7 @@ export default function Private() {
           src="/orbital/film/day"
           alt="A white porcelain disc on a stone ledge, a dark ring around it and one green pearl. Morning light falls through a window onto the wall, and an unsigned page lies in front."
           moments={DAY}
+          dark
           end={(
             <div id="hand" className="orb-last">
               <div data-night="">

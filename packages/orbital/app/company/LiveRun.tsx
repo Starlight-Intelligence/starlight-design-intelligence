@@ -1,10 +1,10 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { LEASE } from '../../content/lease'
 import { Desk } from '../../kit/ax/Desk'
 import { scripted } from '../../kit/ax/scripted'
-import { useRun, useRuntime } from '../../kit/ax/use-run'
+import { useRun, useRuntime, useSight } from '../../kit/ax/use-run'
 import { Button } from '../../kit/ui/Button'
 
 /** Starts when it is first seen, or when the page says so. Everything after that is up to the person watching. */
@@ -13,17 +13,13 @@ export function LiveRun({ go, heads, ahead = 0 }: { go?: boolean; heads?: readon
   const run = useRun(runtime)
   const box = useRef<HTMLDivElement>(null)
 
+  const [seen, see] = useState(false)
+  useSight(box, () => see(true))
+  const on = go ?? seen
   useEffect(() => {
-    const start = () => { if (ahead) runtime.resume(); else if (runtime.get().state === 'ready') runtime.begin(LEASE.question) }
-    if (go !== undefined) { if (go) start(); return }
-    const seen = new IntersectionObserver(([e]) => {
-      if (!e?.isIntersecting) return
-      seen.disconnect()
-      start()
-    }, { threshold: 0.3 })
-    seen.observe(box.current!)
-    return () => seen.disconnect()
-  }, [runtime, go, ahead])
+    if (!on) return
+    if (ahead) runtime.resume(); else if (runtime.get().state === 'ready') runtime.begin(LEASE.question)
+  }, [runtime, on, ahead])
 
   const live = run.state === 'working' || run.state === 'checking'
   return (

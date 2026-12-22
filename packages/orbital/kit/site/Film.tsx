@@ -17,12 +17,14 @@ type Props = {
   id?: string
   /** The words of the first screen. */
   children: ReactNode
-  /** What rises over the last picture. */
+  /** What rises over the last picture. Words that stand on a dark one carry `data-night`. */
   end: ReactNode
+  /** Say so when the last picture is dark. The room behind `end` is then dark too, so it reads the same without the film. */
+  dark?: boolean
 }
 
 /** A film that stays in place and moves with the scroll, while short lines of text come and go beside it. */
-export function Film({ src, alt, moments, focus = 62, id, children, end }: Props) {
+export function Film({ src, alt, moments, focus = 62, id, children, end, dark }: Props) {
   const section = useRef<HTMLElement>(null)
   const surface = useRef<HTMLCanvasElement>(null)
   const last = useRef<HTMLDivElement>(null)
@@ -33,14 +35,22 @@ export function Film({ src, alt, moments, focus = 62, id, children, end }: Props
     const tall = innerHeight > innerWidth
     let film: ReturnType<typeof openFilm> | undefined
     let gone = false
+    let shown = 0, before = -1, then = 0
     host.dataset.ready = ''
     // The film is over at the moment the last part starts to rise.
     const track = () => last.current!.offsetTop - innerHeight
-    const run = follow(host, track, (at) => {
+    const run = follow(host, track, (at, now) => {
       host.style.setProperty('--at', at.toFixed(4))
       const head = film?.head
       if (!film || !head) return false
-      const exact = at * (head.sizes.length - 1), i = Math.floor(exact), rest = exact - i
+      // Between two frames only while it moves. At rest it settles on a whole one, so nothing is seen twice.
+      const exact = at * (head.sizes.length - 1), rests = at === before
+      const goal = rests ? Math.round(exact) : exact
+      shown = rests ? goal + (shown - goal) * Math.exp(-Math.min(64, now - then) / 110) : goal
+      if (Math.abs(goal - shown) < 0.02) shown = goal
+      before = at
+      then = now
+      const i = Math.floor(shown), rest = shown - i
       const got = film.frame(i)
       if (!got) return false
       const { pen, w, h } = fit(canvas, head.width)
@@ -54,17 +64,20 @@ export function Film({ src, alt, moments, focus = 62, id, children, end }: Props
       const next = rest > 0.02 ? film.frame(i + 1) : null
       if (next?.index === i + 1) { pen.globalAlpha = rest; pen.drawImage(next.bitmap, x, y, wide, high) }
       canvas.dataset.on = ''
-      return false
+      const over = at > 0.9
+      host.toggleAttribute('data-over', over)
+      if (dark) host.dataset.bar = over ? 'meridian' : ''
+      return !rests || shown !== goal
     })
     const wait = quiet(() => {
       film = openFilm(`${src}${tall ? '-tall' : ''}.film`, run.wake)
       film.ready.catch(() => { if (gone) return; run.stop(); host.dataset.still = '' })
     })
     return () => { gone = true; wait(); run.stop(); film?.close(); delete host.dataset.ready }
-  }, [src, focus])
+  }, [src, focus, dark])
 
   return (
-    <section ref={section} className="orb-film" style={{ '--focus': `${focus}%` } as CSSProperties}>
+    <section ref={section} className="orb-film" data-bar={dark ? '' : undefined} style={{ '--focus': `${focus}%` } as CSSProperties}>
       <div className="orb-film-stage">
         <picture>
           <source media="(orientation: portrait)" type="image/avif" srcSet={`${src}-tall-first.avif`} />
@@ -86,7 +99,7 @@ export function Film({ src, alt, moments, focus = 62, id, children, end }: Props
             </li>
           ))}
         </ol>
-        <div ref={last} className="orb-film-end">{end}</div>
+        <div ref={last} className="orb-film-end" data-dark={dark || undefined}><div>{end}</div></div>
       </div>
     </section>
   )

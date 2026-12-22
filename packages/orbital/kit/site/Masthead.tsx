@@ -18,14 +18,20 @@ export function Masthead({ name, home, places, action, current, mark }: Props) {
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setOver(!e!.isIntersecting))
     seen.observe(top.current!)
-    // The bar takes the look of the part of the page that is passing behind it.
-    const under = new Set<Element>()
+    // The bar takes the look of the part of the page that is passing behind it, or the one that part asks for in `data-bar`.
+    const under = new Set<HTMLElement>()
+    const tell = () => { const room = [...under].at(-1); setLook(room?.dataset.bar || room?.dataset.expression) }
     const passing = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) under.add(e.target); else under.delete(e.target)
-      setLook(([...under].at(-1) as HTMLElement | undefined)?.dataset.expression)
+      for (const e of entries) if (e.isIntersecting) under.add(e.target as HTMLElement); else under.delete(e.target as HTMLElement)
+      tell()
     }, { rootMargin: '-4% 0px -95% 0px' })
-    for (const room of document.querySelectorAll<HTMLElement>('main [data-expression]')) if (room.offsetWidth > innerWidth * 0.9 && getComputedStyle(room).position !== 'absolute') passing.observe(room)
-    return () => { seen.disconnect(); passing.disconnect() }
+    const asks = new MutationObserver(tell)
+    for (const room of document.querySelectorAll<HTMLElement>('main :is([data-expression], [data-bar])')) {
+      if (room.offsetWidth <= innerWidth * 0.9 || getComputedStyle(room).position === 'absolute') continue
+      passing.observe(room)
+      asks.observe(room, { attributeFilter: ['data-bar'] })
+    }
+    return () => { seen.disconnect(); passing.disconnect(); asks.disconnect() }
   }, [])
   // A place on this same page: close the sheet first, because the page behind it cannot move while it is open.
   const leave = (event: MouseEvent<HTMLElement>) => {

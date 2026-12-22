@@ -23,7 +23,7 @@
       "path": "kit/ax/use-run.ts",
       "type": "registry:file",
       "target": "~/components/orbital/ax/use-run.ts",
-      "content": "'use client'\n\nimport { useState, useSyncExternalStore } from 'react'\nimport type { Run, Runtime } from './contracts'\n\n/** Reads a run and re-renders when it changes. Works with any runtime that keeps the contract. */\nexport function useRun(runtime: Runtime): Run {\n  return useSyncExternalStore(runtime.subscribe, runtime.get, runtime.get)\n}\n\n/** Makes the runtime once for the life of the component. */\nexport function useRuntime<T extends Runtime>(make: () => T): T {\n  return useState(make)[0]\n}\n"
+      "content": "'use client'\n\nimport { useEffect, useRef, useState, useSyncExternalStore, type RefObject } from 'react'\nimport type { Run, Runtime } from './contracts'\n\n/** Reads a run and re-renders when it changes. Works with any runtime that keeps the contract. */\nexport function useRun(runtime: Runtime): Run {\n  return useSyncExternalStore(runtime.subscribe, runtime.get, runtime.get)\n}\n\n/** Calls `start` once, when the element is really on screen, so a demonstration does not play to nobody. */\nexport function useSight(box: RefObject<HTMLElement | null>, start: () => void) {\n  const go = useRef(start)\n  useEffect(() => { go.current = start })\n  useEffect(() => {\n    const seen = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { seen.disconnect(); go.current() } }, { threshold: 0.3 })\n    seen.observe(box.current!)\n    return () => seen.disconnect()\n  }, [box])\n}\n\n/** Makes the runtime once for the life of the component. */\nexport function useRuntime<T extends Runtime>(make: () => T): T {\n  return useState(make)[0]\n}\n"
     }
   ]
 }

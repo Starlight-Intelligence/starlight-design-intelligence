@@ -21,6 +21,16 @@ const SCRUBBED = {
 
 const [, , from, out] = process.argv
 const run = promisify(execFile)
+/** libaom before 3.9 can crash while it measures the grain. The picture is then saved without it. */
+const save = async (input, how, file) => {
+  const go = (args) => run('ffmpeg', ['-v', 'error', '-y', ...input, ...args, '-frames:v', '1', file])
+  const at = how.indexOf('-denoise-noise-level')
+  try { await go(how) } catch (error) {
+    if (at < 0) throw error
+    console.warn(`${file}: no grain, this ffmpeg cannot measure it`)
+    await go(how.toSpliced(at, 2))
+  }
+}
 const work = join(out, '.frames')
 mkdirSync(work, { recursive: true })
 
@@ -36,14 +46,14 @@ for (const [name, parts] of films) {
     const smooth = loop.every < 24 ? `,minterpolate=fps=24:mi_mode=blend,trim=duration=${count / loop.every}` : ''
     const graph = `color=black:s=${width}x${height}:r=${loop.every}[g];[g][0:v]overlay=shortest=1:format=gbrp${smooth},setpts=PTS-STARTPTS`
     const input = ['-stream_loop', loop.every < 24 ? '1' : '0', '-framerate', String(loop.every), '-i', join(from, `${name}-%04d.png`)]
-    const save = (file, ...how) => { execFileSync('ffmpeg', ['-v', 'error', '-y', ...input, '-filter_complex', graph, '-an', ...how, join(out, file)], { stdio: 'inherit' }); made.push(file) }
-    save(`${name}.webm`, '-c:v', 'libsvtav1', '-preset', '4', '-g', '240', '-pix_fmt', 'yuv420p10le', ...loop.how)
-    save(`${name}.mp4`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart')
+    const film = (file, ...how) => { execFileSync('ffmpeg', ['-v', 'error', '-y', ...input, '-filter_complex', graph, '-an', ...how, join(out, file)], { stdio: 'inherit' }); made.push(file) }
+    film(`${name}.webm`, '-c:v', 'libsvtav1', '-preset', '4', '-g', '240', '-pix_fmt', 'yuv420p10le', ...loop.how)
+    film(`${name}.mp4`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart')
   } else {
     const [type, ext, how] = SCRUBBED[name.replace('-tall', '')]
     const queue = [...frames]
     await Promise.all(Array.from({ length: Number(process.env.JOBS) || availableParallelism() }, async () => {
-      for (let f; (f = queue.shift());) await run('ffmpeg', ['-v', 'error', '-y', '-i', join(from, `${name}-${f}.png`), ...how, '-frames:v', '1', join(work, `${name}-${f}.${ext}`)])
+      for (let f; (f = queue.shift());) await save(['-i', join(from, `${name}-${f}.png`)], how, join(work, `${name}-${f}.${ext}`))
     }))
     const bytes = frames.map((f) => readFileSync(join(work, `${name}-${f}.${ext}`)))
     const rims = Object.assign({}, ...parts.map((p) => p.edge))
@@ -58,7 +68,7 @@ for (const [name, parts] of films) {
   // The first frame is what people see before, or instead of, the film.
   const first = join(from, `${name}-${frames[0]}.png`)
   for (const [ext, how] of [['webp', ['-c:v', 'libwebp', '-quality', '86', '-compression_level', '6']], ['avif', ['-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '14', '-cpu-used', '4', '-denoise-noise-level', '3', '-pix_fmt', 'yuv420p10le']]]) {
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', first, '-filter_complex', `color=black:s=${width}x${height}[g];[g][0:v]overlay=format=gbrp:shortest=1`, ...how, '-frames:v', '1', join(out, `${name}-first.${ext}`)], { stdio: 'inherit' })
+    await save(['-i', first, '-filter_complex', `color=black:s=${width}x${height}[g];[g][0:v]overlay=format=gbrp:shortest=1`], how, join(out, `${name}-first.${ext}`))
     made.push(`${name}-first.${ext}`)
   }
   const seconds = Math.round(parts.reduce((s, p) => s + p.seconds, 0))

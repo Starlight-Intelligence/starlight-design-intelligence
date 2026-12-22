@@ -14,9 +14,9 @@
     "seconds": 7146
   },
   "files": {
-    "day.film": 250448,
+    "day.film": 510208,
     "day-first.webp": 18264,
-    "day-first.avif": 6278
+    "day-first.avif": 8716
   },
   "derivation": "Frames compressed and joined by packages/orbital/scripts/pack_films.mjs",
   "agent": {

@@ -104,8 +104,10 @@ test('company', async ({ page }) => {
   await c.hold(1.8)
   await c.ride(await c.place(page.locator('#run')), 1.7)
   await c.hold(6, 2.6)
-  await c.press(page.locator('.orb-live').getByRole('button', { name: /You were billed/ }))
-  await c.hold(1.6)
+  const claim = page.locator('.orb-live').getByRole('button', { name: /You were billed/ })
+  await c.ride(await c.place(claim, 430), 0.9)
+  await c.press(claim)
+  await c.hold(1.8)
 })
 
 test('workspace', async ({ page }) => {
@@ -123,8 +125,8 @@ test('workspace', async ({ page }) => {
   await c.hold(0.4)
   await c.press(page.getByRole('button', { name: 'Keep this version' }), 0.8)
   await c.hold(0.7)
-  await c.press(page.getByRole('link', { name: 'Go to the decision' }), 0.7)
-  await c.hold(2.6)
+  await c.ride(await c.place(page.locator('#yes'), 130), 1.2)
+  await c.hold(2.4)
 })
 
 test('private', async ({ page }) => {
@@ -133,6 +135,10 @@ test('private', async ({ page }) => {
   await c.hold(0.9)
   const end = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-film-end')!.offsetTop)
   await c.ride(end, 8.2, 1, (t) => t + Math.sin(t * Math.PI * 2) * -0.06)
+  await c.hold(0.7)
+  const release = page.getByRole('button', { name: 'Release' })
+  await c.ride(await c.place(release, 620), 1.5)
+  await c.press(release, 0.9)
   await c.hold(1.6)
 })
 
