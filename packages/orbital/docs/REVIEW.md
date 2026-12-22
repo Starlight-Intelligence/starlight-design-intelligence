@@ -68,7 +68,7 @@ Nine findings, all real, all fixed at the cause. The [pull request](https://gith
 
 Seven unit tests and four browser tests were added for these.
 
-Codex looked again, at commit `387fb45`, and found two edges of the fixes themselves, both P2 and both fixed: a failed call was cleared by a later success of the same tool with another request, and a film that stopped arriving half way left light words on a light picture. One browser test and one more case in a unit test cover them.
+Codex looked again, at commit `387fb45`, and found two edges of the fixes themselves, both P2 and both fixed: a failed call was cleared by a later success of the same tool with another request, and a film that stopped arriving half way left light words on a light picture. One browser test and one more case in a unit test cover them. A third look, at `c5ad0ba`, found nothing.
 
 Found in the same files while fixing them: a run that a person had stopped was announced as finished, two quick presses could answer one approval twice, and for a moment after a yes the page could say that the connection had dropped. All three are fixed. The first and the last need a live chat to see, so no test covers them yet.
 

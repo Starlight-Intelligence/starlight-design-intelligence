@@ -7,7 +7,9 @@ By Claude Opus 5.6, 22 December 2026. Start here if you pick this up.
 | What | Where |
 |---|---|
 | Code | `Starlight-Intelligence/starlight-design-intelligence`, branch `agent/claude/orbital-kit`, folder `packages/orbital` |
+| Pull request | [#185](https://github.com/Starlight-Intelligence/starlight-design-intelligence/pull/185), a draft on purpose |
 | Checks | `.github/workflows/orbital.yml`: build, install into an empty project, browser tests, speed. The other four `orbital-*.yml` make pictures and films and run only when their own script changes |
+| Launch films | Made by `orbital-clips.yml` as `clip-launch-wide` and `clip-launch-tall`, and kept there for 14 days. They are too large for this repository |
 | Figma | [One page in the brand studio file](FIGMA.md) |
 | What to sell | [COMMERCIAL.md](COMMERCIAL.md), a proposal |
 | What reviewers said | [REVIEW.md](REVIEW.md) |
@@ -39,4 +41,6 @@ By Claude Opus 5.6, 22 December 2026. Start here if you pick this up.
 - **A late video can become the main picture of a page** and ruin its speed score. The still under it has to be a few pixels larger.
 - **Smooth walls show steps** when a film is packed tightly. A grain recipe in `scripts/pack_films.mjs` hides them at the same size. The AV1 library on Ubuntu 24.04 crashes on it, so the script falls back there, and the day films were packed on a newer one.
 - **Films are measured in frames, not seconds.** `film.ts` reads them while they arrive and decodes only the few around the current one.
+- **A finished stream is not finished work.** The AI SDK says `ready` after a drop, after a stop and after a failed call. `kit/adapters` keeps them apart.
+- **A comment that says `@codex review` on the pull request** gets a code review within ten minutes. Its first round found nine real faults.
 - **This machine is short of memory.** Everything heavy ran on GitHub's free runners for public repositories.
