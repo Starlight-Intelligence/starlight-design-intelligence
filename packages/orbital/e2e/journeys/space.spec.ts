@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { clean } from '../rules'
+import { clean, covers } from '../rules'
 
 const phone = (name: string) => name === 'phone'
 
@@ -37,7 +37,7 @@ test('a new question says what it may open and what it may cost before it starts
   await page.goto('/workspace/')
   if (phone(info.project.name)) await page.getByRole('button', { name: 'Questions' }).click()
   await page.getByRole('button', { name: 'New question' }).click()
-  await expect(page.getByRole('heading', { name: 'Ask the desk something' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'What do you want to know?' })).toBeVisible()
   await expect(page.getByText('Expected: €3.40')).toBeVisible()
   await clean(page)
   await page.screenshot({ path: `e2e/.shots/space-ask-${info.project.name}.png` })
@@ -47,11 +47,33 @@ test('a new question says what it may open and what it may cost before it starts
   await expect(page.locator('.orb-run-now [role=status]')).toHaveText('Paused by you')
 })
 
-test('on a phone the decision is one press away', async ({ page }, info) => {
+test('on a phone the letter can be read before the yes, and nothing lies over it', async ({ page }, info) => {
   test.skip(!phone(info.project.name), 'wide screens show it beside the answer')
   await page.goto('/workspace/')
   await page.getByRole('link', { name: 'Read the letter and decide' }).click()
-  await expect(page.locator('.orb-letter')).toBeInViewport()
+  await expect(page.getByRole('link', { name: 'Go to the decision' })).toBeVisible()
+  await page.waitForTimeout(700)
+  const letter = await covers(page, '.orb-letter-body')
+  expect(letter.over).toEqual([])
+  expect(letter.seen, 'a good part of the letter is on screen').toBeGreaterThan(300)
+  await page.screenshot({ path: 'e2e/.shots/space-read-phone.png' })
+  await page.getByRole('link', { name: 'Go to the decision' }).click()
+  await expect(page.getByRole('button', { name: /^Send it/ })).toBeInViewport()
+  await expect(page.locator('.orb-space-way')).toHaveCount(0)
   await page.waitForTimeout(700)
   await page.screenshot({ path: 'e2e/.shots/space-decide-phone.png' })
+})
+
+test('on a small laptop the letter can be read before the yes, and nothing lies over it', async ({ page }, info) => {
+  test.skip(info.project.name !== 'desktop', 'this is about windows that are wide and low')
+  await page.setViewportSize({ width: 1366, height: 650 })
+  await page.goto('/workspace/')
+  await expect(page.getByRole('link', { name: 'Go to the decision' })).toBeVisible()
+  const letter = await covers(page, '.orb-letter-body')
+  expect(letter.over).toEqual([])
+  expect(letter.seen, 'a good part of the letter is on screen').toBeGreaterThan(300)
+  await page.screenshot({ path: 'e2e/.shots/space-short-desktop.png' })
+  await page.getByRole('link', { name: 'Go to the decision' }).click()
+  await expect(page.getByRole('button', { name: /^Send it/ })).toBeInViewport()
+  await expect(page.locator('.orb-space-way')).toHaveCount(0)
 })

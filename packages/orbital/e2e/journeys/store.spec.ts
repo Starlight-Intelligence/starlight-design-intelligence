@@ -1,22 +1,68 @@
 import { expect, test } from '@playwright/test'
-import { clean } from '../rules'
+import { clean, jump } from '../rules'
 
-const GROUND = { Porcelain: ['porcelain', 'rgb(239, 237, 231)', '#efede7'], 'First light': ['first-light', 'rgb(236, 218, 203)', '#ecdacb'], Midnight: ['meridian', 'rgb(4, 7, 14)', '#04070e'] } as const
-
-test('choosing a voice changes the whole page, and it stays readable', async ({ page }, info) => {
+test('scrolling goes through the ring and arrives at a product that is already working', async ({ page }, info) => {
   await page.goto('/')
-  await page.waitForTimeout(3200)
-  for (const [name, [id, ground, bar]] of Object.entries(GROUND)) {
-    await page.getByRole('radio', { name }).click()
-    const root = page.locator('.orb-page')
-    await expect(root).toHaveAttribute('data-expression', id)
-    await expect(root).toHaveCSS('background-color', ground)
-    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', bar)
-    await page.waitForTimeout(1700)
-    await page.screenshot({ path: `e2e/.shots/store-${id}-${info.project.name}.png` })
-    await clean(page)
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-live', '')
+  await page.waitForTimeout(3000)
+  const track = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-gate')!.offsetHeight - document.querySelector<HTMLElement>('.orb-gate-beyond')!.offsetHeight)
+  for (const at of [0, 0.12, 0.25, 0.4, 0.55, 0.75, 1]) {
+    await jump(page, track * at)
+    await page.waitForTimeout(700)
+    await page.screenshot({ path: `e2e/.shots/gate-${String(at * 100).padStart(3, '0')}-${info.project.name}.png` })
   }
+  await expect(page.locator('.orb-live').getByRole('status').first()).toBeInViewport()
+  await expect(page.getByRole('button', { name: /^Send it/ }).first()).toBeVisible({ timeout: 25_000 })
+  await clean(page, '.orb-gate-beyond')
 })
+
+test('the first button takes you through the ring', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-live', '')
+  await page.getByRole('link', { name: 'Watch it work' }).first().click()
+  await expect(page).toHaveURL(/#working$/)
+  await expect(page.locator('.orb-live .orb-run-head')).toBeInViewport({ timeout: 8000 })
+})
+
+test('the edges between the looks move, and never cross', async ({ page }, info) => {
+  await page.goto('/')
+  const stage = page.locator('.orb-looks-stage')
+  await stage.scrollIntoViewIfNeeded()
+  await page.waitForTimeout(900)
+  await stage.screenshot({ path: `e2e/.shots/looks-${info.project.name}.png` })
+  await clean(page, '.orb-looks')
+  if (info.project.name === 'phone') return
+  const first = page.getByRole('slider', { name: 'Edge between Midnight and Porcelain' })
+  const second = page.getByRole('slider', { name: 'Edge between Porcelain and First light' })
+  await first.focus()
+  for (let i = 0; i < 60; i++) await page.keyboard.press('ArrowRight')
+  expect(Number(await second.inputValue()) - Number(await first.inputValue())).toBeGreaterThanOrEqual(13)
+  const box = (await stage.boundingBox())!
+  await page.mouse.move(box.x + box.width * 0.55, box.y + box.height / 2)
+  await page.mouse.down()
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height / 2, { steps: 8 })
+  await page.mouse.up()
+  expect(Math.abs(Number(await first.inputValue()) - 20)).toBeLessThanOrEqual(6)
+  await stage.screenshot({ path: `e2e/.shots/looks-moved-${info.project.name}.png` })
+})
+
+for (const [say, name] of Object.entries({ short: 'Noor', middle: 'Halden Works', long: 'Van der Meer Aerospace' })) {
+  test(`a ${say} company name fits through the ring`, async ({ page }, info) => {
+    await page.goto('/')
+    const part = page.locator('.orb-name')
+    await part.scrollIntoViewIfNeeded()
+    await part.getByRole('textbox').fill(name)
+    await expect(part.locator('.orb-crossing-title')).toContainText(name)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
+    const words = await part.locator('.orb-crossing-title span').last().evaluate((e) => { const r = document.createRange(); r.selectNodeContents(e); const b = r.getBoundingClientRect(); return { left: b.left, right: b.right, lines: r.getClientRects().length } })
+    expect(words.left).toBeGreaterThanOrEqual(0)
+    expect(words.right).toBeLessThanOrEqual(info.project.use.viewport!.width)
+    await page.waitForTimeout(1200)
+    await part.screenshot({ path: `e2e/.shots/name-${say}-${info.project.name}.png` })
+    await clean(page, '.orb-name')
+  })
+}
 
 test('a yes holds for exactly the words that were read', async ({ page }, info) => {
   await page.goto('/#yes')

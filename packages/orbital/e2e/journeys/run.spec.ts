@@ -28,7 +28,7 @@ test('cutting the connection while sending says what nobody knows, and never sen
   await open(page)
   await waiting(page)
   await page.getByRole('button', { name: /^Send it/ }).click()
-  await page.getByRole('button', { name: 'Cut the connection' }).click()
+  await page.getByRole('button', { name: 'Pull the plug' }).click()
   await expect(desk(page).getByRole('alert')).toContainText('Not known yet')
   await shot(page, 'cut', info.project.name)
   await clean(page, '.orb-live')

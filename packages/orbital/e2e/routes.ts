@@ -13,4 +13,6 @@ export const ROUTES = {
   docs: '/docs/',
   'docs-approval': '/docs/approval/',
 } as const
-export const PARTS = parts.map((p) => p.name)
+export const PARTS = parts.filter((p) => !p.alone).map((p) => p.name)
+/** Parts that fill a window, and run in one of their own. */
+export const ALONE = parts.filter((p) => p.alone).map((p) => p.name)

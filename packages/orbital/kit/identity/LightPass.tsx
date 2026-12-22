@@ -29,6 +29,7 @@ export function LightPass({ className, ...img }: Props) {
     let phase: WebGLUniformLocation | null = null
     let frame = 0
     let gone = false
+    let calm = 0
 
     const start = () => {
       gl = canvas.getContext('webgl', { premultipliedAlpha: true, powerPreference: 'low-power' })
@@ -76,7 +77,7 @@ export function LightPass({ className, ...img }: Props) {
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry?.isIntersecting) return
       seen.disconnect()
-      image.decode().then(play, () => {})
+      image.decode().then(() => { if (gone) return; if ('requestIdleCallback' in window) calm = requestIdleCallback(play, { timeout: 1200 }); else play() }, () => {})
     }, { threshold: 0.35 })
     seen.observe(image)
     const host = image.parentElement
@@ -84,6 +85,7 @@ export function LightPass({ className, ...img }: Props) {
     return () => {
       gone = true
       seen.disconnect()
+      if (calm) cancelIdleCallback(calm)
       cancelAnimationFrame(frame)
       host?.removeEventListener('pointerdown', play)
       gl?.getExtension('WEBGL_lose_context')?.loseContext()

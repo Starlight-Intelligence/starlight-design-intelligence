@@ -78,7 +78,7 @@ export type Request = {
 /** Proof of what ran. Being approved is not the same as having happened, so both times are kept. */
 export type Receipt = { intent: Intent; by: 'person' | 'agent-with-approval'; approvedAt: string; completedAt: string; reference: string; fingerprint: string | null }
 
-export type Memory = { id: string; text: string; from: string; keeps: 'this question' | 'this desk'; learned: string; used: number }
+export type Memory = { id: string; text: string; from: string; keeps: 'this question' | 'this workspace'; learned: string; used: number }
 
 /** stale is never set by hand: the reducer sets it when the work changes after the check. */
 export type Check = { by: string; of: string; state: 'waiting' | 'running' | 'passed' | 'fixed' | 'failed' | 'stale'; notes: string[] }

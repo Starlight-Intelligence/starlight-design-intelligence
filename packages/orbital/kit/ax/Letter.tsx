@@ -60,7 +60,7 @@ export function Letter({ run, runtime, locked }: { run: Run; runtime: Runtime; l
 
 /** What it remembers, who said it, and a way to take it back. */
 export function Notes({ run, runtime }: { run: Run; runtime: Runtime }) {
-  if (!run.memory.length) return <p className="orb-note">It remembers nothing about this desk.</p>
+  if (!run.memory.length) return <p className="orb-note">It remembers nothing here yet.</p>
   return (
     <ul className="orb-notes">
       {run.memory.map((m) => (
