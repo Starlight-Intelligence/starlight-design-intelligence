@@ -1,6 +1,6 @@
 # Orbital
 
-A design kit for AI companies: five finished sites, the screens your agents work in, and three looks. All of it in code you own.
+A design kit for AI companies: five finished sites, the screens your agents work in, and three looks. All of it in React code you own.
 
 By Starlight Intelligence. Not on sale yet, and not licensed for use yet. See [docs/COMMERCIAL.md](docs/COMMERCIAL.md).
 

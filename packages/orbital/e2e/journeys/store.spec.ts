@@ -13,6 +13,7 @@ test('scrolling goes through the ring and arrives at a product that is already w
     await page.screenshot({ path: `e2e/.shots/gate-${String(Math.round(at * 100)).padStart(3, '0')}-${info.project.name}.png` })
   }
   await expect(page.locator('.orb-live').getByRole('status').first()).toBeInViewport()
+  await expect(page.locator('.orb-gate-beyond')).toHaveCSS('filter', 'none')
   await expect(page.getByRole('button', { name: /^Send it/ }).first()).toBeVisible({ timeout: 25_000 })
   await clean(page, '.orb-gate-beyond')
 })

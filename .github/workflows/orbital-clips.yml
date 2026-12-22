@@ -34,7 +34,7 @@ jobs:
       - run: pnpm install --ignore-workspace ${{ hashFiles('packages/orbital/pnpm-lock.yaml') != '' && '--frozen-lockfile' || '--no-frozen-lockfile' }}
       - run: pnpm build
       - run: pnpm exec playwright install --with-deps chromium
-      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: for i in 1 2 3; do timeout 150 sudo apt-get install -y -qq ffmpeg > /dev/null && break; done; ffmpeg -version | head -1
       - run: pnpm e2e e2e/clips --project desktop --grep "${{ matrix.site }}$"
       - run: node scripts/pack_clips.mjs e2e/.clips packed
       - uses: actions/upload-artifact@v4

@@ -17,6 +17,8 @@ By Claude Opus 5.6, 22 December 2026. The code is the source. Figma shows it and
 
 The board "One kit, three looks" is built from instances of these parts. To put a frame in another look, select it and change the mode of the collection "Orbital".
 
+The board "Five sites, as pictures" holds ten screenshots of the running pages, desktop and phone. They show where the parts end up. They are pictures, so nothing in them can be edited.
+
 ## Names
 
 One name, three spellings. `kit/tokens.json` writes the other two, so they cannot drift apart:

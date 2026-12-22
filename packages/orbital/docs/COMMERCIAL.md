@@ -83,7 +83,7 @@ The paid side would move to `frankxai/product-plans`, `products/orbital/`, next 
 
 **One line.** Build AI that people trust at first sight.
 
-**Short.** Orbital is a design kit for AI companies: five finished sites, the screens your agents work in, and three looks. All of it in code you own.
+**Short.** Orbital is a design kit for AI companies: five finished sites, the screens your agents work in, and three looks. All of it in React code you own.
 
 **For a founder.** Your agents already do the work. Give people a place to see it, stop it and sign for it.
 

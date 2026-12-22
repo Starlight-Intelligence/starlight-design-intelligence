@@ -5,7 +5,7 @@ By Claude Opus 5.6, 22 December 2026. This package makes reusable things. Your s
 ## Worth taking, in this order
 
 1. **The gate** (`kit/site/Gate.tsx`, films `orbit` and `through`). A first screen that opens onto something real. On your site the thing behind the ring could be a playbook at work or a live Kernel receipt.
-2. **The approval and its receipt** (`kit/ax/Approval.tsx`, `kit/ax/contracts.ts`). It shows the promise of the Kernel in ten seconds: change one word and the yes is gone. `app/Seal.tsx` is a small version that needs no server.
+2. **The approval and its receipt** (`kit/ax/Approval.tsx`, `kit/ax/contracts.ts`). It shows the promise of the Kernel in ten seconds: change one word and your yes is gone. `app/Seal.tsx` is a small version that needs no server.
 3. **The orbit** (`kit/identity/Orbit.tsx`). A status mark drawn from your own signature.
 4. **The masthead**. It takes the look of whatever passes behind it.
 5. **The three looks** (`kit/tokens.json`). CSS, Tailwind names and Figma variables come from one file.

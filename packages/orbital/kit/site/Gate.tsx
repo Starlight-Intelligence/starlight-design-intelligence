@@ -40,7 +40,7 @@ export function Gate({ beyond, onSight, id, children }: Props) {
     const tell = () => { sight.current?.(); sight.current = undefined }
     const watch = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { watch.disconnect(); tell() } }, { threshold: 0.15 })
     // The still version: a ring, and the product as the next thing on the page.
-    const settle = () => { host.dataset.still = ''; calm.style.opacity = ''; watch.observe(goal) }
+    const settle = () => { host.dataset.still = ''; calm.style.opacity = goal.style.filter = ''; watch.observe(goal) }
     if (still()) { settle(); return () => watch.disconnect() }
 
     const tall = innerHeight > innerWidth
@@ -75,11 +75,15 @@ export function Gate({ beyond, onSight, id, children }: Props) {
         // The film is still on its way. The wall fades instead, so nobody scrolls into nothing.
         const fade = 1 - between(at, 0.2, 0.5)
         calm.style.opacity = String(fade)
+        goal.style.filter = ''
         pen.globalAlpha = fade
         pen.fillRect(0, 0, w, h)
         return false
       }
       calm.style.opacity = String(1 - ring)
+      // A lens cannot hold both sharp. What lies beyond comes into focus as the ring leaves the picture.
+      const soft = goes ? (1 - between(at, 0.45, 0.86)) * (tall ? 6 : 10) : 0
+      goal.style.filter = soft > 0.05 ? `blur(${soft.toFixed(1)}px)` : ''
 
       // The picture starts where the loop stands and grows until it fills the window.
       const shape = head.width / head.height
@@ -123,6 +127,7 @@ export function Gate({ beyond, onSight, id, children }: Props) {
       watch.disconnect()
       run.stop()
       film?.close()
+      goal.style.filter = ''
       goal.removeEventListener('focusin', reach)
       first.removeEventListener('focusin', back)
       delete host.dataset.ready

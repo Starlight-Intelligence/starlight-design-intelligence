@@ -35,6 +35,7 @@
     &[data-ready] > .orb-gate-stage { background: none; }
     & .orb-gate-beyond { position: sticky; top: 0; }
     &[data-through] .orb-gate-beyond { position: relative; top: var(--track); }
+    &[data-open]:not([data-through]) .orb-gate-beyond { will-change: filter; }
     & .orb-gate-room::after { content: ''; display: block; height: var(--track); }
     /* Links land once the ring has gone by, below the bar that stays on top of the page. */
     & .orb-gate-mark { top: calc(var(--track) + 6.6rem); }
