@@ -2,9 +2,9 @@
   "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
   "schema_version": "1.0.0",
   "asset": {
-    "asset_id": "sha256:1089592e4fa4e3b7",
+    "asset_id": "sha256:f65d429e94594843",
     "media_type": "image",
-    "sha256": "1089592e4fa4e3b74c9eff073f531fbd83a6a9a87134409f6d2b2c23a6bc06e3",
+    "sha256": "f65d429e945948433d2e4b2e9922e65c1e64b78533739042e14f56e988e9a4ba",
     "relative_path": "packages/worldgate/public/art/relic-crown.webp",
     "derived_from_sha256": "e29315d0fea6c1ae7acc2aadb1c9d208e6d5d779b33f60188cbdd2469988ed4c"
   },
@@ -15,7 +15,7 @@
     "negative_prompt": null,
     "seed": null,
     "settings": {
-      "edit": "Cropped and resized."
+      "edit": "Cropped. The dark ground was taken down to black so it blends into the cover."
     },
     "output_paths": [
       "[local file, not published]"
