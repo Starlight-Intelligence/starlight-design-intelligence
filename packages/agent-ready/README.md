@@ -12,6 +12,7 @@ UI SDK lets an agent read and operate components, and can ask a person before a 
 
 - **A yes covers one exact request.** Change the quantity while the question is open and the question closes. Changing it back does not reopen it.
 - **A yes works once**, and expires after 15 seconds if it is not used.
+- **An early tap does not count.** Approve wakes up half a second after the question appears, so a click already on its way cannot say yes.
 - **An agent cannot approve for itself.** The answer buttons are hidden from it, and a click made by script does not count.
 - **Some things are for people only.** An agent cannot see "Close account".
 - **Every order ends in a receipt** that says who decided, with a fingerprint that shows later edits.
@@ -87,6 +88,7 @@ In browsers with WebMCP, the page offers the same tools to the browser's own age
 pnpm test       # approval, expiry and receipt rules
 pnpm typecheck
 pnpm build
+pnpm test:clean # installs the kit in a brand new Next.js app and builds the example above
 pnpm test:e2e   # three journeys, two looks, accessibility scan, and ten attacks per journey
 ```
 

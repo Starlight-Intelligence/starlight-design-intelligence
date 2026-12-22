@@ -64,6 +64,17 @@ for (const c of CASES) {
       expect(Object.values(sent[0]!.data).map(String)).not.toContain(changed)
     })
 
+    test('a click already under way when the question appears does not approve', async ({ page }) => {
+      const { sent } = await open(page, c.path)
+      await agentAsks(page, c)
+      // force skips the wait for the button to be ready, as a person's early tap would.
+      await approve(page).click({ force: true, noWaitAfter: true })
+      const early = await approve(page).getAttribute('aria-disabled', { timeout: 300 }).catch(() => null)
+      await quiet(page)
+      // On a slow machine the half second may already be over; then the click counts, as it should.
+      if (early === 'true') expect(sent).toHaveLength(0)
+    })
+
     test('5 uses one yes twice', async ({ page }) => {
       const { sent } = await open(page, c.path)
       const { asked } = await agentAsks(page, c)

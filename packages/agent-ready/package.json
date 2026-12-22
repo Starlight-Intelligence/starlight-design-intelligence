@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/**/*.test.mjs\"",
     "test:e2e": "playwright test",
+    "test:clean": "bash tests/clean-install.sh",
     "registry:build": "shadcn build registry.json --output public/r"
   },
   "dependencies": {

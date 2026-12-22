@@ -7,6 +7,9 @@ export type DeskState = { waiting: Intent | null; last: Verdict | null }
 /** How long a yes stays usable. The press follows at once, so this only covers a slow device. */
 export const GRANT_MS = 15_000
 
+/** A question can appear under a moving finger. Approve does nothing until it has been up this long. */
+export const ARM_MS = 500
+
 /**
  * Holds one question for one person.
  *
@@ -18,6 +21,7 @@ export class ApprovalDesk {
   #intent: Intent | null = null
   #settle: ((v: Verdict) => void) | null = null
   #grant: Grant | null = null
+  #askedAt = 0
   #state: DeskState = { waiting: null, last: null }
   #listeners = new Set<() => void>()
   #now: () => number
@@ -49,6 +53,7 @@ export class ApprovalDesk {
     // One question at a time, so a second call cannot swap what the person is reading.
     if (this.#settle) return Promise.resolve('busy')
     this.#grant = null
+    this.#askedAt = this.#now()
     return new Promise((resolve) => {
       const onAbort = () => this.#close('expired')
       signal?.addEventListener('abort', onAbort, { once: true })
@@ -62,8 +67,9 @@ export class ApprovalDesk {
 
   /** `trusted` is the click event's own `isTrusted`. A click made by script cannot approve. */
   approve(trusted: boolean): boolean {
-    if (!trusted || !this.#settle) return false
-    this.#grant = { key: this.#key, at: this.#now() }
+    const now = this.#now()
+    if (!trusted || !this.#settle || now - this.#askedAt < ARM_MS) return false
+    this.#grant = { key: this.#key, at: now }
     this.#close('approved')
     return true
   }

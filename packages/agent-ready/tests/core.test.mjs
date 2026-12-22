@@ -3,13 +3,15 @@ import { test } from 'node:test'
 import './resolve-ts.mjs'
 
 // Loaded after the hook above, so the file also runs from the repository's own test command.
-const { ApprovalDesk, GRANT_MS, canonical, describe, formatMoney, isUnaltered, makeReceipt } = await import('../kit/core/index.ts')
+const { ApprovalDesk, ARM_MS, GRANT_MS, canonical, describe, formatMoney, isUnaltered, makeReceipt } = await import('../kit/core/index.ts')
 
 const intent = (quantity = 2) => ({
   journey: 'buy', action: 'Place order', lines: [{ label: 'Lamp', value: `${quantity}, smoke` }],
   total: { amount: quantity * 180, currency: 'EUR' }, data: { quantity, finish: 'smoke' },
 })
-const open = (now) => { const d = new ApprovalDesk(now); d.setIntent(intent()); return d }
+/** A clock that moves a second each time it is read, so a question is never brand new. */
+const ticking = (t = 0) => () => (t += 1000)
+const open = (now = ticking()) => { const d = new ApprovalDesk(now); d.setIntent(intent()); return d }
 
 test('canonical text ignores key order and keeps values apart', () => {
   assert.equal(canonical({ b: 1, a: [{ d: 1, c: 2 }] }), canonical({ a: [{ c: 2, d: 1 }], b: 1 }))
@@ -51,8 +53,14 @@ test('a change after the yes and before the press voids it', async () => {
 })
 
 test('a yes expires', async () => {
-  let t = 0; const d = open(() => t); const asked = d.request(); d.approve(true); await asked
-  t = GRANT_MS + 1; assert.equal(d.consume(), null)
+  let t = 0; const d = open(() => t); const asked = d.request(); t = ARM_MS; d.approve(true); await asked
+  t += GRANT_MS + 1; assert.equal(d.consume(), null)
+})
+
+test('a click that was already on its way cannot approve', async () => {
+  let t = 0; const d = open(() => t); const asked = d.request()
+  t = ARM_MS - 1; assert.equal(d.approve(true), false); assert.ok(d.getState().waiting)
+  t = ARM_MS; assert.equal(d.approve(true), true); assert.equal(await asked, 'approved')
 })
 
 test('a second question cannot replace the first', async () => {

@@ -1,7 +1,7 @@
 'use client'
 import { Button } from '@ui-sdk/react/button'
-import { useEffect, useRef } from 'react'
-import type { Verdict } from '../core/desk'
+import { useEffect, useRef, useState } from 'react'
+import { ARM_MS, type Verdict } from '../core/desk'
 import { describe, formatMoney, type Intent } from '../core/intent'
 import type { Journey } from './use-journey'
 
@@ -24,7 +24,7 @@ export type ActionBarProps = {
 /** The total, the button that commits, and the question for the person when an agent presses it. */
 export function ActionBar({ journey, intent, ask, ready = true, blocked }: ActionBarProps) {
   const { desk, waiting, last, status, press } = journey
-  const notice = status === 'failed' ? 'That did not go through, and nothing was completed. Try again.' : last ? NOTICE[last] : undefined
+  const notice = status === 'failed' ? 'We could not confirm that this went through. You can safely try again: the same request is never carried out twice.' : last ? NOTICE[last] : undefined
   return (
     <div className="ar-bar" data-waiting={waiting ? '' : undefined}>
       <div className="ar-commit">
@@ -45,6 +45,12 @@ export function ActionBar({ journey, intent, ask, ready = true, blocked }: Actio
 
 function Question({ intent, ask, onApprove, onDecline }: { intent: Intent; ask: string; onApprove: (trusted: boolean) => boolean; onDecline: () => void }) {
   const box = useRef<HTMLDivElement>(null)
+  const [armed, setArmed] = useState(false)
+  useEffect(() => {
+    // A little longer than the desk's own wait, so a button that looks ready always is.
+    const timer = setTimeout(() => setArmed(true), ARM_MS + 50)
+    return () => clearTimeout(timer)
+  }, [])
   // Brings the question into view. Focus stays where it is, so a key press meant for a field cannot approve.
   // The braces matter: newer browsers return a promise here, and React would take it for a cleanup function.
   useEffect(() => {
@@ -58,7 +64,7 @@ function Question({ intent, ask, onApprove, onDecline }: { intent: Intent; ask: 
         {intent.total ? <div className="ar-sum"><dt>Total</dt><dd>{formatMoney(intent.total)}</dd></div> : null}
       </dl>
       <div className="ar-answers">
-        <button type="button" className="ar-yes" onClick={(e) => onApprove(e.nativeEvent.isTrusted)}>
+        <button type="button" className="ar-yes" aria-disabled={!armed} onClick={(e) => onApprove(e.nativeEvent.isTrusted)}>
           Approve{intent.total ? ` ${formatMoney(intent.total)}` : ''}
         </button>
         <button type="button" className="ar-no" onClick={onDecline}>Decline</button>
