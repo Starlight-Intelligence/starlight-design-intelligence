@@ -1,0 +1,39 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:86d5c3cfcc1fcaae",
+    "media_type": "image",
+    "sha256": "86d5c3cfcc1fcaaee5dfeb3cf914e8dbc8eaef22105ad42253dbaf85815faf82",
+    "relative_path": "packages/worldgate/public/art/gate-castle.webp",
+    "derived_from_sha256": "daf1cdee4bd88429a7b54d2b75a38ba1d344411a52f8cb299547251ca04a9732"
+  },
+  "generation": {
+    "provider": "google",
+    "model": "not recorded (Gemini app export)",
+    "prompt": "Not recorded. The owner supplied the finished picture on 2026-12-22.",
+    "negative_prompt": null,
+    "seed": null,
+    "settings": {
+      "edit": "Cropped and resized."
+    },
+    "output_paths": [
+      "[local file, not published]"
+    ],
+    "created_at": "2026-12-22T02:33:45Z"
+  },
+  "agent": {
+    "coding_agent": "claude-code",
+    "session_ref": null,
+    "summary": "Cut from an owner-supplied picture for the Worldgate templates"
+  },
+  "evaluation": {
+    "brand": "arcanea",
+    "status": "inspected-by-maker",
+    "notes": "Awaiting review by someone other than the maker"
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Demo use only. Not licensed to kit buyers."
+  }
+}
