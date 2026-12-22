@@ -5,7 +5,7 @@ import { VOICES, type VoiceId } from '../../content/orbital'
 import { Button } from '../../kit/ui/Button'
 import { VoicePicker } from '../VoicePicker'
 
-/** The part itself, running, in whichever voice the reader picks. */
+/** The part itself, running, in whichever look the reader picks. */
 export function Stage({ children }: { children: ReactNode }) {
   const [voice, pick] = useState<VoiceId>('meridian')
   return (

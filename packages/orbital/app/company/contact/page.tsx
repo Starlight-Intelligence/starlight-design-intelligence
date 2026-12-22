@@ -5,14 +5,14 @@ import { Masthead } from '../../../kit/site/Masthead'
 import { Write } from '../../../kit/site/Write'
 
 export const metadata: Metadata = {
-  title: 'Ask for a Caldane desk',
-  description: 'Bring one question. We set up the desk with you and you see the first answer before you decide.',
+  title: 'Ask Caldane one question',
+  description: 'Send one question and what you have on it. You see the first answer before you decide.',
 }
 
 const NEXT = [
-  { name: 'We read your question', text: 'A person does, the same day, and tells you whether a desk is the right tool for it. Sometimes it is not.' },
-  { name: 'We set up the desk together', text: 'Half an hour. You choose the files it may open and the limit it may spend.' },
-  { name: 'You see the first answer', text: 'With its sources and its check. Then you decide whether you want a desk.' },
+  { name: 'We read it the same day', text: 'A person does, and tells you if we are the wrong people for it.' },
+  { name: 'We set it up together', text: 'Half an hour. You choose the files it may open and the most it may spend.' },
+  { name: 'You see the first answer', text: 'With its sources and its check. Then you decide whether to go on.' },
 ]
 
 export default function Contact() {
@@ -22,7 +22,7 @@ export default function Contact() {
       <main id="main">
         <section className="orb-first orb-frame">
           <div data-at="before">
-            <h1 className="orb-display orb-first-small">Bring one question</h1>
+            <h1 className="orb-display orb-first-small">Ask us one question</h1>
             <p className="orb-lead">The one you keep putting off is usually the right one.</p>
           </div>
           <div data-at="after">
@@ -33,7 +33,7 @@ export default function Contact() {
                 { name: 'name', label: 'Your name', autoComplete: 'name' },
                 { name: 'email', label: 'Your email', type: 'email', autoComplete: 'email' },
               ]}
-              action="Ask for a desk"
+              action="Send the question"
               confirm="Send this question to Caldane"
             />
           </div>

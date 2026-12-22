@@ -7,28 +7,30 @@ import { scripted } from '../../kit/ax/scripted'
 import { useRun, useRuntime } from '../../kit/ax/use-run'
 import { Button } from '../../kit/ui/Button'
 
-/** Starts when it is first seen. Everything after that is up to the person watching. */
-export function LiveRun() {
+/** Starts when it is first seen, or when the page says so. Everything after that is up to the person watching. */
+export function LiveRun({ go, heads }: { go?: boolean; heads?: readonly [string, string, string] }) {
   const runtime = useRuntime(() => scripted(LEASE))
   const run = useRun(runtime)
   const box = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const start = () => { if (runtime.get().state === 'ready') runtime.begin(LEASE.question) }
+    if (go !== undefined) { if (go) start(); return }
     const seen = new IntersectionObserver(([e]) => {
       if (!e?.isIntersecting) return
       seen.disconnect()
-      if (runtime.get().state === 'ready') runtime.begin(LEASE.question)
+      start()
     }, { threshold: 0.3 })
     seen.observe(box.current!)
     return () => seen.disconnect()
-  }, [runtime])
+  }, [runtime, go])
 
   const live = run.state === 'working' || run.state === 'checking'
   return (
     <div className="orb-live" ref={box}>
-      <Desk run={run} runtime={runtime} />
+      <Desk run={run} runtime={runtime} heads={heads} />
       <div className="orb-row orb-live-foot">
-        <Button tone="quiet" size="small" disabled={!live} onClick={runtime.lose}>Cut the connection</Button>
+        <Button tone="quiet" size="small" disabled={!live} onClick={runtime.lose}>Pull the plug</Button>
         <Button tone="quiet" size="small" disabled={run.state === 'ready'} onClick={() => runtime.begin(LEASE.question)}>Start again</Button>
         <p className="orb-note">A made-up case with real arithmetic. No model is called and nothing is sent.</p>
       </div>

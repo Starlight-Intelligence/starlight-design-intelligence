@@ -6,7 +6,7 @@ import { money } from '../../../kit/ax/contracts'
 import { ButtonLink } from '../../../kit/ui/Button'
 import { ACTION } from '../../../content/caldane'
 
-const DESK = 240
+const BASE = 240
 const INCLUDED = 30
 const EACH = 3.4
 const euro = (amount: number) => money({ amount, currency: 'EUR' })
@@ -29,13 +29,13 @@ export function Price() {
       </div>
       <div className="orb-price-sum">
         <dl className="orb-lines orb-figures">
-          <div><dt>One desk</dt><dd>{euro(DESK)}</dd></div>
+          <div><dt>The workspace</dt><dd>{euro(BASE)}</dd></div>
           <div><dt>First {INCLUDED} questions</dt><dd>Included</dd></div>
           <div><dt>{extra} more at {euro(EACH)}</dt><dd>{euro(extra * EACH)}</dd></div>
-          <div data-total=""><dt>A month</dt><dd><span role="status">{euro(DESK + extra * EACH)}</span></dd></div>
+          <div data-total=""><dt>A month</dt><dd><span role="status">{euro(BASE + extra * EACH)}</span></dd></div>
         </dl>
         <ButtonLink href={ACTION.href}>{ACTION.label}</ButtonLink>
-        <p className="orb-note">Sample prices, before tax. A family or a principal can ask for <a href="/private/">a private desk</a>.</p>
+        <p className="orb-note">Sample prices, before tax. For one family there is <a href="/private/">a private office</a>.</p>
       </div>
     </div>
   )

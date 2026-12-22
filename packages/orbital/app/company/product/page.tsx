@@ -8,15 +8,15 @@ import { Bill, Broken, History, Memory, Trust } from './Parts'
 
 export const metadata: Metadata = {
   title: 'How Caldane works',
-  description: 'What is happening, what was found and what needs you, on one sheet. See each part working.',
+  description: 'What is happening, what it found and what needs you, on one sheet. See each part working.',
 }
 
 const PARTS = [
-  { title: 'It never vouches for itself', text: 'An agent saying “done” is only its own word. The desk shows the difference between that, a check by a second reader, and a check that no longer counts because something changed.', show: <Trust /> },
-  { title: 'The letter keeps its history', text: 'Every version has an author, including you. Changed words are marked, so you read what is new and not the whole page again.', show: <History /> },
-  { title: 'You see the bill before the work', text: 'Each agent has an expected cost before it starts and a measured cost after. If the next step would pass your limit, the desk stops and asks.', show: <Bill /> },
-  { title: 'It remembers, and you can take it back', text: 'What it knows about you is a list of sentences. Each one says who said it and how often it was used. Press forget and it is gone.', show: <Memory /> },
-  { title: 'When something breaks, it says what it knows', text: 'What is safe, what did not happen, and what nobody can say yet. It looks up what it does not know before it tries anything twice.', show: <Broken /> },
+  { title: 'Done is one thing, checked is another', text: 'An agent that says it is done gives you its own word. A check by a second reader looks different, and it expires when something changes.', show: <Trust /> },
+  { title: 'Every version has an author', text: 'Changed words are marked, so you read what is new and skip the rest.', show: <History /> },
+  { title: 'The price comes before the work', text: 'You see what it should cost, then what it did cost. At your limit it stops and asks.', show: <Bill /> },
+  { title: 'It remembers, and you can make it forget', text: 'What it knows about you is a short list of sentences. Press forget and one is gone.', show: <Memory /> },
+  { title: 'If something breaks, it tells you what it knows', text: 'What is safe, what did not happen and what nobody can say yet. It looks that up before it tries again.', show: <Broken /> },
 ]
 
 export default function Product() {
@@ -27,8 +27,8 @@ export default function Product() {
         <section className="orb-stage" data-night="">
           <Picture src="/orbital/art/meridian" tall="/orbital/art/meridian-tall" alt="" first className="orb-stage-art" />
           <div className="orb-stage-words">
-            <h1 className="orb-display">Everything on one sheet</h1>
-            <p className="orb-lead">What is happening, what was found, and what needs you. No spinner that hides the work, and no summary you have to take on trust.</p>
+            <h1 className="orb-display">Every step in plain sight</h1>
+            <p className="orb-lead">What is happening, what it found and what needs you, on one sheet.</p>
             <div className="orb-row">
               <ButtonLink href="/workspace/">Open the workspace</ButtonLink>
               <ButtonLink href={ACTION.href} tone="line">{ACTION.label}</ButtonLink>
@@ -48,7 +48,7 @@ export default function Product() {
           <Picture src="/orbital/art/ribbon" alt="" className="orb-close-art" />
           <div className="orb-close-words">
             <h2 className="orb-display">Try it on one question</h2>
-            <p className="orb-lead">The workspace runs in your browser with a sample desk. Say yes, say no, change the letter, or cut the connection.</p>
+            <p className="orb-lead">The sample workspace runs in your browser. Say no, change the letter, or pull the plug.</p>
             <ButtonLink href="/workspace/">Open the workspace</ButtonLink>
           </div>
         </section>

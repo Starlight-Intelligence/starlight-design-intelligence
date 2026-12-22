@@ -10,8 +10,8 @@ import { ButtonLink } from '../../kit/ui/Button'
 import { LiveRun } from './LiveRun'
 
 export const metadata: Metadata = {
-  title: 'Caldane, a research desk staffed by agents',
-  description: 'It reads the contracts, the accounts and the news behind a decision, shows where every claim comes from, and stops where your signature starts.',
+  title: 'Caldane, AI analysts for big decisions',
+  description: 'They read every page behind a decision, show you the line each answer came from, and leave the signature to you.',
 }
 
 export default function Home() {
@@ -19,33 +19,33 @@ export default function Home() {
     <>
       <Masthead name={NAME} home="/company/" places={PLACES} action={ACTION} />
       <main id="main">
-        <Crossing behind="Read everything." front="Sign once.">
-          <p className="orb-lead">Caldane is a research desk staffed by agents. It reads the contracts, the accounts and the news behind a decision, shows where every claim comes from, and stops where your signature starts.</p>
+        <Crossing behind="Know before" front="you sign" film="/orbital/film/orbit">
+          <p className="orb-lead">Caldane’s analysts are AI. They read every page behind a decision, show you the line each answer came from, and leave the signature to you.</p>
           <div className="orb-row">
             <ButtonLink href={ACTION.href}>{ACTION.label}</ButtonLink>
-            <ButtonLink href="#run" tone="line">Watch one question</ButtonLink>
+            <ButtonLink href="#run" tone="line">Watch it read a lease</ButtonLink>
           </div>
         </Crossing>
 
         <section id="run" className="orb-section orb-frame">
-          <h2 className="orb-head" data-at="before">Watch one question get answered</h2>
-          <p className="orb-lead" data-at="after">This is the real interface, running a sample case in your browser. Pause it, say no, or cut the connection and see what it tells you.</p>
+          <h2 className="orb-head" data-at="before">Watch it read a lease</h2>
+          <p className="orb-lead" data-at="after">The real interface, on a sample case. Say no, or pull the plug and see what it tells you.</p>
           <LiveRun />
         </section>
 
         <section className="orb-section orb-frame" data-expression="porcelain">
-          <h2 className="orb-display" data-at="wide">Every claim can point to the line it came from</h2>
+          <h2 className="orb-display" data-at="wide">Every answer points to its line</h2>
           <Passage findings={FINDINGS} page={PAGE} />
         </section>
 
         <section className="orb-section orb-frame">
-          <h2 className="orb-head" data-at="before">The same five stages, every time</h2>
-          <p className="orb-lead" data-at="after">The far side of the orbit is work you do not have to watch. The near side is the part that belongs to you.</p>
+          <h2 className="orb-head" data-at="before">Five steps, the same every time</h2>
+          <p className="orb-lead" data-at="after">What runs behind the centre needs no watching. What passes in front is yours.</p>
           <Stages stages={STAGES} />
         </section>
 
         <section className="orb-section orb-frame orb-limits">
-          <h2 className="orb-head" data-at="before">What it may do without you, and what it may not</h2>
+          <h2 className="orb-head" data-at="before">What it does alone, and what it never does</h2>
           <div className="orb-columns">
             {LIMITS.map((l) => (
               <div key={l.title}>
@@ -60,7 +60,7 @@ export default function Home() {
           <Picture src="/orbital/art/ribbon" alt="" className="orb-close-art" />
           <div className="orb-close-words">
             <h2 className="orb-display">Bring the decision you keep putting off</h2>
-            <p className="orb-lead">Tell us the question and what you have on it. We set up the desk with you, and you see the first answer before you decide anything.</p>
+            <p className="orb-lead">Send one question and what you have on it. You see the first answer before you decide anything.</p>
             <ButtonLink href={ACTION.href}>{ACTION.label}</ButtonLink>
           </div>
         </section>

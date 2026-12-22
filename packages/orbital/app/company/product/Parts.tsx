@@ -56,7 +56,7 @@ export function Broken() {
     return (
       <div className="orb-halted">
         <p className="orb-title" role="status">The post office has the letter. It was handed in once.</p>
-        <p className="orb-text">The desk asked by receipt number, so it did not have to send anything again to find out.</p>
+        <p className="orb-text">It asked by receipt number, so nothing had to be sent again to find out.</p>
         <div className="orb-approval-act"><Button tone="line" onClick={() => ask(false)}>Show the break again</Button></div>
       </div>
     )
