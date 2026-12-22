@@ -1,0 +1,37 @@
+name: Worldgate kit
+on:
+  pull_request:
+    paths: ['packages/worldgate/**', '.github/workflows/worldgate.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: worldgate-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: packages/worldgate
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/worldgate/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: pnpm install --no-frozen-lockfile && mkdir -p test-results && cp pnpm-lock.yaml test-results/
+      - run: node scripts/registry.mjs && git diff --exit-code registry.json
+      - run: pnpm test
+      - run: pnpm exec next typegen && pnpm typecheck
+      - run: set -o pipefail; pnpm build 2>&1 | tee test-results/build.txt
+      - run: pnpm registry:build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worldgate-evidence
+          path: packages/worldgate/test-results/
+          retention-days: 14
