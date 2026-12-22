@@ -57,11 +57,12 @@ Exact tokens belong in the machine-readable brand pack. This document defines th
 
 Use Orbital Glass, the canonical signature Frank selected on 2 December 2026,
 from the owning [Starlight kit](https://starlightintelligence.ai/brand). Its
-pinned files, size roles and verification limits are in
-[SOURCE_AUTHORITY.md](SOURCE_AUTHORITY.md).
+pinned files and size roles are in
+[CURRENT_SIGNATURE.md](CURRENT_SIGNATURE.md).
 
 The four-point star and companion dot restored on 16 September 2026 are the
-legacy mark, kept for Academy lineage and existing compatibility surfaces. Where
+legacy mark, kept for Academy lineage and existing compatibility surfaces. Its
+record is [SOURCE_AUTHORITY.md](SOURCE_AUTHORITY.md). Where
 that mark is still used, use the color version from 24px, monochrome at 16px, and clear space equal to one
 quarter of the mark width. Preserve its geometry. The protocol orbit-star remains
 a named variant; consolidation requires a separately reviewed change.
