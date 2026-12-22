@@ -72,7 +72,7 @@ def orbit_ring(radius):
 
 
 def film_orbit():
-    night(glow=1.0)
+    night(glow=0.34)
     _, pearl, place = orbit_ring(3.3)
     camera((0, -20.5, 0.05), (0, 0, 0.05), 80)
     frame = orbit_frame(27)
@@ -83,21 +83,24 @@ def film_through():
     """The page behind shows through the ring, so the inner edge is written down for every frame."""
     night(glow=0.34)
     ring, pearl, place = orbit_ring(3.3)
-    cam = camera((0, -14, 0), (0, 0, 0), 60 if TALL else 36)
+    far = 20.5  # where the loop's camera stands, so both films share one picture
+    at_rest = 0.94 if TALL else 0.7154  # how much of the width the ring fills there
+    cam = camera((0, -far, 0.05), (0, 0, 0.05), 80)
     cam.data.sensor_fit = "HORIZONTAL"
-    half = 0.5 * 36 / cam.data.lens  # half the width of the picture at distance 1
     tall = 2.0 if TALL else 0.625
+    long, wide = 18 * far * at_rest / 3.3, 60 if TALL else 36
+    half = 18 / wide  # half the width of the picture at distance 1, once the lens has opened
     near = 3.3 / (half * 0.86) if TALL else 3.3 / (half * tall * 0.80)  # where the open ring just fits
-    rest = 3.3 / (half * 0.94) if TALL else 3.3 / (half * 0.70)
     gone = 2.95 / (half * math.hypot(1, tall))  # where its inner edge has left the corners
 
     def pose(t):
-        wide_open = smooth(t, 0.04, 0.56)
+        wide_open, come = smooth(t, 0.04, 0.56), smooth(t, 0.0, 0.5)
         frame = orbit_frame(mix(27, 90, wide_open), mix(LIGHT, 0, wide_open))
         place(frame, 56 - 118 * smooth(t, 0.0, 0.92))
+        fills = mix(at_rest, 3.3 / (half * near), come)  # the ring grows steadily while the lens opens
+        cam.data.lens = mix(long, wide, come)
         k = min(max((t - 0.5) / 0.5, 0), 1)
-        back = mix(rest, near, smooth(t, 0.0, 0.5))
-        cam.location = (0, -back * (gone * 0.93 / near) ** (k ** 1.35), 0)
+        cam.location = (0, -3.3 * cam.data.lens / (18 * fills) * (gone * 0.93 / near) ** (k ** 1.35), 0.05 * (1 - come))
 
     def edge(t):
         """The inner rim, as the camera sees it, in fractions of the picture."""
@@ -261,7 +264,7 @@ def film_sun():
         camera((-0.15, -9.8, 7.8), (-0.1, 0.05, 0.25), 58, 5.6, (1.4, 0.2, 0.6))
 
     def pose(t):
-        turn = math.radians(9 * math.sin(2 * math.pi * t))
+        turn = math.radians(14 * math.sin(2 * math.pi * t))
         x, y = -13.5 - 1.45, 7.4 - 0.75
         lamp.location = (1.45 + x * math.cos(turn) - y * math.sin(turn), 0.75 + x * math.sin(turn) + y * math.cos(turn), 8.0 + 0.9 * math.sin(2 * math.pi * t + 1.1))
 
@@ -304,6 +307,7 @@ for label, t in times:
             for obj in moving:
                 obj.keyframe_insert("location", frame=frame_no)
                 obj.keyframe_insert("rotation_euler", frame=frame_no)
+            S.camera.data.keyframe_insert("lens", frame=frame_no)
         R.use_motion_blur, R.motion_blur_shutter = True, film["blur"]
         S.frame_set(1, subframe=0.5)
     bpy.context.view_layer.update()
@@ -312,7 +316,7 @@ for label, t in times:
     R.filepath = os.path.abspath(os.path.join(opt.out, f"{name}-{label}.png"))
     bpy.ops.render.render(write_still=True)
     if film.get("blur"):
-        for obj in moving:
+        for obj in (*moving, S.camera.data):
             obj.animation_data_clear()
 receipt = {"film": name, "renderer": f"Blender {bpy.app.version_string} Cycles CPU", "width": round(film["size"][0] * opt.scale), "height": round(film["size"][1] * opt.scale), "samples": opt.samples, "count": opt.count, "frames": [label for label, _ in times], "seconds": round(time.monotonic() - start, 1), "lightAngle": LIGHT, "generativeModel": None}
 with open(os.path.join(opt.out, f"{name}-{times[0][0]}.json"), "w") as f:

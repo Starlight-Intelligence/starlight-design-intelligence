@@ -1,7 +1,9 @@
 {
   "frames": [
-    { "name": "orbit", "scale": 1, "samples": 384 },
-    { "name": "meridian", "scale": 1, "samples": 384 },
-    { "name": "meridian-tall", "scale": 1, "samples": 384 }
+    {
+      "name": "orbit",
+      "scale": 1,
+      "samples": 384
+    }
   ]
 }

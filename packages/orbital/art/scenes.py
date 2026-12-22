@@ -31,7 +31,7 @@ opt = args.parse_args(sys.argv[sys.argv.index("--") + 1:])
 
 def scene_orbit():
     """The ring on black. Light on black is additive, so it lifts off cleanly and can circle a headline."""
-    night(glow=1.0)
+    night(glow=0.34)
     night_ring(3.3, 27)
     camera((0, -20.5, 0.05), (0, 0, 0.05), 80)
     return (2400, 1500)

@@ -1,0 +1,64 @@
+// Turns rendered frames into films a page can carry.
+// A loop becomes a video. A film that scrolling moves becomes one file: a short header, then its frames,
+// so the first frames can be shown while the last ones are still on their way.
+// usage: node scripts/pack_films.mjs <folder with frames and receipts> <out folder>
+import { execFile, execFileSync } from 'node:child_process'
+import { mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs'
+import { availableParallelism } from 'node:os'
+import { join } from 'node:path'
+import { promisify } from 'node:util'
+
+/** `every` is how many rendered frames make a second. A slow light needs few, and the gaps are blended. */
+const LOOPS = { orbit: { every: 24 }, sun: { every: 8 } }
+const SCRUBBED = {
+  through: ['image/webp', 'webp', ['-c:v', 'libwebp', '-quality', '74', '-compression_level', '6']],
+  day: ['image/avif', 'avif', ['-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '29', '-cpu-used', '5', '-pix_fmt', 'yuv420p10le']],
+}
+
+const [, , from, out] = process.argv
+const run = promisify(execFile)
+const work = join(out, '.frames')
+mkdirSync(work, { recursive: true })
+
+const films = Map.groupBy(readdirSync(from).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(from, f), 'utf8'))), (r) => r.film)
+for (const [name, parts] of films) {
+  const { width, height, count, samples, renderer, lightAngle } = parts[0]
+  const frames = parts.flatMap((p) => p.frames).sort()
+  if (frames.length !== count) throw new Error(`${name} has ${frames.length} of its ${count} frames`)
+  const made = []
+  const loop = LOOPS[name]
+  if (loop) {
+    // Laid over black, because the page adds this light to whatever is behind it.
+    const smooth = loop.every < 24 ? `,minterpolate=fps=24:mi_mode=blend,trim=duration=${count / loop.every}` : ''
+    const graph = `color=black:s=${width}x${height}:r=${loop.every}[g];[g][0:v]overlay=shortest=1:format=gbrp${smooth},setpts=PTS-STARTPTS`
+    const input = ['-stream_loop', loop.every < 24 ? '1' : '0', '-framerate', String(loop.every), '-i', join(from, `${name}-%04d.png`)]
+    const save = (file, ...how) => { execFileSync('ffmpeg', ['-v', 'error', '-y', ...input, '-filter_complex', graph, '-an', ...how, join(out, file)], { stdio: 'inherit' }); made.push(file) }
+    save(`${name}.webm`, '-c:v', 'libsvtav1', '-preset', '4', '-crf', '32', '-g', '240', '-pix_fmt', 'yuv420p10le')
+    save(`${name}.mp4`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart')
+  } else {
+    const [type, ext, how] = SCRUBBED[name.replace('-tall', '')]
+    const queue = [...frames]
+    await Promise.all(Array.from({ length: availableParallelism() }, async () => {
+      for (let f; (f = queue.shift());) await run('ffmpeg', ['-v', 'error', '-y', '-i', join(from, `${name}-${f}.png`), ...how, '-frames:v', '1', join(work, `${name}-${f}.${ext}`)])
+    }))
+    const bytes = frames.map((f) => readFileSync(join(work, `${name}-${f}.${ext}`)))
+    const rims = Object.assign({}, ...parts.map((p) => p.edge))
+    // Rims are kept in thousandths of the picture: x, y, x, y and so on.
+    const edge = Object.keys(rims).length ? frames.map((f) => rims[f].flat().map((v) => Math.round(v * 1000))) : undefined
+    const head = Buffer.from(JSON.stringify({ width, height, type, sizes: bytes.map((b) => b.length), edge }))
+    const size = Buffer.alloc(4)
+    size.writeUInt32LE(head.length)
+    writeFileSync(join(out, `${name}.film`), Buffer.concat([size, head, ...bytes]))
+    made.push(`${name}.film`)
+  }
+  // The first frame is what people see before, or instead of, the film.
+  const first = join(from, `${name}-${frames[0]}.png`)
+  for (const [ext, how] of [['webp', ['-c:v', 'libwebp', '-quality', '86', '-compression_level', '6']], ['avif', ['-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '20', '-pix_fmt', 'yuv420p10le']]]) {
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', first, '-filter_complex', `color=black:s=${width}x${height}[g];[g][0:v]overlay=format=gbrp:shortest=1`, ...how, '-frames:v', '1', join(out, `${name}-first.${ext}`)], { stdio: 'inherit' })
+    made.push(`${name}-first.${ext}`)
+  }
+  const seconds = Math.round(parts.reduce((s, p) => s + p.seconds, 0))
+  writeFileSync(join(out, `${name}.json`), `${JSON.stringify({ film: name, width, height, frames: count, samples, renderer, renderSeconds: seconds, lightAngle, generativeModel: null, files: Object.fromEntries(made.map((f) => [f, statSync(join(out, f)).size])) }, null, 2)}\n`)
+  console.log(name, made.map((f) => `${f} ${Math.round(statSync(join(out, f)).size / 1024)} kB`).join(', '))
+}
+rmSync(work, { recursive: true })
