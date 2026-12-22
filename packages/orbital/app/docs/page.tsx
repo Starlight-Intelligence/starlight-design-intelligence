@@ -6,16 +6,16 @@ import { Code } from './Stage'
 
 export const metadata: Metadata = {
   title: 'Orbital docs',
-  description: 'Add the styles, choose a voice, connect your agents. Every part runs on its own page.',
+  description: 'Add the styles, choose a look, connect your agents. Every part runs on its own page.',
 }
 
 const RULES = [
-  { rule: 'One light', why: 'Every edge, shadow and tilt follows the same angle, 23.5 degrees. That is what makes the three voices one family.' },
+  { rule: 'One light', why: 'Every edge, shadow and tilt follows the same angle, 23.5 degrees. That is what makes the three looks one family.' },
   { rule: 'Glass only where something passes behind it', why: 'A menu over a moving page, a decision over a letter. Everywhere else the surface is solid, and small print on glass stays above 4.5 to 1.' },
   { rule: 'Colour means somebody is working or waiting', why: 'The pearl marks what is running, chosen or waiting for a person. It never decorates.' },
   { rule: 'The near side belongs to a person', why: 'On the orbit, work nobody has to watch runs behind the centre. What needs you crosses in front. A second orbit means someone else checked it.' },
   { rule: 'Nothing floats', why: 'Every column hangs on one line, forty parts from the left. Lists are ruled, and cards are the exception.' },
-  { rule: 'One pass of light', why: 'A page gets one moment of motion when it arrives. After that, things move only because somebody pressed something.' },
+  { rule: 'One film a page', why: 'A page may open with a film, and a person can stop it. After that, things move because somebody scrolled or pressed something.' },
   { rule: 'Containers are cut, controls are round', why: 'You can tell what holds something from what does something without reading it.' },
   { rule: 'Say what is not known', why: 'Not found, unconfirmed, out of date and over the limit are normal states with their own words. They are drawn as carefully as success.' },
 ]
@@ -36,9 +36,9 @@ export default function Start() {
       </section>
 
       <section>
-        <h2 className="orb-title">Choose a voice</h2>
+        <h2 className="orb-title">Choose a look</h2>
         <Code short>{'<html data-expression="porcelain">\n  <body className="orb">'}</Code>
-        <p className="orb-text">The attribute works on any element, so one page can change its voice halfway. The sizes and the layout stay the same. The colours, the typeface and the pace change.</p>
+        <p className="orb-text">The attribute works on any element, so one page can change its look halfway. The sizes and the layout stay the same. The colours, the typeface and the pace change.</p>
         <div className="orb-swatches">
           {VOICES.map((v) => {
             const { color } = tokens.expression[v.id]
@@ -66,7 +66,7 @@ export default function Start() {
         <p className="orb-text">The parts read one plain object, a run. Whatever does the work sends events, one function turns events into the run, and the parts draw it. If your agent already streams through the Vercel AI SDK, the adapter does the translating.</p>
         <Code>{`const chat = useChat()
 const { run, runtime } = useAiSdkRun(chat, {
-  parties: [{ id: 'desk', name: 'Desk', does: 'Reads and writes', kind: 'agent', estimate: 0.4 }],
+  parties: [{ id: 'writer', name: 'Writer', does: 'Reads and writes', kind: 'agent', estimate: 0.4 }],
   limit: 5,
   tools: {
     sendLetter: {

@@ -8,8 +8,8 @@ const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', style: ['nor
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap', preload: false })
 
 export const metadata: Metadata = {
-  title: { default: 'Orbital, a design kit for companies that put agents to work', template: '%s' },
-  description: 'Three expressions, an agent layer with approvals and receipts, and five finished experiences to build your company on.',
+  title: { default: 'Orbital, a design kit for AI companies', template: '%s' },
+  description: 'Five finished sites, the screens your agents work in, and three looks, in React code you own.',
   robots: { index: false, follow: false },
 }
 

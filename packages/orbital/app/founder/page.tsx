@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { ESSAYS, FOUNDER, HELLO, LETTER, NOW, PLACES, QUESTIONS } from '../../content/founder'
 import { Footer } from '../../kit/site/Footer'
+import { Loop } from '../../kit/site/Loop'
 import { Masthead } from '../../kit/site/Masthead'
 import { Passage } from '../../kit/site/Passage'
 import { Picture } from '../../kit/site/Picture'
@@ -9,7 +10,7 @@ import { ButtonLink } from '../../kit/ui/Button'
 
 export const metadata: Metadata = {
   title: 'Mara Elzinga, founder of Caldane',
-  description: 'I build desks that read the middle of the contract. A letter, what I am doing now, and a few essays.',
+  description: 'I build software that reads the small print. A letter, what I am doing now, and a few essays.',
 }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 5, viewportFit: 'cover', themeColor: '#ecdacb' }
 
@@ -19,16 +20,18 @@ export default function Founder() {
       <Masthead name={FOUNDER} home="/founder/" places={PLACES} action={HELLO} mark={<i className="orb-bead" />} />
       <main id="main">
         <section className="orb-stage">
-          <Picture src="/orbital/art/lens" tall="/orbital/art/lens-tall" wide={[2000, 1334]} alt="" first className="orb-stage-art" />
+          <Loop src="/orbital/film/sun" media="(width >= 56rem)" className="orb-stage-film">
+            <Picture src="/orbital/art/lens" tall="/orbital/art/lens-tall" wide={[2000, 1334]} alt="" first className="orb-stage-art" />
+          </Loop>
           <div className="orb-stage-words">
-            <h1 className="orb-display">I build desks that read the middle</h1>
-            <p className="orb-lead">I am Mara Elzinga. I started Caldane because I was tired of signing things I had not had time to read.</p>
+            <h1 className="orb-display">I build software that reads the small print</h1>
+            <p className="orb-lead">I’m Mara Elzinga. I spent eleven years signing contracts I had half read, then started Caldane to read the other half.</p>
             <ButtonLink href="#letter">Read the letter</ButtonLink>
           </div>
         </section>
 
         <section id="letter" className="orb-section orb-frame">
-          <h2 className="orb-head" data-at="wide">Ask the letter something</h2>
+          <h2 className="orb-head" data-at="wide">Ask my letter a question</h2>
           <Passage findings={QUESTIONS} page={LETTER} />
         </section>
 
@@ -54,8 +57,8 @@ export default function Founder() {
 
         <section id="hello" className="orb-section orb-frame orb-tone">
           <div data-at="before">
-            <h2 className="orb-head">Say hello</h2>
-            <p className="orb-lead">I read everything on Friday mornings and answer most of it. Short is kind.</p>
+            <h2 className="orb-head">Write to me</h2>
+            <p className="orb-lead">I read everything on Friday mornings and answer most of it. Keep it short.</p>
           </div>
           <div data-at="after">
             <Write

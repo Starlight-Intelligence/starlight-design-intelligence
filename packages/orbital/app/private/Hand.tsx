@@ -16,7 +16,7 @@ export function Hand() {
     <div className="orb-hand">
       <p className="orb-answer">{run.answer}</p>
       <Standing run={run} />
-      <Approval request={openRequest(run)!} run={run} runtime={{ ...runtime, decide: (_, __, d) => say(d === 'approved' ? 'On a real desk the payment would leave now, and this sheet would become the receipt.' : 'Nothing is paid. On a real desk it would ask again on 11 December.') }} />
+      <Approval request={openRequest(run)!} run={run} runtime={{ ...runtime, decide: (_, __, d) => say(d === 'approved' ? 'In a real office the payment would leave now, and this sheet would become the receipt.' : 'Nothing is paid. On a real desk it would ask again on 11 December.') }} />
       <p role="status" className="orb-text">{said}</p>
     </div>
   )

@@ -3,7 +3,7 @@ import { emptyRun, reduce } from '../../../kit/ax/contracts'
 import { Steps } from '../../../kit/ax/Steps'
 
 const options: Options = {
-  parties: [{ id: 'desk', name: 'Desk', does: 'Reads and writes', kind: 'agent' }],
+  parties: [{ id: 'writer', name: 'Writer', does: 'Reads and writes', kind: 'agent' }],
   limit: 5,
   tools: {
     readFile: { doing: ({ name }) => `Reading ${name}`, done: (_, { pages }) => `${pages} pages` },

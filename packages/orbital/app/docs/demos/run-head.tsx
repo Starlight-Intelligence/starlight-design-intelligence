@@ -15,7 +15,7 @@ export default function Demo() {
       <Spend run={run} />
       <div className="orb-row">
         <Button tone="quiet" size="small" onClick={() => runtime.begin(LEASE.question)}>Start again</Button>
-        <Button tone="quiet" size="small" onClick={runtime.lose}>Cut the connection</Button>
+        <Button tone="quiet" size="small" onClick={runtime.lose}>Pull the plug</Button>
       </div>
     </div>
   )

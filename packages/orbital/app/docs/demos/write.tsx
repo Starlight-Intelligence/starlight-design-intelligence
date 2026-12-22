@@ -7,7 +7,7 @@ export default function Demo() {
         { name: 'email', label: 'Your email', type: 'email', autoComplete: 'email' },
         { name: 'question', label: 'What do you want to know?', long: true, hint: 'One question is enough.' },
       ]}
-      action="Ask for a desk"
+      action="Send the question"
       confirm="Send this question"
     />
   )

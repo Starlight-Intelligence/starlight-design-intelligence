@@ -4,7 +4,7 @@ import { Footer } from '../../../kit/site/Footer'
 export default function Demo() {
   return (
     <Footer name="Caldane" groups={[
-      { title: 'Desk', places: [{ href: '/company/product/', label: 'How it works' }, { href: '/company/pricing/', label: 'Pricing' }] },
+      { title: 'Product', places: [{ href: '/company/product/', label: 'How it works' }, { href: '/company/pricing/', label: 'Pricing' }] },
       { title: 'Company', places: [{ href: '/company/about/', label: 'About' }, { href: '/company/contact/', label: 'Contact' }] },
     ]}>
       <p>This is the footer. The masthead takes the same places and one action.</p>

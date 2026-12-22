@@ -30,7 +30,9 @@ export default async function Part(props: Props) {
       </header>
       <section aria-labelledby="running">
         <h2 id="running" className="orb-hidden">The part, running</h2>
-        <Stage><Demo /></Stage>
+        {part.alone
+          ? <iframe className="orb-demo-window" src={`/alone/${part.name}/`} title={`${part.title}, running in a window of its own`} loading="lazy" />
+          : <Stage><Demo /></Stage>}
       </section>
       <section>
         <dl className="orb-now">
@@ -42,7 +44,7 @@ export default async function Part(props: Props) {
       <section>
         <h2 className="orb-title">Add it to your project</h2>
         <Code short>{`npx shadcn@latest add {HOST}/r/${part.name}.json`}</Code>
-        <p className="orb-note">The files are copied to components/orbital. Add <a href="/docs/#styles">the styles</a> once, before the first part.{'art' in part && part.art ? ` This part also needs these pictures in public/orbital/art: ${part.art.join(', ')}.` : ''}</p>
+        <p className="orb-note">The files are copied to components/orbital. Add <a href="/docs/#styles">the styles</a> once, before the first part.{part.art ? ` This part also needs these pictures in public/orbital/art: ${part.art.join(', ')}.` : ''}{part.film ? ` Copy its ${part.film.length > 1 ? 'films' : 'film'} from public/orbital/film: every file whose name starts with ${part.film.join(' or ')}.` : ''}</p>
       </section>
       <section id="code">
         <h2 className="orb-title">The code</h2>

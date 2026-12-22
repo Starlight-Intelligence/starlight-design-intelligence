@@ -1,95 +1,112 @@
 import type { Metadata, Viewport } from 'next'
-import { HOLDS, SITES, TERMS } from '../content/orbital'
-import parts from '../kit/parts.json'
+import { ACTION, ASKED, HOLDS, PLACES, SITES, TERMS } from '../content/orbital'
+import { LightPass } from '../kit/identity/LightPass'
+import { Orbit } from '../kit/identity/Orbit'
 import { Footer } from '../kit/site/Footer'
-import { Picture } from '../kit/site/Picture'
+import { Masthead } from '../kit/site/Masthead'
+import { Questions } from '../kit/site/Questions'
 import { ButtonLink } from '../kit/ui/Button'
+import { Clip } from './Clip'
+import { Hero } from './Hero'
+import { Looks } from './Looks'
 import { Seal } from './Seal'
-import { Shot } from './Shot'
-import { Voices } from './Voices'
+import { Signature } from './Signature'
+import { Wall } from './Wall'
+import { YourName } from './YourName'
 
 export const metadata: Metadata = {
-  title: 'Orbital, the design kit for companies run with agents',
-  description: 'One visual language in three voices, an approval that holds only for the exact words you read, and five finished sites to start from.',
+  title: 'Orbital, a design kit for AI companies',
+  description: 'Five finished sites, the screens your agents work in, and three looks, in React code you own. Made by Starlight Intelligence.',
 }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 5, viewportFit: 'cover', themeColor: '#04070e' }
 
-const groups = [...new Set(parts.map((p) => p.group))]
-const Words = ({ site }: { site: keyof typeof SITES }) => {
-  const s = SITES[site]
-  return (
-    <div className="orb-site-words">
-      <h3 className="orb-title">{s.title}</h3>
-      <p className="orb-text">{s.text}</p>
-      <ButtonLink href={s.href} tone="line" size="small">{s.open}</ButtonLink>
-    </div>
-  )
-}
+/** Each site stands in its own light, so the page changes colour as people walk past them. */
+const ROOMS = [
+  { site: 'company', look: 'meridian', shape: 'wide' },
+  { site: 'private', look: 'porcelain', shape: 'left' },
+  { site: 'founder', look: 'first-light', shape: 'right' },
+  { site: 'workspace', look: 'meridian', shape: 'wide' },
+  { site: 'docs', look: 'porcelain', shape: 'left' },
+] as const
 
 export default function Storefront() {
   return (
-    <Voices>
-      <section id="sites" className="orb-section orb-frame orb-sites">
-        <h2 className="orb-head" data-at="before">Five finished sites to start from</h2>
-        <p className="orb-lead" data-at="after">Each one is complete, down to the words, the phone layout and the moment something goes wrong.</p>
-        <div className="orb-site" data-at="full" data-shape="wide"><Shot site="company" /><Words site="company" /></div>
-        <div className="orb-site" data-at="full" data-shape="edge"><Words site="workspace" /><Shot site="workspace" /></div>
-        <div className="orb-site" data-shape="pair">
-          <div><Shot site="private" phone /><Words site="private" /></div>
-          <div><Shot site="founder" phone /><Words site="founder" /></div>
-        </div>
-        <div className="orb-site" data-at="full" data-shape="edge"><Words site="docs" /><Shot site="docs" /></div>
-      </section>
+    <>
+      <Masthead name="Orbital" home="/" places={PLACES} action={ACTION} mark={<Signature />} />
+      <main id="main">
+        <Hero />
 
-      <section id="yes" className="orb-section orb-frame orb-tone">
-        <div data-at="before">
-          <h2 className="orb-head">A yes for exact words</h2>
-          <p className="orb-lead">Most approval buttons approve a moment. This one is tied to a fingerprint of the text, the recipient and the amount. Approve the letter, then change anything in it.</p>
-        </div>
-        <div data-at="after"><Seal /></div>
-        <dl className="orb-holds">
-          {HOLDS.map((h) => <div key={h.say}><dt className="orb-title">{h.say}</dt><dd className="orb-text">{h.how}</dd></div>)}
-        </dl>
-      </section>
+        <section id="yes" className="orb-section orb-frame orb-yes" data-expression="porcelain">
+          <h2 className="orb-display" data-at="wide">Change one word and the yes is gone</h2>
+          <p className="orb-lead">Approve this letter. Then change anything in it.</p>
+          <Seal />
+          <ul className="orb-holds">
+            {HOLDS.map((h) => (
+              <li key={h.say}>
+                <Orbit state={h.state} size={132} label="" />
+                <h3 className="orb-title">{h.say}</h3>
+                <p className="orb-text">{h.how}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-      <section id="box" className="orb-section orb-frame">
-        <h2 className="orb-head" data-at="before">What is in the box</h2>
-        <dl className="orb-now orb-box" data-at="after">
-          {groups.map((g) => (
-            <div key={g}>
-              <dt>{g}</dt>
-              <dd>
-                <ul>{parts.filter((p) => p.group === g).map((p) => <li key={p.name}><a href={`/docs/${p.name}/`}>{p.title}</a></li>)}</ul>
-              </dd>
-            </div>
-          ))}
-          <div><dt>Foundations</dt><dd>Three voices from one file, written out for CSS, for Tailwind and for Figma. Every colour pair is measured for contrast in a test.</dd></div>
-          <div><dt>For coding agents</dt><dd>An <a href="/r/registry.json">installable registry</a>, a <a href="/r/parts.json">parts list</a> that says when to leave each part out, and a <a href="/llms.txt">page of rules</a>.</dd></div>
-        </dl>
-        <div className="orb-columns">
-          {TERMS.map((t) => (
-            <div key={t.title}>
-              <h3 className="orb-title">{t.title}</h3>
-              <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
-            </div>
-          ))}
-        </div>
-      </section>
+        <Looks />
 
-      <section className="orb-close" data-expression="meridian">
-        <Picture src="/orbital/art/ribbon" alt="" className="orb-close-art" />
-        <div className="orb-close-words">
-          <h2 className="orb-display">Try all of it before anyone asks for money</h2>
-          <p className="orb-lead">Orbital is not on sale yet. Starlight is still deciding the licence and the price. Until then, every page and every part is open for you to judge.</p>
-          <ButtonLink href="/docs/">Read the docs</ButtonLink>
-        </div>
-      </section>
+        <section id="sites" aria-labelledby="sites-title">
+          <div className="orb-section orb-frame orb-sites-head">
+            <h2 id="sites-title" className="orb-display" data-at="wide">Five sites, finished to the last word</h2>
+          </div>
+          {ROOMS.map(({ site, look, shape }) => {
+            const s = SITES[site]
+            return (
+              <div key={site} className="orb-room" data-expression={look} data-shape={shape}>
+                <Clip site={site} />
+                <div className="orb-room-words">
+                  <h3 className="orb-head">{s.title}</h3>
+                  <p className="orb-lead">{s.text}</p>
+                  <ButtonLink href={s.href} tone="line">{s.open}</ButtonLink>
+                </div>
+              </div>
+            )
+          })}
+        </section>
+
+        <Wall />
+
+        <section id="box" className="orb-section orb-frame orb-tone">
+          <h2 className="orb-head" data-at="wide">What comes with it, and what does not</h2>
+          <div className="orb-columns">
+            {TERMS.map((t) => (
+              <div key={t.title}>
+                <h3 className="orb-title">{t.title}</h3>
+                <ul>{t.items.map((i) => <li key={i}>{i}</li>)}</ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="orb-section orb-frame">
+          <h2 className="orb-head" data-at="before">Before you ask</h2>
+          <div data-at="after"><Questions items={ASKED} /></div>
+        </section>
+
+        <YourName />
+
+        <section className="orb-maker orb-frame">
+          <div data-at="before">
+            <h2 className="orb-title">Made by Starlight Intelligence</h2>
+            <p className="orb-text">The four-pointed star is our own mark and stays with us. Everything else on this page is for you.</p>
+          </div>
+          <div data-at="after"><LightPass src="/orbital/art/midnight-1254.webp" width={1254} height={1254} alt="The Starlight mark in dark glass: a four-pointed star, a blue ring around it, and a pearl on the ring." loading="lazy" /></div>
+        </section>
+      </main>
       <Footer name="Orbital" groups={[
         { title: 'Sites', places: [{ href: '/company/', label: 'Company' }, { href: '/workspace/', label: 'Workspace' }, { href: '/private/', label: 'Private office' }, { href: '/founder/', label: 'Founder' }] },
         { title: 'Kit', places: [{ href: '/docs/', label: 'Docs' }, { href: '/r/parts.json', label: 'Parts list' }, { href: '/llms.txt', label: 'Rules for agents' }] },
       ]}>
-        <p>Made by Starlight Intelligence. The four-pointed star is Starlight’s own mark and is not part of the kit. This page sets no cookies and collects nothing.</p>
+        <p>This page sets no cookies and collects nothing.</p>
       </Footer>
-    </Voices>
+    </>
   )
 }
