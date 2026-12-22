@@ -35,17 +35,19 @@ export function Masthead({ name, home, places, action, current, mark }: Props) {
   }, [])
   // A place on this same page: close the sheet first, because the page behind it cannot move while it is open.
   const leave = (event: MouseEvent<HTMLElement>) => {
-    const hash = (event.target as Element).closest('a')?.hash
-    if (!hash || !document.querySelector(hash)) return
+    const link = (event.target as Element).closest('a')
+    if (!link?.hash || link.pathname !== location.pathname || !document.querySelector(link.hash)) return
     event.preventDefault()
-    goal.current = hash
+    goal.current = link.hash
     setOpen(false)
   }
   const arrive = (still: boolean) => {
-    if (still || !goal.current) return
-    history.replaceState(null, '', goal.current)
-    document.querySelector(goal.current)?.scrollIntoView()
+    const { current: hash } = goal
+    if (still || !hash) return
     goal.current = undefined
+    // What the link itself would have done: go there, and leave a step to come back to.
+    if (location.hash === hash) document.querySelector(hash)?.scrollIntoView()
+    else location.hash = hash
   }
   const list = places.map((p) => <li key={p.href}><a href={p.href} aria-current={p.href === current ? 'page' : undefined}>{p.label}</a></li>)
   return (

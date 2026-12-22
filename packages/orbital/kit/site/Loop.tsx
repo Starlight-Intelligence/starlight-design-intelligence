@@ -2,13 +2,22 @@
 
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
 import { Button } from '../ui/Button'
-import { still } from './film'
+import { onCalm, still } from './film'
 
 /** Runs a silent film while it is on screen, and lets a person stop it. */
 export function useLoop(video: RefObject<HTMLVideoElement | null>, media?: string) {
   const [can, allow] = useState(false)
   const [held, hold] = useState(false)
-  useEffect(() => { allow(!still() && (!media || matchMedia(media).matches)) }, [media])
+  useEffect(() => {
+    const fits = matchMedia(media ?? 'all')
+    const ask = () => allow(!still() && fits.matches)
+    ask()
+    fits.addEventListener('change', ask)
+    const calm = onCalm(ask)
+    return () => { fits.removeEventListener('change', ask); calm() }
+  }, [media])
+  // The still takes over again when the film no longer belongs here.
+  useEffect(() => { if (!can) delete video.current?.dataset.on }, [video, can])
   useEffect(() => {
     const film = video.current
     if (!film || !can) return

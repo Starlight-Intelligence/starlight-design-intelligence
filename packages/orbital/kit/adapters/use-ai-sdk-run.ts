@@ -1,25 +1,39 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { emptyRun, fingerprint, reduce, type Run, type RunEvent, type Runtime } from '../ax/contracts'
+import { canonical, emptyRun, fingerprint, reduce, type Run, type RunEvent, type Runtime } from '../ax/contracts'
 import { events, isTool, type Chat, type Options } from './ai-sdk'
 
 /** Put the result of `useChat()` in, and draw the run with the parts of the kit. */
 export function useAiSdkRun(chat: Chat, options: Options): { run: Run; runtime: Runtime } {
   const [prints, setPrints] = useState<Record<string, string>>({})
   const [own, setOwn] = useState<RunEvent[]>([])
-  const run = useMemo(
-    () => [...events(chat, options, prints), ...own].reduce(reduce, emptyRun('chat', options.parties, options.limit, options.currency)),
-    [chat.messages, chat.status, options, prints, own],
-  )
+  // The chat has one word, ready, for an answer that is finished and for one that was stopped. So remember who stopped it.
+  const [held, setHeld] = useState<'paused' | 'stopped' | null>(null)
+  // Right after an answer the chat is still "ready" while that answer is on its way. That moment is not a dropped connection.
+  const [sent, setSent] = useState(false)
+  const live = chat.status === 'submitted' || chat.status === 'streaming'
+  useEffect(() => {
+    if (!sent) return
+    if (live) { setSent(false); return }
+    const timer = setTimeout(() => setSent(false), 3000)
+    return () => clearTimeout(timer)
+  }, [sent, live])
+  const status = sent && chat.status === 'ready' ? 'submitted' : chat.status
+  const run = useMemo(() => {
+    const now = [...events({ messages: chat.messages, status }, options, prints), ...own].reduce(reduce, emptyRun('chat', options.parties, options.limit, options.currency))
+    if (!held || now.state === 'working' || now.state === 'needs-you') return now
+    return reduce(now, { type: 'state', state: held, halt: { cause: 'person', reason: held === 'paused' ? 'Paused by you' : 'Stopped by you', kept: 'Everything on this page is kept', notDone: 'Nothing new was started', unknown: now.halt?.unknown } })
+  }, [chat.messages, status, options, prints, own, held])
 
   useEffect(() => {
     let gone = false
     for (const part of chat.messages.flatMap((m) => m.parts)) {
-      if (!isTool(part) || !part.approval || prints[part.approval.id]) continue
-      const asked = options.tools[part.type.slice(5)]?.ask?.((part.input ?? {}) as never)
-      const { id } = part.approval
-      if (asked) void fingerprint(asked.intent).then((print) => { if (!gone && print) setPrints((p) => ({ ...p, [id]: print })) })
+      if (!isTool(part) || !part.approval || part.state === 'input-streaming') continue
+      const intent = options.tools[part.type.slice(5)]?.ask?.((part.input ?? {}) as never).intent
+      const content = intent && canonical(intent)
+      if (!content || prints[content]) continue
+      void fingerprint(intent).then((print) => { if (!gone && print) setPrints((p) => ({ ...p, [content]: print })) })
     }
     return () => { gone = true }
   }, [chat.messages, options, prints])
@@ -31,16 +45,17 @@ export function useAiSdkRun(chat: Chat, options: Options): { run: Run; runtime: 
   const runtime = useMemo<Runtime>(() => ({
     get: () => now.current,
     subscribe: () => () => {},
-    begin: (question) => { setOwn([]); chat.sendMessage({ text: question }) },
+    begin: (question) => { setOwn([]); setHeld(null); chat.sendMessage({ text: question }) },
     decide: (id, print, decision) => {
       const request = now.current.requests.find((r) => r.id === id)
       if (request?.state !== 'open' || request.print !== print || answered.current.has(id)) return
       answered.current.add(id)
+      setSent(true)
       chat.addToolApprovalResponse({ id, approved: decision === 'approved' })
     },
-    pause: () => { chat.stop() },
-    stop: () => { chat.stop() },
-    resume: () => { chat.sendMessage({ text: 'Please continue. Look up what has already happened before you repeat anything.' }) },
+    pause: () => { setHeld('paused'); chat.stop() },
+    stop: () => { setHeld('stopped'); chat.stop() },
+    resume: () => { setHeld(null); chat.sendMessage({ text: 'Please continue. Look up what has already happened before you repeat anything.' }) },
     setLimit: (amount) => setOwn((e) => [...e, { type: 'limit', amount }]),
     forget: (id) => setOwn((e) => [...e, { type: 'forget', id }]),
     edit: () => {},

@@ -460,7 +460,7 @@
     {
       "name": "ai-sdk",
       "title": "Vercel AI SDK adapter",
-      "description": "Turns the messages of an AI SDK chat into the events of the contract.",
+      "description": "Turns the messages of an AI SDK chat into the events of the contract. A receipt appears when your server hands one over.",
       "docs": "Needs the styles item. Use it: When your agent already streams through the AI SDK. Avoid: As a place for policy. It only translates.",
       "dependencies": [],
       "type": "registry:block",

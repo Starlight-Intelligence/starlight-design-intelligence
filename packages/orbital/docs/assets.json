@@ -689,7 +689,7 @@
     },
     {
       "file": "public/orbital/clips/company.mp4",
-      "sha256": "9d7ebd91e43357aa4499958e4074da7c6da2a0404f269c4b3444c9b2e6a0d728",
+      "sha256": "b24f70adcd914f122c46507bdab8811076fcb68e7beb4d025221c6a8374e776c",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -698,7 +698,7 @@
     },
     {
       "file": "public/orbital/clips/company.webm",
-      "sha256": "57450a589c43767e371c0a31e0b9030983b3160bac02527aa5f34c68551bc860",
+      "sha256": "6297ba543d7c83e65ce563290aab8fa80bfeed00365b6566741914857537e161",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -707,7 +707,7 @@
     },
     {
       "file": "public/orbital/clips/docs.mp4",
-      "sha256": "d574b3adbae136407993fc3c28219e467ade4b9fe74a56a3ee386c38c6d77f52",
+      "sha256": "6e29cc11b8e6bd44d0c839372f34838df6644c3157e6a1d3a90ee71a754e2bc8",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -716,7 +716,7 @@
     },
     {
       "file": "public/orbital/clips/docs.webm",
-      "sha256": "3a40dcd5b0fcd03c336497c1afca18d0eb6d56e452a0744d0d27e1d870f363cc",
+      "sha256": "5ae1d0a7a5ee9e684db8e2baa8712d81c29c511c7c8ee5829ee60a7b5d97ce7e",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -725,7 +725,7 @@
     },
     {
       "file": "public/orbital/clips/founder.mp4",
-      "sha256": "96c5ccb806c1d8d7b38927d01ccb5a3422142c48dedbdd072df5eddcc99b9eb9",
+      "sha256": "ef3b6ef40ec25e5df54e32ae7ff0ec2cf874e2fd2c596433da1befe9811d7b92",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -734,7 +734,7 @@
     },
     {
       "file": "public/orbital/clips/founder.webm",
-      "sha256": "7a98d99545d5aea89f5b1ea17d5a51a4ba43216b43a0d9d4bff2217acbb70fde",
+      "sha256": "aa7f1b134e28fdacc67c321795dc426ca72dc33bbcd3f1784e4c56bfcf7c5bcc",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -743,7 +743,7 @@
     },
     {
       "file": "public/orbital/clips/private.mp4",
-      "sha256": "9a9fe40b1d5a420c599588c8410c0fced5996313be0d3afe49db616b4cac699b",
+      "sha256": "cd77b506ef07b75f7c5b5eb471b77dbb27cbd5ed5ca22d4b79fd6b61312097fe",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -752,7 +752,7 @@
     },
     {
       "file": "public/orbital/clips/private.webm",
-      "sha256": "3a5f4d0b7ff068b9cee431dbaffe10427ee054ed30cd7fc948aa41e6019bf758",
+      "sha256": "c54343cefe4b1c41d043059767c6e1e1769e7f83f3f57c8d38bcb9d99200f36c",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -761,7 +761,7 @@
     },
     {
       "file": "public/orbital/clips/workspace.mp4",
-      "sha256": "a661b8c07e9caaa55026d772256b279a6dd706509cfadf13541fb24e4e5e3680",
+      "sha256": "7b8b44bca06a103ae15fc5e25e313c51acf04c8b6177dde0ce0010c7680d8ba9",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -770,7 +770,7 @@
     },
     {
       "file": "public/orbital/clips/workspace.webm",
-      "sha256": "a8d263de051c978a4e1bbaf0f886413bab532fbbd65c6ee9c3ef1c747cd500d7",
+      "sha256": "adbc7d66a88da86594b612466976bfc7bb82cf9156be89896c1a8271c21252e5",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -779,7 +779,7 @@
     },
     {
       "file": "public/orbital/shots/company-1200.avif",
-      "sha256": "a456290e5074a451c2f72d709f70224d7e7c6af1dd42a093f86ad47a115b6895",
+      "sha256": "afcbaf8306563085de79a062da34761b6d137c28de45f019862699eb827f2451",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -788,7 +788,7 @@
     },
     {
       "file": "public/orbital/shots/company-1200.webp",
-      "sha256": "a9a38d9fe40e18f474b5d1d8715fcfac48cc7581cee44ac0bb7b2f7cc755b615",
+      "sha256": "dad47aa3b5653480adf2e69385dae2197f914bf9cd296e998a308008212da345",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -797,7 +797,7 @@
     },
     {
       "file": "public/orbital/shots/company-2400.avif",
-      "sha256": "a8a842d7779d34665e019d5751442ce4f0d4cd1673818a80a57a35c7bc38c58c",
+      "sha256": "4945af710628e63441477b12875827c616d988b81b9edf5e7f09dd69699c3184",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -806,7 +806,7 @@
     },
     {
       "file": "public/orbital/shots/company-2400.webp",
-      "sha256": "e6d40f2121c3139df723f7fdc0275df7b23c3f1af91a8383e00291bef9696d88",
+      "sha256": "1f45fa33292d9e04605364c5faa18ac30078bde6effa1281da33cb455c500f1d",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -815,7 +815,7 @@
     },
     {
       "file": "public/orbital/shots/company-phone-480.avif",
-      "sha256": "296026fbdd0e1cc940c833ad008f43dc7b350122394010d2a3aa1447b46c0aca",
+      "sha256": "87a5ee2cf733d6f4af34908c80b692e847af446005b06638bba915cb387ad058",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -824,7 +824,7 @@
     },
     {
       "file": "public/orbital/shots/company-phone-480.webp",
-      "sha256": "c9111be8bc8e706ac822b65b40b42e9da7960ee43abceebd16847b4c5126b3dc",
+      "sha256": "f872587ea8f6229b3b88bb9bc770ac96e4943658ff8f21ce682b5871cc3f4d84",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -833,7 +833,7 @@
     },
     {
       "file": "public/orbital/shots/company-phone-960.avif",
-      "sha256": "9366f295843d3617f9c9f1eeb527ad40181a4d11e0f6ebfbbee945a8fe942172",
+      "sha256": "aaa4f9d73a62b5771342b8b889ac7e350aa779575e7a3c6069f039135a98871a",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -842,7 +842,7 @@
     },
     {
       "file": "public/orbital/shots/company-phone-960.webp",
-      "sha256": "9265a626af09a30cd5267075a20633c4c219628da5a613418825816db600bc8b",
+      "sha256": "1e1589fdfd99190792f2f0c35a16e3757f6fd9f4b9a4a54a9141f3c02b872a29",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -851,7 +851,7 @@
     },
     {
       "file": "public/orbital/shots/docs-1200.avif",
-      "sha256": "b6c1d932c8366b6cd23c5adc25b5c305e4827a664ab56cc7592485e9eb11bc94",
+      "sha256": "b377e4a35389fb25aff7f62aec66d5bed4907c4228541b812c018e96a5c31fd4",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -860,7 +860,7 @@
     },
     {
       "file": "public/orbital/shots/docs-1200.webp",
-      "sha256": "927cf25b0616089bdc2f80bdfac33070aff8b4b58748c55c3e2ee12960e8d29f",
+      "sha256": "7f7d8a7866c8877c14ac515ed54495d5fc992fe47a82712ce35d3e8d7adcadcf",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -869,7 +869,7 @@
     },
     {
       "file": "public/orbital/shots/docs-2400.avif",
-      "sha256": "69e6fd5725928a72f6a0cb68ec7b0aa582ac3d6b3ee5b88043037b9d7b21fc3d",
+      "sha256": "9e1b5039d91c964fe6b09ec9c77bbc17f217e3424711d1a04da112c49aebec60",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -878,7 +878,7 @@
     },
     {
       "file": "public/orbital/shots/docs-2400.webp",
-      "sha256": "f04323e0df2f1cad5658a598be48cdd2a97977a3c6f74b4974176893340ba741",
+      "sha256": "1b693c57f697c003f3b5d6d9e09eb3b6ecfc3999e54e1999c8e56a51010664f5",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -887,7 +887,7 @@
     },
     {
       "file": "public/orbital/shots/docs-phone-480.avif",
-      "sha256": "d184e70b8f6e78c23cdb46c675ade4acffb4ab7f161fb5d8de51b0a328bfb180",
+      "sha256": "aaaa5fdfcb3f593a72384cfd18958af072dd39a7f65e7cf052bebd4b61bbd8d2",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -896,7 +896,7 @@
     },
     {
       "file": "public/orbital/shots/docs-phone-480.webp",
-      "sha256": "9b59567e95829d234712906c31e957ee47c914202377ead43b5e334d031f1a93",
+      "sha256": "8126faa44c6b195e2107993e919db9692197cd0c140ea6a4a357d945e164f087",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -905,7 +905,7 @@
     },
     {
       "file": "public/orbital/shots/docs-phone-960.avif",
-      "sha256": "80ab3146a9fd06efd7addbb41c851c16684c186cb4738317b9a599bb24b8b73a",
+      "sha256": "f79d6ddd69d413a869defc5cc795e0190236a611a035fd2301cb621634ea86e4",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -914,7 +914,7 @@
     },
     {
       "file": "public/orbital/shots/docs-phone-960.webp",
-      "sha256": "3a77b6281c4da95d06864e0f07824f2cab22365fb9f393be3a3559edc51447fa",
+      "sha256": "69e2569b521a0589d934e4c6bd8304a77db625d731a66f796028d83bafde768d",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -923,7 +923,7 @@
     },
     {
       "file": "public/orbital/shots/founder-1200.avif",
-      "sha256": "56a2157a87d7506941bbefa5b824772af402ecaffacbfa86f86368077e3c01e4",
+      "sha256": "6efdab9b56d0b85a75b97b92b295392635aa5d568c554eecc53243399246e838",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -932,7 +932,7 @@
     },
     {
       "file": "public/orbital/shots/founder-1200.webp",
-      "sha256": "0223566d2cdabbc90dd90711088d3faba4fd85a8598c2662522ec5267c9284ed",
+      "sha256": "b61893104ed35214d7cba607c0221cc1eeb156661491f03f38d343d752314bd9",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -941,7 +941,7 @@
     },
     {
       "file": "public/orbital/shots/founder-2400.avif",
-      "sha256": "e1843609a791481a70a128025208b2db80e90cd2add52e6699d8df3eae666c78",
+      "sha256": "f771e540a410a349498d5c0da1e002a23be3817a627f3000cbd9aba545c95268",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -950,7 +950,7 @@
     },
     {
       "file": "public/orbital/shots/founder-2400.webp",
-      "sha256": "c4b284cd5e4a71f6c97cb0358f200437681b003decb60ad5be1130d3a8528910",
+      "sha256": "6756443c848143b312478ebac1de19bb6e3ca27a3056f637a7ff54c9e1ee4949",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -959,7 +959,7 @@
     },
     {
       "file": "public/orbital/shots/founder-phone-480.avif",
-      "sha256": "d62770821c7e70fef85f0b3d701018ca781131609390a1331c58ab087b544489",
+      "sha256": "0fd18662a399ae5de80c24b5c668b5b18162af95d44887144e095ead0c565ac7",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -968,7 +968,7 @@
     },
     {
       "file": "public/orbital/shots/founder-phone-480.webp",
-      "sha256": "010b73a6cc75299bc3a8869568538f13f6a0e7ebe3480e336bb92168ec24cac6",
+      "sha256": "ee946d9509659780ac863ef9d0d0b5e27b4d29c83106562af981adfa2cb79141",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -977,7 +977,7 @@
     },
     {
       "file": "public/orbital/shots/founder-phone-960.avif",
-      "sha256": "d3c1e46595af3ab5693e426afab4239d898e51b07475eb71c139c13de3316508",
+      "sha256": "521de6cd94fc03a1bb564d1154c529e1c0e32be29917342aaff356fa651a11c6",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -986,7 +986,7 @@
     },
     {
       "file": "public/orbital/shots/founder-phone-960.webp",
-      "sha256": "bf5a30f04346717407ec97d2389e0d6258974ceb6ba466984de7c3f44140c71e",
+      "sha256": "3488f9a0faa8e9ad3d9c7aee212a3dc77c433243a93204a4cb720c12cb5288c0",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1031,7 +1031,7 @@
     },
     {
       "file": "public/orbital/shots/private-phone-480.avif",
-      "sha256": "c8948bb6f5a9716bae7c341886602999d45293304c8493600c9922736ca93cdd",
+      "sha256": "f4cf3eec5bbc7900bf23836736c0120970a0a25809163e7b40bed430954f471e",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1040,7 +1040,7 @@
     },
     {
       "file": "public/orbital/shots/private-phone-480.webp",
-      "sha256": "1e73a55d7a0fe519b33d750f0ea2d5ee4df3b8e679a4ec3a208deb428836f67b",
+      "sha256": "71e480f17c40742d25fd762c93b2577de73e2f21ad1111252aaa378ada6fb384",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1049,7 +1049,7 @@
     },
     {
       "file": "public/orbital/shots/private-phone-960.avif",
-      "sha256": "cad6a46247affead27115eb82cae91c3c54f5c235bc7de30d530e21098d36d3a",
+      "sha256": "ec31d49ee8d7af8c51e20bb93c20267c9886e77d14fdf09fc6e42001bfa1cf03",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1058,7 +1058,7 @@
     },
     {
       "file": "public/orbital/shots/private-phone-960.webp",
-      "sha256": "9712a7f3eaaca9155e68fe2b75019eb25d24b40cd3cb54d1c4f8486021574b06",
+      "sha256": "567e6df89ec9f75225717662e7b9d8fc36f109fa3f38adfd4a5093bcb2becaba",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1067,7 +1067,7 @@
     },
     {
       "file": "public/orbital/shots/workspace-1200.avif",
-      "sha256": "e69a4d1969027df86f7c6cf5f89d30237aa8689b454ec22fb9b7745659395742",
+      "sha256": "1f2a838dfdd3dab36eda95d3ef8b53475855df451abeb96700f8e7d432fabb3a",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1076,7 +1076,7 @@
     },
     {
       "file": "public/orbital/shots/workspace-1200.webp",
-      "sha256": "6168b46b7443a0d4c63885d54393341b4ffccdc74eb9fbbeb0becee54c4ba18d",
+      "sha256": "bd10fc95fb19191f4b19692e3428464ac18012aa655469a7bbe8981b465dc4da",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1085,7 +1085,7 @@
     },
     {
       "file": "public/orbital/shots/workspace-2400.avif",
-      "sha256": "13bb4c75665f3f1afd80020d5afdb93e14ac83c37bbd224576d00f7a1a311621",
+      "sha256": "fb7f3b767737fc5fb867f24d92217498b0f582dea6a74a31c7afed79ae95604a",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1094,7 +1094,7 @@
     },
     {
       "file": "public/orbital/shots/workspace-2400.webp",
-      "sha256": "db359f3bd7f2ed98ab231241aaf6eb198b82e19cf308e8e143dd64d25dc346cd",
+      "sha256": "f86cfb4c5d2ce51840a671d6b368ef1bf8de69b02ea214fc1774e434d4ac14ed",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1103,7 +1103,7 @@
     },
     {
       "file": "public/orbital/shots/workspace-phone-480.avif",
-      "sha256": "cdd673a0f6b2615d8e63775a15b284d216e40920555b8498759c960e8b730228",
+      "sha256": "8bc17c8617561b1e5a526fab0ea2a3f8d80c6a796f70f3eecc3d7eda0db48c87",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1112,7 +1112,7 @@
     },
     {
       "file": "public/orbital/shots/workspace-phone-480.webp",
-      "sha256": "28b40ee56e8bfeb183501503614081b057e489b68465fdec43ca709e00d5c9f7",
+      "sha256": "cb94b2e040d81f74c5745f89a73f8e7ebd74178120fd7c2f0bdd51bfbb7f4b11",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1121,7 +1121,7 @@
     },
     {
       "file": "public/orbital/shots/workspace-phone-960.avif",
-      "sha256": "5a2e771a64602ebbe4304803723658eec8f30a96f856061f4388397b71becc1c",
+      "sha256": "37da691efb6c12ba942e81760164accbb7478a89fd5880dc9b21d8be7a02e6c5",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -1130,7 +1130,7 @@
     },
     {
       "file": "public/orbital/shots/workspace-phone-960.webp",
-      "sha256": "6cd58ffd22e6cf52f50a4a93c07a5f93ce64bdb0c2c4e4c1ade62c084d9f429d",
+      "sha256": "dbf17eccac26aedcf8c22ba6dd0da6b4ab0f842b897cdbec12478a84635f5386",
       "kind": "Screenshot of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",

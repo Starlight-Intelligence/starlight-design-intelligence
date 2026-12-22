@@ -156,7 +156,11 @@ export function reduce(run: Run, event: RunEvent): Run {
     case 'ask': return { ...run, state: 'needs-you', requests: put(run.requests, event.request) }
     case 'decide': return { ...run, requests: run.requests.map((r) => (r.id === event.id ? { ...r, state: event.decision } : r)) }
     case 'receipt': return { ...run, receipts: [...run.receipts, event.receipt] }
-    case 'check': return { ...run, check: event.check }
+    case 'check': {
+      const latest = run.draft?.versions.at(-1)?.id
+      const late = (event.check.state === 'passed' || event.check.state === 'fixed') && !!latest && event.check.of !== latest
+      return { ...run, check: late ? { ...event.check, state: 'stale' } : event.check }
+    }
     case 'state': return { ...run, state: event.state, halt: event.halt ?? null }
   }
 }

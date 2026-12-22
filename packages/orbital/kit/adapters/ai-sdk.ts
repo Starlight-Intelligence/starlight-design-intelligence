@@ -1,4 +1,4 @@
-import type { Intent, Party, RunEvent, Step } from '../ax/contracts'
+import { canonical, type Intent, type Party, type Receipt, type RunEvent, type Step } from '../ax/contracts'
 
 /**
  * From the messages of a Vercel AI SDK chat to the events of the contract. The types below describe
@@ -32,20 +32,29 @@ export type Tool = {
   doing: (input: never) => string
   done?: (input: never, output: never) => string
   ask?: (input: never) => { intent: Intent; why: string; ifNot: string; undo: string; yes: string }
+  /** The proof your server wrote. Without it the page shows a finished step and no receipt. */
+  receipt?: (input: never, output: never) => Receipt | undefined
 }
 export type Options = { parties: Party[]; tools: Record<string, Tool>; limit: number; currency?: string; readAt?: string }
 
 export const isTool = (p: Part): p is ToolPart & Part => p.type.startsWith('tool-')
 const STATE: Record<ToolPart['state'], Step['state']> = { 'input-streaming': 'running', 'input-available': 'running', 'approval-requested': 'waiting', 'approval-responded': 'running', 'output-available': 'done', 'output-error': 'failed', 'output-denied': 'done' }
 
-/** Pure, so a saved conversation always shows the same run. `prints` holds the fingerprints computed so far. */
+/**
+ * Pure, so a saved conversation always shows the same run. `prints` holds the fingerprints computed so far,
+ * each under the exact content it belongs to. When the content changes, the old one no longer fits.
+ */
 export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, options: Options, prints: Record<string, string> = {}): RunEvent[] {
   const out: RunEvent[] = []
   const live = status === 'submitted' || status === 'streaming'
   let open = false
+  let asked = false
+  let soon = false
   let lost = false
+  // Tools whose last call did not work. A later call that does work clears it.
+  const broken = new Map<string, string>()
   for (const message of messages) {
-    if (message.role === 'user') { out.push({ type: 'begin', question: message.parts.filter((p) => p.type === 'text').map((p) => p.text).join(' ') }); open = lost = false; continue }
+    if (message.role === 'user') { out.push({ type: 'begin', question: message.parts.filter((p) => p.type === 'text').map((p) => p.text).join(' ') }); open = asked = soon = lost = false; broken.clear(); continue }
     for (const part of message.parts) {
       if (part.type === 'text' && part.text) out.push({ type: 'answer', text: String(part.text) })
       if (part.type === 'source-url' || part.type === 'source-document') {
@@ -56,27 +65,41 @@ export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, 
       const tool = options.tools[part.type.slice(5)]
       const input = (part.input ?? {}) as never
       const said = part.approval?.approved
-      // Approved, no result, and nothing is running any more: nobody knows whether it happened.
-      const unknown = part.state === 'approval-responded' && said === true && !live
+      // The agent is still writing this call, so there is nothing true to say about it yet.
+      if (part.state === 'input-streaming') { lost ||= !live; continue }
+      const title = tool?.doing(input) ?? part.type.slice(5)
+      // No result, and nothing is running any more: nobody knows whether it happened.
+      const unknown = !live && said !== false && (part.state === 'input-available' || part.state === 'approval-responded')
       lost ||= unknown
+      if (part.state === 'output-error') broken.set(part.type, title)
+      if (part.state === 'output-available') broken.delete(part.type)
       out.push({ type: 'step', step: {
         id: part.toolCallId,
         by: tool?.by ?? options.parties[0]?.id ?? 'agent',
-        title: tool?.doing(input) ?? part.type.slice(5),
+        title,
         result: said === false ? 'Not done, because you said no' : part.state === 'output-error' ? part.errorText : part.state === 'output-available' ? tool?.done?.(input, part.output as never) : undefined,
         state: unknown ? 'unknown' : said === false ? 'done' : STATE[part.state],
       } })
-      if (!part.approval || part.approval.isAutomatic || !tool?.ask) continue
+      const proof = part.state === 'output-available' ? tool?.receipt?.(input, part.output as never) : undefined
+      if (proof) out.push({ type: 'receipt', receipt: proof })
+      const waits = part.state === 'approval-requested'
+      if (!part.approval || part.approval.isAutomatic) { soon ||= waits; continue }
+      if (!tool?.ask) { asked ||= waits; continue }
       const { intent, ...rest } = tool.ask(input)
-      const print = prints[part.approval.id]
-      if (!print) continue
+      const print = prints[canonical(intent)]
+      if (!print) { soon ||= waits; continue }
       const state = said === undefined ? 'open' : said ? 'approved' : 'declined'
       out.push({ type: 'ask', request: { id: part.approval.id, by: tool.by ?? 'agent', intent, print, state, ...rest, why: part.approval.requestReason ?? rest.why } })
       if (state === 'open') open = true
     }
   }
   if (!out.length || open) return out
-  if (lost || status === 'error') out.push({ type: 'state', state: 'interrupted', halt: { cause: 'connection', reason: 'The connection dropped', kept: 'Everything on this page is kept', notDone: 'Nothing will be sent twice', ...(lost ? { unknown: 'Whether the last approved step went through' } : {}) } })
-  else out.push({ type: 'state', state: live ? 'working' : 'done' })
+  const kept = 'Everything on this page is kept'
+  if (asked) out.push({ type: 'state', state: 'needs-you' })
+  else if (live || soon) out.push({ type: 'state', state: 'working' })
+  else if (lost || status === 'error') out.push({ type: 'state', state: 'interrupted', halt: { cause: 'connection', reason: 'The connection dropped', kept, notDone: 'Nothing will be sent twice', ...(lost ? { unknown: 'Whether the last step went through' } : {}) } })
+  // An error does not prove that nothing happened.
+  else if (broken.size) out.push({ type: 'state', state: 'failed', halt: { cause: 'error', reason: 'A step did not work', kept, notDone: 'It will not be tried again by itself', unknown: `How far this got: ${[...broken.values()].join(', ')}` } })
+  else out.push({ type: 'state', state: 'done' })
   return out
 }

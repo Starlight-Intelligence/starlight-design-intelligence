@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef, type ReactNode } from 'react'
-import { between, fit, follow, openFilm, quiet, still } from './film'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { between, fit, follow, onCalm, openFilm, quiet, still } from './film'
 import { Hold, Reel, useLoop } from './Loop'
 
 type Props = {
@@ -34,14 +34,25 @@ export function Gate({ beyond, onSight, id, children }: Props) {
   const loop = useLoop(video)
   const sight = useRef(onSight)
   useEffect(() => { sight.current = onSight })
+  const told = useRef(false)
+  const [turn, again] = useState(0)
+  useEffect(() => onCalm(() => again((n) => n + 1)), [])
 
   useEffect(() => {
     const host = section.current!, canvas = surface.current!, calm = rest.current!, goal = arrival.current!, first = words.current!
-    const tell = () => { sight.current?.(); sight.current = undefined }
+    const tell = () => { if (!told.current) { told.current = true; sight.current?.() } }
     const watch = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { watch.disconnect(); tell() } }, { threshold: 0.15 })
-    // The still version: a ring, and the product as the next thing on the page.
-    const settle = () => { host.dataset.still = ''; calm.style.opacity = goal.style.filter = ''; watch.observe(goal) }
+    // The still version: a ring, and the product as the next thing on the page. Nothing of the way through may stay behind.
+    const settle = () => {
+      host.dataset.still = ''
+      for (const sign of ['data-ready', 'data-open', 'data-through']) host.removeAttribute(sign)
+      host.style.removeProperty('--at')
+      calm.style.opacity = goal.style.filter = ''
+      canvas.width = 0
+      watch.observe(goal)
+    }
     if (still()) { settle(); return () => watch.disconnect() }
+    delete host.dataset.still
 
     const tall = innerHeight > innerWidth
     let film: ReturnType<typeof openFilm> | undefined
@@ -132,7 +143,7 @@ export function Gate({ beyond, onSight, id, children }: Props) {
       first.removeEventListener('focusin', back)
       delete host.dataset.ready
     }
-  }, [])
+  }, [turn])
 
   return (
     <section ref={section} className="orb-gate">

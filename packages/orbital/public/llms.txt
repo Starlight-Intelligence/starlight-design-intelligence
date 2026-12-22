@@ -36,7 +36,7 @@ Making somebody's company out of it: ask the 12 questions in /r/blueprint.json, 
 - [Run list](/r/run-list.json): Questions sorted by who has to act: waiting for you, working, finished. Use: As the way into a workspace with more than two runs. Avoid: Sorting by time alone.
 - [Desk](/r/desk.json): A whole run on one sheet: what is happening, what it found, what needs you. Use: To embed a live run in a page. Avoid: Inside a narrow column. Use the parts instead.
 - [Contract and sample runtime](/r/runtime.json): The types, the reducer and a runtime with no server that plays a script through the same contract. Swap it for an adapter to go live. Use: For prototypes, tests and client demonstrations. Avoid: Trusting it for security. Your server must check the fingerprint again.
-- [Vercel AI SDK adapter](/r/ai-sdk.json): Turns the messages of an AI SDK chat into the events of the contract. Use: When your agent already streams through the AI SDK. Avoid: As a place for policy. It only translates.
+- [Vercel AI SDK adapter](/r/ai-sdk.json): Turns the messages of an AI SDK chat into the events of the contract. A receipt appears when your server hands one over. Use: When your agent already streams through the AI SDK. Avoid: As a place for policy. It only translates.
 
 ## Pages
 - [Masthead and footer](/r/masthead.json): Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet. Use: On every page of a site. Avoid: More than five places.

@@ -86,6 +86,8 @@
     & .orb-film-close { position: absolute; inset: 0 var(--gutter); }
     & .orb-film-close > div { position: sticky; top: var(--close); }
     & .orb-film-over { margin-top: 0; }
+    /* No film yet. The room goes dark all the same, so the closing words can be read. */
+    &[data-bar][data-over] > .orb-film-stage:not(:has(> canvas[data-on])) { background: var(--room); & > picture { visibility: hidden; } }
     /* Each line fades in as its moment comes and out as it goes. The last words wait for the picture they are written for. */
     &[data-ready] {
       & .orb-film-moments > li > div { opacity: calc(1 - max(0, max(var(--at) - var(--when), var(--when) - var(--at)) - 0.075) * 24); }

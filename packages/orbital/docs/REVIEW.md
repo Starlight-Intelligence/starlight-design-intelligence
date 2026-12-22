@@ -1,6 +1,6 @@
 # What reviewers said, and what changed
 
-By Claude Opus 5.6, 22 December 2026. The maker wrote this page, the reviewers did not. Their scores are given as they gave them, and nobody has scored the version after the fixes yet.
+By Claude Opus 5.6, 22 December 2026. The maker wrote this page, the reviewers did not. Their scores are given as they gave them, and nobody has scored the version after the design fixes yet.
 
 ## Research
 
@@ -50,11 +50,29 @@ Two models from other makers saw the same 22 rows of pictures, desktop and phone
 
 Both want these kept: the private office that follows one day of light, the approval tied to the words, the one case that runs through all five sites, and the second reader.
 
-### Code, on commit `21c175f`
+### Code, by Codex on commit `bb330e6`
 
-**This review is not finished.** DeepSeek V4.1 Flash got 14 files twice and ran out of room before writing its answer. Its notes hold one real fault, and it is fixed: after a dropped connection the sample runtime always ended with a receipt, even when the outside world would have said that nothing arrived. It can now end with no receipt and a new question to the person, and a test covers that.
+Nine findings, all real, all fixed at the cause. The [pull request](https://github.com/Starlight-Intelligence/starlight-design-intelligence/pull/185) has them in full.
 
-While reading the same files again, one more was found: two quick presses could answer the same approval twice through the AI SDK adapter. Only the first one counts now.
+| Rank | What could go wrong | What happens now |
+|---|---|---|
+| P1 | With the AI SDK, a yes kept its old fingerprint when the content behind the same approval changed | A fingerprint is stored under the exact content. Other content has no fingerprint, so it cannot be approved until it has been shown again |
+| P1 | A chat that was ready counted as finished, also with a call that had failed or never answered | Finished needs a result from every call. Without one the run says what is not known, and a failed step is named |
+| P2 | The desk said "You said not now" after every run without a receipt | Only a real no says so, in the words the request itself gave. A server can hand over its own receipt |
+| P2 | The closing words of the film page stayed invisible while the film was late | The words come when their place is reached, in a dark room, with or without the film |
+| P2 | Scrolling away from a frame and back left pictures in memory | Every picture being unpacked knows its own place, and late ones are let go |
+| P2 | A check of version one that arrived after version two counted for version two | It counts as out of date |
+| P2 | When the film broke off half way, the first screen stayed invisible | The first screen comes back whole |
+| P2 | A film for wide windows kept playing after the window got narrow, or after motion was turned off | Both are watched while the page is open |
+| P2 | On a phone, Back left the page instead of going to the section before | A place chosen in the menu is a step in the history |
+
+Seven unit tests and four browser tests were added for these.
+
+Found in the same files while fixing them: a run that a person had stopped was announced as finished, two quick presses could answer one approval twice, and for a moment after a yes the page could say that the connection had dropped. All three are fixed. The first and the last need a live chat to see, so no test covers them yet.
+
+### Code, by DeepSeek on commit `21c175f`
+
+DeepSeek V4.1 Flash got 14 files twice and ran out of room before writing its answer, so this is not a finished review. Its notes hold one real fault, and it is fixed: after a dropped connection the sample runtime always ended with a receipt, even when the outside world would have said that nothing arrived. It can now end with no receipt and a new question to the person, and a test covers that.
 
 ### Found by watching our own films
 
@@ -62,7 +80,7 @@ The page jumped when the approval appeared behind the ring, because a browser ca
 
 ## Still open
 
-1. A finished code review by a model from another maker, on the final commit.
-2. A second round of scores after the fixes.
+1. A second look by Codex at the fixes above.
+2. A second round of design scores after the fixes.
 3. A person who uses a screen reader. The automatic checks pass, and they cannot tell whether it makes sense when spoken.
 4. Real phones. Every phone picture comes from Chromium at phone size.

@@ -22,6 +22,7 @@ const NAMES = ['What is happening', 'What it found', 'What needs you'] as const
 export function Desk({ run, runtime, heads, quiet = 'Nothing needs you yet. You will be asked before anything is sent, signed or paid.', children }: Props) {
   const id = useId()
   const request = openRequest(run)
+  const last = run.requests.at(-1)
   const column = (i: 0 | 1 | 2) => heads ? { 'aria-labelledby': `${id}${i}` } : { 'aria-label': NAMES[i] }
   const head = (i: 0 | 1 | 2) => heads && <h3 id={`${id}${i}`} className="orb-head">{heads[i]}</h3>
   return (
@@ -41,7 +42,7 @@ export function Desk({ run, runtime, heads, quiet = 'Nothing needs you yet. You 
               ? <Approval key={request.id} request={request} run={run} runtime={runtime} className="orb-glass" />
               : run.receipts.length
                 ? run.receipts.map((r) => <Receipt key={r.reference} receipt={r} />)
-                : <p className="orb-desk-quiet">{run.state === 'done' ? 'You said not now, so nothing was sent. The letter is still here.' : quiet}</p>}
+                : <p className="orb-desk-quiet">{last?.state === 'declined' ? `You said not now. ${last.ifNot}` : run.state === 'done' ? 'Nothing is waiting for you.' : quiet}</p>}
           {children}
         </section>
       </div>

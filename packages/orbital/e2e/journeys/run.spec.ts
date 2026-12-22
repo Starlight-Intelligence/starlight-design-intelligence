@@ -40,6 +40,6 @@ test('saying not now sends nothing', async ({ page }) => {
   await open(page)
   await waiting(page)
   await page.getByRole('button', { name: 'Not now' }).click()
-  await expect(page.getByText('so nothing was sent')).toBeVisible()
+  await expect(page.getByText('You said not now. Nothing is sent.')).toBeVisible()
   await expect(page.getByRole('region', { name: /^Receipt/ })).toHaveCount(0)
 })

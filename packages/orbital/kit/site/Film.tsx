@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
-import { fit, follow, openFilm, quiet, still } from './film'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { fit, follow, onCalm, openFilm, quiet, still } from './film'
 
 export type Moment = { /** Where in the film it belongs, from 0 to 1. */ at: number; when: string; what: string }
 
@@ -30,10 +30,21 @@ export function Film({ src, alt, moments, focus = 62, id, children, close, end, 
   const section = useRef<HTMLElement>(null)
   const surface = useRef<HTMLCanvasElement>(null)
   const middle = useRef<HTMLOListElement>(null)
+  const [turn, again] = useState(0)
+  useEffect(() => onCalm(() => again((n) => n + 1)), [])
 
   useEffect(() => {
     const host = section.current!, canvas = surface.current!
-    if (still()) { host.dataset.still = ''; return }
+    // The still version. Nothing the film has set may stay behind.
+    const settle = () => {
+      host.dataset.still = ''
+      if (dark) host.dataset.bar = ''
+      delete host.dataset.over
+      delete host.dataset.ready
+      delete canvas.dataset.on
+    }
+    if (still()) { settle(); return }
+    delete host.dataset.still
     const tall = innerHeight > innerWidth
     let film: ReturnType<typeof openFilm> | undefined
     let gone = false
@@ -43,6 +54,10 @@ export function Film({ src, alt, moments, focus = 62, id, children, close, end, 
     const track = () => middle.current!.offsetTop + middle.current!.offsetHeight - innerHeight
     const run = follow(host, track, (at, now) => {
       host.style.setProperty('--at', at.toFixed(4))
+      // The closing words come when their place is reached, with or without the film.
+      const over = at > 0.9
+      host.toggleAttribute('data-over', over)
+      if (dark) host.dataset.bar = over ? 'meridian' : ''
       const head = film?.head
       if (!film || !head) return false
       // Between two frames only while it moves. At rest it settles on a whole one, so nothing is seen twice.
@@ -66,17 +81,14 @@ export function Film({ src, alt, moments, focus = 62, id, children, close, end, 
       const next = rest > 0.02 ? film.frame(i + 1) : null
       if (next?.index === i + 1) { pen.globalAlpha = rest; pen.drawImage(next.bitmap, x, y, wide, high) }
       canvas.dataset.on = ''
-      const over = at > 0.9
-      host.toggleAttribute('data-over', over)
-      if (dark) host.dataset.bar = over ? 'meridian' : ''
       return !rests || shown !== goal
     })
     const wait = quiet(() => {
       film = openFilm(`${src}${tall ? '-tall' : ''}.film`, run.wake)
-      film.ready.catch(() => { if (gone) return; run.stop(); host.dataset.still = '' })
+      film.ready.catch(() => { if (gone) return; run.stop(); settle() })
     })
     return () => { gone = true; wait(); run.stop(); film?.close(); delete host.dataset.ready }
-  }, [src, focus, dark])
+  }, [src, focus, dark, turn])
 
   return (
     <section ref={section} className="orb-film" data-bar={dark ? '' : undefined} style={{ '--focus': `${focus}%` } as CSSProperties}>

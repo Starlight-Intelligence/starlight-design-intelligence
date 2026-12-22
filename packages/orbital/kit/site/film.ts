@@ -1,6 +1,13 @@
 /** Film stays still for people who asked for less motion or for less data. */
 export const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator as { connection?: { saveData?: boolean } }).connection?.saveData
 
+/** Calls back when somebody turns motion off or on while the page is open. */
+export function onCalm(tell: () => void) {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)')
+  calm.addEventListener('change', tell)
+  return () => calm.removeEventListener('change', tell)
+}
+
 export const between = (x: number, a: number, b: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
 
 type Head = { width: number; height: number; type: string; sizes: number[]; edge?: number[][] }
@@ -24,9 +31,8 @@ export function quiet(start: () => void) {
 export function openFilm(src: string, tell: () => void) {
   const stop = new AbortController()
   const frames: Blob[] = []
-  const decoded = new Map<number, ImageBitmap | null>()
+  const decoded = new Map<number, { bitmap: ImageBitmap | null }>()
   let head: Head | undefined
-  let shut = false
 
   const read = async () => {
     const answer = await fetch(src, { signal: stop.signal })
@@ -59,20 +65,22 @@ export function openFilm(src: string, tell: () => void) {
     get head() { return head },
     /** The decoded frame nearest to this one. Null until there is one. */
     frame(at: number) {
-      for (const [i, bitmap] of decoded) if (Math.abs(i - at) > 8) { bitmap?.close(); decoded.delete(i) }
+      for (const [i, slot] of decoded) if (Math.abs(i - at) > 8) { slot.bitmap?.close(); decoded.delete(i) }
       for (const i of [at, at + 1, at - 1, at + 2, at + 3, at - 2, at + 4, at + 5]) {
         const blob = frames[i]
         if (!blob || decoded.has(i)) continue
-        decoded.set(i, null)
-        createImageBitmap(blob).then((bitmap) => { if (shut || !decoded.has(i)) bitmap.close(); else { decoded.set(i, bitmap); tell() } }, () => decoded.delete(i))
+        // Somebody may scroll away and back before this one is ready. Then a newer slot has its place, and this one is let go.
+        const slot: { bitmap: ImageBitmap | null } = { bitmap: null }
+        const mine = () => decoded.get(i) === slot
+        decoded.set(i, slot)
+        createImageBitmap(blob).then((bitmap) => { if (mine()) { slot.bitmap = bitmap; tell() } else bitmap.close() }, () => { if (mine()) decoded.delete(i) })
       }
-      for (let away = 0; away <= 8; away++) for (const index of [at - away, at + away]) { const bitmap = decoded.get(index); if (bitmap) return { bitmap, index } }
+      for (let away = 0; away <= 8; away++) for (const index of [at - away, at + away]) { const bitmap = decoded.get(index)?.bitmap; if (bitmap) return { bitmap, index } }
       return null
     },
     close() {
-      shut = true
       stop.abort()
-      for (const bitmap of decoded.values()) bitmap?.close()
+      for (const slot of decoded.values()) slot.bitmap?.close()
       decoded.clear()
     },
   }

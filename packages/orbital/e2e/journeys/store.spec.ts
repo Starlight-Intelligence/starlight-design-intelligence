@@ -40,6 +40,32 @@ test('the first button takes you through the ring', async ({ page }) => {
   await expect(page.locator('.orb-live .orb-run-head')).toBeInViewport({ timeout: 8000 })
 })
 
+test('if the film breaks off on the way, the first screen comes back whole', async ({ page }) => {
+  let breakOff = () => {}
+  const waiting = new Promise<void>((done) => { breakOff = done })
+  await page.route('**/through*.film', async (route) => { await waiting; await route.abort() })
+  await page.goto('/')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
+  await jump(page, 900)
+  await page.waitForTimeout(500)
+  breakOff()
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-still', '')
+  await jump(page, 0)
+  await expect(page.locator('.orb-gate-words')).toHaveCSS('opacity', '1')
+  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
+  await clean(page, '.orb-gate-words')
+})
+
+test('someone who turns motion off on the way gets the still page at once', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-still', '')
+  await expect(page.locator('.orb-gate-words')).toHaveCSS('opacity', '1')
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await expect(page.locator('.orb-gate')).not.toHaveAttribute('data-still')
+})
+
 test('the edges between the looks move, and never cross', async ({ page }, info) => {
   await page.goto('/')
   const stage = page.locator('.orb-looks-stage')
@@ -104,4 +130,10 @@ test('the menu closes and takes you to a place on the same page', async ({ page 
   await page.getByRole('dialog').getByRole('link', { name: 'Writing' }).click()
   await expect(page.getByRole('dialog')).toBeHidden()
   await expect(page.getByRole('heading', { name: 'Writing' })).toBeInViewport()
+  // Every place chosen in the menu is a step back, as it is with the links on a wide screen.
+  await page.getByRole('button', { name: 'Menu' }).click()
+  await page.getByRole('dialog').getByRole('link', { name: 'Now' }).click()
+  await expect(page).toHaveURL(/#now$/)
+  await page.goBack()
+  await expect(page).toHaveURL(/#writing$/)
 })
