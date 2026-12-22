@@ -1,5 +1,6 @@
 'use client'
 import { type MouseEvent, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { Attempts } from '../core/attempts'
 import { ApprovalDesk } from '../core/desk'
 import { canonical, type Intent } from '../core/intent'
 import { makeReceipt, type Decision, type Receipt } from '../core/receipt'
@@ -18,12 +19,12 @@ const serverState = { waiting: null, last: null }
 
 export function useJourney(intent: Intent, onComplete: Complete, ready = true) {
   const [desk] = useState(() => new ApprovalDesk())
+  const [attempts] = useState(() => new Attempts())
   const [status, setStatus] = useState<Status>('open')
   const [receipt, setReceipt] = useState<Receipt | null>(null)
   const state = useSyncExternalStore(desk.subscribe, desk.getState, () => serverState)
   const live = useRef({ intent, onComplete, ready })
   const sending = useRef(false)
-  const attempt = useRef<{ key: string; id: string } | null>(null)
 
   useIsomorphicLayoutEffect(() => {
     live.current = { intent, onComplete, ready }
@@ -51,23 +52,22 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true) {
     sending.current = true
     const { intent: agreed, onComplete: complete } = live.current
     const key = canonical(agreed)
-    // The same request keeps its id across retries.
-    if (attempt.current?.key !== key) attempt.current = { key, id: crypto.randomUUID() }
     const decision: Decision = { by: person ? 'person' : 'agent-with-approval', approvedAt: approvedAt.toISOString() }
     if (person) desk.decline()
     desk.clearNotice()
     setStatus('sending')
     try {
-      const { reference } = await complete(agreed, { ...decision, idempotencyKey: attempt.current.id })
+      const { reference } = await complete(agreed, { ...decision, idempotencyKey: attempts.idFor(key) })
       setReceipt(await makeReceipt({ ...decision, intent: agreed, reference, completedAt: new Date().toISOString() }))
-      attempt.current = null
+      // Last, so a problem with the receipt cannot turn a retry into a second order.
+      attempts.settle(key)
       setStatus('done')
     } catch {
       setStatus('failed')
     } finally {
       sending.current = false
     }
-  }, [desk])
+  }, [desk, attempts])
 
   const reset = useCallback(() => {
     setReceipt(null)

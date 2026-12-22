@@ -3,7 +3,7 @@ import { test } from 'node:test'
 import './resolve-ts.mjs'
 
 // Loaded after the hook above, so the file also runs from the repository's own test command.
-const { ApprovalDesk, ARM_MS, GRANT_MS, canonical, describe, formatMoney, isUnaltered, makeReceipt } = await import('../kit/core/index.ts')
+const { ApprovalDesk, ARM_MS, Attempts, GRANT_MS, canonical, describe, formatMoney, isUnaltered, makeReceipt } = await import('../kit/core/index.ts')
 
 const intent = (quantity = 2) => ({
   journey: 'buy', action: 'Place order', lines: [{ label: 'Lamp', value: `${quantity}, smoke` }],
@@ -84,6 +84,12 @@ test('rendering the same request again changes nothing', async () => {
   const d = open(); const asked = d.request(); let calls = 0; d.subscribe(() => calls++)
   d.setIntent(intent()); assert.equal(calls, 0); assert.ok(d.getState().waiting)
   d.approve(true); assert.equal(await asked, 'approved')
+})
+
+test('a request without an answer keeps its id, also after another request in between', () => {
+  let n = 0; const a = new Attempts(() => `id${++n}`)
+  assert.equal(a.idFor('A'), 'id1'); assert.equal(a.idFor('B'), 'id2'); assert.equal(a.idFor('A'), 'id1')
+  a.settle('A'); assert.equal(a.idFor('A'), 'id3'); assert.equal(a.idFor('B'), 'id2')
 })
 
 test('a receipt shows when it was edited', async () => {

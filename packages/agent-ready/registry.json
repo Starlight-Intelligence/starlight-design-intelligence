@@ -14,6 +14,7 @@
         { "path": "kit/agent-ready.css", "type": "registry:file", "target": "~/components/agent-ready/agent-ready.css" },
         { "path": "kit/core/index.ts", "type": "registry:file", "target": "~/components/agent-ready/core/index.ts" },
         { "path": "kit/core/intent.ts", "type": "registry:file", "target": "~/components/agent-ready/core/intent.ts" },
+        { "path": "kit/core/attempts.ts", "type": "registry:file", "target": "~/components/agent-ready/core/attempts.ts" },
         { "path": "kit/core/desk.ts", "type": "registry:file", "target": "~/components/agent-ready/core/desk.ts" },
         { "path": "kit/core/receipt.ts", "type": "registry:file", "target": "~/components/agent-ready/core/receipt.ts" },
         { "path": "kit/react/index.ts", "type": "registry:file", "target": "~/components/agent-ready/react/index.ts" },
