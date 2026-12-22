@@ -49,13 +49,14 @@ export function Receipt({ receipt }: { receipt: Proof }) {
   const { intent } = receipt
   return (
     <section className="orb-receipt" aria-label={`Receipt ${receipt.reference}`}>
-      <h3>{intent.action}</h3>
+      <h3>Receipt</h3>
+      <p>{intent.action}</p>
       <dl className="orb-lines">
         {intent.lines.map((l) => <div key={l.label}><dt>{l.label}</dt><dd>{l.value}</dd></div>)}
         {intent.total && <div data-total=""><dt>Paid</dt><dd className="orb-figures">{money(intent.total)}</dd></div>}
         <div><dt>Approved</dt><dd>By you, {when(receipt.approvedAt)}</dd></div>
         <div><dt>Completed</dt><dd>{when(receipt.completedAt)}</dd></div>
-        <div><dt>Receipt</dt><dd><code>{receipt.reference}</code></dd></div>
+        <div><dt>Reference</dt><dd><code>{receipt.reference}</code></dd></div>
       </dl>
     </section>
   )

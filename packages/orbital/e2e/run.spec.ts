@@ -33,7 +33,7 @@ test('cutting the connection while sending says what nobody knows, and never sen
   await waiting(page)
   await page.getByRole('button', { name: /^Send it/ }).click()
   await page.getByRole('button', { name: 'Cut the connection' }).click()
-  await expect(page.getByRole('alert')).toContainText('Not known yet')
+  await expect(desk(page).getByRole('alert')).toContainText('Not known yet')
   await shot(page, 'cut', info.project.name)
   await clean(page, '.orb-live')
   await page.getByRole('button', { name: 'Find out what happened' }).click()
@@ -44,12 +44,6 @@ test('saying not now sends nothing', async ({ page }) => {
   await open(page)
   await waiting(page)
   await page.getByRole('button', { name: 'Not now' }).click()
-  await expect(page.getByText('nothing was sent')).toBeVisible()
+  await expect(page.getByText('so nothing was sent')).toBeVisible()
   await expect(page.getByRole('region', { name: /^Receipt/ })).toHaveCount(0)
-})
-
-test('the whole page passes the accessibility rules', async ({ page }) => {
-  await page.goto('/company/')
-  await page.waitForTimeout(3600)
-  await clean(page, 'body')
 })

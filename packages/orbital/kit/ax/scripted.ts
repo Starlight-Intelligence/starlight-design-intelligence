@@ -29,13 +29,23 @@ export type ScriptedRuntime = Runtime & { lose(): void }
  * A runtime with no server and no model. It plays a script through the same contract a real
  * adapter uses, so every state in the interface can be seen, tested and shown to a client.
  */
-export function scripted(script: Script, { pace = 1, now = () => new Date() }: { pace?: number; now?: () => Date } = {}): ScriptedRuntime {
+export function scripted(script: Script, { pace = 1, now = () => new Date(), ahead = 0 }: {
+  pace?: number
+  now?: () => Date
+  /** Beats already played when the page opens, so a screen can start in the middle of the work. */
+  ahead?: number
+} = {}): ScriptedRuntime {
   let run = (script.memory ?? []).reduce(reduce, emptyRun('run', script.parties, script.limit, script.currency))
   let next = 0
   let turn = 0
   let timer: ReturnType<typeof setTimeout> | undefined
   let sending: { request: Request; ask: Ask; at: string } | null = null
   const listeners = new Set<() => void>()
+  let asleep = ahead > 0
+  if (asleep) {
+    run = [{ type: 'begin' as const, question: script.question }, ...script.beats.slice(0, ahead).flatMap((b) => b.events)].reduce<Run>(reduce, run)
+    next = ahead
+  }
 
   const send = (...events: RunEvent[]) => { run = events.reduce(reduce, run); listeners.forEach((l) => l()) }
   const wait = (ms: number, then: () => void) => { clearTimeout(timer); timer = setTimeout(then, ms * pace) }
@@ -79,8 +89,17 @@ export function scripted(script: Script, { pace = 1, now = () => new Date() }: {
 
   return {
     get: () => run,
-    subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener) } },
-    begin(question) { clearTimeout(timer); turn++; next = 0; sending = null; send({ type: 'begin', question }); play() },
+    subscribe(listener) {
+      listeners.add(listener)
+      if (asleep) {
+        asleep = false
+        const last = script.beats[next - 1]
+        if (last?.ask) void ask(last.ask)
+        else play()
+      }
+      return () => { listeners.delete(listener) }
+    },
+    begin(question) { asleep = false; clearTimeout(timer); turn++; next = 0; sending = null; send({ type: 'begin', question }); play() },
     decide(id, print, decision) {
       const request = run.requests.find((r) => r.id === id)
       const item = script.beats[next - 1]?.ask
@@ -131,4 +150,13 @@ export function scripted(script: Script, { pace = 1, now = () => new Date() }: {
       if (open && item) { send({ type: 'decide', id: open.id, decision: 'changed' }); void ask(item, `${open.id}+`) }
     },
   }
+}
+
+/** A run that is only being looked at: a finished one, or one kept as an example. */
+export function still(events: RunEvent[], parties: Party[], limit: number, currency = 'EUR'): Runtime {
+  let run = events.reduce(reduce, emptyRun('still', parties, limit, currency))
+  const listeners = new Set<() => void>()
+  const send = (event: RunEvent) => { run = reduce(run, event); listeners.forEach((l) => l()) }
+  const nothing = () => {}
+  return { get: () => run, subscribe(l) { listeners.add(l); return () => { listeners.delete(l) } }, begin: nothing, decide: nothing, pause: nothing, stop: nothing, resume: nothing, edit: nothing, setLimit: (amount) => send({ type: 'limit', amount }), forget: (id) => send({ type: 'forget', id }) }
 }

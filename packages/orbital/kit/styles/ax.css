@@ -78,7 +78,8 @@
 
 /* A receipt is paper in every expression, because it is meant to outlive the screen. */
 .orb-receipt { padding: 1.4rem 1.4rem 1.6rem; background: #f6f3ec; color: #14161b; border-radius: var(--radius-cut); --ink: #14161b; --ink-faint: #5a5d65; }
-.orb-receipt h3 { padding-bottom: 0.9rem; font-weight: 560; }
+.orb-receipt h3 { font-size: var(--text-note); font-weight: 400; color: var(--ink-faint); }
+.orb-receipt h3 + p { padding-bottom: 0.9rem; font-weight: 560; }
 
 .orb-letter { display: grid; gap: 1rem; }
 .orb-letter header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
