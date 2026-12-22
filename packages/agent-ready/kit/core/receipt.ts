@@ -1,0 +1,23 @@
+import { canonical, type Intent } from './intent'
+
+export type Decision = { by: 'person' | 'agent-with-approval'; approvedAt: string }
+export type Receipt = Decision & { intent: Intent; reference: string; completedAt: string; fingerprint: string | null }
+
+async function sha256(text: string): Promise<string | null> {
+  if (!globalThis.crypto?.subtle) return null
+  const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
+  return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')
+}
+
+export async function makeReceipt(input: Omit<Receipt, 'fingerprint'>): Promise<Receipt> {
+  return { ...input, fingerprint: await sha256(canonical(input)) }
+}
+
+/**
+ * True when nothing on the receipt changed since it was made. This finds edits and copy errors.
+ * It is not a signature: anyone can make a new receipt. Sign it on your server if you need proof.
+ */
+export async function isUnaltered(receipt: Receipt): Promise<boolean> {
+  const { fingerprint, ...rest } = receipt
+  return fingerprint !== null && fingerprint === (await sha256(canonical(rest)))
+}

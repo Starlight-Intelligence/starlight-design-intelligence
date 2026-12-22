@@ -1,0 +1,36 @@
+/* The sample brand. The journeys read these shadcn variables; change them and the kit follows. */
+:root { --background: #f3f1ea; --foreground: #17201c; --card: #fffefa; --primary: #1f4d3f; --primary-foreground: #ffffff; --ring: #1f4d3f; --radius: 14px; }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; font-size: 17px; line-height: 1.5; }
+.shell { min-height: 100dvh; background: var(--background); color: var(--foreground); padding: env(safe-area-inset-top) max(18px, env(safe-area-inset-right)) max(40px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); display: grid; grid-template-rows: auto 1fr; position: relative; isolation: isolate; }
+.shell[data-look='glass'] { background: #0b1433; color: #fff; }
+.shell[data-look='glass']::before { content: ''; position: fixed; inset: 0; z-index: -1; background: linear-gradient(rgb(9 16 42 / 0.3), rgb(9 16 42 / 0.5)), url('/dusk.webp') 30% 50% / cover; }
+.top { display: flex; align-items: center; gap: 6px 22px; flex-wrap: wrap; min-height: 72px; max-width: 1120px; width: 100%; margin: 0 auto; }
+.top a { color: inherit; text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; }
+.top .mark { font-weight: 600; margin-right: auto; }
+.top nav { display: flex; gap: 20px; }
+.top nav a[aria-current] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.top button, .dock button { font: inherit; font-weight: 600; color: inherit; min-height: 44px; padding: 0 16px; border-radius: 14px; border: 1.5px solid currentColor; background: none; cursor: pointer; }
+.dock button:disabled { opacity: 0.6; cursor: default; }
+:is(.top, .dock, .home) :is(a, button):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+main { align-self: center; padding: 20px 0 32px; }
+.lamp { width: min(100%, 440px); height: auto; display: block; }
+.view { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 26px; display: block; }
+.dock { max-width: 1120px; margin: 24px auto 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 20px; align-items: center; padding: 18px 22px; border-radius: 22px; background: rgb(23 32 28 / 0.06); }
+[data-look='glass'] .dock { background: rgb(11 20 51 / 0.72); border: 1px solid rgb(215 232 255 / 0.2); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
+.dock p { margin: 0; }
+.dock b { display: block; font-weight: 600; }
+.dock ol { grid-column: 1 / -1; margin: 0; padding-left: 22px; }
+.dock ol:empty { display: none; }
+.dock small { grid-column: 1 / -1; font-size: 14px; }
+.home { max-width: 1120px; margin: 0 auto; }
+.home h1 { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.02; letter-spacing: -0.03em; font-weight: 600; margin: 0; max-width: 13ch; text-wrap: balance; }
+.home > p { max-width: 50ch; font-size: 19px; margin: 20px 0 36px; }
+.home ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.home li a { display: block; height: 100%; padding: 22px; border-radius: 22px; color: inherit; text-decoration: none; background: var(--card); }
+[data-look='glass'] .home li a { background: rgb(11 20 51 / 0.66); border: 1px solid rgb(215 232 255 / 0.22); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.24); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.home li b { display: block; font-size: 22px; font-weight: 600; margin-bottom: 4px; }
+@media (max-width: 860px) { .lamp { width: 210px; } .view { aspect-ratio: 16 / 9; } }
+@media (max-width: 480px) { .dock { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-transparency: reduce) { [data-look='glass'] :is(.dock, .home li a) { background: #101b40; -webkit-backdrop-filter: none; backdrop-filter: none; } }

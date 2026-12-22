@@ -1,0 +1,40 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:ed89d6ff1d1c1a84",
+    "media_type": "image",
+    "sha256": "ed89d6ff1d1c1a84a6e6a8834e95f3676e748e27ffb276f087f6ab7ca693abb6",
+    "relative_path": "packages/agent-ready/public/terrace.webp",
+    "derived_from_sha256": "8a198f277804f9de777618ce0c15ae0df2b28f0f4d7e98111e526314f41a1765"
+  },
+  "generation": {
+    "provider": "openart",
+    "model": "gpt-image-2-5-sunburst",
+    "prompt": "Cinematic 3D aerial establishing shot, feature-animation craft, grown-up realistic materials. World: a futuristic academy campus of smooth curved white composite architecture with fine gold inlay lines, glass canopies, hanging gardens, waterfalls and coastal mountains. No classical columns, no gothic or medieval forms. Subject: the campus seen from high above the coast: sweeping white terraces planted with gardens, glass domes, slender bridges crossing a turquoise bay, waterfalls dropping to the sea. The campus sits in the lower half of the frame. Camera: high oblique aerial, 28mm, deep focus. The upper third of the frame is clear soft blue sky with a few thin clouds and nothing else. Light: bright clear morning. No people, no vehicles, no aircraft, no text, no letters, no numbers, no logos.",
+    "negative_prompt": null,
+    "seed": null,
+    "settings": {
+      "brand": "starlight"
+    },
+    "output_paths": [
+      "[local file, not published]"
+    ],
+    "created_at": "2026-11-21T14:17:44.661Z"
+  },
+  "agent": {
+    "coding_agent": "claude-code",
+    "repo": "repos",
+    "session_ref": null,
+    "summary": "Visual asset generated for brand [starlight] via claude-code"
+  },
+  "evaluation": {
+    "brand": "starlight",
+    "status": "generated",
+    "notes": "Awaiting maker != checker review"
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Proprietary Estate / frankxai"
+  }
+}

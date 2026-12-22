@@ -1,0 +1,35 @@
+name: Agent-ready kit
+on:
+  pull_request:
+    paths: ['packages/agent-ready/**', '.github/workflows/agent-ready.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: agent-ready-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: packages/agent-ready
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/agent-ready/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: pnpm install --no-frozen-lockfile && mkdir -p test-results && cp pnpm-lock.yaml test-results/
+      - run: pnpm test
+      - run: pnpm exec next typegen && pnpm typecheck
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-ready-evidence
+          path: packages/agent-ready/test-results/
+          retention-days: 7

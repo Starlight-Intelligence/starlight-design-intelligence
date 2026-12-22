@@ -1,0 +1,24 @@
+'use client'
+import { useEffect, useRef } from 'react'
+import { formatMoney } from '../core/intent'
+import type { Receipt } from '../core/receipt'
+
+export function ReceiptCard({ receipt, title, again, onAgain }: { receipt: Receipt; title: string; again: string; onAgain: () => void }) {
+  const { intent, by, reference, completedAt, fingerprint } = receipt
+  const heading = useRef<HTMLHeadingElement>(null)
+  useEffect(() => heading.current?.focus({ preventScroll: true }), [])
+  return (
+    <div className="ar-receipt">
+      <h2 ref={heading} tabIndex={-1}>{title}</h2>
+      <p>{by === 'person' ? 'You pressed the button yourself.' : 'You approved it, and your agent pressed the button.'}</p>
+      <dl>
+        <div><dt>Reference</dt><dd>{reference}</dd></div>
+        {intent.lines.map((l) => <div key={l.label}><dt>{l.label}</dt><dd>{l.value}</dd></div>)}
+        {intent.total ? <div className="ar-sum"><dt>Total</dt><dd>{formatMoney(intent.total)}</dd></div> : null}
+        <div><dt>Completed</dt><dd><time dateTime={completedAt}>{new Date(completedAt).toLocaleString('en-IE', { dateStyle: 'medium', timeStyle: 'medium' })}</time></dd></div>
+      </dl>
+      {fingerprint ? <details><summary>Fingerprint</summary><code>{fingerprint}</code><p className="ar-small">Recompute it to see whether this receipt was edited.</p></details> : null}
+      <button type="button" className="ar-no" onClick={onAgain}>{again}</button>
+    </div>
+  )
+}
