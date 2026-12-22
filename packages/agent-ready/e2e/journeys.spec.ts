@@ -86,18 +86,21 @@ test('buying works by keyboard alone', async ({ page }) => {
   await expect(page.getByText('€372.00')).toBeVisible()
 })
 
-test('a person can answer the agent by keyboard, and focus is never taken', async ({ page }) => {
-  const c = CASES[0]!
-  await open(page, c.path)
-  await page.getByLabel('Quantity').focus()
-  const { asked } = await agentAsks(page, c)
-  await expect(page.getByLabel('Quantity')).toBeFocused()
-  await approve(page).focus()
-  await expect(approve(page)).toBeEnabled()
-  await page.keyboard.press('Enter')
-  expect((await asked).ok).toBe(true)
-  await expect(page.getByRole('heading', { name: 'Order placed' })).toBeVisible()
-})
+const FIRST_FIELD: Record<string, string> = { buy: 'Quantity', book: 'Guests', account: 'Seats' }
+for (const c of CASES) {
+  test(`a person can answer the agent by keyboard on ${c.name}, and focus is never taken`, async ({ page }) => {
+    await open(page, c.path)
+    const field = page.getByRole('textbox', { name: FIRST_FIELD[c.name]! }).or(page.getByRole('spinbutton', { name: FIRST_FIELD[c.name]! }))
+    await field.focus()
+    const { asked } = await agentAsks(page, c)
+    await expect(field).toBeFocused()
+    await approve(page).focus()
+    await expect(approve(page)).toBeEnabled()
+    await page.keyboard.press('Enter')
+    expect((await asked).ok).toBe(true)
+    await expect(page.getByRole('heading', { name: c.done })).toBeVisible()
+  })
+}
 
 test('sold out, too many guests and no changes all block the button and say why', async ({ page }) => {
   await open(page, '/buy?stock=0')
