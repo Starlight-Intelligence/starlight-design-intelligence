@@ -6,7 +6,17 @@
  */
 export type Money = { amount: number; currency: string; per?: 'month' }
 
-export type Party = { id: string; name: string; does: string; kind: 'agent' | 'person'; now?: string }
+export type Party = {
+  id: string
+  name: string
+  does: string
+  kind: 'agent' | 'person'
+  now?: string
+  /** What this agent is expected to cost, said before it starts. */
+  estimate?: number
+  /** What it has really used. Filled in by `spend` events, never by the estimate. */
+  spent?: number
+}
 
 export type Source = {
   id: string
@@ -31,12 +41,15 @@ export type Claim = {
   working?: string
 }
 
+/** What was asked, whether it ran, and what came back are three different facts. */
 export type Step = {
   id: string
   by: string
   title: string
-  detail?: string
-  state: 'waiting' | 'running' | 'done' | 'failed'
+  asked?: string
+  result?: string
+  /** unknown: it was sent, the connection dropped, and nobody has confirmed it. */
+  state: 'waiting' | 'running' | 'done' | 'failed' | 'unknown'
 }
 
 export type Intent = {
@@ -55,18 +68,25 @@ export type Request = {
   print: string
   why: string
   ifNot: string
+  /** Can it be taken back, and how. */
+  undo: string
   state: 'open' | 'approved' | 'declined' | 'changed'
 }
 
+/** Proof of what ran. Being approved is not the same as having happened, so both times are kept. */
 export type Receipt = { intent: Intent; by: 'person' | 'agent-with-approval'; approvedAt: string; completedAt: string; reference: string; fingerprint: string | null }
 
-export type Memory = { id: string; text: string; from: string; keeps: 'this question' | 'this desk'; used: number }
+export type Memory = { id: string; text: string; from: string; keeps: 'this question' | 'this desk'; learned: string; used: number }
 
-export type Check = { by: string; state: 'waiting' | 'running' | 'passed' | 'fixed'; notes: string[] }
+/** stale is never set by hand: the reducer sets it when the work changes after the check. */
+export type Check = { by: string; of: string; state: 'waiting' | 'running' | 'passed' | 'fixed' | 'failed' | 'stale'; notes: string[] }
 
 export type Version = { id: string; label: string; by: string; at: string; body: string }
 
-export type RunState = 'ready' | 'working' | 'needs-you' | 'checking' | 'done' | 'verified' | 'interrupted' | 'failed' | 'stopped'
+export type RunState = 'ready' | 'working' | 'needs-you' | 'checking' | 'paused' | 'done' | 'interrupted' | 'failed' | 'stopped'
+
+/** Said whenever work stops: what is safe, what did not happen, and what nobody knows yet. */
+export type Halt = { reason: string; kept: string; notDone: string; unknown?: string }
 
 export type Run = {
   id: string
@@ -85,8 +105,7 @@ export type Run = {
   spent: number
   limit: number
   currency: string
-  /** Said in the interface when work stops for a reason: what is safe, what did not happen. */
-  halt: { reason: string; saved: string; notDone: string } | null
+  halt: Halt | null
 }
 
 export type RunEvent =
@@ -96,7 +115,7 @@ export type RunEvent =
   | { type: 'source'; source: Source }
   | { type: 'claim'; claim: Claim }
   | { type: 'answer'; text: string }
-  | { type: 'spend'; amount: number }
+  | { type: 'spend'; by: string; amount: number }
   | { type: 'limit'; amount: number }
   | { type: 'remember'; memory: Memory }
   | { type: 'forget'; id: string }
@@ -105,33 +124,53 @@ export type RunEvent =
   | { type: 'decide'; id: string; decision: 'approved' | 'declined' | 'changed' }
   | { type: 'receipt'; receipt: Receipt }
   | { type: 'check'; check: Check }
-  | { type: 'state'; state: RunState; halt?: Run['halt'] }
+  | { type: 'state'; state: RunState; halt?: Halt }
 
 export function emptyRun(id: string, parties: Party[], limit: number, currency = 'EUR'): Run {
   return { id, question: '', state: 'ready', parties, steps: [], sources: [], claims: [], requests: [], receipts: [], memory: [], check: null, draft: null, answer: null, spent: 0, limit, currency, halt: null }
 }
 
+const cents = (n: number) => Math.round(n * 100) / 100
 const put = <T extends { id: string }>(list: T[], item: T) => (list.some((x) => x.id === item.id) ? list.map((x) => (x.id === item.id ? item : x)) : [...list, item])
 
 /** The only place a run changes. Pure, so a saved list of events replays to the same screen. */
 export function reduce(run: Run, event: RunEvent): Run {
   switch (event.type) {
-    case 'begin': return { ...emptyRun(run.id, run.parties, run.limit, run.currency), memory: run.memory, question: event.question, state: 'working' }
+    case 'begin': return { ...emptyRun(run.id, run.parties.map(({ spent: _, now: __, ...p }) => p), run.limit, run.currency), memory: run.memory, question: event.question, state: 'working' }
     case 'step': return { ...run, steps: put(run.steps, event.step) }
     case 'party': return { ...run, parties: run.parties.map((p) => (p.id === event.id ? { ...p, now: event.now } : p)) }
     case 'source': return { ...run, sources: put(run.sources, event.source) }
     case 'claim': return { ...run, claims: put(run.claims, event.claim) }
     case 'answer': return { ...run, answer: event.text }
-    case 'spend': return { ...run, spent: Math.round((run.spent + event.amount) * 100) / 100 }
+    case 'spend': return { ...run, spent: cents(run.spent + event.amount), parties: run.parties.map((p) => (p.id === event.by ? { ...p, spent: cents((p.spent ?? 0) + event.amount) } : p)) }
     case 'limit': return { ...run, limit: event.amount }
     case 'remember': return { ...run, memory: put(run.memory, event.memory) }
     case 'forget': return { ...run, memory: run.memory.filter((m) => m.id !== event.id) }
-    case 'draft': return { ...run, draft: { title: event.title, versions: [...(run.draft?.versions ?? []).filter((v) => v.id !== event.version.id), event.version] } }
+    case 'draft': {
+      const versions = [...(run.draft?.versions ?? []).filter((v) => v.id !== event.version.id), event.version]
+      const moved = run.check && (run.check.state === 'passed' || run.check.state === 'fixed') && run.check.of !== event.version.id
+      return { ...run, draft: { title: event.title, versions }, check: moved ? { ...run.check!, state: 'stale' } : run.check }
+    }
     case 'ask': return { ...run, state: 'needs-you', requests: put(run.requests, event.request) }
     case 'decide': return { ...run, requests: run.requests.map((r) => (r.id === event.id ? { ...r, state: event.decision } : r)) }
     case 'receipt': return { ...run, receipts: [...run.receipts, event.receipt] }
     case 'check': return { ...run, check: event.check }
     case 'state': return { ...run, state: event.state, halt: event.halt ?? null }
+  }
+}
+
+/**
+ * How far the answer can be trusted right now. The agent saying it is finished is `own word`,
+ * and only a check by someone else, on this exact version, is `checked`.
+ */
+export type Standing = 'none' | 'own word' | 'checking' | 'checked' | 'out of date' | 'did not pass'
+export function standing(run: Run): Standing {
+  switch (run.check?.state) {
+    case 'passed': case 'fixed': return 'checked'
+    case 'stale': return 'out of date'
+    case 'failed': return 'did not pass'
+    case 'running': case 'waiting': return 'checking'
+    default: return run.answer || run.draft ? 'own word' : 'none'
   }
 }
 
@@ -141,6 +180,9 @@ export interface Runtime {
   subscribe(listener: () => void): () => void
   begin(question: string): void
   decide(requestId: string, print: string, decision: 'approved' | 'declined'): void
+  /** Holds the work where it is. */
+  pause(): void
+  /** Ends the work. Different from closing the page, which leaves it running. */
   stop(): void
   resume(): void
   setLimit(amount: number): void
@@ -148,6 +190,7 @@ export interface Runtime {
   edit(body: string): void
 }
 
+/** Same value, same text, whatever order the fields were written in. */
 export function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
   if (value && typeof value === 'object') {
@@ -168,19 +211,21 @@ export function money({ amount, currency, per }: Money, locale = 'en-IE'): strin
   return per ? `${text} a ${per}` : text
 }
 
+export const openRequest = (run: Run) => run.requests.findLast((r) => r.state === 'open')
+export const latest = (run: Run) => run.draft?.versions.at(-1)
+
 /** One plain sentence about where a run is. Used for the live region, the tab title and the orbit label. */
 export function describe(run: Run): string {
   const done = run.steps.filter((s) => s.state === 'done').length
-  const now = run.steps.findLast((s) => s.state === 'running')
   switch (run.state) {
     case 'ready': return 'Ready for a question'
-    case 'working': return now ? now.title : `${done} steps done`
-    case 'needs-you': return `Waiting for you: ${run.requests.findLast((r) => r.state === 'open')?.intent.action ?? 'a decision'}`
+    case 'working': return run.steps.findLast((s) => s.state === 'running')?.title ?? `${done} steps done`
+    case 'needs-you': return `Waiting for you: ${openRequest(run)?.intent.action ?? 'a decision'}`
     case 'checking': return 'A second reader is checking the answer'
-    case 'done': return 'Finished'
-    case 'verified': return 'Finished and checked by a second reader'
-    case 'interrupted': return 'The connection dropped. Nothing was lost'
+    case 'paused': return 'Paused by you'
+    case 'done': return standing(run) === 'checked' ? 'Finished, and checked by a second reader' : standing(run) === 'out of date' ? 'Finished, but changed since the check' : 'Finished. Nobody else has checked it yet'
+    case 'interrupted': return run.halt?.unknown ? 'The connection dropped and one thing is unconfirmed' : 'The connection dropped. Nothing was lost'
     case 'failed': return run.halt?.reason ?? 'Stopped by an error'
-    case 'stopped': return 'Stopped by you'
+    case 'stopped': return run.halt?.reason ?? 'Stopped by you'
   }
 }

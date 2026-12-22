@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { setTimeout as sleep } from 'node:timers/promises'
+import { canonical, describe, emptyRun, fingerprint, openRequest, reduce, standing } from '../kit/ax/contracts.ts'
+import { scripted } from '../kit/ax/scripted.ts'
+import { LEASE } from '../content/lease.ts'
+
+const until = async (runtime, ready) => {
+  for (let i = 0; i < 400; i++) {
+    if (ready(runtime.get())) return runtime.get()
+    await sleep(5)
+  }
+  assert.fail(`stuck at ${runtime.get().state}`)
+}
+const reach = async () => {
+  const r = scripted(LEASE, { pace: 0.004 })
+  r.begin(LEASE.question)
+  await until(r, openRequest)
+  return r
+}
+
+test('a fingerprint ignores field order and notices any change', async () => {
+  assert.equal(canonical({ b: 1, a: [2, { d: 3, c: 4 }] }), canonical({ a: [2, { c: 4, d: 3 }], b: 1 }))
+  assert.notEqual(await fingerprint({ amount: 12.4 }), await fingerprint({ amount: 12.41 }))
+})
+
+test('approving the exact request, twice, produces one receipt for exactly that intent', async () => {
+  const r = await reach()
+  const request = openRequest(r.get())
+  assert.equal(standing(r.get()), 'checked')
+  r.decide(request.id, request.print, 'approved')
+  r.decide(request.id, request.print, 'approved')
+  const run = await until(r, (x) => x.state === 'done')
+  assert.equal(run.receipts.length, 1)
+  assert.deepEqual(run.receipts[0].intent, request.intent)
+  assert.equal(run.requests.length, 1)
+})
+
+test('an approval for anything other than what was read is refused and asked again', async () => {
+  const r = await reach()
+  r.decide(openRequest(r.get()).id, '0'.repeat(64), 'approved')
+  const run = await until(r, (x) => x.requests.length === 2 && openRequest(x))
+  assert.equal(run.requests[0].state, 'changed')
+  assert.equal(run.receipts.length, 0)
+})
+
+test('an edit after the check makes the check out of date and voids the open request', async () => {
+  const r = await reach()
+  const before = openRequest(r.get())
+  r.edit(`${r.get().draft.versions.at(-1).body}\n\nOne more line.`)
+  const run = await until(r, (x) => x.requests.length === 2 && openRequest(x))
+  assert.equal(standing(run), 'out of date')
+  assert.notEqual(openRequest(run).print, before.print)
+  r.decide(before.id, before.print, 'approved')
+  await sleep(20)
+  assert.equal(r.get().receipts.length, 0)
+})
+
+test('saying no sends nothing and still finishes', async () => {
+  const r = await reach()
+  const request = openRequest(r.get())
+  r.decide(request.id, request.print, 'declined')
+  const run = await until(r, (x) => x.state === 'done')
+  assert.equal(run.receipts.length, 0)
+  assert.equal(run.steps.at(-1).result, 'Nothing was sent')
+})
+
+test('a connection lost while sending is reported as unknown, then settled without sending twice', async () => {
+  const r = await reach()
+  const request = openRequest(r.get())
+  r.decide(request.id, request.print, 'approved')
+  await until(r, (x) => x.steps.some((s) => s.id === 'post' && s.state === 'running'))
+  r.lose()
+  const cut = r.get()
+  assert.equal(cut.state, 'interrupted')
+  assert.ok(cut.halt.unknown)
+  assert.equal(cut.steps.at(-1).state, 'unknown')
+  assert.match(describe(cut), /unconfirmed/)
+  r.resume()
+  const run = await until(r, (x) => x.state === 'done')
+  assert.equal(run.receipts.length, 1)
+})
+
+test('work stops before it passes the limit and carries on when the limit is raised', async () => {
+  const r = scripted(LEASE, { pace: 0.004 })
+  r.setLimit(1)
+  r.begin(LEASE.question)
+  const run = await until(r, (x) => x.state === 'stopped')
+  assert.ok(run.spent <= 1)
+  assert.match(run.halt.reason, /limit/)
+  r.setLimit(6)
+  r.resume()
+  await until(r, openRequest)
+})
+
+test('pause holds, stop ends, and both can be resumed', async () => {
+  const r = scripted(LEASE, { pace: 0.02 })
+  r.begin(LEASE.question)
+  await until(r, (x) => x.steps.length > 0)
+  r.pause()
+  const held = r.get()
+  await sleep(60)
+  assert.equal(r.get(), held)
+  r.stop()
+  assert.equal(r.get().state, 'stopped')
+  r.resume()
+  await until(r, openRequest)
+})
+
+test('an agent saying it is finished never counts as checked', () => {
+  let run = reduce(emptyRun('x', [], 1), { type: 'answer', text: 'Yes.' })
+  assert.equal(standing(run), 'own word')
+  run = reduce(run, { type: 'state', state: 'done' })
+  assert.match(describe(run), /Nobody else has checked/)
+})

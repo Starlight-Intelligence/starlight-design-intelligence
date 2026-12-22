@@ -180,16 +180,32 @@ def pearl_material(colour, glow=0.0):
     return principled("pearl", **{"Base Color": (*colour, 1), "Roughness": 0.08, "Transmission Weight": 0.45, "IOR": 1.5, "Coat Weight": 1.0, "Coat Roughness": 0.02, "Subsurface Weight": 0.25, "Emission Color": (*colour, 1), "Emission Strength": glow})
 
 
-def light_field(lobes, seen=(0, 0, 0), streak=0.0):
+def light_field(lobes, seen=(0, 0, 0), streak=0.0, through=()):
     """A studio made only of soft lights. Each lobe is (direction, tightness, colour, power).
-    The camera sees `seen` instead, so glass is lit by the field while the page behind it stays flat."""
+    The camera sees `seen` instead, so glass is lit by the field while the page behind it stays flat.
+    `through` lobes reach only light that has passed through glass: a backlight no floor can mirror."""
     w = bpy.data.worlds.new("field")
     w.use_nodes = True
     tree, n = w.node_tree, w.node_tree.nodes
     link_up = tree.links.new
     coord = n.new("ShaderNodeTexCoord")
-    total = None
-    for direction, tight, colour, power in lobes:
+    path = n.new("ShaderNodeLightPath")
+
+    def gather(lobes):
+        total = None
+        for lobe in lobes:
+            one = shine(*lobe)
+            if total is None:
+                total = one
+                continue
+            add = n.new("ShaderNodeVectorMath")
+            add.operation = "ADD"
+            link_up(total.outputs[0], add.inputs[0])
+            link_up(one.outputs[0], add.inputs[1])
+            total = add
+        return total
+
+    def shine(direction, tight, colour, power):
         dot = n.new("ShaderNodeVectorMath")
         dot.operation = "DOT_PRODUCT"
         dot.inputs[1].default_value = Vector(direction).normalized()
@@ -205,14 +221,17 @@ def light_field(lobes, seen=(0, 0, 0), streak=0.0):
         tint.operation = "SCALE"
         tint.inputs[0].default_value = [c * power for c in colour]
         link_up(lobe.outputs[0], tint.inputs["Scale"])
-        if total is None:
-            total = tint
-        else:
-            add = n.new("ShaderNodeVectorMath")
-            add.operation = "ADD"
-            link_up(total.outputs[0], add.inputs[0])
-            link_up(tint.outputs[0], add.inputs[1])
-            total = add
+        return tint
+
+    total = gather(lobes)
+    if through:
+        behind, both = n.new("ShaderNodeVectorMath"), n.new("ShaderNodeVectorMath")
+        behind.operation, both.operation = "SCALE", "ADD"
+        link_up(gather(through).outputs[0], behind.inputs[0])
+        link_up(path.outputs["Is Transmission Ray"], behind.inputs["Scale"])
+        link_up(total.outputs[0], both.inputs[0])
+        link_up(behind.outputs[0], both.inputs[1])
+        total = both
     if streak:
         stretch = n.new("ShaderNodeMapping")
         stretch.inputs["Scale"].default_value = (1.6, 1.6, 7.5)
@@ -230,7 +249,7 @@ def light_field(lobes, seen=(0, 0, 0), streak=0.0):
         link_up(total.outputs[0], shape.inputs[0])
         link_up(span.outputs[0], shape.inputs["Scale"])
         total = shape
-    path, mix = n.new("ShaderNodeLightPath"), n.new("ShaderNodeMix")
+    mix = n.new("ShaderNodeMix")
     mix.data_type = "RGBA"
     link_up(path.outputs["Is Camera Ray"], mix.inputs["Factor"])
     link_up(total.outputs[0], mix.inputs[6])
@@ -239,7 +258,7 @@ def light_field(lobes, seen=(0, 0, 0), streak=0.0):
     S.world = w
 
 
-def night(seen=(0, 0, 0), k=1.0, low=1.0):
+def night(seen=(0, 0, 0), k=1.0, low=1.0, glow=0.0):
     """`low` dims the lights near the horizon, which a floor would otherwise mirror as a blue haze."""
     strip = [((x, 0.30, 0.92), 150, (0.78, 0.90, 1.0), 6 * k) for x in (-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75)]
     edge = [((-0.93, y, 0.22), 190, (1.0, 0.66, 0.38), 9 * k) for y in (-0.5, -0.25, 0, 0.25)]
@@ -253,7 +272,13 @@ def night(seen=(0, 0, 0), k=1.0, low=1.0):
         ((-0.36, -0.62, 0.72), 420, (1, 1, 1), 30 * k),
         ((0.72, -0.55, 0.48), 320, (0.80, 0.93, 1.0), 26 * k),
         *strip, *edge,
-    ], seen, 0.9)
+    ], seen, 0.9, [
+        ((0, 1, 0), 3.2, (0.012, 0.11, 1.0), 2.6 * glow),
+        ((-0.55, 0.8, 0.22), 26, (0.10, 0.42, 1.0), 6.5 * glow),
+        ((0.62, 0.75, -0.16), 30, (0.16, 0.50, 1.0), 7.5 * glow),
+        ((0.12, 1, 0.34), 60, (0.55, 0.82, 1.0), 6.0 * glow),
+        ((-0.9, 0.42, -0.10), 46, (1.0, 0.58, 0.28), 5.0 * glow),
+    ] if glow else ())
 
 
 NIGHT = ((0.10, 0.34, 1.0), 2.6, 0.010, 250.0)  # cobalt through the body, clear at the edges
@@ -273,7 +298,7 @@ def night_ring(radius, incline, at=(0, 0, 0)):
 
 def scene_orbit():
     """The ring on black. Light on black is additive, so it lifts off cleanly and can circle a headline."""
-    night()
+    night(glow=1.0)
     night_ring(3.3, 27)
     camera((0, -20.5, 0.05), (0, 0, 0.05), 80)
     return (2400, 1500)
@@ -281,7 +306,7 @@ def scene_orbit():
 
 def scene_meridian():
     """Midnight Meridian: the ring standing over a still black floor."""
-    night((0.0011, 0.0021, 0.0043), 1.0, 0.16)
+    night((0.0011, 0.0021, 0.0043), 1.0, 0.13, 0.8)
     at = (1.75, 0, 1.78)
     night_ring(2.35, 26, at)
     floor = principled("floor", **{"Base Color": (0.0016, 0.0026, 0.0048, 1), "Roughness": 0.19, "Specular IOR Level": 0.34})
@@ -384,7 +409,8 @@ C.caustics_refractive = C.caustics_reflective = True
 C.blur_glossy = 0.35
 C.sample_clamp_indirect = 0 if opt.scene == "lens" else 14
 R.resolution_x, R.resolution_y, R.resolution_percentage = size[0], size[1], round(opt.scale * 100)
-R.image_settings.file_format, R.image_settings.color_mode, R.image_settings.color_depth = "PNG", "RGB", "8"
+R.film_transparent = opt.scene == "orbit"
+R.image_settings.file_format, R.image_settings.color_mode, R.image_settings.color_depth = "PNG", "RGBA" if opt.scene == "orbit" else "RGB", "8"
 S.view_settings.view_transform = "Standard" if opt.scene == "orbit" else "AgX"
 S.view_settings.look = "None" if opt.scene == "orbit" else ("AgX - Base Contrast" if opt.scene in ("eclipse", "lens") else "AgX - Medium High Contrast")
 S.view_settings.exposure = {"orbit": -0.6, "meridian": 0.0, "eclipse": 0.42, "lens": 0.3, "ribbon": 0.0}[opt.scene]

@@ -1,5 +1,12 @@
 {
-  "scale": 0.4,
-  "samples": 160,
-  "frames": ["orbit", "meridian", "meridian-tall", "eclipse-tall", "lens-tall"]
+  "frames": [
+    { "name": "orbit", "scale": 0.4, "samples": 160 },
+    { "name": "meridian", "scale": 0.4, "samples": 160 },
+    { "name": "meridian-tall", "scale": 0.4, "samples": 160 },
+    { "name": "eclipse", "scale": 1, "samples": 320 },
+    { "name": "eclipse-tall", "scale": 1, "samples": 320 },
+    { "name": "lens", "scale": 1, "samples": 320 },
+    { "name": "lens-tall", "scale": 1, "samples": 320 },
+    { "name": "ribbon", "scale": 1, "samples": 320 }
+  ]
 }

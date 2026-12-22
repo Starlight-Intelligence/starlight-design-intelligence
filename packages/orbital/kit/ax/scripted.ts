@@ -1,8 +1,25 @@
-import { emptyRun, fingerprint, reduce, type Intent, type Party, type Receipt, type Run, type RunEvent, type Runtime } from './contracts'
+import { emptyRun, fingerprint, openRequest, reduce, type Intent, type Party, type Receipt, type Request, type Run, type RunEvent, type Runtime } from './contracts'
 
-/** One beat of a script: wait, then say something. `ask` stops the script until a person decides. */
-export type Beat = { after: number; events: RunEvent[]; ask?: { id: string; by: string; why: string; ifNot: string; intent: (run: Run) => Intent }; approved?: RunEvent[]; declined?: RunEvent[] }
-export type Script = { parties: Party[]; limit: number; currency: string; question: string; beats: Beat[]; edited?: (run: Run, body: string) => RunEvent[] }
+type Ask = {
+  id: string
+  by: string
+  why: string
+  ifNot: string
+  undo: string
+  /** Built from the run at that moment, so an edited letter produces a different request. */
+  intent: (run: Run) => Intent
+  /** Shown once approved, before the outside world has answered. */
+  doing: RunEvent[]
+  takes: number
+  done: RunEvent[]
+  /** If the connection drops in between: ask the outside world what happened before trying again. */
+  recheck: RunEvent[]
+  declined: RunEvent[]
+}
+
+/** One beat of a script: wait, then say something. `ask` holds the script until a person decides. */
+export type Beat = { after: number; events: RunEvent[]; ask?: Ask }
+export type Script = { parties: Party[]; limit: number; currency: string; question: string; memory?: RunEvent[]; beats: Beat[]; edited?: (run: Run, body: string) => RunEvent[] }
 
 /** `lose` drops the connection on purpose, so the recovery screen can be shown and tested. */
 export type ScriptedRuntime = Runtime & { lose(): void }
@@ -12,75 +29,95 @@ export type ScriptedRuntime = Runtime & { lose(): void }
  * adapter uses, so every state in the interface can be seen, tested and shown to a client.
  */
 export function scripted(script: Script, { pace = 1, now = () => new Date() }: { pace?: number; now?: () => Date } = {}): ScriptedRuntime {
-  let run = emptyRun('run', script.parties, script.limit, script.currency)
+  let run = (script.memory ?? []).reduce(reduce, emptyRun('run', script.parties, script.limit, script.currency))
   let next = 0
-  let timer: ReturnType<typeof setTimeout> | undefined
   let turn = 0
+  let timer: ReturnType<typeof setTimeout> | undefined
+  let sending: { request: Request; ask: Ask; at: string } | null = null
   const listeners = new Set<() => void>()
-  const send = (...events: RunEvent[]) => { run = events.reduce(reduce, run); listeners.forEach((l) => l()) }
 
-  const ask = async (beat: NonNullable<Beat['ask']>) => {
+  const send = (...events: RunEvent[]) => { run = events.reduce(reduce, run); listeners.forEach((l) => l()) }
+  const wait = (ms: number, then: () => void) => { clearTimeout(timer); timer = setTimeout(then, ms * pace) }
+  const kept = () => { const n = run.steps.filter((s) => s.state === 'done').length; return `${n} finished ${n === 1 ? 'step is' : 'steps are'} kept` }
+  const active = () => run.state === 'working' || run.state === 'checking'
+
+  const ask = async (item: Ask, id = item.id) => {
     const mine = turn
-    const intent = beat.intent(run)
+    const intent = item.intent(run)
     const print = (await fingerprint(intent)) ?? 'unavailable'
-    if (mine === turn) send({ type: 'ask', request: { id: beat.id, by: beat.by, intent, print, why: beat.why, ifNot: beat.ifNot, state: 'open' } })
+    if (mine === turn) send({ type: 'ask', request: { id, by: item.by, intent, print, why: item.why, ifNot: item.ifNot, undo: item.undo, state: 'open' } })
   }
 
   const play = () => {
     const beat = script.beats[next]
     if (!beat) return
-    timer = setTimeout(() => {
+    wait(beat.after, () => {
       const cost = beat.events.reduce((sum, e) => sum + (e.type === 'spend' ? e.amount : 0), 0)
       if (run.spent + cost > run.limit) {
-        send({ type: 'state', state: 'stopped', halt: { reason: 'The next step costs more than your limit.', saved: 'Everything read so far is kept.', notDone: 'Nothing was sent or bought.' } })
+        send({ type: 'state', state: 'stopped', halt: { reason: 'The next step would pass your limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
         return
       }
       next++
       send(...beat.events)
       if (beat.ask) void ask(beat.ask)
       else play()
-    }, beat.after * pace)
+    })
+  }
+
+  const finish = async () => {
+    if (!sending) return
+    const { request, ask: item, at } = sending
+    const mine = turn
+    const body: Omit<Receipt, 'fingerprint'> = { intent: request.intent, by: 'agent-with-approval', approvedAt: at, completedAt: now().toISOString(), reference: request.print.slice(0, 8) }
+    const receipt = { ...body, fingerprint: await fingerprint(body) }
+    if (mine !== turn || !sending) return
+    sending = null
+    send({ type: 'receipt', receipt }, ...item.done)
+    play()
   }
 
   return {
     get: () => run,
     subscribe(listener) { listeners.add(listener); return () => { listeners.delete(listener) } },
-    begin(question) { clearTimeout(timer); turn++; next = 0; send({ type: 'begin', question }); play() },
+    begin(question) { clearTimeout(timer); turn++; next = 0; sending = null; send({ type: 'begin', question }); play() },
     decide(id, print, decision) {
       const request = run.requests.find((r) => r.id === id)
-      const beat = script.beats[next - 1]
-      if (!request || request.state !== 'open' || !beat?.ask) return
+      const item = script.beats[next - 1]?.ask
+      if (!request || request.state !== 'open' || !item) return
       const mine = turn
       void (async () => {
-        const current = beat.ask!.intent(run)
-        const same = print === request.print && ((await fingerprint(current)) ?? 'unavailable') === print
-        if (mine !== turn) return
-        if (!same) { send({ type: 'decide', id, decision: 'changed' }); await ask({ ...beat.ask!, id: `${id}+` }); return }
+        const same = print === request.print && ((await fingerprint(item.intent(run))) ?? 'unavailable') === print
+        if (mine !== turn || run.requests.find((r) => r.id === id)?.state !== 'open') return
+        if (!same) { send({ type: 'decide', id, decision: 'changed' }); await ask(item, `${id}+`); return }
         send({ type: 'decide', id, decision }, { type: 'state', state: 'working' })
-        if (decision === 'approved') {
-          const at = now().toISOString()
-          const body: Omit<Receipt, 'fingerprint'> = { intent: request.intent, by: 'agent-with-approval', approvedAt: at, completedAt: at, reference: print.slice(0, 8) }
-          const receipt = { ...body, fingerprint: await fingerprint(body) }
-          if (mine !== turn) return
-          send(...(beat.approved ?? []), { type: 'receipt', receipt })
-        } else send(...(beat.declined ?? []))
-        play()
+        if (decision === 'declined') { send(...item.declined); play(); return }
+        sending = { request, ask: item, at: now().toISOString() }
+        send(...item.doing)
+        wait(item.takes, () => void finish())
       })()
     },
-    stop() {
-      if (run.state !== 'working' && run.state !== 'checking') return
+    pause() {
+      if (!active() || sending) return
       clearTimeout(timer)
-      send({ type: 'state', state: 'stopped', halt: { reason: 'You stopped this.', saved: `${run.steps.filter((s) => s.state === 'done').length} finished steps are kept.`, notDone: 'Nothing was sent.' } })
+      send({ type: 'state', state: 'paused', halt: { reason: 'Paused by you', kept: kept(), notDone: 'Nothing is running and nothing was sent' } })
+    },
+    stop() {
+      if ((!active() && run.state !== 'paused') || sending) return
+      clearTimeout(timer)
+      send({ type: 'state', state: 'stopped', halt: { reason: 'Stopped by you', kept: kept(), notDone: 'Nothing was sent' } })
     },
     resume() {
-      if (run.state !== 'stopped' && run.state !== 'interrupted') return
+      if (!['stopped', 'paused', 'interrupted'].includes(run.state)) return
       send({ type: 'state', state: run.check?.state === 'running' ? 'checking' : 'working' })
-      play()
+      if (sending) { send(...sending.ask.recheck); wait(sending.ask.takes, () => void finish()) } else play()
     },
     lose() {
-      if (run.state !== 'working' && run.state !== 'checking') return
+      if (!active()) return
       clearTimeout(timer)
-      send({ type: 'state', state: 'interrupted', halt: { reason: 'The connection dropped.', saved: `${run.steps.filter((s) => s.state === 'done').length} finished steps are kept.`, notDone: 'Nothing was sent.' } })
+      if (sending) send(...sending.ask.doing.flatMap((e): RunEvent[] => (e.type === 'step' ? [{ type: 'step', step: { ...e.step, state: 'unknown' } }] : [])))
+      send({ type: 'state', state: 'interrupted', halt: sending
+        ? { reason: 'The connection dropped', kept: kept(), notDone: 'Nothing will be sent twice', unknown: `Whether this went through: ${sending.request.intent.action.toLowerCase()}` }
+        : { reason: 'The connection dropped', kept: kept(), notDone: 'Nothing was sent' } })
     },
     setLimit(amount) { send({ type: 'limit', amount }) },
     forget(id) { send({ type: 'forget', id }) },
@@ -88,9 +125,9 @@ export function scripted(script: Script, { pace = 1, now = () => new Date() }: {
       const events = script.edited?.(run, body)
       if (!events) return
       send(...events)
-      const open = run.requests.findLast((r) => r.state === 'open')
-      const beat = script.beats[next - 1]?.ask
-      if (open && beat) { send({ type: 'decide', id: open.id, decision: 'changed' }); void ask({ ...beat, id: `${open.id}+` }) }
+      const open = openRequest(run)
+      const item = script.beats[next - 1]?.ask
+      if (open && item) { send({ type: 'decide', id: open.id, decision: 'changed' }); void ask(item, `${open.id}+`) }
     },
   }
 }
