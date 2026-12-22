@@ -247,6 +247,10 @@ for (const [name, tall, device] of [
       await c.ride(await c.place(rooms.nth(i), -46), 1.25, 1, (t) => t)
     }
     await c.cut(await c.place(page.locator('#name'), 0))
-    await c.hold(3)
+    await c.hold(0.9)
+    await page.getByRole('textbox', { name: 'What is your company called?' }).evaluate((e: HTMLInputElement) => e.focus({ preventScroll: true }))
+    await c.hold(0.3)
+    for (const letter of 'Starlight') { await page.keyboard.type(letter); await c.hold(0.12) }
+    await c.hold(2.6)
   })
 }
