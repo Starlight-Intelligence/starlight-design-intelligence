@@ -689,7 +689,7 @@
     },
     {
       "file": "public/orbital/clips/company.mp4",
-      "sha256": "f5d855959bb66e40d13ef3cb36d9deb1fd4d27366af73d424203ff59a97e9d81",
+      "sha256": "980eadb176165e8b82a33d1bb048f47fdf2578e7bf5388f1c245d7e62621e0cf",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -698,7 +698,7 @@
     },
     {
       "file": "public/orbital/clips/company.webm",
-      "sha256": "df4c250ce13612f3b6f6351e4faf734fe1c220c3ffd49de21e2d2c0d777d5504",
+      "sha256": "47cf1ea70f7038d2fb56ddf9e4ad6f729cbc90f5ab35b71ea6d33ff580bc1359",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -761,7 +761,7 @@
     },
     {
       "file": "public/orbital/clips/workspace.mp4",
-      "sha256": "7f4c5947a82592873fc5031e4fc208ddc9af9097eecdda58f66619cdeeb430ca",
+      "sha256": "19081168e012bfbef9443e72ea185d28fdd1b86465429a69c7811ec913455481",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",
@@ -770,7 +770,7 @@
     },
     {
       "file": "public/orbital/clips/workspace.webm",
-      "sha256": "bbd3c2b7701d48355bcc9bcccc54b5ee73c7ee53c6d2d4626af260df913671ff",
+      "sha256": "554310963221ead5865dd793eda8902ea3eb3a31d4f42b7fcea756610ab881f0",
       "kind": "Recording of a page in this package",
       "goesOutWithTheKit": false,
       "because": "Only the page about the kit uses it",

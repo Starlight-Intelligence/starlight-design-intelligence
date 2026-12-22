@@ -16,7 +16,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-masthead-top { position: absolute; top: 0; height: 1.5rem; width: 1px; }
 .orb-masthead { --bar: 4.75rem; position: sticky; top: 0; z-index: 50; height: calc(var(--bar) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
 .orb-masthead[data-expression] { background: none; }
-.orb-masthead-row { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: center; max-width: calc(var(--measure) + 2 * var(--gutter)); height: 100%; margin-inline: auto; padding-inline: var(--gutter); }
+.orb-masthead-row { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: center; max-width: calc(var(--measure) + 2 * var(--gutter)); height: 100%; margin-inline: auto; padding-inline: var(--gutter); }
 .orb-masthead-end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .orb-masthead-name { display: inline-flex; align-items: center; gap: 0.6rem; justify-self: start; min-height: 2.75rem; font-size: 1.1875rem; font-weight: 560; letter-spacing: -0.03em; text-decoration: none; }
 .orb-masthead nav ul { display: flex; gap: clamp(1.25rem, 2.4vw, 2.25rem); font-size: var(--text-ui); }
@@ -24,8 +24,8 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-masthead nav a:is(:hover, [aria-current]) { color: var(--ink); }
 .orb-masthead nav a[aria-current] { box-shadow: inset 0 -1px 0 0 var(--ink); }
 .orb-masthead-menu { display: none; }
-/* The glass is a layer of its own, so nothing inside it is trapped by it. */
-.orb-masthead::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: color-mix(in oklab, var(--ground) 84%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--ink) 13%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
+/* The glass is a layer of its own, so nothing inside it is trapped by it. It lies at 0 and the row above it: on a layer below 0 Chrome leaves out the blur. */
+.orb-masthead::before { content: ''; position: absolute; inset: 0; z-index: 0; opacity: 0; background: color-mix(in oklab, var(--ground) 84%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--ink) 13%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
 .orb-masthead[data-over]::before { opacity: 1; }
 @media (prefers-reduced-transparency: reduce) { .orb-masthead::before { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-reduced-motion: no-preference) { .orb-masthead::before { transition: opacity var(--time-move), background-color var(--time-move); } .orb-masthead { transition: color var(--time-move); } }

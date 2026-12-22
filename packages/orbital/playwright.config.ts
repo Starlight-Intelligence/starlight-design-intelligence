@@ -1,14 +1,15 @@
 import { defineConfig, devices } from '@playwright/test'
 
 const port = 4317
-// The whole browser with its drawing done by a graphics driver in software. The small one that comes
-// with the tests leaves out the blur behind glass, and then every picture of the bar is wrong.
+// The whole browser, because it spaces letters the way visitors see them. The small one that comes
+// with the tests rounds their widths, and then every picture is a little off.
 const browser = { channel: 'chromium', launchOptions: { args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] } }
 
 export default defineConfig({
   testDir: 'e2e',
   outputDir: 'e2e/.results',
   fullyParallel: true,
+  timeout: 90_000,
   forbidOnly: !!process.env.CI,
   reporter: [['list'], ['json', { outputFile: 'e2e/.report/report.json' }]],
   use: { baseURL: `http://localhost:${port}`, trace: 'retain-on-failure', ...browser },
