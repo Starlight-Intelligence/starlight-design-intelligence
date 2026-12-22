@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import { useState } from 'react'
 
-export function CopyBlock({ title, text }: { title: string; text: string }) {
+export function CopyBlock({ title, text, count = true }: { title: string; text: string; count?: boolean }) {
   const [state, setState] = useState('Copy')
   const copy = async () => {
     try {
@@ -17,7 +17,7 @@ export function CopyBlock({ title, text }: { title: string; text: string }) {
     <div className="wg-copy">
       <header><h3>{title}</h3><button type="button" className="wg-link" onClick={() => void copy()} aria-label={`${state} ${title.toLowerCase()}`}>{state}</button></header>
       <p>{text}</p>
-      <p className="wg-note">{text.split(/\s+/).length} words</p>
+      {count ? <p className="wg-note">{text.split(/\s+/).length} words</p> : null}
     </div>
   )
 }

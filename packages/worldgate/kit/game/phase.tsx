@@ -2,11 +2,11 @@
 import { SegmentedControl, SegmentedControlItem } from '@ui-sdk/react/segmented-control'
 import { createContext, type ReactNode, use, useState } from 'react'
 
-export type Phase = { id: string; name: string; headline: string; action: { label: string; href: string }; second?: { label: string; href: string }; note: string }
+export type Phase = { id: string; name: string; headline: string; action: { label: string; href: string }; second?: { label: string; href: string }; note: string; /** Which stop on the road this phase has reached. */ stop?: number }
 
 const Ctx = createContext<{ phase: Phase; phases: Phase[]; setId: (id: string) => void } | null>(null)
 
-/** One setting moves the whole site from announcement to demo to launch. */
+/** `current` sets the phase. The buttons, the road and anything inside InPhase follow it. */
 export function LaunchProvider({ phases, current, children }: { phases: Phase[]; current: string; children: ReactNode }) {
   const [id, setId] = useState(current)
   const phase = phases.find((p) => p.id === id) ?? phases[0]!

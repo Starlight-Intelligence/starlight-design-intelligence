@@ -10,11 +10,36 @@ test('the world stops where the reader stopped', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Saltless' }).first()).toBeVisible()
 })
 
+test('the page source holds no later chapter', async ({ request, page }) => {
+  for (const url of ['/', '/parts', '/author', '/author/world']) {
+    const html = await (await request.get(url)).text()
+    for (const later of ['It was the first repayment', 'clerk who hid the contract', 'Ysolde', 'The Brine Gate', 'The Lender']) expect(html, `${url}: ${later}`).not.toContain(later)
+  }
+  await page.goto('/author/world')
+  await page.getByRole('button', { name: 'Show it anyway' }).first().click()
+  await expect(page.getByText('She held the seam alone for one night')).toBeVisible()
+  expect((await request.get('/api/world?level=9')).status()).toBe(400)
+})
+
+test('going back a book takes the answer away', async ({ page }) => {
+  await page.goto('/author/world')
+  const step = (name: string) => page.getByRole('radio', { name }).or(page.getByRole('button', { name })).first()
+  await step('A Debt of Rivers').click()
+  await page.getByRole('button', { name: 'What happened at the lifting?' }).click()
+  await expect(page.locator('.wg-answer')).toBeFocused()
+  await expect(page.locator('.wg-answer')).toContainText('It was lent')
+  await step('New here').click()
+  await expect(page.locator('.wg-answer')).toHaveCount(0)
+})
+
 test('an agent can use the world page through the bridge', async ({ page }) => {
   await page.goto('/author/world')
   await page.getByRole('button', { name: 'Watch it use this page' }).click()
   await expect(page.getByText('Opens Saltless, which has just appeared on the map.')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Saltless' }).first()).toBeVisible()
+  await page.getByRole('button', { name: 'Put it back' }).click()
+  await expect(page.getByText('Your settings are back as they were.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Saltless' })).toHaveCount(0)
 })
 
 test('an agent can prepare a mandate, and the page reads it back', async ({ page }) => {
@@ -41,6 +66,9 @@ test('one setting moves the game from announcement to launch', async ({ page }) 
   await expect(page.getByRole('link', { name: 'Wishlist on Steam' })).toBeVisible()
   await page.getByRole('radio', { name: 'Launch', exact: true }).or(page.getByRole('button', { name: 'Launch', exact: true })).first().click()
   await expect(page.getByRole('link', { name: 'Buy on Steam' })).toBeVisible()
+  await expect(page.getByText('The doors are open.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'News from the wood' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Help us break the doors' })).toHaveCount(0)
 })
 
 test('the quiz gives a result and can be taken again', async ({ page }) => {
@@ -75,6 +103,7 @@ test('the waiting list says so when it is closed', async ({ request }) => {
 test('demo forms never pretend to send', async ({ page }) => {
   await page.goto('/author#letter')
   const form = page.locator('#letter form')
+  await expect(form.getByText('Nothing you type here is sent.')).toBeVisible()
   await form.getByLabel('Email').fill('reader@example.com')
   await form.getByRole('checkbox').check()
   await form.getByRole('button', { name: 'Send me the story' }).click()

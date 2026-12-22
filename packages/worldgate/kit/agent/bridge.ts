@@ -1,8 +1,11 @@
 'use client'
-import { createAgent, registerTools } from '@ui-sdk/react/agent'
+import { type AgentAction, createAgent, registerTools } from '@ui-sdk/react/agent'
 
 type Agent = ReturnType<typeof createAgent>
 let agent: Agent | undefined
+
+// The kit's own controls only need these two. Forms and shop links are plain HTML, so the bridge never sees them.
+const SAFE = new Set(['setValue', 'press'])
 
 /**
  * One bridge per page. A visitor's own assistant can read the page and use its controls.
@@ -11,7 +14,7 @@ let agent: Agent | undefined
  */
 export function getWorldAgent(): Agent {
   if (!agent) {
-    const allow = (step: { confirm?: unknown }) => !step.confirm
+    const allow = (step: Pick<AgentAction, 'action' | 'confirm'>) => !step.confirm && SAFE.has(step.action)
     agent = createAgent({ allow })
     try {
       registerTools(agent, { allow })

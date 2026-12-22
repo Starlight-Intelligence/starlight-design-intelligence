@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { type CSSProperties, type MouseEvent, useEffect, useState } from 'react'
+import { type CSSProperties, type MouseEvent, useEffect, useRef, useState } from 'react'
 
 // Positions are shares of the picture, so the gates stay under the pointer at any size.
 const GATES = [
@@ -14,18 +14,24 @@ const GATES = [
 export function Gates() {
   const router = useRouter()
   const [entering, setEntering] = useState<string | null>(null)
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined)
   useEffect(() => {
     GATES.forEach((g) => router.prefetch(g.href))
     // Coming back with the browser button should find the gates at rest.
     const rest = () => setEntering(null)
     window.addEventListener('pageshow', rest)
-    return () => window.removeEventListener('pageshow', rest)
+    return () => {
+      window.removeEventListener('pageshow', rest)
+      clearTimeout(timer.current)
+    }
   }, [router])
   const enter = (e: MouseEvent, gate: (typeof GATES)[number]) => {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    // A key press reports no click count. Those visitors go straight in.
+    if (e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return
     e.preventDefault()
+    if (entering) return
     setEntering(gate.origin)
-    setTimeout(() => router.push(gate.href), 820)
+    timer.current = setTimeout(() => router.push(gate.href), 820)
   }
   return (
     <section className="gates" data-entering={entering ? '' : undefined} aria-label="Three gates">

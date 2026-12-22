@@ -5,6 +5,7 @@ import type { CrestSpec } from '@/kit/brand/crest-parts'
 import type { CodexEntry } from '@/kit/world/codex'
 import type { Person } from '@/kit/world/lineage'
 import type { Place, Route } from '@/kit/world/map'
+import type { World } from '@/kit/world/slice'
 
 /** Everything on the author site comes from this file. Replace it with your own world. */
 export const author = {
@@ -152,6 +153,9 @@ export const family: Person[] = [
   { id: 'teague', name: 'Master Teague', note: 'Corin’s son', row: 2, col: 2.4, parents: ['corin'], parentsAfter: 1 },
   { id: 'sabel', name: 'Sabel Orrin', note: 'Ysolde’s daughter', row: 3, col: 1.5, parents: ['ysolde'], parentsAfter: 2 },
 ]
+
+/** The whole story world. Only server code should import this. Pages get a slice of it. */
+export const world: World = { codex, places, routes, family }
 
 export const bios = {
   short: 'Odile Brandt writes fantasy about debts, tides and stubborn apprentices. She lives in Antwerp with a barometer she does not trust.',

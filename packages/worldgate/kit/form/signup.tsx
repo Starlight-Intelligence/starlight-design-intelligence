@@ -39,6 +39,7 @@ export function Signup({ title, promise, action, done, consent, extras = [], end
     <form className="wg-signup" onSubmit={(e) => void submit(e)}>
       <h3>{title}</h3>
       <p>{promise}</p>
+      {endpoint ? null : <p className="wg-note">This is a demo form. Nothing you type here is sent.</p>}
       <label className="wg-field"><span>Email</span><input name="email" type="email" required autoComplete="email" inputMode="email" /></label>
       {extras.map((x) => (
         <label className="wg-field" key={x.name}><span>{x.label}</span>

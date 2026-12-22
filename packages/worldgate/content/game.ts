@@ -1,3 +1,4 @@
+import type { Stop } from '@/kit/game/road'
 import type { Phase } from '@/kit/game/phase'
 import type { Faction, Question } from '@/kit/game/quiz'
 import type { Hero } from '@/kit/game/roster'
@@ -9,6 +10,8 @@ export const game = {
   name: 'Wyrmroot',
   studio: 'Nine Lanterns',
   crest: { heart: 'flame', frame: 'laurel', base: 'none' } satisfies CrestSpec,
+  /** Change this on the day: announced, demo or launch. */
+  phase: 'announced',
   line: 'The forest only keeps what you light.',
   about: 'A co-operative survival game for one to four players. The wood grows back every night, in a different shape, everywhere your lanterns do not reach.',
   nav: [
@@ -21,9 +24,9 @@ export const game = {
 }
 
 export const phases: Phase[] = [
-  { id: 'announced', name: 'Announcement', headline: 'Coming to PC in 2027', action: { label: 'Wishlist on Steam', href: '#wishlist' }, second: { label: 'Join a playtest', href: '#playtest' }, note: 'A wishlist sends you one email, on the day it is out.' },
-  { id: 'demo', name: 'Demo week', headline: 'The first night is free to play', action: { label: 'Play the demo', href: '#wishlist' }, second: { label: 'Wishlist on Steam', href: '#wishlist' }, note: 'About ninety minutes. Your save carries over to the full game.' },
-  { id: 'launch', name: 'Launch', headline: 'Out now on PC', action: { label: 'Buy on Steam', href: '#wishlist' }, second: { label: 'Read the patch notes', href: '/game/devlog' }, note: 'One purchase covers all four players in your house.' },
+  { id: 'announced', name: 'Announcement', headline: 'Coming to PC in 2027', action: { label: 'Wishlist on Steam', href: '#wishlist' }, second: { label: 'Join a playtest', href: '#playtest' }, note: 'A wishlist sends you one email, on the day it is out.', stop: 1 },
+  { id: 'demo', name: 'Demo week', headline: 'The first night is free to play', action: { label: 'Play the demo', href: '#wishlist' }, second: { label: 'Wishlist on Steam', href: '#wishlist' }, note: 'About ninety minutes. Your save carries over to the full game.', stop: 2 },
+  { id: 'launch', name: 'Launch', headline: 'Out now on PC', action: { label: 'Buy on Steam', href: '#wishlist' }, second: { label: 'Read the patch notes', href: '/game/devlog' }, note: 'One purchase covers all four players in your house.', stop: 3 },
 ]
 
 export const heroes: Hero[] = [
@@ -67,11 +70,11 @@ export const specs: Spec[] = [
   { part: 'Handhelds', minimum: 'Runs at 30 frames', recommended: 'Runs at 40 frames, text checked at arm’s length' },
 ]
 
-export const roadmap = [
-  { when: 'Autumn 2026', what: 'First closed playtest', state: 'done', note: 'Two hundred players, eleven thousand lanterns, one very lost horse.' },
-  { when: 'Spring 2027', what: 'Playtest two, four players', state: 'now', note: 'Shared health, new wood, better doors.' },
-  { when: 'Summer 2027', what: 'Free demo', state: 'next', note: 'The whole first night.' },
-  { when: 'Late 2027', what: 'Launch on PC', state: 'next', note: 'We will name the day when we are sure of it.' },
+export const roadmap: Stop[] = [
+  { when: 'Autumn 2026', what: 'First closed playtest', note: 'Two hundred players, eleven thousand lanterns, one very lost horse.' },
+  { when: 'Spring 2027', what: 'Playtest two, four players', note: 'Shared health, new wood, better doors.' },
+  { when: 'Summer 2027', what: 'Free demo', note: 'The whole first night.' },
+  { when: 'Late 2027', what: 'Launch on PC', note: 'We will name the day when we are sure of it.', now: 'The doors are open.' },
 ]
 
 export const devlog = [
