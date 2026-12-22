@@ -32,7 +32,7 @@ export const HOLDS = [
 ] as const
 
 export const TERMS = [
-  { title: 'You get', items: ['The code, copied into your project', 'Three looks for CSS, Tailwind and Figma', 'The agent parts, with their tests', 'Five sites, down to the words', 'The films, and the scenes they came from'] },
+  { title: 'You get', items: ['The code, copied into your project', 'Three looks for CSS, Tailwind and Figma', 'The agent parts, with their tests', 'Five sites, and twelve questions that make them yours', 'The films, and the scenes they came from'] },
   { title: 'You bring', items: ['Your agents, through one adapter', 'A server that checks each approval', 'Your name and your own mark'] },
   { title: 'Better elsewhere', items: ['Charts, tables and text editors', 'Sign-in, payment and booking', 'Models, keys and databases'] },
 ]

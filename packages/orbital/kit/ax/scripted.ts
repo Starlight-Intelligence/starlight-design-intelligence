@@ -29,11 +29,13 @@ export type ScriptedRuntime = Runtime & { lose(): void }
  * A runtime with no server and no model. It plays a script through the same contract a real
  * adapter uses, so every state in the interface can be seen, tested and shown to a client.
  */
-export function scripted(script: Script, { pace = 1, now = () => new Date(), ahead = 0 }: {
+export function scripted(script: Script, { pace = 1, now = () => new Date(), ahead = 0, held = false }: {
   pace?: number
   now?: () => Date
   /** Beats already played when the page opens, so a screen can start in the middle of the work. */
   ahead?: number
+  /** With `ahead`: stay at that moment until resume() is called, for example when the work comes into view. */
+  held?: boolean
 } = {}): ScriptedRuntime {
   let run = (script.memory ?? []).reduce(reduce, emptyRun('run', script.parties, script.limit, script.currency))
   let next = 0
@@ -92,16 +94,18 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
     play()
   }
 
+  const wake = () => {
+    asleep = false
+    const last = script.beats[next - 1]
+    if (last?.ask) void ask(last.ask)
+    else if (active()) play()
+  }
+
   return {
     get: () => run,
     subscribe(listener) {
       listeners.add(listener)
-      if (asleep) {
-        asleep = false
-        const last = script.beats[next - 1]
-        if (last?.ask) void ask(last.ask)
-        else if (active()) play()
-      }
+      if (asleep && !held) wake()
       return () => { listeners.delete(listener) }
     },
     begin(question) { asleep = false; clearTimeout(timer); turn++; next = 0; sending = null; send({ type: 'begin', question }); play() },
@@ -132,6 +136,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
       send({ type: 'state', state: 'stopped', halt: { cause: 'person', reason: 'Stopped by you', kept: kept(), notDone: 'Nothing was sent' } })
     },
     resume() {
+      if (asleep) { wake(); return }
       if (!['stopped', 'paused', 'interrupted'].includes(run.state)) return
       send({ type: 'state', state: run.check?.state === 'running' ? 'checking' : 'working' })
       if (sending) { send(...sending.ask.recheck); wait(sending.ask.takes, () => void finish()) } else play()

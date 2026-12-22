@@ -15,6 +15,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 @media (width < 56rem) { .orb:has(.orb-masthead) { --under: calc(4rem + env(safe-area-inset-top)); } }
 .orb-masthead-top { position: absolute; top: 0; height: 1.5rem; width: 1px; }
 .orb-masthead { --bar: 4.75rem; position: sticky; top: 0; z-index: 50; height: calc(var(--bar) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+.orb-masthead[data-expression] { background: none; }
 .orb-masthead-row { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: center; max-width: calc(var(--measure) + 2 * var(--gutter)); height: 100%; margin-inline: auto; padding-inline: var(--gutter); }
 .orb-masthead-end { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .orb-masthead-name { display: inline-flex; align-items: center; gap: 0.6rem; justify-self: start; min-height: 2.75rem; font-size: 1.1875rem; font-weight: 560; letter-spacing: -0.03em; text-decoration: none; }
@@ -27,7 +28,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-masthead::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: color-mix(in oklab, var(--ground) 84%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--ink) 13%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
 .orb-masthead[data-over]::before { opacity: 1; }
 @media (prefers-reduced-transparency: reduce) { .orb-masthead::before { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; } }
-@media (prefers-reduced-motion: no-preference) { .orb-masthead::before { transition: opacity var(--time-move); } }
+@media (prefers-reduced-motion: no-preference) { .orb-masthead::before { transition: opacity var(--time-move), background-color var(--time-move); } .orb-masthead { transition: color var(--time-move); } }
 .orb-sheet-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2.5rem; }
 .orb-sheet-places { display: grid; margin-bottom: 2.5rem; }
 .orb-sheet-places a { display: block; padding-block: 0.85rem; font-size: 1.75rem; font-weight: 480; letter-spacing: -0.03em; text-decoration: none; border-bottom: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); }
@@ -59,11 +60,12 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
   94% { opacity: 1; }
   100% { opacity: 0; -webkit-mask-position: 0 0; mask-position: 0 0; }
 }
-.orb-crossing-foot { position: relative; z-index: 3; display: grid; justify-items: start; gap: 1.75rem; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter) clamp(2rem, 6svh, 4.5rem); }
-.orb-crossing-foot > * { max-width: 28rem; }
+.orb-crossing-foot { position: relative; z-index: 3; display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: end; justify-items: start; gap: 1.75rem 0; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter) clamp(2rem, 6svh, 4.5rem); }
+.orb-crossing-foot > * { max-width: 27rem; }
 @media (width < 56rem) {
   .orb-crossing { --ring: 168vw; }
   .orb-crossing-title { font-size: clamp(3.5rem, 17.2vw, 8rem); }
+  .orb-crossing-foot { grid-template-columns: minmax(0, 1fr); }
   .orb-crossing-title span + span { margin-inline-start: 0; }
   .orb-ring { left: calc(54% - var(--ring) / 2); background-image: url('/orbital/art/ring-light-1100.webp'); }
   .orb-ring[data-tint] { background: #7aa4ff; -webkit-mask-image: url('/orbital/art/ring-shape-1100.webp'); mask-image: url('/orbital/art/ring-shape-1100.webp'); }
@@ -89,6 +91,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-paper { padding: clamp(1.5rem, 4.4vw, 4rem); background: var(--raised); color: var(--ink-soft); border-radius: var(--radius-cut); box-shadow: 1.1rem 2.6rem 4.5rem -2.4rem color-mix(in oklab, var(--ink) 42%, transparent); font-family: var(--font-serif); font-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem); line-height: 1.42; letter-spacing: -0.004em; }
 .orb-paper header { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1.5rem; }
 .orb-paper header h3 { font-size: 1.35em; font-weight: 400; color: var(--ink); }
+.orb-paper header p { flex: none; }
 .orb-paper dl { display: grid; gap: 1.15rem; }
 .orb-paper dl > div { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); }
 .orb-paper dt { font-variant-numeric: lining-nums; }

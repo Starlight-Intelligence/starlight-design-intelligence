@@ -5,6 +5,11 @@
 .orb-button.orb-hold { position: absolute; z-index: 5; bottom: max(1rem, env(safe-area-inset-bottom)); right: calc(var(--gutter) - 0.9rem); color: var(--ink-soft); pointer-events: auto; }
 @media (prefers-reduced-motion: no-preference) { .orb-loop > video { transition: opacity 0.9s var(--ease-arc); } }
 
+/* On a full first screen the film lies where the picture lies. The phone picture keeps its own place. */
+.orb-loop.orb-stage-film { position: absolute; inset: 0; }
+.orb-stage-film > video { object-position: 80% 50%; }
+@media (width < 56rem) { .orb-loop.orb-stage-film { position: relative; grid-row: 2; } }
+
 /* The gate. The wall is painted on the canvas with a hole where the ring is, so the page behind it is never redrawn. */
 .orb-gate { --track: 190svh; --at: 0; position: relative; margin-top: calc(-1 * var(--under)); background: var(--ground); }
 .orb-gate-mark { position: absolute; top: 100lvh; }
@@ -17,15 +22,22 @@
 .orb-gate-words > .orb-lead { max-width: 46rem; text-wrap: balance; }
 .orb-gate-words > .orb-row { justify-content: center; }
 .orb-gate-beyond { position: relative; min-height: 100svh; padding-block: 6.5rem var(--space-section); }
-.orb-gate[data-live] { display: grid; grid-template-columns: minmax(0, 1fr); }
-.orb-gate[data-live] > :is(.orb-gate-stage, .orb-gate-room) { grid-area: 1 / 1; min-width: 0; }
-.orb-gate[data-live] > .orb-gate-stage { position: sticky; top: 0; align-self: start; background: none; pointer-events: none; }
-.orb-gate[data-live] .orb-gate-beyond { position: sticky; top: 0; }
-.orb-gate[data-live] .orb-gate-room::after { content: ''; display: block; height: var(--track); }
-/* Links land once the ring has gone by, below the bar that stays on top of the page. */
-.orb-gate[data-live] .orb-gate-mark { top: calc(var(--track) + 6.6rem); }
-.orb-gate[data-live]:not([data-open]) .orb-gate-words > * { pointer-events: auto; }
-.orb-gate[data-open] .orb-hold { visibility: hidden; }
+/* With script and motion, the product stands behind the first screen from the first paint on, so nothing jumps later. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .orb-gate:not([data-still]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    & > :is(.orb-gate-stage, .orb-gate-room) { grid-area: 1 / 1; min-width: 0; }
+    & > .orb-gate-stage { position: sticky; top: 0; align-self: start; pointer-events: none; }
+    &[data-ready] > .orb-gate-stage { background: none; }
+    & .orb-gate-beyond { position: sticky; top: 0; }
+    & .orb-gate-room::after { content: ''; display: block; height: var(--track); }
+    /* Links land once the ring has gone by, below the bar that stays on top of the page. */
+    & .orb-gate-mark { top: calc(var(--track) + 6.6rem); }
+    &:not([data-open]) .orb-gate-words > * { pointer-events: auto; }
+    &[data-open] .orb-hold { visibility: hidden; }
+  }
+}
 @media (width < 56rem) {
   .orb-gate-words { justify-items: start; text-align: start; }
   .orb-gate-words > .orb-row { justify-content: start; }
@@ -51,13 +63,17 @@
 .orb-film-moments h2 { font-size: var(--text-ui); font-weight: 520; color: var(--ink-soft); }
 .orb-film-moments p { margin-top: 0.5rem; max-width: 15em; font-family: var(--display-family); font-size: calc(clamp(1.875rem, 1.2rem + 1.9vw, 3.125rem) * var(--display-scale)); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: calc(var(--display-tracking) * 0.8); line-height: 1.04; text-wrap: balance; }
 .orb-film-end { padding-block: var(--space-section); }
-.orb-film[data-live] > .orb-film-stage { position: sticky; top: 0; }
-.orb-film[data-live] .orb-film-moments { display: block; position: relative; height: var(--track); padding-block: 0; }
-.orb-film[data-live] .orb-film-moments > li { position: absolute; top: calc(var(--track) * (var(--when) - 0.08) - 100svh + var(--hold)); height: calc(var(--track) * 0.16 + 12rem); }
-/* Each line fades in as its moment comes and out as it goes. */
-.orb-film[data-live] .orb-film-moments > li > div { position: sticky; top: var(--hold); opacity: calc(1 - max(0, max(var(--at) - var(--when), var(--when) - var(--at)) - 0.075) * 24); }
-.orb-film[data-live] .orb-film-end { display: grid; align-content: center; min-height: 100svh; }
-.orb-film[data-live] .orb-film-end [data-night] { color: var(--night); }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .orb-film:not([data-still]) {
+    & > .orb-film-stage { position: sticky; top: 0; }
+    & .orb-film-moments { display: block; position: relative; height: var(--track); padding-block: 0; }
+    & .orb-film-moments > li { position: absolute; top: calc(var(--track) * (var(--when) - 0.08) - 100svh + var(--hold)); height: calc(var(--track) * 0.16 + 12rem); }
+    /* Each line fades in as its moment comes and out as it goes. */
+    & .orb-film-moments > li > div { position: sticky; top: var(--hold); opacity: calc(1 - max(0, max(var(--at) - var(--when), var(--when) - var(--at)) - 0.075) * 24); }
+    & .orb-film-end { display: grid; align-content: center; min-height: 100svh; }
+    & .orb-film-end [data-night] { color: var(--night); }
+  }
+}
 @media (width < 56rem) {
   .orb-film-words { align-content: start; padding-block: 6.5rem 0; }
 }

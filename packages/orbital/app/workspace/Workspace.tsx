@@ -61,7 +61,7 @@ export function Workspace() {
         {at === 'new'
           ? (
             <div className="orb-space-ask">
-              <h1 className="orb-head">What do you want to know?</h1>
+              <h1 className="orb-head">New question</h1>
               <Ask question={LEASE.question} files={FILES} parties={PARTIES} limit={6} currency="EUR" note="This sample always plays the lease case, whatever you write here." onStart={(ask) => { live.setLimit(ask.limit); live.begin(ask.question); open(LIVE.id) }} />
             </div>
           )

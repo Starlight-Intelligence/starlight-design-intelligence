@@ -4,22 +4,22 @@
   "model": "Blender 4.5.18 LTS Cycles CPU",
   "prompt": null,
   "generativeModel": null,
-  "scene": "packages/orbital/art/scenes.py --scene orbit",
+  "scene": "packages/orbital/art/films.py --film orbit --frame wide",
   "render": {
-    "scene": "orbit",
-    "renderer": "Blender 4.5.18 LTS Cycles CPU",
-    "width": 2400,
-    "height": 1500,
-    "samples": 384,
-    "seconds": 344.4,
+    "width": 1600,
+    "height": 1000,
+    "frames": 192,
+    "samples": 64,
     "lightAngle": 23.5,
-    "generativeModel": null
+    "seconds": 10107
   },
   "files": {
-    "orbit-first.webp": 52574,
-    "orbit-first.avif": 24578
+    "orbit.webm": 154991,
+    "orbit.mp4": 230437,
+    "orbit-first.webp": 52214,
+    "orbit-first.avif": 26699
   },
-  "derivation": "Laid over black and resized",
+  "derivation": "Frames compressed and joined by packages/orbital/scripts/pack_films.mjs",
   "agent": {
     "coding_agent": "Claude Code"
   },

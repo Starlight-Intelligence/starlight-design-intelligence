@@ -42,7 +42,7 @@ export function Looks() {
         <h2 className="orb-head" data-at="before">One kit, three looks</h2>
         <p className="orb-lead" data-at="after">Every part works in all three.<span> Take an edge of light and move it.</span></p>
       </div>
-      <div className="orb-looks-stage" style={{ '--a': edges[0], '--b': edges[1] } as CSSProperties} onPointerDown={down} onPointerMove={drag} onPointerUp={() => { held.current = null }} onPointerCancel={() => { held.current = null }}>
+      <div className="orb-looks-stage" style={{ '--a': edges[0], '--b': edges[1] } as CSSProperties} onDragStart={(event) => event.preventDefault()} onPointerDown={down} onPointerMove={drag} onPointerUp={() => { held.current = null }} onPointerCancel={() => { held.current = null }}>
         {VOICES.map((v) => (
           <div key={v.id} className="orb-look" data-expression={v.id}>
             {ART[v.id]}

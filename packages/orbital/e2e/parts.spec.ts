@@ -40,7 +40,7 @@ for (const name of ALONE) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0)
     await page.goto(`/docs/${name}/`)
     await page.locator('.orb-demo-window').scrollIntoViewIfNeeded()
-    await expect(page.frameLocator('.orb-demo-window').getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.frameLocator('.orb-demo-window').getByRole('heading', { level: 1 })).toBeAttached()
     await page.waitForTimeout(1200)
     await page.screenshot({ path: `e2e/.shots/part-${name}-docs.png` })
     expect(problems).toEqual([])

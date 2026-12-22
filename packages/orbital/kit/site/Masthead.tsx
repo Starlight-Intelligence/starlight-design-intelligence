@@ -13,11 +13,19 @@ export function Masthead({ name, home, places, action, current, mark }: Props) {
   const top = useRef<HTMLSpanElement>(null)
   const [over, setOver] = useState(false)
   const [open, setOpen] = useState(false)
+  const [look, setLook] = useState<string>()
   const goal = useRef<string>(undefined)
   useEffect(() => {
     const seen = new IntersectionObserver(([e]) => setOver(!e!.isIntersecting))
     seen.observe(top.current!)
-    return () => seen.disconnect()
+    // The bar takes the look of the part of the page that is passing behind it.
+    const under = new Set<Element>()
+    const passing = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) under.add(e.target); else under.delete(e.target)
+      setLook(([...under].at(-1) as HTMLElement | undefined)?.dataset.expression)
+    }, { rootMargin: '-4% 0px -95% 0px' })
+    for (const room of document.querySelectorAll<HTMLElement>('main [data-expression]')) if (room.offsetWidth > innerWidth * 0.9 && getComputedStyle(room).position !== 'absolute') passing.observe(room)
+    return () => { seen.disconnect(); passing.disconnect() }
   }, [])
   // A place on this same page: close the sheet first, because the page behind it cannot move while it is open.
   const leave = (event: MouseEvent<HTMLElement>) => {
@@ -37,7 +45,7 @@ export function Masthead({ name, home, places, action, current, mark }: Props) {
   return (
     <>
       <span ref={top} className="orb-masthead-top" aria-hidden="true" />
-      <header className="orb-masthead" data-over={over || undefined}>
+      <header className="orb-masthead" data-over={over || undefined} data-expression={look}>
         <div className="orb-masthead-row">
           <a className="orb-masthead-name" href={home} aria-label={`${name}, home`}>
             {mark ?? <Orbit size={34} state="ready" label="" />}

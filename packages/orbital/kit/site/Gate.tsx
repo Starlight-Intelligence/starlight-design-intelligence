@@ -38,11 +38,10 @@ export function Gate({ beyond, onSight, id, children }: Props) {
   useEffect(() => {
     const host = section.current!, canvas = surface.current!, calm = rest.current!, goal = arrival.current!, first = words.current!
     const tell = () => { sight.current?.(); sight.current = undefined }
-    if (still() || scrollY > innerHeight / 2) {
-      const watch = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { watch.disconnect(); tell() } }, { threshold: 0.15 })
-      watch.observe(goal)
-      return () => watch.disconnect()
-    }
+    const watch = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { watch.disconnect(); tell() } }, { threshold: 0.15 })
+    // The still version: a ring, and the product as the next thing on the page.
+    const settle = () => { host.dataset.still = ''; calm.style.opacity = ''; watch.observe(goal) }
+    if (still()) { settle(); return () => watch.disconnect() }
 
     const tall = innerHeight > innerWidth
     let film: ReturnType<typeof openFilm> | undefined
@@ -50,13 +49,13 @@ export function Gate({ beyond, onSight, id, children }: Props) {
     let place = 0
     let ring = 0
     let was = 0
-    host.dataset.live = ''
 
     const run = follow(host, track, (at, now) => {
       place = at
       host.style.setProperty('--at', at.toFixed(4))
       host.toggleAttribute('data-open', at > 0.09)
-      if (at > 0.24) tell()
+      host.dataset.ready = ''
+      if (at > 0.06) tell()
       const head = film?.head
       const { pen, w, h } = fit(canvas, tall ? 1000 : 1600)
       if (!pen) return false
@@ -108,7 +107,7 @@ export function Gate({ beyond, onSight, id, children }: Props) {
     const wait = quiet(() => {
       film = openFilm(`${THROUGH}${tall ? '-tall' : ''}.film`, run.wake)
       // A film that never arrives is no reason to keep people waiting: the page becomes the still one.
-      film.ready.catch(() => { if (gone) return; run.stop(); delete host.dataset.live; calm.style.opacity = ''; tell() })
+      film.ready.catch(() => { if (gone) return; run.stop(); settle() })
     })
     // Someone who moves with the keyboard never lands on something they cannot see.
     const reach = () => { if (place < 0.98) scrollTo({ top: scrollY + host.getBoundingClientRect().top + track() + 1, behavior: 'instant' }) }
@@ -118,11 +117,12 @@ export function Gate({ beyond, onSight, id, children }: Props) {
     return () => {
       gone = true
       wait()
+      watch.disconnect()
       run.stop()
       film?.close()
       goal.removeEventListener('focusin', reach)
       first.removeEventListener('focusin', back)
-      delete host.dataset.live
+      delete host.dataset.ready
     }
   }, [])
 

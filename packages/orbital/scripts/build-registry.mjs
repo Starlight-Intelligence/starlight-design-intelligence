@@ -57,6 +57,9 @@ for (const { name, title, description, docs, files, dependencies: deps } of item
 put('public/r/registry.json', `${JSON.stringify({ $schema: 'https://ui.shadcn.com/schema/registry.json', name: 'orbital', homepage: '/docs/', items: items.map(({ files, ...i }) => ({ ...i, type: 'registry:block', files: files.map(({ content, ...f }) => f) })) }, null, 2)}\n`)
 put('public/r/parts.json', `${JSON.stringify({ version, parts: parts.map(({ entry, extra, ...p }) => ({ ...p, source: `kit/${entry}`, install: `/r/${p.name}.json` })) }, null, 2)}\n`)
 
+const blueprint = JSON.parse(read('kit/blueprint.json'))
+put('public/r/blueprint.json', `${JSON.stringify(blueprint, null, 2)}\n`)
+
 const groups = [...new Set(parts.map((p) => p.group))]
 put('public/llms.txt', `# Orbital ${version}
 
@@ -65,6 +68,7 @@ put('public/llms.txt', `# Orbital ${version}
 Install a part: \`npx shadcn add <host>/r/<name>.json\`. Install \`styles\` first and import \`components/orbital/styles/index.css\` once.
 Choose a look with \`data-expression="meridian | porcelain | first-light"\` on any element.
 Machine-readable list with states, uses and limits: /r/parts.json
+Making somebody's company out of it: ask the ${blueprint.answers.length} questions in /r/blueprint.json, one at a time, and use only facts they give you.
 
 ## Rules that matter
 - An approval is tied to a fingerprint of the exact text. If the text changes, ask again. Your server must check the fingerprint too.

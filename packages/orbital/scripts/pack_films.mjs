@@ -8,11 +8,15 @@ import { availableParallelism } from 'node:os'
 import { join } from 'node:path'
 import { promisify } from 'node:util'
 
-/** `every` is how many rendered frames make a second. A slow light needs few, and the gaps are blended. */
-const LOOPS = { orbit: { every: 24 }, sun: { every: 8 } }
+/**
+ * `every` is how many rendered frames make a second. A slow light needs few, and the gaps are blended.
+ * `grain` keeps the fine grain of the render as a recipe the browser follows. Without it, compression
+ * smooths large plain walls into visible steps.
+ */
+const LOOPS = { orbit: { every: 24, how: ['-crf', '32'] }, sun: { every: 8, how: ['-crf', '27', '-svtav1-params', 'film-grain=4:film-grain-denoise=0'] } }
 const SCRUBBED = {
   through: ['image/webp', 'webp', ['-c:v', 'libwebp', '-quality', '74', '-compression_level', '6']],
-  day: ['image/avif', 'avif', ['-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '29', '-cpu-used', '5', '-pix_fmt', 'yuv420p10le']],
+  day: ['image/avif', 'avif', ['-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '12', '-cpu-used', '4', '-denoise-noise-level', '3', '-pix_fmt', 'yuv420p10le']],
 }
 
 const [, , from, out] = process.argv
@@ -33,7 +37,7 @@ for (const [name, parts] of films) {
     const graph = `color=black:s=${width}x${height}:r=${loop.every}[g];[g][0:v]overlay=shortest=1:format=gbrp${smooth},setpts=PTS-STARTPTS`
     const input = ['-stream_loop', loop.every < 24 ? '1' : '0', '-framerate', String(loop.every), '-i', join(from, `${name}-%04d.png`)]
     const save = (file, ...how) => { execFileSync('ffmpeg', ['-v', 'error', '-y', ...input, '-filter_complex', graph, '-an', ...how, join(out, file)], { stdio: 'inherit' }); made.push(file) }
-    save(`${name}.webm`, '-c:v', 'libsvtav1', '-preset', '4', '-crf', '32', '-g', '240', '-pix_fmt', 'yuv420p10le')
+    save(`${name}.webm`, '-c:v', 'libsvtav1', '-preset', '4', '-g', '240', '-pix_fmt', 'yuv420p10le', ...loop.how)
     save(`${name}.mp4`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart')
   } else {
     const [type, ext, how] = SCRUBBED[name.replace('-tall', '')]
@@ -53,7 +57,7 @@ for (const [name, parts] of films) {
   }
   // The first frame is what people see before, or instead of, the film.
   const first = join(from, `${name}-${frames[0]}.png`)
-  for (const [ext, how] of [['webp', ['-c:v', 'libwebp', '-quality', '86', '-compression_level', '6']], ['avif', ['-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '20', '-pix_fmt', 'yuv420p10le']]]) {
+  for (const [ext, how] of [['webp', ['-c:v', 'libwebp', '-quality', '86', '-compression_level', '6']], ['avif', ['-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '14', '-cpu-used', '4', '-denoise-noise-level', '3', '-pix_fmt', 'yuv420p10le']]]) {
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', first, '-filter_complex', `color=black:s=${width}x${height}[g];[g][0:v]overlay=format=gbrp:shortest=1`, ...how, '-frames:v', '1', join(out, `${name}-first.${ext}`)], { stdio: 'inherit' })
     made.push(`${name}-first.${ext}`)
   }

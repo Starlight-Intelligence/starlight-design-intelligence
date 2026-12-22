@@ -23,6 +23,10 @@ pnpm dev
 
 `pnpm build` writes a plain folder to `out/`. Any static host can serve it.
 
+## Make it yours
+
+`/docs/yours/` has twelve questions that turn the sample company into a real one, and a prompt that lets a coding agent ask them. The questions live in `kit/blueprint.json`. Agents that read skills can use [skills/orbital](skills/orbital/SKILL.md).
+
 ## Use it in your own project
 
 ```
@@ -68,6 +72,7 @@ What a machine cannot judge is written down in [docs/REVIEW.md](docs/REVIEW.md).
 - [docs/DESIGN.md](docs/DESIGN.md): the language, and how to add to it without breaking it
 - [docs/REFERENCES.md](docs/REFERENCES.md): the sites we studied, and where each decision comes from
 - [docs/ASSETS.md](docs/ASSETS.md): every picture and mark, where it came from and where it may go
+- [docs/FIGMA.md](docs/FIGMA.md): the same parts in Figma, and what Figma cannot show
 - [docs/HANDOFF-WEBSITE.md](docs/HANDOFF-WEBSITE.md): for the session that builds starlightintelligence.ai
 - [docs/STATE.md](docs/STATE.md): what is done, what is not, and how to pick it up
 - [docs/research](docs/research): the market and agent-experience evidence behind the choices

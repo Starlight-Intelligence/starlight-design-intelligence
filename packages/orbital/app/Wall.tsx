@@ -9,9 +9,9 @@ import Steps from './docs/demos/steps'
 
 /** The same parts the docs run, side by side in the three looks. Nothing here is a picture. */
 const BANDS = [
-  { look: 'meridian', shows: { 'run-head': RunHead, approval: Approval } },
-  { look: 'porcelain', shows: { findings: Findings, halted: Halted } },
-  { look: 'first-light', shows: { ask: Ask, steps: Steps } },
+  { look: 'meridian', main: 'approval', shows: { 'run-head': RunHead, approval: Approval } },
+  { look: 'porcelain', main: 'findings', shows: { findings: Findings, halted: Halted } },
+  { look: 'first-light', main: 'ask', shows: { ask: Ask, steps: Steps } },
 ]
 
 export function Wall() {
@@ -24,11 +24,11 @@ export function Wall() {
           <ButtonLink href="/docs/" tone="line">See every part</ButtonLink>
         </div>
       </div>
-      <div className="orb-wall" role="group" aria-label="Six parts, running" tabIndex={0}>
-        {BANDS.map(({ look, shows }) => (
+      <div className="orb-wall" role="group" aria-label="Parts, running" tabIndex={0}>
+        {BANDS.map(({ look, main, shows }) => (
           <div key={look} className="orb-wall-band" data-expression={look}>
             {Object.entries(shows).map(([name, Demo]) => (
-              <section key={name} aria-label={parts.find((p) => p.name === name)!.title}>
+              <section key={name} aria-label={parts.find((p) => p.name === name)!.title} data-main={name === main || undefined}>
                 <Demo />
               </section>
             ))}

@@ -5,6 +5,7 @@
 Install a part: `npx shadcn add <host>/r/<name>.json`. Install `styles` first and import `components/orbital/styles/index.css` once.
 Choose a look with `data-expression="meridian | porcelain | first-light"` on any element.
 Machine-readable list with states, uses and limits: /r/parts.json
+Making somebody's company out of it: ask the 12 questions in /r/blueprint.json, one at a time, and use only facts they give you.
 
 ## Rules that matter
 - An approval is tied to a fingerprint of the exact text. If the text changes, ask again. Your server must check the fingerprint too.

@@ -12,7 +12,7 @@ export function List() {
     <nav className="orb-docs-list" aria-label="Docs">
       <div>
         <h2>Kit</h2>
-        <ul>{link('/docs/', 'Start here')}</ul>
+        <ul>{link('/docs/', 'Start here')}{link('/docs/yours/', 'Make it yours')}</ul>
       </div>
       {groups.map((g) => (
         <div key={g}>

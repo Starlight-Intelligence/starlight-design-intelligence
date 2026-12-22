@@ -3,7 +3,7 @@ import { clean, jump } from '../rules'
 
 test('the day passes with the scroll and ends at the page that needs a signature', async ({ page }, info) => {
   await page.goto('/private/')
-  await expect(page.locator('.orb-film')).toHaveAttribute('data-live', '')
+  await expect(page.locator('.orb-film')).toHaveAttribute('data-ready', '')
   await page.waitForTimeout(3000)
   const track = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-film-end')!.offsetTop - innerHeight)
   for (const [at, says] of [[0, 'Everything you own'], [0.26, 'Two quotes'], [0.5, 'A newspaper called'], [0.74, 'The farmhouse tenant'], [1, '']] as const) {

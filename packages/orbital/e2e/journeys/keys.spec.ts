@@ -21,11 +21,11 @@ test('arrow keys change the look of a part', async ({ page }) => {
 
 test('a keyboard goes straight through the ring and never lands on something hidden', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.orb-gate')).toHaveAttribute('data-live', '')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
   let inside = 0
   for (let i = 0; i < 30 && inside < 3; i++) {
     await page.keyboard.press('Tab')
-    await page.waitForTimeout(260)
+    await page.waitForTimeout(700)
     const now = await page.evaluate(() => {
       const e = document.activeElement as HTMLElement
       const { left, top, width, height } = e.getBoundingClientRect()

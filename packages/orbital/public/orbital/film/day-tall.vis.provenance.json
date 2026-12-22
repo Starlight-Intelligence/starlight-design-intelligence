@@ -1,0 +1,26 @@
+{
+  "asset": "day-tall",
+  "provider": "Blender",
+  "model": "Blender 4.5.18 LTS Cycles CPU",
+  "prompt": null,
+  "generativeModel": null,
+  "scene": "packages/orbital/art/films.py --film day --frame tall",
+  "render": {
+    "width": 800,
+    "height": 1600,
+    "frames": 48,
+    "samples": 64,
+    "lightAngle": 23.5,
+    "seconds": 4672
+  },
+  "files": {
+    "day-tall.film": 200280,
+    "day-tall-first.webp": 14602,
+    "day-tall-first.avif": 5311
+  },
+  "derivation": "Frames compressed and joined by packages/orbital/scripts/pack_films.mjs",
+  "agent": {
+    "coding_agent": "Claude Code"
+  },
+  "rights_status": "generated-owned"
+}

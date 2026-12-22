@@ -544,21 +544,129 @@
       "sourceSha256": "44950f0c7be24a74bbb5b879a94096251a09ef2e53083246f3a5d7b3feb14169"
     },
     {
-      "file": "public/orbital/film/orbit-first.avif",
-      "sha256": "16149726d9534040d091b433fc03f513b7cbf90fe4972b4237cc79ae46084f24",
+      "file": "public/orbital/film/day-first.avif",
+      "sha256": "5da3a30dd2563f4cdf7f56cc9e83e9b10d9a42cf3feb952fc3cae067f3a8c54b",
       "kind": "Film, rendered from our own Blender scene",
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
-      "from": "packages/orbital/art/scenes.py --scene orbit",
+      "from": "packages/orbital/art/films.py --film day --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/day-first.webp",
+      "sha256": "1d3ee27946f4e2686fdf143625c4a5c237eb595689de2189c4e5812bf1799d4e",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film day --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/day-tall-first.avif",
+      "sha256": "aa9fcd9f862226ce6b5c4a742643326867ff355dd762e530b1ccdce543a37b9e",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film day --frame tall",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/day-tall-first.webp",
+      "sha256": "e96a0e204eb7a88380521a8ccecf1dd7f09eb5b7d47c6e8b0254f1ea239d266b",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film day --frame tall",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/day-tall.film",
+      "sha256": "53c212f927111b0e4b6551098ef67bc6fb040800e21c40ca697deca77c0b5759",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film day --frame tall",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/day.film",
+      "sha256": "1aed40dafa3b3bfdfe3a9ea0fc81c06cc69d21f96d3a6c12a6b5b23bb7543a89",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film day --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/orbit-first.avif",
+      "sha256": "7ba962f3d032a9ae4228a4eedb9a31172f4ace65836ba9c0eb387b166a06bc5c",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film orbit --frame wide",
       "sourceSha256": null
     },
     {
       "file": "public/orbital/film/orbit-first.webp",
-      "sha256": "72059f9f46274037130a74b2af7f5d759553fd44023689ca3d9cff36e38abc74",
+      "sha256": "4bd1e20e91bac55148cf99aa3cd1c544336f6712078682789edf14711be8127b",
       "kind": "Film, rendered from our own Blender scene",
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
-      "from": "packages/orbital/art/scenes.py --scene orbit",
+      "from": "packages/orbital/art/films.py --film orbit --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/orbit.mp4",
+      "sha256": "f00629d3d3b4bf49224c4dfdfde2b5eadec8810b6621d59be6f9cfc1f298b74d",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film orbit --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/orbit.webm",
+      "sha256": "eab8808360a73a706449ff585d25d799b5e9594038cf6ea9b4eb880dbb81d458",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film orbit --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/sun-first.avif",
+      "sha256": "818afb51e53f9f1f6a2fcc4277d74a69073b78ff0bc80cd0b48f6c9d47f55d05",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film sun --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/sun-first.webp",
+      "sha256": "022825f04895b9772508d3c5e71e4a94aea15dda08e40023fe1bc77b74f79d17",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film sun --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/sun.mp4",
+      "sha256": "c35f84e01de22532abd366863fa82f538cf3bae3e6baf670208cf07cfdb8119e",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film sun --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/film/sun.webm",
+      "sha256": "0fdeeb3c34e0dc0225e667ddb5d471262bac468e36f0505a0af02afddcd04898",
+      "kind": "Film, rendered from our own Blender scene",
+      "goesOutWithTheKit": true,
+      "because": "No mark in it, and the scene file goes with it",
+      "from": "packages/orbital/art/films.py --film sun --frame wide",
       "sourceSha256": null
     },
     {

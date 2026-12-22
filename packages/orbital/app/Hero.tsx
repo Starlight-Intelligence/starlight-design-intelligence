@@ -16,7 +16,7 @@ export function Hero() {
       beyond={(
         <div className="orb-frame orb-working">
           <h2 className="orb-hidden">An agent at work on a sample lease</h2>
-          <LiveRun go={seen} heads={PROOF} />
+          <LiveRun go={seen} heads={PROOF} ahead={5} />
         </div>
       )}
     >

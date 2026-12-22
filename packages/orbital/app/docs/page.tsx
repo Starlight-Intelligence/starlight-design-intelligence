@@ -102,7 +102,7 @@ await send(call)`}</Code>
 
       <section>
         <h2 className="orb-title">If you are a coding agent</h2>
-        <p className="orb-text">Read <a href="/llms.txt">llms.txt</a> first. It has the rules that matter and one line per part. <a href="/r/parts.json">parts.json</a> has the same as data, and every file under /r carries the full source of a part with its dependencies.</p>
+        <p className="orb-text">Making a whole company? <a href="/docs/yours/">Make it yours</a> has the questions to ask. Read <a href="/llms.txt">llms.txt</a> first. It has the rules that matter and one line per part. <a href="/r/parts.json">parts.json</a> has the same as data, and every file under /r carries the full source of a part with its dependencies.</p>
       </section>
     </>
   )

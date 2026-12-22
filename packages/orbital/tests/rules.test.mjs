@@ -63,6 +63,14 @@ test('the fingerprint shown in the private office is the real one', async () => 
   assert.equal(request.print, await fingerprint(request.intent))
 })
 
+test('every film has a record that names its files, and no file is missing', () => {
+  const dir = join(root, 'public/orbital/film')
+  const named = readdirSync(dir).filter((f) => f.endsWith('.json')).flatMap((f) => Object.keys(JSON.parse(readFileSync(join(dir, f), 'utf8')).files))
+  assert.deepEqual(readdirSync(dir).filter((f) => !f.endsWith('.json')).sort(), named.sort())
+  const parts = JSON.parse(readFileSync(join(root, 'kit/parts.json'), 'utf8'))
+  for (const film of new Set(parts.flatMap((p) => p.film ?? []))) assert.ok(named.some((f) => f.startsWith(film)), `${film} is promised by a part but not there`)
+})
+
 test('every picture made for the kit has a record of where it came from', () => {
   for (const f of readdirSync(join(root, 'public/orbital/art')).filter((f) => /\.(avif|webp|png)$/.test(f))) {
     assert.ok(existsSync(join(root, 'public/orbital/art', `${f}.vis.provenance.json`)), f)

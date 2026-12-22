@@ -1,0 +1,26 @@
+{
+  "asset": "day",
+  "provider": "Blender",
+  "model": "Blender 4.5.18 LTS Cycles CPU",
+  "prompt": null,
+  "generativeModel": null,
+  "scene": "packages/orbital/art/films.py --film day --frame wide",
+  "render": {
+    "width": 1600,
+    "height": 1000,
+    "frames": 48,
+    "samples": 64,
+    "lightAngle": 23.5,
+    "seconds": 7146
+  },
+  "files": {
+    "day.film": 250448,
+    "day-first.webp": 18264,
+    "day-first.avif": 6278
+  },
+  "derivation": "Frames compressed and joined by packages/orbital/scripts/pack_films.mjs",
+  "agent": {
+    "coding_agent": "Claude Code"
+  },
+  "rights_status": "generated-owned"
+}

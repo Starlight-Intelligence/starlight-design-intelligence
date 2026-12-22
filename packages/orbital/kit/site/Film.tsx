@@ -29,11 +29,11 @@ export function Film({ src, alt, moments, focus = 62, id, children, end }: Props
 
   useEffect(() => {
     const host = section.current!, canvas = surface.current!
-    if (still() || scrollY > innerHeight / 2) return
+    if (still()) { host.dataset.still = ''; return }
     const tall = innerHeight > innerWidth
     let film: ReturnType<typeof openFilm> | undefined
     let gone = false
-    host.dataset.live = ''
+    host.dataset.ready = ''
     // The film is over at the moment the last part starts to rise.
     const track = () => last.current!.offsetTop - innerHeight
     const run = follow(host, track, (at) => {
@@ -58,9 +58,9 @@ export function Film({ src, alt, moments, focus = 62, id, children, end }: Props
     })
     const wait = quiet(() => {
       film = openFilm(`${src}${tall ? '-tall' : ''}.film`, run.wake)
-      film.ready.catch(() => { if (gone) return; run.stop(); delete host.dataset.live })
+      film.ready.catch(() => { if (gone) return; run.stop(); host.dataset.still = '' })
     })
-    return () => { gone = true; wait(); run.stop(); film?.close(); delete host.dataset.live }
+    return () => { gone = true; wait(); run.stop(); film?.close(); delete host.dataset.ready }
   }, [src, focus])
 
   return (

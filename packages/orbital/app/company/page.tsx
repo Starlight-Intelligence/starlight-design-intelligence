@@ -30,7 +30,7 @@ export default function Home() {
         <section id="run" className="orb-section orb-frame">
           <h2 className="orb-head" data-at="before">Watch it read a lease</h2>
           <p className="orb-lead" data-at="after">The real interface, on a sample case. Say no, or pull the plug and see what it tells you.</p>
-          <LiveRun />
+          <LiveRun ahead={3} />
         </section>
 
         <section className="orb-section orb-frame" data-expression="porcelain">

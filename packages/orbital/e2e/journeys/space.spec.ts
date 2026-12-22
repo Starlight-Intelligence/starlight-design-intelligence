@@ -37,7 +37,7 @@ test('a new question says what it may open and what it may cost before it starts
   await page.goto('/workspace/')
   if (phone(info.project.name)) await page.getByRole('button', { name: 'Questions' }).click()
   await page.getByRole('button', { name: 'New question' }).click()
-  await expect(page.getByRole('heading', { name: 'What do you want to know?' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'New question' })).toBeVisible()
   await expect(page.getByText('Expected: €3.40')).toBeVisible()
   await clean(page)
   await page.screenshot({ path: `e2e/.shots/space-ask-${info.project.name}.png` })
@@ -64,15 +64,15 @@ test('on a phone the letter can be read before the yes, and nothing lies over it
   await page.screenshot({ path: 'e2e/.shots/space-decide-phone.png' })
 })
 
-test('on a small laptop the letter can be read before the yes, and nothing lies over it', async ({ page }, info) => {
+for (const [width, height] of [[1366, 650], [1440, 900]] as const) test(`on a laptop of ${width} by ${height} the letter can be read before the yes, and nothing lies over it`, async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'this is about windows that are wide and low')
-  await page.setViewportSize({ width: 1366, height: 650 })
+  await page.setViewportSize({ width, height })
   await page.goto('/workspace/')
   await expect(page.getByRole('link', { name: 'Go to the decision' })).toBeVisible()
   const letter = await covers(page, '.orb-letter-body')
   expect(letter.over).toEqual([])
   expect(letter.seen, 'a good part of the letter is on screen').toBeGreaterThan(300)
-  await page.screenshot({ path: 'e2e/.shots/space-short-desktop.png' })
+  await page.screenshot({ path: `e2e/.shots/space-read-${height}.png` })
   await page.getByRole('link', { name: 'Go to the decision' }).click()
   await expect(page.getByRole('button', { name: /^Send it/ })).toBeInViewport()
   await expect(page.locator('.orb-space-way')).toHaveCount(0)

@@ -20,6 +20,6 @@ test('without motion the product is simply the next thing on the page', async ({
   await page.goto('/')
   await page.locator('.orb-live').scrollIntoViewIfNeeded()
   await expect(page.locator('.orb-live .orb-run-head')).toBeInViewport()
-  await expect(page.locator('.orb-gate')).not.toHaveAttribute('data-live', '')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-still', '')
   await page.screenshot({ path: 'e2e/.shots/still-beyond.png' })
 })

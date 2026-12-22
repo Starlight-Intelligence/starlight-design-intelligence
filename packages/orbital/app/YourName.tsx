@@ -10,16 +10,20 @@ import { ButtonLink } from '../kit/ui/Button'
 export function YourName() {
   const [name, setName] = useState('')
   const shown = name.trim() || 'your name'
+  // The docs fill it in for you. It goes no further than this window.
+  const keep = (next: string) => { setName(next); try { sessionStorage.setItem('orbital-name', next.trim()) } catch { /* a private window may refuse */ } }
   return (
     <div id="name" className="orb-name" style={{ '--letters': Math.max(4, shown.length) } as CSSProperties}>
       <Crossing as="p" behind="Meet" front={shown} film="/orbital/film/orbit">
-        <h2 className="orb-head">Put your name on it</h2>
-        <Field className="orb-field">
-          <FieldLabel>What is your company called?</FieldLabel>
-          <Input className="orb-input" maxLength={24} autoComplete="organization" spellCheck={false} value={name} onValueChange={(next: string) => setName(next)} />
-          <FieldDescription>It stays in your browser.</FieldDescription>
-        </Field>
-        <ButtonLink href="/docs/">Start with the docs</ButtonLink>
+        <div className="orb-name-ask">
+          <h2 className="orb-head">Put your name on it</h2>
+          <Field className="orb-field">
+            <FieldLabel>What is your company called?</FieldLabel>
+            <Input className="orb-input" maxLength={24} autoComplete="organization" spellCheck={false} value={name} onValueChange={keep} />
+            <FieldDescription>It stays in your browser.</FieldDescription>
+          </Field>
+        </div>
+        <ButtonLink href="/docs/yours/">Make it yours</ButtonLink>
       </Crossing>
     </div>
   )

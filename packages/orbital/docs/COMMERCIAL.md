@@ -4,7 +4,7 @@ By Claude Opus 5.6, 22 December 2026. **A proposal. Nothing here is live: no pri
 
 ## The recommendation
 
-Sell Orbital as one paid kit at **€199 for one person**, inside the €149 to €199 band Frank set for do-it-yourself packs on 22 October 2026, and include it in the €349 all-access. Add a studio licence at **€699** and an agency licence at **€1,499**. Give away one part that proves the idea: the approval, with its fingerprint and its receipt.
+Sell Orbital as one paid kit at **€199 for one person**, inside the €149 to €199 band Frank set for do-it-yourself packs on 22 October 2026, and include it in the €349 all-access. Add a studio licence for up to ten people at **€699**. Give away one part that proves the idea: the approval, with its fingerprint and its receipt.
 
 Do not sell it on the number of parts. Rivals list hundreds. Sell what a buyer cannot copy in an afternoon: the first five seconds. Someone lands on the page, passes through a ring of glass, and an agent is already at work and asking for a signature. The buyer wants that for their own name, and the last screen lets them type it in.
 
@@ -46,18 +46,31 @@ Three claims, each checked against the documentation pages of the closest rivals
 
 What rivals do better today: more parts, Figma files that ship with the product, video, customer names and years of updates. A page that hides this will lose the buyer who checks.
 
-## Licences
+## Licence
 
-| | One person | Studio | Agency |
-|---|---|---|---|
-| Price, proposed | €199 once | €699 once | €1,499 once |
-| People | 1 | up to 10 | up to 10 |
-| Own products | unlimited | unlimited | unlimited |
-| Client sites | no | up to 5 | unlimited |
-| May not | Resell or give away the kit, or build a competing kit from it | same | same |
-| Never included | Starlight's name, the four-pointed star, the glass star pictures | same | same |
+One text for every Starlight kit and book is drafted in `frankxai/product-plans`, pull request 128, `products/shared/buyer-licence-draft.md`. Orbital uses that one and brings no licence of its own. These are the two rows it needs on the product sheet, both proposed:
 
-Free and open: the approval with its fingerprint and receipt, the contract, and the orbit. That is a carved-out piece of the real product, which is what the waitlist gift has to be.
+| | Price | Who it covers | Refund | Updates | Help |
+|---|---|---|---|---|---|
+| Orbital, one person | €199 once | One developer or designer | 14 days | 12 months | 30 days |
+| Orbital, studio | €699 once | Up to 10 people in one company | 14 days | 12 months | 30 days |
+
+Refund, updates and help copy what Frank approved for the agent-ready kit on 22 December. The shared text already allows client projects for everybody, so an earlier idea here, a separate agency licence at €1,499, has nothing left to sell and is dropped.
+
+Starlight's name, the four-pointed star and the glass star pictures are never part of the kit.
+
+## What is free, and where the paid files live
+
+Today everything is readable by anybody: the branch `agent/claude/orbital-kit` is in a public repository. Splitting later does not undo that, because earlier commits stay readable. The agent-ready kit has the same problem and the same proposal, so one answer from Frank can settle both.
+
+| Free and public | Paid and private |
+|---|---|
+| The approval with its fingerprint and receipt, the contract it follows and the server example | The five sites, with their words and layouts |
+| The orbit, the button and the three looks as tokens | The workspace, the letter, the findings and the rest of the agent parts |
+| The recorded run that plays without a model | The film stages, the six films and the scenes that made them |
+| How to install, and the tests for all of the above | The make-it-yours guide, the skill for coding agents and every other test |
+
+The paid side would move to `frankxai/product-plans`, `products/orbital/`, next to the others. Until Frank has answered, the pull request stays a draft and does not merge: that would put the paid files on `main`.
 
 ## Order of work, and what each step proves
 
@@ -92,7 +105,7 @@ Free and open: the approval with its fingerprint and receipt, the contract, and 
 
 ## What only Frank can decide
 
-1. The licence. The repository is public, so today anyone can read the code, and without a licence nobody may use it.
-2. The three prices above, or others.
-3. Whether the free part goes out first.
+1. The split: accept the table above, keep everything private, or keep everything public and sell the licence and the help.
+2. The licence text, once for all kits, and an open licence for the free side. Without one, nobody may use it.
+3. The two prices, or others.
 4. Whether the sample name Caldane stays. It is made up, and a quick search does not clear a name.

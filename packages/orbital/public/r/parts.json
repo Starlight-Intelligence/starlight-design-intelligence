@@ -181,6 +181,7 @@
       "name": "masthead",
       "title": "Masthead and footer",
       "group": "Pages",
+      "alone": true,
       "what": "Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet.",
       "use": "On every page of a site.",
       "avoid": "More than five places.",

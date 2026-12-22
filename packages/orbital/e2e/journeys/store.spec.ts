@@ -4,7 +4,7 @@ import { clean, jump } from '../rules'
 test('scrolling goes through the ring and arrives at a product that is already working', async ({ page }, info) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
-  await expect(page.locator('.orb-gate')).toHaveAttribute('data-live', '')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
   await page.waitForTimeout(3000)
   const track = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-gate')!.offsetHeight - document.querySelector<HTMLElement>('.orb-gate-beyond')!.offsetHeight)
   for (const at of [0, 0.12, 0.25, 0.4, 0.55, 0.75, 1]) {
@@ -19,7 +19,7 @@ test('scrolling goes through the ring and arrives at a product that is already w
 
 test('the first button takes you through the ring', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.orb-gate')).toHaveAttribute('data-live', '')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
   await page.getByRole('link', { name: 'Watch it work' }).first().click()
   await expect(page).toHaveURL(/#working$/)
   await expect(page.locator('.orb-live .orb-run-head')).toBeInViewport({ timeout: 8000 })

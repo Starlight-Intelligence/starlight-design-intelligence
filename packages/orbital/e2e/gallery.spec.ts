@@ -13,6 +13,16 @@ for (const [name, path] of Object.entries({ company: '/company/', workspace: '/w
   })
 }
 
+for (const [name, path] of Object.entries({ company: '/company/', workspace: '/workspace/', private: '/private/', founder: '/founder/', docs: '/docs/approval/' })) {
+  test(`phone picture of ${name}`, async ({ browser }) => {
+    const page = await browser.newPage({ viewport: { width: 412, height: 839 }, deviceScaleFactor: 2.625, isMobile: true, hasTouch: true })
+    await page.goto(path)
+    await page.addStyleTag({ content: '.orb-hold { visibility: hidden }' })
+    await page.waitForTimeout(3600)
+    await page.screenshot({ path: `e2e/.shots/large-${name}-phone.png` })
+  })
+}
+
 for (const [name, path] of Object.entries({ store: '/', company: '/company/', private: '/private/', founder: '/founder/', product: '/company/product/', workspace: '/workspace/' })) {
   test(`share picture of ${name}`, async ({ browser }) => {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })

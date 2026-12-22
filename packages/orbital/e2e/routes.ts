@@ -12,6 +12,7 @@ export const ROUTES = {
   contact: '/company/contact/',
   docs: '/docs/',
   'docs-approval': '/docs/approval/',
+  'docs-yours': '/docs/yours/',
 } as const
 export const PARTS = parts.filter((p) => !p.alone).map((p) => p.name)
 /** Parts that fill a window, and run in one of their own. */

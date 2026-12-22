@@ -18,6 +18,8 @@ const make = (source, name, width) => {
 }
 for (const name of ['company', 'workspace', 'private', 'founder', 'docs']) if (have(`large-${name}.png`)) for (const w of [1200, 2400]) make(`large-${name}.png`, name, w)
 
+for (const name of ['company', 'workspace', 'private', 'founder', 'docs']) if (have(`large-${name}-phone.png`)) for (const w of [480, 960]) make(`large-${name}-phone.png`, `${name}-phone`, w)
+
 const places = { store: 'app', company: 'app/company', product: 'app/company/product', workspace: 'app/workspace', private: 'app/private', founder: 'app/founder' }
 for (const [name, dir] of Object.entries(places)) if (have(`share-${name}.png`)) ffmpeg('-i', join(from, `share-${name}.png`), '-frames:v', '1', '-q:v', '3', join(root, dir, 'opengraph-image.jpg'))
 for (const [name, dir] of Object.entries({ starlight: 'app', caldane: 'app/company' })) if (have(`icon-${name}-180.png`)) copyFileSync(join(from, `icon-${name}-180.png`), join(root, dir, 'apple-icon.png'))
