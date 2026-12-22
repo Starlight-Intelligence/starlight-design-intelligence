@@ -1,0 +1,135 @@
+/* Orbit: the status instrument. Its geometry comes from the signature, its colours from the expression. */
+.orb-orbit { display: block; height: auto; aspect-ratio: 142 / 128; overflow: visible; flex: none; }
+.orb-orbit :is(path, circle) { fill: none; }
+.orb-orbit-track { stroke: color-mix(in oklab, var(--ink) 26%, var(--ground)); stroke-width: 1.6; }
+.orb-orbit-trail { stroke: var(--pearl-text); stroke-width: 2.4; }
+.orb-orbit-second { stroke: var(--pearl-text); stroke-width: 1.4; stroke-dasharray: 1 1; }
+.orb-orbit-centre { fill: var(--ink) !important; }
+.orb-orbit-gap { stroke: var(--orbit-ground, var(--ground)); stroke-width: 7; }
+.orb-orbit-pearl {
+  fill: var(--pearl) !important;
+  stroke: var(--orbit-ground, var(--ground));
+  stroke-width: 3;
+  offset-path: var(--loop);
+  offset-rotate: 0deg;
+  offset-distance: calc(var(--at) * 100%);
+}
+.orb-orbit:is([data-state='interrupted'], [data-state='failed'], [data-state='stopped'], [data-state='paused']) {
+  .orb-orbit-pearl { fill: var(--orbit-ground, var(--ground)) !important; stroke: var(--ink-faint); stroke-width: 2; }
+  .orb-orbit-trail { stroke: var(--ink-faint); }
+}
+.orb-orbit:is([data-state='failed'], [data-state='interrupted']) .orb-orbit-pearl { stroke: var(--danger-text); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Shows where the work has got to. */
+  .orb-orbit-pearl { transition: offset-distance var(--time-arc) var(--ease-arc), fill var(--time-move); }
+  .orb-orbit-trail { transition: stroke-dasharray var(--time-arc) var(--ease-arc); }
+  /* Length unknown: the pearl keeps to the far side, where work does not need watching. */
+  .orb-orbit[data-moving] .orb-orbit-pearl { animation: orb-behind 3.4s var(--ease-arc) infinite alternate; }
+  .orb-orbit[data-moving] .orb-orbit-trail { opacity: 0; }
+  .orb-orbit-second { animation: orb-draw var(--time-arc) var(--ease-arc) both; }
+}
+@keyframes orb-behind { from { offset-distance: 3%; } to { offset-distance: 47%; } }
+@keyframes orb-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* A finished picture with one pass of light over it. */
+.orb-pass { position: relative; display: block; }
+.orb-pass > img { width: 100%; height: auto; }
+.orb-pass > canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.orb-pass > canvas[data-on] { opacity: 1; }
+
+/* Controls are round. A line of light crosses once when a hand arrives. */
+.orb-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-height: 3rem;
+  padding: 0.55rem 1.45rem;
+  overflow: clip;
+  border: 1px solid transparent;
+  border-radius: var(--radius-round);
+  font-size: var(--text-ui);
+  font-weight: 540;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--time-touch), color var(--time-touch), border-color var(--time-touch);
+}
+.orb-button:focus-visible { border-radius: var(--radius-round); }
+.orb-button[data-size='small'] { min-height: 2.5rem; padding: 0.35rem 1.05rem; font-size: 0.875rem; }
+.orb-button[data-tone='action'] { background: var(--action); color: var(--action-ink); }
+.orb-button[data-tone='line'] { border-color: var(--edge); color: var(--ink); }
+.orb-button[data-tone='quiet'] { padding-inline: 0.9rem; color: var(--ink-soft); }
+.orb-button[data-tone='danger'] { background: var(--danger); color: var(--danger-ink); }
+.orb-button:is(:disabled, [aria-disabled='true'], [data-disabled]) { opacity: 0.45; cursor: not-allowed; }
+.orb-button::after {
+  content: '';
+  position: absolute;
+  inset: -40% -20%;
+  background: linear-gradient(calc(90deg + var(--light)), transparent 44%, color-mix(in oklab, var(--pearl) 60%, white) 50%, transparent 56%);
+  mix-blend-mode: soft-light;
+  translate: -90% 0;
+  pointer-events: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .orb-button[data-tone='action']:hover { background: var(--action-hover); }
+  .orb-button[data-tone='line']:hover { border-color: var(--ink); }
+  .orb-button[data-tone='quiet']:hover { color: var(--ink); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .orb-button:hover::after { translate: 90% 0; transition: translate var(--time-arc) var(--ease-arc); }
+}
+
+/* Fields sit on a line, the way a form on paper does. */
+.orb-field { display: grid; gap: 0.35rem; }
+.orb-field label, .orb-field [data-slot='field-label'] { font-size: var(--text-ui); font-weight: 520; color: var(--ink); }
+.orb-field :is(input, textarea, select) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.7rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--edge);
+  border-radius: 0;
+  background: none;
+  color: var(--ink);
+  font-size: max(1rem, 16px);
+  line-height: 1.5;
+}
+.orb-field textarea { min-height: 7.5rem; resize: vertical; }
+.orb-field ::placeholder { color: var(--ink-faint); opacity: 1; }
+.orb-field :is(input, textarea):focus-visible { outline: none; border-bottom-color: var(--pearl-text); box-shadow: 0 1px 0 0 var(--pearl-text); }
+.orb-field :is(input, textarea):is([aria-invalid='true'], [data-invalid]) { border-bottom-color: var(--danger-text); }
+.orb-field [data-slot='field-description'] { font-size: var(--text-note); color: var(--ink-faint); }
+.orb-field [data-slot='field-error'] { font-size: var(--text-note); color: var(--danger-text); }
+.orb-field [data-slot='field-error']:empty { display: none; }
+
+/* Glass, for the few places where something really passes behind. Solid everywhere else. */
+.orb-glass {
+  background: linear-gradient(calc(90deg + var(--light)), color-mix(in oklab, var(--cool) 20%, transparent), transparent 42%), color-mix(in oklab, var(--raised) 58%, transparent);
+  border: 1px solid color-mix(in oklab, var(--ink) 20%, transparent);
+  border-top-color: color-mix(in oklab, var(--ink) 46%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(1.5);
+  backdrop-filter: blur(22px) saturate(1.5);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .orb-glass { background: var(--raised); } }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active) { .orb-glass { background: var(--raised); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* The sheet that carries a menu or a longer decision. */
+.orb-backdrop { position: fixed; inset: 0; z-index: 70; background: color-mix(in oklab, var(--sunken) 66%, transparent); }
+.orb-sheet { position: fixed; inset: 0 0 0 auto; z-index: 71; width: min(100%, 27rem); padding: 1.25rem var(--gutter) max(2rem, env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; border-width: 0 0 0 1px; color: var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .orb-backdrop { transition: opacity var(--time-move); &:is([data-starting-style], [data-ending-style]) { opacity: 0; } }
+  .orb-sheet { transition: translate var(--time-move) var(--ease-settle), opacity var(--time-move); &:is([data-starting-style], [data-ending-style]) { translate: 2rem 0; opacity: 0; } }
+}
+
+@media (forced-colors: active) {
+  .orb-orbit-trail, .orb-orbit-second { stroke: Highlight; }
+  .orb-orbit-pearl { fill: Highlight !important; }
+  .orb-button { border-color: ButtonText; }
+}

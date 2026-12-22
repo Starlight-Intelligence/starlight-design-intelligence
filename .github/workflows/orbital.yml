@@ -1,0 +1,52 @@
+name: Orbital kit
+on:
+  push:
+    branches: ['agent/claude/orbital-kit']
+    paths: ['packages/orbital/**', '!packages/orbital/art/**', '!packages/orbital/docs/**', '.github/workflows/orbital.yml']
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['packages/orbital/**', '.github/workflows/orbital.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orbital-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults: { run: { working-directory: packages/orbital } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/orbital/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.local/share/pnpm/store
+            ~/.cache/ms-playwright
+          key: orbital-${{ hashFiles('packages/orbital/package.json') }}
+      - run: pnpm install --ignore-workspace ${{ hashFiles('packages/orbital/pnpm-lock.yaml') != '' && '--frozen-lockfile' || '--no-frozen-lockfile' }}
+      - run: node scripts/build-tokens.mjs --check
+      - run: pnpm test
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbital-check
+          include-hidden-files: true
+          retention-days: 14
+          path: |
+            packages/orbital/e2e/.shots
+            packages/orbital/e2e/.report
+            packages/orbital/e2e/.results
+            packages/orbital/pnpm-lock.yaml
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: orbital-site, path: packages/orbital/out, retention-days: 14, include-hidden-files: true }

@@ -70,6 +70,8 @@ export type Request = {
   ifNot: string
   /** Can it be taken back, and how. */
   undo: string
+  /** The words on the button that agrees, naming what happens. */
+  yes: string
   state: 'open' | 'approved' | 'declined' | 'changed'
 }
 
@@ -86,7 +88,7 @@ export type Version = { id: string; label: string; by: string; at: string; body:
 export type RunState = 'ready' | 'working' | 'needs-you' | 'checking' | 'paused' | 'done' | 'interrupted' | 'failed' | 'stopped'
 
 /** Said whenever work stops: what is safe, what did not happen, and what nobody knows yet. */
-export type Halt = { reason: string; kept: string; notDone: string; unknown?: string }
+export type Halt = { cause: 'person' | 'limit' | 'connection' | 'error'; reason: string; kept: string; notDone: string; unknown?: string }
 
 export type Run = {
   id: string

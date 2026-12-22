@@ -306,7 +306,7 @@ def scene_orbit():
 
 def scene_meridian():
     """Midnight Meridian: the ring standing over a still black floor."""
-    night((0.0011, 0.0021, 0.0043), 1.0, 0.13, 0.8)
+    night((0.0011, 0.0021, 0.0043), 1.0, 0.13, 0.32)
     at = (1.75, 0, 1.78)
     night_ring(2.35, 26, at)
     floor = principled("floor", **{"Base Color": (0.0016, 0.0026, 0.0048, 1), "Roughness": 0.19, "Specular IOR Level": 0.34})

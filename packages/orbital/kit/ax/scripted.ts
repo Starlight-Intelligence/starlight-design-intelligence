@@ -6,6 +6,7 @@ type Ask = {
   why: string
   ifNot: string
   undo: string
+  yes: string
   /** Built from the run at that moment, so an edited letter produces a different request. */
   intent: (run: Run) => Intent
   /** Shown once approved, before the outside world has answered. */
@@ -45,7 +46,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date() }: {
     const mine = turn
     const intent = item.intent(run)
     const print = (await fingerprint(intent)) ?? 'unavailable'
-    if (mine === turn) send({ type: 'ask', request: { id, by: item.by, intent, print, why: item.why, ifNot: item.ifNot, undo: item.undo, state: 'open' } })
+    if (mine === turn) send({ type: 'ask', request: { id, by: item.by, intent, print, why: item.why, ifNot: item.ifNot, undo: item.undo, yes: item.yes, state: 'open' } })
   }
 
   const play = () => {
@@ -54,7 +55,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date() }: {
     wait(beat.after, () => {
       const cost = beat.events.reduce((sum, e) => sum + (e.type === 'spend' ? e.amount : 0), 0)
       if (run.spent + cost > run.limit) {
-        send({ type: 'state', state: 'stopped', halt: { reason: 'The next step would pass your limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
+        send({ type: 'state', state: 'stopped', halt: { cause: 'limit', reason: 'The next step would pass your limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
         return
       }
       next++
@@ -99,12 +100,12 @@ export function scripted(script: Script, { pace = 1, now = () => new Date() }: {
     pause() {
       if (!active() || sending) return
       clearTimeout(timer)
-      send({ type: 'state', state: 'paused', halt: { reason: 'Paused by you', kept: kept(), notDone: 'Nothing is running and nothing was sent' } })
+      send({ type: 'state', state: 'paused', halt: { cause: 'person', reason: 'Paused by you', kept: kept(), notDone: 'Nothing is running and nothing was sent' } })
     },
     stop() {
       if ((!active() && run.state !== 'paused') || sending) return
       clearTimeout(timer)
-      send({ type: 'state', state: 'stopped', halt: { reason: 'Stopped by you', kept: kept(), notDone: 'Nothing was sent' } })
+      send({ type: 'state', state: 'stopped', halt: { cause: 'person', reason: 'Stopped by you', kept: kept(), notDone: 'Nothing was sent' } })
     },
     resume() {
       if (!['stopped', 'paused', 'interrupted'].includes(run.state)) return
@@ -116,8 +117,8 @@ export function scripted(script: Script, { pace = 1, now = () => new Date() }: {
       clearTimeout(timer)
       if (sending) send(...sending.ask.doing.flatMap((e): RunEvent[] => (e.type === 'step' ? [{ type: 'step', step: { ...e.step, state: 'unknown' } }] : [])))
       send({ type: 'state', state: 'interrupted', halt: sending
-        ? { reason: 'The connection dropped', kept: kept(), notDone: 'Nothing will be sent twice', unknown: `Whether this went through: ${sending.request.intent.action.toLowerCase()}` }
-        : { reason: 'The connection dropped', kept: kept(), notDone: 'Nothing was sent' } })
+        ? { cause: 'connection', reason: 'The connection dropped', kept: kept(), notDone: 'Nothing will be sent twice', unknown: `Whether this went through: ${sending.request.intent.action.toLowerCase()}` }
+        : { cause: 'connection', reason: 'The connection dropped', kept: kept(), notDone: 'Nothing was sent' } })
     },
     setLimit(amount) { send({ type: 'limit', amount }) },
     forget(id) { send({ type: 'forget', id }) },

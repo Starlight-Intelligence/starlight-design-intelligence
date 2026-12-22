@@ -1,0 +1,7 @@
+/* The whole kit in one import. Everything sits in layers, so a project's own styles always win. */
+@layer orbital.tokens, orbital.base, orbital.parts, orbital.ax, orbital.site;
+@import './tokens.css' layer(orbital.tokens);
+@import './base.css' layer(orbital.base);
+@import './parts.css' layer(orbital.parts);
+@import './ax.css' layer(orbital.ax);
+@import './site.css' layer(orbital.site);

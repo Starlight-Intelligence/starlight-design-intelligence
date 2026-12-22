@@ -103,6 +103,7 @@ export const LEASE: Script = {
         why: 'Notice has to arrive by 31 January. Posting now leaves time for an answer.',
         ifNot: 'Nothing is sent. The notice date is still 31 January.',
         undo: 'Once it is posted it cannot be called back.',
+        yes: 'Send it',
         intent: (run) => {
           const version = run.draft!.versions.at(-1)!
           return {

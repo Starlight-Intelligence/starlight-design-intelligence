@@ -8,17 +8,17 @@ import type { CSSProperties } from 'react'
  * path runs behind the centre: work you do not have to watch. The second half passes in
  * front of it: the part that needs you. A second orbit means someone else checked it.
  */
-export type OrbitState = 'ready' | 'working' | 'needs-you' | 'checking' | 'done' | 'verified' | 'interrupted' | 'failed' | 'stopped'
+export type OrbitState = 'ready' | 'working' | 'needs-you' | 'checking' | 'done' | 'verified' | 'paused' | 'interrupted' | 'failed' | 'stopped'
 
 const BACK = 'M12 95 C18 79 58 52 95 39 C117 31 130 33 130 43'
 const FRONT = 'M130 43 C130 57 93 86 55 101 C27 112 9 108 12 95'
 const LOOP = 'M12 95 C18 79 58 52 95 39 C117 31 130 33 130 43 C130 57 93 86 55 101 C27 112 9 108 12 95'
 const CENTRE = 'M64 8 C69 38 75 55 112 62 C75 68 70 84 64 114 C58 84 53 68 16 62 C53 55 59 38 64 8 Z'
 
-const REST: Record<OrbitState, number> = { ready: 0, working: 0.25, 'needs-you': 0.74, checking: 0.9, done: 1, verified: 1, interrupted: 0.32, failed: 0.32, stopped: 0.32 }
+const REST: Record<OrbitState, number> = { ready: 0, working: 0.25, 'needs-you': 0.74, checking: 0.9, done: 1, verified: 1, paused: 0.32, interrupted: 0.32, failed: 0.32, stopped: 0.32 }
 const WORDS: Record<OrbitState, string> = {
   ready: 'Ready', working: 'Working', 'needs-you': 'Waiting for you', checking: 'Being checked', done: 'Done',
-  verified: 'Done and checked', interrupted: 'Connection lost', failed: 'Stopped by an error', stopped: 'Stopped by you',
+  verified: 'Done and checked', paused: 'Paused', interrupted: 'Connection lost', failed: 'Stopped by an error', stopped: 'Stopped by you',
 }
 
 export type OrbitProps = {
