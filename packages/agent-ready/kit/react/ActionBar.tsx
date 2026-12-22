@@ -15,18 +15,20 @@ export type ActionBarProps = {
   journey: Journey
   intent: Intent
   ready?: boolean
+  /** Ends the sentence "Your agent wants to…", such as "place this order". */
+  ask: string
   /** Said next to the button when it cannot be pressed yet. */
   blocked?: string
 }
 
 /** The total, the button that commits, and the question for the person when an agent presses it. */
-export function ActionBar({ journey, intent, ready = true, blocked }: ActionBarProps) {
+export function ActionBar({ journey, intent, ask, ready = true, blocked }: ActionBarProps) {
   const { desk, waiting, last, status, press } = journey
   const notice = status === 'failed' ? 'That did not go through, and nothing was completed. Try again.' : last ? NOTICE[last] : undefined
   return (
     <div className="ar-bar" data-waiting={waiting ? '' : undefined}>
       <div className="ar-commit">
-        {intent.total ? <p className="ar-total"><span>Total</span><strong>{formatMoney(intent.total)}</strong></p> : <p className="ar-total" />}
+        {intent.total ? <p className="ar-total"><span>Total</span><strong>{formatMoney({ ...intent.total, per: undefined })}</strong>{intent.total.per ? <small>a {intent.total.per}</small> : null}</p> : <p className="ar-total" />}
         <Button className="ar-primary" disabled={!ready} data-agent-confirm={describe(intent)} onClick={press} pendingAnnouncement="Sending">
           {intent.action}
         </Button>
@@ -34,20 +36,23 @@ export function ActionBar({ journey, intent, ready = true, blocked }: ActionBarP
       {!ready && blocked ? <p className="ar-hint">{blocked}</p> : null}
       {/* Hidden from the agent: it can ask the question and cannot see or press the answer. */}
       <div data-agent-hidden aria-live="polite">
-        {waiting ? <Question intent={waiting} onApprove={(t) => desk.approve(t)} onDecline={() => desk.decline()} /> : null}
+        {waiting ? <Question intent={waiting} ask={ask} onApprove={(t) => desk.approve(t)} onDecline={() => desk.decline()} /> : null}
         {!waiting && notice ? <p className="ar-notice">{notice}</p> : null}
       </div>
     </div>
   )
 }
 
-function Question({ intent, onApprove, onDecline }: { intent: Intent; onApprove: (trusted: boolean) => boolean; onDecline: () => void }) {
+function Question({ intent, ask, onApprove, onDecline }: { intent: Intent; ask: string; onApprove: (trusted: boolean) => boolean; onDecline: () => void }) {
   const box = useRef<HTMLDivElement>(null)
   // Brings the question into view. Focus stays where it is, so a key press meant for a field cannot approve.
-  useEffect(() => box.current?.scrollIntoView({ block: 'nearest' }), [])
+  // The braces matter: newer browsers return a promise here, and React would take it for a cleanup function.
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: 'nearest' })
+  }, [])
   return (
     <div ref={box} className="ar-question" role="group" aria-label="Your agent needs an answer">
-      <p className="ar-ask">Your agent wants to {intent.action.charAt(0).toLowerCase() + intent.action.slice(1)}</p>
+      <p className="ar-ask">Your agent wants to {ask}</p>
       <dl>
         {intent.lines.map((l) => <div key={l.label}><dt>{l.label}</dt><dd>{l.value}</dd></div>)}
         {intent.total ? <div className="ar-sum"><dt>Total</dt><dd>{formatMoney(intent.total)}</dd></div> : null}

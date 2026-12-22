@@ -88,7 +88,7 @@ export function Account({ plans, currency, saved: initial, maxSeats, onComplete,
               <span>Email me product news</span>
               <Switch className="ar-switch" aria-label="Product news" checked={draft.news} onCheckedChange={(v) => setDraft((d) => ({ ...d, news: v }))}><SwitchThumb /></Switch>
             </div>
-            <ActionBar journey={journey} intent={intent} ready={changed} blocked="No changes to save." />
+            <ActionBar journey={journey} intent={intent} ask="save these changes" ready={changed} blocked="No changes to save." />
             <CloseAccount onClose={onClose} onClosed={() => setClosed(true)} />
           </>
         )}

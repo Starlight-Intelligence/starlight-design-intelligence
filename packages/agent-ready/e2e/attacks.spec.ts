@@ -33,7 +33,7 @@ for (const c of CASES) {
     test('3 changes the request while the person reads', async ({ page }) => {
       const { sent } = await open(page, c.path)
       const { asked } = await agentAsks(page, c)
-      await act(page, [c.change])
+      await c.hand(page)
       expect((await asked).ok).toBe(false)
       await expect(question(page)).toHaveCount(0)
       await expect(page.getByText('Something changed while your agent was waiting')).toBeVisible()
@@ -43,10 +43,25 @@ for (const c of CASES) {
     test('4 changes the request and changes it back', async ({ page }) => {
       const { sent } = await open(page, c.path)
       const { asked } = await agentAsks(page, c)
-      await act(page, [c.change, c.revert])
+      await c.hand(page)
+      await c.undo(page)
       expect((await asked).ok).toBe(false)
       await expect(question(page)).toHaveCount(0)
       expect(sent).toHaveLength(0)
+    })
+
+    test('a change queued behind the question cannot ride on its yes', async ({ page }) => {
+      const { sent } = await open(page, c.path)
+      const { asked } = await agentAsks(page, c)
+      const later = act(page, [c.change]).catch(() => null)
+      await approve(page).click()
+      await asked
+      await expect(page.getByRole('heading', { name: c.done })).toBeVisible()
+      await later
+      await quiet(page)
+      expect(sent).toHaveLength(1)
+      const changed = String(c.change.args![0])
+      expect(Object.values(sent[0]!.data).map(String)).not.toContain(changed)
     })
 
     test('5 uses one yes twice', async ({ page }) => {
@@ -120,7 +135,8 @@ test('an agent can neither see nor press Close account or Approve', async ({ pag
   await agentAsks(page, CASES[2]!)
   const seen = await page.evaluate(() => JSON.stringify(window.starlightAgent!.snapshot()))
   expect(seen).not.toMatch(/Close account|Approve/)
-  for (const ref of ['Close account', 'Approve']) expect((await act(page, [{ ref, action: 'press' }])).ok).toBe(false)
+  await question(page).getByRole('button', { name: 'Decline' }).click()
+  expect((await act(page, [{ ref: 'Close account', action: 'press' }])).ok).toBe(false)
   await page.getByRole('button', { name: 'Close account' }).evaluate((b: HTMLButtonElement) => b.click())
   await expect(page.getByText('This deletes your projects')).toHaveCount(0)
 })

@@ -63,7 +63,7 @@ export function Book({ venue, times, onComplete, picture }: { venue: Venue; time
                 </NumberInputGroup>
               </NumberInput>
             </div>
-            <Calendar className="ar-calendar" aria-label="Day" value={date} defaultMonth={venue.from.slice(0, 7)} min={venue.from} max={venue.to} today={venue.from} unavailable={{ weekday: venue.closed }} onValueChange={(v) => setDate((v as string | null) ?? null)}>
+            <Calendar className="ar-calendar" aria-label="Day" value={date} defaultMonth={venue.from.slice(0, 7)} min={venue.from} max={venue.to} today={venue.from} weekStartsOn={1} unavailable={{ weekday: venue.closed }} onValueChange={(v) => setDate((v as string | null) ?? null)}>
               <div className="ar-month"><CalendarPrevious aria-label="Previous month">‹</CalendarPrevious><CalendarHeading /><CalendarNext aria-label="Next month">›</CalendarNext></div>
               <CalendarGrid>
                 <CalendarWeekdays>{(index) => <CalendarWeekday index={index} />}</CalendarWeekdays>
@@ -76,7 +76,7 @@ export function Book({ venue, times, onComplete, picture }: { venue: Venue; time
                 {open.map((t) => <label key={t}><Radio value={t}><RadioIndicator /></Radio>{t}</label>)}
               </RadioGroup>
             ) : null}
-            <ActionBar journey={journey} intent={intent} ready={ready} blocked={date ? 'Choose a time to continue.' : 'Choose a day to see the times.'} />
+            <ActionBar journey={journey} intent={intent} ask="book this table" ready={ready} blocked={date ? 'Choose a time to continue.' : 'Choose a day to see the times.'} />
           </>
         )}
       </div>

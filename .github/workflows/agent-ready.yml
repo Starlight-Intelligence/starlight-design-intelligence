@@ -21,7 +21,7 @@ jobs:
         with: { package_json_file: packages/agent-ready/package.json }
       - uses: actions/setup-node@v4
         with: { node-version: '24' }
-      - run: pnpm install --no-frozen-lockfile && mkdir -p test-results && cp pnpm-lock.yaml test-results/
+      - run: pnpm install --no-frozen-lockfile
       - run: pnpm test
       - run: pnpm exec next typegen && pnpm typecheck
       - run: pnpm build
@@ -31,5 +31,7 @@ jobs:
         if: always()
         with:
           name: agent-ready-evidence
-          path: packages/agent-ready/test-results/
+          path: |
+            packages/agent-ready/test-results/
+            packages/agent-ready/pnpm-lock.yaml
           retention-days: 7

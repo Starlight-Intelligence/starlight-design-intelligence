@@ -19,11 +19,11 @@ export function Shell({ children }: { children: ReactNode }) {
     if (new URLSearchParams(location.search).get('look') === 'brand') setLook('brand')
   }, [])
   return (
-    <div className="shell" data-look={look}>
+    <div className="shell" data-look={look} data-scene={path === '/book' ? 'day' : undefined}>
       <header className="top">
         <Link href="/" className="mark">Agent-ready</Link>
         <nav aria-label="Journeys">{PAGES.map(([href, name]) => <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>{name}</Link>)}</nav>
-        <button type="button" onClick={() => setLook(look === 'glass' ? 'brand' : 'glass')}>{look === 'glass' ? 'Show plain look' : 'Show glass look'}</button>
+        <button type="button" onClick={() => setLook(look === 'glass' ? 'brand' : 'glass')}>{look === 'glass' ? 'Plain look' : 'Glass look'}</button>
       </header>
       <main>{children}</main>
     </div>

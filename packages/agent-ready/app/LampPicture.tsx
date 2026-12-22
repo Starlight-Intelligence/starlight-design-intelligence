@@ -1,23 +1,33 @@
-const TONES: Record<string, [string, string]> = { brass: ['#f4d592', '#9a6a26'], smoke: ['#93a1bd', '#333e58'], pearl: ['#ffffff', '#b4bfd4'] }
+const TONES: Record<string, [string, string, string]> = {
+  brass: ['#ffe9b3', '#c8964a', '#5e3b12'],
+  smoke: ['#aab6cd', '#56637f', '#1d2539'],
+  pearl: ['#ffffff', '#d6dce8', '#8d99b2'],
+}
 
+/** Drawn in code, so it recolours with the finish. Replace it with your own product photos. */
 export function LampPicture({ finish }: { finish: string }) {
-  const [light, dark] = TONES[finish] ?? ['#ffffff', '#b4bfd4']
+  const [light, mid, dark] = TONES[finish] ?? TONES.pearl!
   return (
-    <svg className="lamp" viewBox="0 0 440 470" role="img" aria-label={`Table lamp in ${finish}`}>
+    <svg className="lamp" viewBox="0 0 440 480" role="img" aria-label={`Table lamp in ${finish}`}>
       <defs>
-        <linearGradient id="tone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor={light} /><stop offset="1" stopColor={dark} /></linearGradient>
-        <radialGradient id="glow"><stop offset="0" stopColor="#ffdf9e" stopOpacity=".8" /><stop offset="1" stopColor="#ffdf9e" stopOpacity="0" /></radialGradient>
-        <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#ffe9bd" stopOpacity=".55" /><stop offset="1" stopColor="#ffe9bd" stopOpacity="0" /></linearGradient>
+        <linearGradient id="shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={dark} /><stop offset=".2" stopColor={mid} /><stop offset=".36" stopColor={light} /><stop offset=".6" stopColor={mid} /><stop offset="1" stopColor={dark} /></linearGradient>
+        <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity=".28" /><stop offset=".45" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".3" /></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stopColor="#ffdf9e" stopOpacity=".75" /><stop offset=".55" stopColor="#ffcf7d" stopOpacity=".2" /><stop offset="1" stopColor="#ffcf7d" stopOpacity="0" /></radialGradient>
+        <radialGradient id="bulb"><stop offset="0" stopColor="#fffdf5" /><stop offset=".6" stopColor="#ffeec4" /><stop offset="1" stopColor="#f7ca78" /></radialGradient>
+        <radialGradient id="pool"><stop offset="0" stopColor="#ffe7b5" stopOpacity=".85" /><stop offset="1" stopColor="#ffe7b5" stopOpacity="0" /></radialGradient>
       </defs>
-      <ellipse cx="220" cy="250" rx="218" ry="170" fill="url(#glow)" />
-      <path d="M78 226h284l58 204H20z" fill="url(#beam)" />
-      <ellipse cx="220" cy="432" rx="128" ry="13" fill="#000" opacity=".28" />
-      <rect x="211" y="214" width="18" height="200" rx="9" fill="url(#tone)" />
-      <path d="M128 430c0-17 38-28 92-28s92 11 92 28z" fill="url(#tone)" />
-      <path d="M66 228C66 122 132 54 220 54s154 68 154 174z" fill="url(#tone)" />
-      <path d="M98 204c5-62 42-108 96-122" fill="none" stroke="#fff" strokeOpacity=".6" strokeWidth="9" strokeLinecap="round" />
-      <ellipse cx="220" cy="228" rx="154" ry="17" fill="#fff3d2" />
-      <path d="M229 414c60 0 90 26 180 18" fill="none" stroke={dark} strokeWidth="5" strokeLinecap="round" />
+      <ellipse cx="220" cy="268" rx="220" ry="196" fill="url(#glow)" />
+      <ellipse cx="220" cy="440" rx="200" ry="26" fill="url(#pool)" />
+      <ellipse cx="220" cy="446" rx="118" ry="11" fill="#000" opacity=".35" />
+      <rect x="213" y="226" width="14" height="196" fill="url(#shade)" />
+      <path d="M112 436c0-13 48-22 108-22s108 9 108 22v5c0 7-48 11-108 11s-108-4-108-11z" fill="url(#shade)" />
+      <ellipse cx="220" cy="435" rx="108" ry="20" fill="url(#shade)" />
+      <ellipse cx="220" cy="430" rx="92" ry="14" fill="#fff" opacity=".22" />
+      <ellipse cx="220" cy="232" rx="162" ry="20" fill={dark} />
+      <ellipse cx="220" cy="233" rx="152" ry="16" fill="url(#bulb)" />
+      <path d="M58 232C58 128 128 62 220 62s162 66 162 170c0-11-72-20-162-20s-162 9-162 20z" fill="url(#shade)" />
+      <path d="M58 232C58 128 128 62 220 62s162 66 162 170c0-11-72-20-162-20s-162 9-162 20z" fill="url(#fall)" />
+      <path d="M212 62c0-8 3-13 8-13s8 5 8 13z" fill="url(#shade)" />
     </svg>
   )
 }

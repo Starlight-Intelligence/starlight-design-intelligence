@@ -6,7 +6,9 @@ import type { Receipt } from '../core/receipt'
 export function ReceiptCard({ receipt, title, again, onAgain }: { receipt: Receipt; title: string; again: string; onAgain: () => void }) {
   const { intent, by, reference, completedAt, fingerprint } = receipt
   const heading = useRef<HTMLHeadingElement>(null)
-  useEffect(() => heading.current?.focus({ preventScroll: true }), [])
+  useEffect(() => {
+    heading.current?.focus({ preventScroll: true })
+  }, [])
   return (
     <div className="ar-receipt">
       <h2 ref={heading} tabIndex={-1}>{title}</h2>

@@ -14,7 +14,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --import ./tests/resolve-ts.mjs --test \"tests/**/*.test.mjs\"",
+    "test": "node --test \"tests/**/*.test.mjs\"",
     "test:e2e": "playwright test",
     "registry:build": "shadcn build registry.json --output public/r"
   },

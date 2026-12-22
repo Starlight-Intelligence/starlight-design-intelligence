@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { ApprovalDesk, GRANT_MS, canonical, describe, formatMoney, isUnaltered, makeReceipt } from '../kit/core/index.ts'
+import './resolve-ts.mjs'
+
+// Loaded after the hook above, so the file also runs from the repository's own test command.
+const { ApprovalDesk, GRANT_MS, canonical, describe, formatMoney, isUnaltered, makeReceipt } = await import('../kit/core/index.ts')
 
 const intent = (quantity = 2) => ({
   journey: 'buy', action: 'Place order', lines: [{ label: 'Lamp', value: `${quantity}, smoke` }],

@@ -61,7 +61,9 @@ for (const c of CASES) {
         expect(await scan()).toEqual([])
         await agentAsks(page, c)
         expect(await scan()).toEqual([])
-        if (look === 'brand') await page.screenshot({ path: `test-results/shots/${c.name}-${info.project.name}-brand.png`, fullPage: true })
+        const day = page.locator('.ar-calendar [data-selected]').first()
+      if (await day.count()) expect(await day.evaluate((d) => getComputedStyle(d).backgroundColor)).not.toBe('rgba(0, 0, 0, 0)')
+      if (look === 'brand') await page.screenshot({ path: `test-results/shots/${c.name}-${info.project.name}-brand.png`, fullPage: true })
       })
     }
   })
@@ -114,7 +116,7 @@ test('the home page has three doors, in both looks', async ({ page }, info) => {
   await page.goto('/')
   await expect(page.getByRole('main').getByRole('link')).toHaveCount(3)
   await page.screenshot({ path: `test-results/shots/home-${info.project.name}.png`, fullPage: true })
-  await page.getByRole('button', { name: 'Show plain look' }).click()
+  await page.getByRole('button', { name: 'Plain look' }).click()
   await expect(page.locator('[data-look=brand]')).toBeVisible()
 })
 

@@ -68,7 +68,7 @@ export function Buy({ product, onComplete, picture }: { product: Product; onComp
               <span>Gift wrap, {formatMoney({ amount: product.giftWrap, currency: product.currency })}</span>
               <Switch className="ar-switch" aria-label="Gift wrap" checked={gift} disabled={soldOut} onCheckedChange={setGift}><SwitchThumb /></Switch>
             </div>
-            <ActionBar journey={journey} intent={intent} ready={!soldOut} blocked="Sold out for now." />
+            <ActionBar journey={journey} intent={intent} ask="place this order" ready={!soldOut} blocked="Sold out for now." />
           </>
         )}
       </div>
