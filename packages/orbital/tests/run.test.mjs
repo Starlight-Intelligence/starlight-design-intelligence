@@ -124,6 +124,14 @@ test('pause holds, stop ends, and both can be resumed', async () => {
   await until(r, openRequest)
 })
 
+test('a check that comes back late does not count for the version written since', () => {
+  const version = (id) => ({ type: 'draft', title: 'Letter', version: { id, label: id, by: 'You', at: '', body: id } })
+  const check = (of, state) => ({ type: 'check', check: { by: 'Second reader', of, state, notes: [] } })
+  const run = [version('v1'), check('v1', 'running'), version('v2'), check('v1', 'passed')].reduce(reduce, emptyRun('x', [], 1))
+  assert.equal(standing(run), 'out of date')
+  assert.equal(standing(reduce(run, check('v2', 'passed'))), 'checked')
+})
+
 test('an agent saying it is finished never counts as checked', () => {
   let run = reduce(emptyRun('x', [], 1), { type: 'answer', text: 'Yes.' })
   assert.equal(standing(run), 'own word')
