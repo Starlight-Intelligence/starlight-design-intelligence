@@ -23,7 +23,9 @@
 .orb-holds .orb-title { margin-top: 1.25rem; }
 @media (width < 56rem) {
   .orb-seal { grid-template-columns: minmax(0, 1fr); }
-  .orb-seal > .orb-approval { margin: -2.5rem 0 0 clamp(0rem, 5vw, 2rem); }
+  .orb-seal > .orb-approval { margin: -3.5rem 0 0 clamp(0rem, 5vw, 2rem); }
+  /* The sheet lies over the empty foot of the letter and says the fingerprint itself, so the line for it is only read aloud here. */
+  .orb-seal-text [data-slot='field-description'] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .orb-seal-text textarea.orb-letter-body { min-height: 19rem; padding-bottom: 5rem; }
 }
 

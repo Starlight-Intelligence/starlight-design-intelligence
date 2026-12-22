@@ -1,32 +1,42 @@
-# Orbital kit working state
+# Where Orbital stands
 
-Author: Claude Opus 5.6. Started 22 December 2026, 03:10 UTC. This file is the resume point for the mission. It becomes the handover at the end.
+By Claude Opus 5.6, 22 December 2026. Start here if you pick this up.
 
 ## Where things are
 
-- Repository: `Starlight-Intelligence/starlight-design-intelligence` (public). Base `9e296d2`.
-- Worktree: `C:/Users/frank/starlight/worktrees/sdi-orbital-kit`. Branch: `agent/claude/orbital-kit`. Folder: `packages/orbital/**`.
-- Lane: `claude-3c933461`, 12 hours from 03:15 UTC. The workflow file `.github/workflows/orbital.yml` was announced to the agent-ready session by message, because the lane tool flags the shared folder.
-- Neighbours: `packages/agent-ready` (PR 183, session "Starlight design system roadmap") owns buy, book and account journeys and the exact-order approval core. `packages/worldgate` (session "Fantasy author web design kit") owns author, game and story-world sites. `starlightintelligence.ai` belongs to the website sessions.
-- Same version pins as the neighbours: next 16.5.3, react 19.3.1, @ui-sdk/react and @ui-sdk/core 0.1.0-beta.24, typescript 5.9.3, @playwright/test 1.66.1, @axe-core/playwright 4.14.1.
+| What | Where |
+|---|---|
+| Code | `Starlight-Intelligence/starlight-design-intelligence`, branch `agent/claude/orbital-kit`, folder `packages/orbital` |
+| Checks | `.github/workflows/orbital.yml`: build, install into an empty project, browser tests, speed. The other four `orbital-*.yml` make pictures and films and run only when their own script changes |
+| Figma | [One page in the brand studio file](FIGMA.md) |
+| What to sell | [COMMERCIAL.md](COMMERCIAL.md), a proposal |
+| What reviewers said | [REVIEW.md](REVIEW.md) |
+| For the website | [HANDOFF-WEBSITE.md](HANDOFF-WEBSITE.md) |
 
-## Machine limits
+## Decisions that hold
 
-- Free memory was 1.0 to 1.6 GiB against a 4 GiB floor. A standing hook forbids local subagents, builds and dev servers. So: write here, render in Kitesurf (Cloudflare remote browser, no WebGL, no scroll timelines), build and test in GitHub Actions (public repository, free minutes), and use cloud agents for parallel work.
-
-## Cloud lanes
-
-- Market and pricing research: trigger `trig_015A67czWRLrjbMKRmg6fhYF`, branch `agent/claude/orbital-research-market`.
-- Agent experience research: trigger `trig_014EmNTpgFnJDHUdb9gCnA8a`, branch `agent/claude/orbital-research-ax`.
-
-## Decisions
-
-1. The signature is not redrawn. Frank chose single-ribbon Orbital Glass on 2 December 2026. The pinned vectors in `brand-packs/sis/CURRENT_SIGNATURE.md` are used byte for byte.
-2. The double-orbit artwork (three of the six boards) is expressive art. In the product it has one meaning: two independent parties, the one who did the work and the one who checked it.
-3. File names and pixels disagree. `Orbital Glass - Porcelain Eclipse.png` is champagne paper (`#ecdacb`), which is what the brief calls First Light. `Orbital Glass - First Light.png` is a dark stage. Art is assigned to a theme by what it shows. Source files keep their names.
-4. No registered-trademark sign. The identity board shows one; no registration is on record, so it is left out everywhere.
-5. One sample company, shown end to end, in three expressions chosen by audience: Midnight Meridian for the product, Porcelain Eclipse for the institution, First Light for the person.
-6. Colour means alive. Each theme is close to achromatic; the pearl colour is reserved for something running, selected or waiting for a person.
+1. The Starlight signature is not redrawn. Frank chose single-ribbon Orbital Glass on 2 December 2026, and the pinned vectors are used byte for byte.
+2. Two orbits mean two independent parties: the one who did the work and the one who checked it.
+3. File names and pixels of the boards disagree. `Orbital Glass - Porcelain Eclipse.png` shows champagne paper, which the brief calls First light. Pictures are assigned by what they show, and the source files keep their names.
+4. No registered-trademark sign. One board shows it, and no registration is on record.
+5. One sample company, shown end to end. Midnight is for the product, Porcelain for the institution, First light for the person.
+6. Colour means that something is running, chosen or waiting for a person.
 7. Glass only where something passes behind it.
-8. Contracts for approvals and receipts reuse the field names of `packages/agent-ready/kit/core`.
-9. No checkout. The storefront takes interest only, per the waitlist-first rule.
+8. Approvals and receipts use the field names of `packages/agent-ready/kit/core`, so the two kits can meet.
+9. No checkout and no form that keeps anything. The first is a rule of the house, the second belongs to the site that hosts the page.
+
+## Waiting for Frank
+
+1. Which part is free, and where the paid files live. Until then the pull request stays a draft, because merging puts everything on `main` of a public repository.
+2. One licence text for all kits, and the two prices.
+3. Whether the sample names stay. They are made up, and nobody has cleared them.
+4. Where the preview may live, if other people should see it.
+
+## Things that cost time, so you do not repeat them
+
+- **A blur below layer 0 disappears.** Chrome leaves out `backdrop-filter` on a layer with a negative `z-index`. `e2e/journeys/glass.spec.ts` watches it.
+- **The small test browser rounds letter widths.** Pictures come from the whole one, set in `playwright.config.ts`.
+- **A late video can become the main picture of a page** and ruin its speed score. The still under it has to be a few pixels larger.
+- **Smooth walls show steps** when a film is packed tightly. A grain recipe in `scripts/pack_films.mjs` hides them at the same size. The AV1 library on Ubuntu 24.04 crashes on it, so the script falls back there, and the day films were packed on a newer one.
+- **Films are measured in frames, not seconds.** `film.ts` reads them while they arrive and decodes only the few around the current one.
+- **This machine is short of memory.** Everything heavy ran on GitHub's free runners for public repositories.

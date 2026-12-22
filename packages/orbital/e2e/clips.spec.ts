@@ -58,6 +58,8 @@ class Camera {
     await this.page.clock.install({ time: new Date('2026-12-22T09:00:00') })
     await this.page.goto(path)
     await this.page.evaluate(() => document.fonts.ready)
+    // From here on time only passes when a frame is taken. Without this the page's own timers run on between two frames.
+    await this.page.clock.pauseAt(new Date('2026-12-22T09:01:00'))
     await this.page.addStyleTag({ content: '.orb-hold { visibility: hidden } html { scrollbar-width: none }' })
     // Lets the page arrive, fetch its films and finish its entrance before the first frame.
     for (let i = 0; i < 40; i++) { await this.page.clock.runFor(100); await this.page.waitForTimeout(40) }
@@ -210,13 +212,13 @@ for (const [name, tall, device] of [
   ['launch-tall', true, { viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true }],
 ] as const) {
   test(name, async ({ browser }) => {
-    test.setTimeout(1_200_000)
+    test.setTimeout(2_400_000)
     const page = await (await browser.newContext(device)).newPage()
     const c = new Camera(page, name, tall)
     await c.open('/')
     await c.hold(1.4)
     await c.ride(await c.place(page.locator('.orb-gate-mark'), 104), 4.8, 1, (t) => (1 - Math.cos(t * Math.PI)) / 2)
-    await c.hold(2.4, 2.8)
+    await c.hold(2.6, 1.7)
 
     const seal = page.locator('.orb-seal')
     const yes = page.getByRole('button', { name: 'Approve this letter' })
@@ -229,11 +231,11 @@ for (const [name, tall, device] of [
     await text.evaluate((e: HTMLTextAreaElement) => { const at = e.value.indexOf('48,000'); e.focus({ preventScroll: true }); e.setSelectionRange(at, at + 2) })
     await c.hold(0.45)
     for (const digit of '84') { await page.keyboard.type(digit); await c.hold(0.2) }
-    await c.hold(2.1)
+    await c.hold(1.7)
 
     const stage = page.locator('.orb-looks-stage')
     await c.ride(await c.place(stage, tall ? 96 : 84), 1.2)
-    await c.drag(stage, [0.36, 0.55, 0.2, 0.36], 2.6)
+    await c.drag(stage, [0.36, 0.54, 0.16, 0.36], 2.6)
     await c.hold(0.3)
 
     const rooms = page.locator('.orb-room')
