@@ -1,9 +1,9 @@
 import { type ProductConfig, handleJoin, handleState } from '@/app/waitlist/handler'
+import { isKvConfigured } from '@/app/waitlist/store'
 import registry from '@/data/products.graph.json'
 
 const products = registry.products as unknown as ProductConfig[]
-const open = Boolean(process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL)
-const closed = () => Response.json({ error: open ? 'We could not confirm your place. Send it again: the same address is only counted once.' : 'The list is not open yet, and nothing was saved. Please come back soon.' }, { status: 503 })
+const closed = () => Response.json({ error: isKvConfigured() ? 'We could not confirm your place. Send it again: the same address is only counted once.' : 'The list is not open yet, and nothing was saved. Please come back soon.' }, { status: 503 })
 
 /** Below the public threshold the size of the list stays private, so nothing that reveals it leaves here. */
 function quiet(body: object) {

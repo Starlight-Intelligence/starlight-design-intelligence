@@ -32,6 +32,8 @@ export interface DemandSignal {
   utm?: Record<string, string>
   position: number
   createdAt: string
+  /** Set when a known address updates its answers. createdAt stays the first join. */
+  updatedAt?: string
   consent: true
 }
 
