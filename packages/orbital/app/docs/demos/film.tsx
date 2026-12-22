@@ -10,7 +10,7 @@ export default function Demo() {
         alt="A white porcelain disc on a stone ledge, with a dark ring around it and one green pearl."
         moments={DAY}
         dark
-        end={<h2 className="orb-display" data-night="">Then the lamp goes on</h2>}
+        close={<h2 className="orb-display">Then the lamp goes on</h2>}
       >
         <h1 className="orb-display">One day of light</h1>
         <p className="orb-lead">Scroll in this window, as slowly as you like.</p>

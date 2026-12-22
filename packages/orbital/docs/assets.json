@@ -635,7 +635,7 @@
     },
     {
       "file": "public/orbital/film/sun-first.avif",
-      "sha256": "818afb51e53f9f1f6a2fcc4277d74a69073b78ff0bc80cd0b48f6c9d47f55d05",
+      "sha256": "ee2c2664a2100693f60ea601dbd1f3cb6d199ddfc7202ac0c26c9f250933a96b",
       "kind": "Film, rendered from our own Blender scene",
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
@@ -662,7 +662,7 @@
     },
     {
       "file": "public/orbital/film/sun.webm",
-      "sha256": "0fdeeb3c34e0dc0225e667ddb5d471262bac468e36f0505a0af02afddcd04898",
+      "sha256": "d4a9aa86edcca2b504eefecdb58654900a152696b0dee41aa7f0834ddf87018f",
       "kind": "Film, rendered from our own Blender scene",
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
@@ -685,6 +685,96 @@
       "goesOutWithTheKit": true,
       "because": "No mark in it, and the scene file goes with it",
       "from": "packages/orbital/art/films.py --film through --frame wide",
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/company.mp4",
+      "sha256": "f5d855959bb66e40d13ef3cb36d9deb1fd4d27366af73d424203ff59a97e9d81",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/company.webm",
+      "sha256": "df4c250ce13612f3b6f6351e4faf734fe1c220c3ffd49de21e2d2c0d777d5504",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/docs.mp4",
+      "sha256": "adac99f3760e851e090a2001aac2dd88fb508bf42fd3620cae4fb0fc67dfa86d",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/docs.webm",
+      "sha256": "393063e6991b7f4f5df511167e26525e6bc0570aa031c333079eb2686a03948c",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/founder.mp4",
+      "sha256": "199a32c9fa554b865916cb8f7290ace1fbef49bc5188888370efeffe531e1ce7",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/founder.webm",
+      "sha256": "7341672ce9d1daf51327d9710a3593178beb64bf7f3672587a5869c7947a6eac",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/private.mp4",
+      "sha256": "05bcb0675660e790ed04797def3df5eedf2e9cbdd118094ee5ed7781481abd1f",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/private.webm",
+      "sha256": "4ab007d96cadf7a9a2c9ad219ddd42d7eb6edc2c4fb091ef233e853484670695",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/workspace.mp4",
+      "sha256": "7f4c5947a82592873fc5031e4fc208ddc9af9097eecdda58f66619cdeeb430ca",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
+      "sourceSha256": null
+    },
+    {
+      "file": "public/orbital/clips/workspace.webm",
+      "sha256": "bbd3c2b7701d48355bcc9bcccc54b5ee73c7ee53c6d2d4626af260df913671ff",
+      "kind": "Recording of a page in this package",
+      "goesOutWithTheKit": false,
+      "because": "Only the page about the kit uses it",
+      "from": null,
       "sourceSha256": null
     },
     {

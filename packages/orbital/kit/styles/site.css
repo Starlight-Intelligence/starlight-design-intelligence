@@ -41,7 +41,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 }
 
 /* The crossing. The split runs along the ring's own long axis, so both halves meet at its two ends. */
-.orb-crossing { --ring: clamp(40rem, 86vw, 86rem); position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 100svh; margin-top: calc(-1 * var(--under)); padding-top: var(--under); overflow: clip; background: var(--ground); isolation: isolate; }
+.orb-crossing { --ring: min(clamp(40rem, 86vw, 86rem), 140svh); position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 100svh; margin-top: calc(-1 * var(--under)); padding-top: var(--under); overflow: clip; background: var(--ground); isolation: isolate; }
 .orb-crossing-stage { position: relative; display: grid; align-items: center; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
 .orb-crossing-title { position: relative; z-index: 1; font-size: clamp(3.5rem, 0.9rem + 8.9vw, 9.25rem); }
 .orb-crossing-title span { display: block; }
@@ -201,8 +201,8 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 /* One sheet with everything that is needed to say yes or no. */
 .orb-leaf { display: grid; gap: 1.4rem; width: min(100%, 38rem); padding: clamp(1.4rem, 3.2vw, 2.6rem); background: var(--raised); color: var(--ink); border-radius: var(--radius-cut); box-shadow: 1.1rem 2.6rem 4.5rem -2.4rem rgb(0 0 0 / 0.55); }
 .orb-leaf > .orb-approval { padding: 1.6rem 0 0; border-width: 1px 0 0; border-radius: 0; background: none; }
-.orb-last { display: grid; gap: clamp(3rem, 14svh, 8rem); }
-.orb-last > [data-night] { display: grid; gap: 1.1rem; max-width: 40rem; }
+/* A link to the sheet stops where the words above it can still be read. */
+.orb-leaf { scroll-margin-top: calc(62svh - 6.5rem); }
 .orb-last-when { font-size: var(--text-ui); font-weight: 520; }
 .orb-write { display: grid; gap: 2rem; max-width: 40rem; }
 .orb-write small { font-weight: 400; color: var(--ink-faint); }

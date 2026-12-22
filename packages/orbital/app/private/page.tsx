@@ -24,16 +24,14 @@ export default function Private() {
           alt="A white porcelain disc on a stone ledge, a dark ring around it and one green pearl. Morning light falls through a window onto the wall, and an unsigned page lies in front."
           moments={DAY}
           dark
-          end={(
-            <div id="hand" className="orb-last">
-              <div data-night="">
-                <p className="orb-last-when">Evening</p>
-                <h2 className="orb-display">One page is left for you</h2>
-                <p className="orb-lead">Nothing is paid, signed or sent until you say so.</p>
-              </div>
-              <Hand />
-            </div>
+          close={(
+            <>
+              <p className="orb-last-when">Evening</p>
+              <h2 className="orb-display">One page is left for you</h2>
+              <p className="orb-lead">Nothing is paid, signed or sent until you say so.</p>
+            </>
           )}
+          end={<Hand />}
         >
           <h1 className="orb-display">Everything you own. One page a day.</h1>
           <p className="orb-lead">A private office for one family, run by one named person and a team of AI analysts.</p>

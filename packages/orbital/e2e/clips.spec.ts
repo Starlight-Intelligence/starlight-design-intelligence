@@ -32,9 +32,9 @@ function setup() {
         await seeked
         for (const canvas of v.closest('.orb-crossing')?.querySelectorAll('canvas') ?? []) canvas.getContext('2d')?.drawImage(v, 0, 0, canvas.width, canvas.height)
       }
-      let hand = document.getElementById('hand')
+      let hand = document.getElementById('film-cursor')
       if (!hand && x >= 0) {
-        hand = Object.assign(document.createElement('div'), { id: 'hand', innerHTML: '<svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 2v21l5.6-5 3.6 8.4 4.2-1.8-3.6-8.2h7.6z" fill="#fff" stroke="#0b0d12" stroke-width="1.6" stroke-linejoin="round"/></svg>' })
+        hand = Object.assign(document.createElement('div'), { id: 'film-cursor', innerHTML: '<svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 2v21l5.6-5 3.6 8.4 4.2-1.8-3.6-8.2h7.6z" fill="#fff" stroke="#0b0d12" stroke-width="1.6" stroke-linejoin="round"/></svg>' })
         hand.style.cssText = 'position:fixed;left:0;top:0;z-index:999;pointer-events:none;transform-origin:3px 2px;filter:drop-shadow(0 3px 6px rgb(0 0 0 / .35))'
         document.body.append(hand)
       }
@@ -73,6 +73,17 @@ class Camera {
       await this.page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), this.top)
       await this.frame(speed)
     }
+  }
+  /** The same ride inside a column that scrolls by itself, down to its end. */
+  async slide(inside: Locator, seconds: number) {
+    const column = await inside.evaluateHandle((el) => {
+      let at: Element = el
+      while (at.parentElement && !(at.scrollHeight > at.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(at).overflowY))) at = at.parentElement
+      return at
+    })
+    const [from, to] = await column.evaluate((el) => [el.scrollTop, el.scrollHeight - el.clientHeight] as const)
+    const frames = Math.round(seconds * FPS)
+    for (let i = 1; i <= frames; i++) { await column.evaluate((el, top) => { el.scrollTop = top }, from + (to - from) * ease(i / frames)); await this.frame(1) }
   }
   async place(target: Locator, above = 110) { const box = await target.boundingBox(); return this.top + (box?.y ?? 0) - above }
   async press(target: Locator, seconds = 0.7) {
@@ -125,7 +136,7 @@ test('workspace', async ({ page }) => {
   await c.hold(0.4)
   await c.press(page.getByRole('button', { name: 'Keep this version' }), 0.8)
   await c.hold(0.7)
-  await c.ride(await c.place(page.locator('#yes'), 130), 1.2)
+  await c.slide(page.locator('#yes'), 1.3)
   await c.hold(2.4)
 })
 
@@ -133,9 +144,9 @@ test('private', async ({ page }) => {
   const c = new Camera(page, 'private')
   await c.open('/private/')
   await c.hold(0.9)
-  const end = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-film-end')!.offsetTop)
-  await c.ride(end, 8.2, 1, (t) => t + Math.sin(t * Math.PI * 2) * -0.06)
-  await c.hold(0.7)
+  const end = await page.evaluate(() => { const m = document.querySelector<HTMLElement>('.orb-film-moments')!; return m.offsetTop + m.offsetHeight - innerHeight })
+  await c.ride(end, 7.8, 1, (t) => t + Math.sin(t * Math.PI * 2) * -0.06)
+  await c.hold(0.9)
   const release = page.getByRole('button', { name: 'Release' })
   await c.ride(await c.place(release, 620), 1.5)
   await c.press(release, 0.9)

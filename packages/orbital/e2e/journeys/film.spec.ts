@@ -5,21 +5,33 @@ test('the day passes with the scroll and ends at the page that needs a signature
   await page.goto('/private/')
   await expect(page.locator('.orb-film')).toHaveAttribute('data-ready', '')
   await page.waitForTimeout(3000)
-  const track = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-film-end')!.offsetTop - innerHeight)
-  for (const [at, says] of [[0, 'Everything you own'], [0.26, 'Two quotes'], [0.5, 'A newspaper called'], [0.74, 'The farmhouse tenant'], [1, '']] as const) {
+  const track = await page.evaluate(() => { const m = document.querySelector<HTMLElement>('.orb-film-moments')!; return m.offsetTop + m.offsetHeight - innerHeight })
+  for (const [at, says] of [[0, 'Everything you own'], [0.26, 'Two quotes'], [0.5, 'A newspaper called'], [0.74, 'The farmhouse tenant'], [1, 'One page is left']] as const) {
     await jump(page, track * at)
     await page.waitForTimeout(900)
     if (says) await expect(page.getByText(says)).toBeInViewport()
     await page.screenshot({ path: `e2e/.shots/day-${String(Math.round(at * 100)).padStart(3, '0')}-${info.project.name}.png` })
   }
-  await page.getByRole('heading', { name: 'One page is left for you' }).evaluate((h) => h.scrollIntoView({ block: 'center', behavior: 'instant' }))
-  await page.waitForTimeout(900)
+  // The link in the bar stops where the words and the sheet share the window.
+  await page.evaluate(() => { location.hash = 'hand' })
+  await page.waitForTimeout(1600)
   await expect(page.locator('.orb-masthead')).toHaveAttribute('data-expression', 'meridian')
+  const words = page.getByRole('heading', { name: 'One page is left for you' })
+  const [above, sheet] = [await words.boundingBox(), await page.locator('.orb-leaf').boundingBox()]
+  expect(above!.y + above!.height).toBeLessThan(sheet!.y)
   await page.screenshot({ path: `e2e/.shots/day-night-${info.project.name}.png` })
   const release = page.getByRole('button', { name: 'Release' })
   await release.scrollIntoViewIfNeeded()
   await page.waitForTimeout(900)
   await page.screenshot({ path: `e2e/.shots/day-hand-${info.project.name}.png` })
+  // Once covered, the words stay covered: they never come out again below the sheet.
+  for (const more of [0.25, 0.5, 0.75]) {
+    await page.evaluate((by) => { const end = document.querySelector<HTMLElement>('.orb-film-end')!; scrollTo({ top: end.getBoundingClientRect().bottom + scrollY - innerHeight * by, behavior: 'instant' }) }, more)
+    await page.waitForTimeout(200)
+    const [w, s] = [await words.boundingBox(), await page.locator('.orb-leaf').boundingBox()]
+    expect(w!.y + w!.height).toBeLessThanOrEqual(s!.y + s!.height + 1)
+  }
+  await release.scrollIntoViewIfNeeded()
   await clean(page, '.orb-film-end')
   await release.click()
   await expect(page.getByText('this sheet would become the receipt')).toBeVisible()

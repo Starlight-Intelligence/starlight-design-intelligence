@@ -14,10 +14,10 @@
     "seconds": 12424
   },
   "files": {
-    "sun.webm": 129368,
+    "sun.webm": 203611,
     "sun.mp4": 876676,
     "sun-first.webp": 14112,
-    "sun-first.avif": 5395
+    "sun-first.avif": 7566
   },
   "derivation": "Frames compressed and joined by packages/orbital/scripts/pack_films.mjs",
   "agent": {

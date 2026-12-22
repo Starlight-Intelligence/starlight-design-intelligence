@@ -1,9 +1,11 @@
 /* The parts that show agents at work. Set in lines, not cards: one sheet, ruled. */
 
-.orb-run-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(1rem, 2vw, 1.75rem); }
-.orb-run-now { display: grid; gap: 0.2rem; }
+/* It looks at its own room and not at the window: with too little of it the controls take a line for themselves. */
+.orb-run-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem clamp(1rem, 2vw, 1.75rem); }
+.orb-run-now { display: grid; flex: 999 1 13rem; gap: 0.2rem; min-width: 0; }
 .orb-run-now .orb-title { font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem); }
-.orb-run-controls { display: flex; gap: 0.35rem; }
+.orb-run-controls { display: flex; flex: 1 0 auto; gap: 0.35rem; }
+.orb-run-controls > * { flex: 1 0 auto; }
 
 .orb-spend { display: grid; gap: 0.55rem; font-size: var(--text-ui); color: var(--ink-soft); }
 .orb-spend strong { color: var(--ink); font-weight: 560; }
@@ -114,9 +116,6 @@ textarea.orb-letter-body { width: 100%; min-height: 26rem; border: 0; resize: ve
   .orb-desk-body > :last-child { grid-column: 1 / -1; padding-inline: 0; border-inline-start: 0; border-top: 1px solid var(--line); }
 }
 @media (width < 46rem) {
-  .orb-run-head { grid-template-columns: auto minmax(0, 1fr); }
-  .orb-run-controls { grid-column: 1 / -1; }
-  .orb-run-controls > * { flex: 1; }
   .orb-desk-top { grid-template-columns: minmax(0, 1fr); }
   .orb-desk-body { grid-template-columns: minmax(0, 1fr); }
   .orb-desk-body > * { padding-inline: 0; }

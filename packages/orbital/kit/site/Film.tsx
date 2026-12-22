@@ -17,17 +17,19 @@ type Props = {
   id?: string
   /** The words of the first screen. */
   children: ReactNode
-  /** What rises over the last picture. Words that stand on a dark one carry `data-night`. */
-  end: ReactNode
-  /** Say so when the last picture is dark. The room behind `end` is then dark too, so it reads the same without the film. */
+  /** The words that stand on the last picture. */
+  close?: ReactNode
+  /** What rises over the last picture and covers those words. */
+  end?: ReactNode
+  /** Say so when the last picture is dark. The closing words are then light, and the room behind them is dark even without the film. */
   dark?: boolean
 }
 
 /** A film that stays in place and moves with the scroll, while short lines of text come and go beside it. */
-export function Film({ src, alt, moments, focus = 62, id, children, end, dark }: Props) {
+export function Film({ src, alt, moments, focus = 62, id, children, close, end, dark }: Props) {
   const section = useRef<HTMLElement>(null)
   const surface = useRef<HTMLCanvasElement>(null)
-  const last = useRef<HTMLDivElement>(null)
+  const middle = useRef<HTMLOListElement>(null)
 
   useEffect(() => {
     const host = section.current!, canvas = surface.current!
@@ -37,8 +39,8 @@ export function Film({ src, alt, moments, focus = 62, id, children, end, dark }:
     let gone = false
     let shown = 0, before = -1, then = 0
     host.dataset.ready = ''
-    // The film is over at the moment the last part starts to rise.
-    const track = () => last.current!.offsetTop - innerHeight
+    // The film is over where the moments are.
+    const track = () => middle.current!.offsetTop + middle.current!.offsetHeight - innerHeight
     const run = follow(host, track, (at, now) => {
       host.style.setProperty('--at', at.toFixed(4))
       const head = film?.head
@@ -89,7 +91,7 @@ export function Film({ src, alt, moments, focus = 62, id, children, end, dark }:
       </div>
       <div className="orb-film-flow">
         <div className="orb-film-words">{children}</div>
-        <ol className="orb-film-moments" id={id}>
+        <ol ref={middle} className="orb-film-moments" id={id}>
           {moments.map((m) => (
             <li key={m.when} style={{ '--when': m.at } as CSSProperties}>
               <div>
@@ -99,7 +101,14 @@ export function Film({ src, alt, moments, focus = 62, id, children, end, dark }:
             </li>
           ))}
         </ol>
-        <div ref={last} className="orb-film-end" data-dark={dark || undefined}><div>{end}</div></div>
+        {(close || end) && (
+          <div className="orb-film-end" data-dark={dark || undefined}>
+            <div>
+              {close && <div className="orb-film-close"><div>{close}</div></div>}
+              {end && <div className="orb-film-over">{end}</div>}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

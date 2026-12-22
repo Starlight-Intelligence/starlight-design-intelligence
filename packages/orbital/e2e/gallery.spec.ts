@@ -27,7 +27,7 @@ for (const [name, path] of Object.entries({ store: '/', company: '/company/', pr
   test(`share picture of ${name}`, async ({ browser }) => {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 })
     await page.goto(path)
-    await page.addStyleTag({ content: '.orb-masthead-end, .orb-row, .orb-hold { visibility: hidden }' })
+    await page.addStyleTag({ content: '.orb-masthead-end, .orb-row, .orb-hold, .orb-crossing-foot, :is(.orb-film-words, .orb-stage) .orb-button { visibility: hidden }' })
     await page.waitForTimeout(3600)
     await page.screenshot({ path: `e2e/.shots/share-${name}.png` })
   })
