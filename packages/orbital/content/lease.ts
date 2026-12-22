@@ -49,8 +49,8 @@ export const LEASE: Script = {
   limit: 6,
   currency: 'EUR',
   memory: [
-    { type: 'remember', memory: { id: 'yes', text: 'Anything posted, signed or paid needs your yes', from: 'You said so', learned: '3 November 2026', keeps: 'this desk', used: 31 } },
-    { type: 'remember', memory: { id: 'english', text: 'Letters go out in English', from: 'You said so', learned: '3 November 2026', keeps: 'this desk', used: 12 } },
+    { type: 'remember', memory: { id: 'yes', text: 'Anything posted, signed or paid needs your yes', from: 'You said so', learned: '3 November 2026', keeps: 'this workspace', used: 31 } },
+    { type: 'remember', memory: { id: 'english', text: 'Letters go out in English', from: 'You said so', learned: '3 November 2026', keeps: 'this workspace', used: 12 } },
   ],
   beats: [
     { after: 500, events: [
@@ -126,7 +126,7 @@ export const LEASE: Script = {
         recheck: [{ type: 'step', step: { id: 'post', by: 'writer', title: 'Asking the post office whether it has the letter', asked: 'Looked up by receipt, so it cannot be sent twice', state: 'running' } }],
         done: [
           { type: 'step', step: { id: 'post', by: 'writer', title: 'Handed the letter to the post office', asked: 'Registered, signed for on arrival', result: 'Accepted for delivery', state: 'done' } },
-          { type: 'remember', memory: { id: 'cap', text: 'Maasbrug went over the cap twice. Check every January invoice against clause 6.3', from: 'Learned from this question', learned: TODAY, keeps: 'this desk', used: 0 } },
+          { type: 'remember', memory: { id: 'cap', text: 'Maasbrug went over the cap twice. Check every January invoice against clause 6.3', from: 'Learned from this question', learned: TODAY, keeps: 'this workspace', used: 0 } },
           { type: 'state', state: 'done' },
         ],
         declined: [

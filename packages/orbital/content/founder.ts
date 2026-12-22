@@ -7,10 +7,10 @@ export const PLACES = [
   { href: '#now', label: 'Now' },
   { href: '#writing', label: 'Writing' },
 ]
-export const HELLO = { href: '#hello', label: 'Say hello' }
+export const HELLO = { href: '#hello', label: 'Write to me' }
 
 export const LETTER: Page = {
-  title: 'To whoever signs things',
+  title: 'To anyone who signs things for a living',
   note: '9 December 2026',
   clauses: [
     { id: 'signed', text: 'For eleven years I signed what people put in front of me. Leases, loans, two acquisitions, a great many software contracts. I read the first page and the last page, as everyone does, and trusted that somebody had read the middle.' },

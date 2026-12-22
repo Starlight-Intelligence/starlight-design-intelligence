@@ -3,28 +3,27 @@ import type { Intent, Party, RunEvent } from '../kit/ax/contracts'
 /** The private side of the sample company. Written for someone who is short of time and careful with words. */
 export const OFFICE = 'Caldane Private'
 export const ROOMS = [
-  { href: '#week', label: 'A week' },
-  { href: '#room', label: 'Discretion' },
+  { href: '#day', label: 'A day' },
+  { href: '#between', label: 'Discretion' },
   { href: '#hand', label: 'Your signature' },
 ]
 export const LETTER_TO = { href: '#write', label: 'Write to us' }
 
-export const WEEK = [
-  { day: 'Monday', matter: 'A foundation asks for support', work: 'The desk reads five years of its accounts and leaves you the three questions worth asking.', end: 'You asked two of them' },
-  { day: 'Tuesday', matter: 'The tenant of the farmhouse wants to leave early', work: 'It finds the clause, works out what leaving costs each side, and drafts a fair reply.', end: 'Sent after your yes' },
-  { day: 'Wednesday', matter: 'Two quotes for the same roof, one 40 percent higher', work: 'Four lines explain the whole difference. They are shown side by side, with a note on which matter.', end: 'You chose the higher one' },
-  { day: 'Thursday', matter: 'A newspaper calls', work: 'It collects what is already public, so you know what they know before anyone calls back.', end: 'Nobody called back' },
-  { day: 'Friday', matter: 'Nothing waits for you', work: 'The week is filed. Every page that was opened, every note that was kept and every letter that went out is in the record.', end: 'Yours to read, or not' },
+/** One day, told by the light in the room. `at` is the moment in the film, from 0 to 1. The evening belongs to the decision itself. */
+export const DAY = [
+  { at: 0.26, when: 'Morning', what: 'Two quotes for the same roof. Four lines explain the difference.' },
+  { at: 0.5, when: 'Noon', what: 'A newspaper called. You already know what they know.' },
+  { at: 0.74, when: 'Afternoon', what: 'The farmhouse tenant has a fair reply. You read it first.' },
 ]
 
 export const PROMISES = [
-  { say: 'Your papers stay where they are', how: 'The desk reads them in your own vault and keeps no copy. The list of who opened what belongs to you.' },
-  { say: 'Two people know your name', how: 'The person who runs your desk, and one who can stand in. Both are named in the agreement.' },
-  { say: 'Nothing you say teaches a machine', how: 'It is written into the contract, and every model provider we use is listed there by name.' },
-  { say: 'You can close the desk in a day', how: 'You receive the notes, the letters and the record. What we held is deleted, and you get the proof.' },
+  { say: 'Your papers stay in your vault', how: 'The analysts read them there and keep no copy. You hold the list of who opened what.' },
+  { say: 'Two people know your name', how: 'The one who runs your office, and one who can stand in. Both are named in the agreement.' },
+  { say: 'Nothing you say trains a model', how: 'It is written into the contract, with every model provider listed by name.' },
+  { say: 'You can leave in a day', how: 'You take the notes, the letters and the record. We delete the rest and send you the proof.' },
 ]
 
-const PEOPLE: Party[] = [{ id: 'desk', name: 'Your desk', does: 'Prepares, never decides', kind: 'agent' }]
+const PEOPLE: Party[] = [{ id: 'office', name: 'Your office', does: 'Prepares, never decides', kind: 'agent' }]
 const ROOF: Intent = {
   journey: 'payments',
   action: 'Release the second payment for the roof',
@@ -42,6 +41,6 @@ export const HAND: { parties: Party[]; events: RunEvent[] } = {
     { type: 'begin', question: 'Is the second payment for the roof due?' },
     { type: 'answer', text: 'Yes. The inspector signed off the slate on 4 December, and the contract releases the second part on that day.' },
     { type: 'check', check: { by: 'Second reader', of: 'answer', state: 'passed', notes: ['The amount matches clause 4 of the contract.'] } },
-    { type: 'ask', request: { id: 'roof', by: 'desk', intent: ROOF, print: 'b5bd7af1e921054dd0dd9a8468aa37cc9079cdcd76ef7a3abc72260a9db31bf9', why: 'The contract releases this part once the slate has been inspected. It was, on 4 December.', ifNot: 'Nothing is paid. The next reminder is on 11 December.', undo: 'A payment can be recalled until 17:00 on the same day.', yes: 'Release', state: 'open' } },
+    { type: 'ask', request: { id: 'roof', by: 'office', intent: ROOF, print: 'b5bd7af1e921054dd0dd9a8468aa37cc9079cdcd76ef7a3abc72260a9db31bf9', why: 'The contract releases this part once the slate has been inspected. It was, on 4 December.', ifNot: 'Nothing is paid. The next reminder is on 11 December.', undo: 'A payment can be recalled until 17:00 on the same day.', yes: 'Release', state: 'open' } },
   ],
 }

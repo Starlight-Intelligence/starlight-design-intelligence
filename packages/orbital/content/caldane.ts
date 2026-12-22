@@ -9,19 +9,19 @@ export const PLACES = [
   { href: '/company/about/', label: 'Company' },
   { href: '/private/', label: 'Private office' },
 ]
-export const ACTION = { href: '/company/contact/', label: 'Ask for a desk' }
+export const ACTION = { href: '/company/contact/', label: 'Ask one question' }
 
 export const FOOTER = [
-  { title: 'Desk', places: [{ href: '/company/product/', label: 'How it works' }, { href: '/company/pricing/', label: 'Pricing' }, { href: '/workspace/', label: 'Open the workspace' }] },
+  { title: 'Product', places: [{ href: '/company/product/', label: 'How it works' }, { href: '/company/pricing/', label: 'Pricing' }, { href: '/workspace/', label: 'Open the workspace' }] },
   { title: 'Company', places: [{ href: '/company/about/', label: 'About' }, { href: '/private/', label: 'Private office' }, { href: '/company/contact/', label: 'Contact' }] },
 ]
 
 export const STAGES: Stage[] = [
-  { name: 'Ask', state: 'ready', label: 'Ready for a question', text: 'Write the question the way you would to a colleague. The desk answers with a plan, the files it will open and what it expects to cost. Nothing starts until you have seen that.' },
-  { name: 'Read', state: 'working', progress: 0.42, label: 'Reading', text: 'Agents open the files, the registers and the news. You do not have to watch. Every passage they keep is kept with its page and the date it was read.' },
-  { name: 'Draft', state: 'working', progress: 0.94, label: 'Drafting', text: 'The answer comes first and the reasoning under it, together with the letter, memo or booking that would act on it.' },
-  { name: 'Check', state: 'checking', label: 'Being checked', text: 'A second reader who did not see the work being made tries to break it. What it corrects is listed. Change anything afterwards and the check is marked out of date.' },
-  { name: 'Sign', state: 'needs-you', label: 'Waiting for you', text: 'Sending, paying and signing wait for you. You approve the exact text in front of you. If one word changes, it has to ask again.' },
+  { name: 'Ask', state: 'ready', label: 'Ready for a question', text: 'Write it the way you would to a colleague. You see the plan, the files and the cost before anything starts.' },
+  { name: 'Read', state: 'working', progress: 0.42, label: 'Reading', text: 'The contracts, the registers and the news. Every passage is kept with its page and its date.' },
+  { name: 'Draft', state: 'working', progress: 0.94, label: 'Drafting', text: 'The answer comes first, with the letter or memo that would act on it.' },
+  { name: 'Check', state: 'checking', label: 'Being checked', text: 'A second reader, who did not see the work being made, tries to break it.' },
+  { name: 'Sign', state: 'needs-you', label: 'Waiting for you', text: 'Sending, paying and signing wait for you. If one word changes, it asks again.' },
 ]
 
 export const FINDINGS: Finding[] = [
@@ -45,7 +45,7 @@ export const PAGE: Page = {
 }
 
 export const LIMITS = [
-  { title: 'Without asking', items: ['Opens the files you shared', 'Searches public registers and the news', 'Does the sums and shows the working', 'Drafts letters, memos and comparisons', 'Keeps notes that you can read and delete'] },
-  { title: 'Only after your yes', items: ['Sends or posts anything', 'Spends past the limit you set', 'Books, orders or signs', 'Writes to someone for the first time'] },
-  { title: 'Never', items: ['Works from a file you did not share', 'Calls its own work checked', 'Hides what it could not find', 'Keeps a note you deleted'] },
+  { title: 'On its own', items: ['Opens the files you shared', 'Searches registers and the news', 'Does the sums and shows them', 'Drafts letters and memos'] },
+  { title: 'With your yes', items: ['Sends or posts anything', 'Spends past your limit', 'Books, orders or signs', 'Writes to someone new'] },
+  { title: 'Never', items: ['Opens a file you did not share', 'Calls its own work checked', 'Hides what it could not find', 'Keeps a note you deleted'] },
 ]

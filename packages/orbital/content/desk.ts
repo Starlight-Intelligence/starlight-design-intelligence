@@ -2,7 +2,7 @@ import type { Party, RunEvent, Source } from '../kit/ax/contracts'
 import type { Script } from '../kit/ax/scripted'
 import { PARTIES, QUESTION } from './lease'
 
-/** The other questions on the sample desk. Each one is a plain list of events, so it replays to a real screen. */
+/** The other questions in the sample workspace. Each one is a plain list of events, so it replays to a real screen. */
 type Past = { id: string; title: string; when: string; limit: number; parties: Party[]; progress?: number; events: RunEvent[] }
 
 const src = (s: Source): RunEvent => ({ type: 'source', source: s })

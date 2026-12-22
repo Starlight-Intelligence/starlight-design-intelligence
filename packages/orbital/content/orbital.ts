@@ -1,35 +1,47 @@
 /** The words of Starlight's own page about the kit. Counts are worked out from the parts list, never typed. */
 export const VOICES = [
-  { id: 'meridian', name: 'Midnight', full: 'Midnight Meridian', use: 'For a product, and for work in progress.', ground: '#04070e', art: { src: '/orbital/art/midnight', sizes: [760, 1254], width: 1254, height: 1254 } },
-  { id: 'porcelain', name: 'Porcelain', full: 'Porcelain Eclipse', use: 'For an institution, and for private rooms.', ground: '#efede7', art: { src: '/orbital/art/porcelain', sizes: [720, 1122], width: 1122, height: 1402 } },
-  { id: 'first-light', name: 'First light', full: 'First Light', use: 'For one person speaking in their own name.', ground: '#ecdacb', art: { src: '/orbital/art/paper', sizes: [720, 1122], width: 1122, height: 1402 } },
+  { id: 'meridian', name: 'Midnight', full: 'Midnight Meridian', use: 'For a product and its launch.', ground: '#04070e' },
+  { id: 'porcelain', name: 'Porcelain', full: 'Porcelain Eclipse', use: 'For an institution or a private client.', ground: '#efede7' },
+  { id: 'first-light', name: 'First light', full: 'First Light', use: 'For one person and their own name.', ground: '#ecdacb' },
 ] as const
 export type VoiceId = (typeof VOICES)[number]['id']
 
 export const PLACES = [
+  { href: '/#working', label: 'Watch it work' },
+  { href: '/#looks', label: 'Looks' },
   { href: '/#sites', label: 'Sites' },
-  { href: '/#yes', label: 'Approval' },
-  { href: '/#box', label: 'In the box' },
   { href: '/docs/', label: 'Docs' },
 ]
-export const ACTION = { href: '/docs/', label: 'Read the docs' }
+export const ACTION = { href: '/#name', label: 'Put your name on it' }
+
+/** What people have to see before they trust an agent. Each heading stands over the part that shows it. */
+export const PROOF = ['It reads every page', 'It shows you the line', 'It waits for your yes'] as const
 
 export const SITES = {
-  company: { href: '/company/', title: 'A company that sells careful work', text: 'Caldane is a research desk staffed by agents. Five pages, with the product running on the first one, a price you can work out yourself, and a form that asks for one question.', open: 'Open the company site', alt: 'The Caldane home page. The headline Read everything, sign once is threaded through a blue glass ring on a dark ground.' },
-  workspace: { href: '/workspace/', title: 'A desk that people and agents share', text: 'Questions are sorted by who has to act. The answer keeps its sources beside it, and the letter waits under glass until somebody decides.', open: 'Open the workspace', alt: 'The Caldane workspace. A list of questions, an answer with its sources, and a letter with an approval sheet in front of it.' },
-  private: { href: '/private/', title: 'A private office', text: 'The same desk for one family, set on ivory and spoken quietly. A week from their side, and one sheet to sign.', open: 'Open the private office', alt: 'Caldane Private. A condensed headline on ivory beside a white glass ring that casts its shadow on a wall.' },
-  founder: { href: '/founder/', title: 'A founder with something to say', text: 'One letter in a serif, on champagne paper. Ask it a question and the line that answers lights up.', open: 'Open the founder site', alt: 'The site of Mara Elzinga. A serif headline on a warm ground beside a clear glass lens.' },
-  docs: { href: '/docs/', title: 'Documentation that runs', text: 'Every part works on its own page in all three voices, next to the code that made it and a line on when to leave it out.', open: 'Open the docs', alt: 'A documentation page showing a working part, with its code beside it.' },
+  company: { href: '/company/', title: 'Your company site', text: 'Home, product, pricing, about and contact. The product runs on the first page.', open: 'Open the company', alt: 'The Caldane home page. The headline Know before you sign is threaded through a glass ring on a dark ground.' },
+  workspace: { href: '/workspace/', title: 'The app behind it', text: 'Questions, sources, letters and approvals, for people and agents together.', open: 'Open the workspace', alt: 'The Caldane workspace. A list of questions, an answer with its sources, and a letter with an approval in front of it.' },
+  private: { href: '/private/', title: 'A private office', text: 'The light moves through one day and stops at the page that needs a signature.', open: 'Open the private office', alt: 'Caldane Private. Window light falls across a porcelain disc, with one unsigned page on the ledge.' },
+  founder: { href: '/founder/', title: 'A page of your own', text: 'A letter that answers. Readers ask, and the line that replies lights up.', open: 'Open the founder’s page', alt: 'The site of Mara Elzinga. A serif headline on warm paper beside a clear glass ring.' },
+  docs: { href: '/docs/', title: 'Docs with everything running', text: 'Every part, live, in all three looks, beside the code that made it.', open: 'Open the docs', alt: 'A documentation page showing a working part, with its code beside it.' },
 }
 
 export const HOLDS = [
-  { say: 'Checked means checked by someone else', how: 'When an agent says it is done, you see that as its own word. When the work changes after a check, the check goes out of date by itself.' },
-  { say: 'An estimate is drawn as an estimate', how: 'Expected, measured and allowed are three different marks. Work stops at the limit you set, keeps what it has, and asks.' },
-  { say: 'After a break, it says what nobody knows', how: 'If the line drops while a letter is on its way, the desk names what is unconfirmed and looks it up before it tries again.' },
-]
+  { state: 'verified', say: 'Checked by someone else', how: 'An agent that says it is done gets one ring. The second ring needs a second reader, and it goes away when the work changes.' },
+  { state: 'paused', say: 'Stopped at your limit', how: 'You set what a question may cost. At the limit it keeps what it has and asks.' },
+  { state: 'interrupted', say: 'Honest when the line drops', how: 'It names what nobody knows yet, and looks that up before it tries again.' },
+] as const
 
 export const TERMS = [
-  { title: 'What you get', items: ['The code itself, copied into your project', 'Three voices as variables for CSS, Tailwind and Figma', 'An agent layer with a typed contract and its tests', 'Every sample site, down to the words', 'The scene files behind the glass, ready to render again'] },
-  { title: 'What you bring', items: ['Your agents, through an adapter. One for the Vercel AI SDK is included', 'A server that checks the fingerprint before it acts', 'Your name, your words and your own mark'] },
-  { title: 'Left out on purpose', items: ['Charts, data tables and text editors, which others do better', 'Sign-in, payment and booking, which belong to a sister kit', 'A model, a key or a database. The samples run without them'] },
+  { title: 'You get', items: ['The code, copied into your project', 'Three looks for CSS, Tailwind and Figma', 'The agent parts, with their tests', 'Five sites, down to the words', 'The films, and the scenes they came from'] },
+  { title: 'You bring', items: ['Your agents, through one adapter', 'A server that checks each approval', 'Your name and your own mark'] },
+  { title: 'Better elsewhere', items: ['Charts, tables and text editors', 'Sign-in, payment and booking', 'Models, keys and databases'] },
+]
+
+export const ASKED = [
+  { q: 'Do I own the code?', a: 'It is copied into your project and every line is yours to change. It stands on React, and on Vercel’s UI SDK for the controls. No script of ours runs on your site.' },
+  { q: 'Will my site look like everyone else’s?', a: 'You choose the look, the type and the light, and the scene files come with it. Change the glass or the angle, render again, and the film is yours alone.' },
+  { q: 'Does it work with the agents I already have?', a: 'Yes, through one adapter. The one for the Vercel AI SDK is included, and the contract behind it is plain TypeScript that any other agent can fill.' },
+  { q: 'Can I try it without a model?', a: 'Every sample runs without one. The cases are scripted, so you can design and test each moment, including the bad ones, before you connect anything.' },
+  { q: 'May I use the four-pointed star?', a: 'No, that is Starlight’s own mark. The ring, the pearl, the scenes and the films are there for you.' },
+  { q: 'When can I buy it?', a: 'It is not on sale yet. The licence and the price are being decided. Until then every page and every part is open for you to judge.' },
 ]

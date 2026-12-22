@@ -11,12 +11,31 @@ test('the first Tab offers a way past the menu', async ({ page }) => {
   await expect(page).toHaveURL(/#main$/)
 })
 
-test('arrow keys change the voice', async ({ page }) => {
-  await page.goto('/')
+test('arrow keys change the look of a part', async ({ page }) => {
+  await page.goto('/docs/approval/')
   await page.getByRole('radio', { name: 'Midnight' }).focus()
   await page.keyboard.press('ArrowRight')
   await expect(page.getByRole('radio', { name: 'Porcelain' })).toBeFocused()
-  await expect(page.locator('.orb-page')).toHaveAttribute('data-expression', 'porcelain')
+  await expect(page.locator('.orb-demo')).toHaveAttribute('data-expression', 'porcelain')
+})
+
+test('a keyboard goes straight through the ring and never lands on something hidden', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-live', '')
+  let inside = 0
+  for (let i = 0; i < 30 && inside < 3; i++) {
+    await page.keyboard.press('Tab')
+    await page.waitForTimeout(260)
+    const now = await page.evaluate(() => {
+      const e = document.activeElement as HTMLElement
+      const { left, top, width, height } = e.getBoundingClientRect()
+      const hit = document.elementFromPoint(left + width / 2, top + height / 2)
+      return { name: e.textContent?.trim().slice(0, 40), beyond: !!e.closest('.orb-gate-beyond'), seen: !!hit && (e.contains(hit) || hit.contains(e)) }
+    })
+    expect(now.seen, `"${now.name}" has the focus but cannot be seen`).toBe(true)
+    if (now.beyond) inside++
+  }
+  expect(inside, 'the product behind the ring is reachable with Tab').toBe(3)
 })
 
 test('a letter can be approved without a mouse, and the focus is always visible', async ({ page }) => {
