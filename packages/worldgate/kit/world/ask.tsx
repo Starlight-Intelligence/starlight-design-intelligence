@@ -22,13 +22,14 @@ export function AskTheWorld({ endpoint, suggestions, onSource }: { endpoint: str
 
   const clear = () => {
     abort.current?.abort()
+    abort.current = null
     setAnswer('')
     setSources([])
     setAsked('')
     setState('idle')
   }
-  // An answer belongs to the step it was asked at. Going back a book must not leave it on the page.
-  useEffect(() => clear, [level])
+  // An answer belongs to the step it was asked at. It hides at any other step and returns with it.
+  useEffect(() => () => { if (abort.current) clear() }, [level])
   useEffect(() => { if (at.turn) box.current?.focus() }, [at.turn])
   const open = state !== 'idle' && at.level === level
 
@@ -56,9 +57,12 @@ export function AskTheWorld({ endpoint, suggestions, onSource }: { endpoint: str
         if (done) break
         setAnswer((a) => a + value)
       }
+      abort.current = null
       setState('done')
     } catch {
-      if (!control.signal.aborted) setState('failed')
+      if (control.signal.aborted) return
+      abort.current = null
+      setState('failed')
     }
   }
   const submit = (e: FormEvent) => {

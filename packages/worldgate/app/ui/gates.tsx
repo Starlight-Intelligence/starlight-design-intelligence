@@ -28,7 +28,10 @@ export function Gates() {
   const enter = (e: MouseEvent, gate: (typeof GATES)[number]) => {
     clearTimeout(timer.current)
     // A key press reports no click count. Those visitors go straight in.
-    if (e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (e.detail === 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setEntering(null)
+      return
+    }
     e.preventDefault()
     setEntering(gate.origin)
     timer.current = setTimeout(() => router.push(gate.href), 820)

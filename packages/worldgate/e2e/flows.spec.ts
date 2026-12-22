@@ -34,12 +34,15 @@ test('going back a book takes the answer away', async ({ page }) => {
 
 test('an agent can use the world page through the bridge', async ({ page }) => {
   await page.goto('/author/world')
+  await page.getByRole('button', { name: 'What is the Stair?' }).click()
+  await expect(page.locator('.wg-answer')).toContainText('nine thousand steps')
   await page.getByRole('button', { name: 'Watch it use this page' }).click()
   await expect(page.getByText('Opens Saltless, which has just appeared on the map.')).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Saltless' }).first()).toBeVisible()
   await page.getByRole('button', { name: 'Put it back' }).click()
   await expect(page.getByText('Your settings are back as they were.')).toBeVisible()
   await expect(page.getByRole('button', { name: 'Saltless' })).toHaveCount(0)
+  await expect(page.locator('.wg-answer')).toContainText('nine thousand steps')
 })
 
 test('putting it back also closes what the agent opened', async ({ page }) => {
