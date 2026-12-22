@@ -50,6 +50,18 @@ Two models from other makers saw the same 22 rows of pictures, desktop and phone
 
 Both want these kept: the private office that follows one day of light, the approval tied to the words, the one case that runs through all five sites, and the second reader.
 
+### Design, on the finished pages of commit `341693a`
+
+GPT-6.2 Sol, by OpenAI, played a senior designer who already pays for two libraries of effects. It saw the same rows of pictures, nine screens at full size and the words of six pages.
+
+**17 of 30**, and 3 of 10 for paying 199 euros instead of the next renewal. The bar for a release is 26, so this version is not ready to sell. In its own words: "I wouldn't buy Orbital for €199 because the approval demo is excellent, but after five minutes I still couldn't tell how much of the kit I could use in my own product."
+
+It wants the approval that falls away on the first screen, where a visitor can try it at once. Qwen had asked for the sample case there and we said no. Two reviewers from two makers now want the same, so that comes next. It also wants a second kind of work beside the lease, less scrolling on a phone, a clearer moment of decision, and a private office that shows its briefing sooner. None of this has been done yet.
+
+### The approval, next to the one in `packages/agent-ready`
+
+The sister kit had two rules that this one lacked. A script on the page could press the yes, and so could a finger that was already moving when the sheet appeared. Since commit `76699ac` the yes ignores both, and a browser test covers it.
+
 ### Code, by Codex on commit `bb330e6`
 
 Nine findings, all real, all fixed at the cause. The [pull request](https://github.com/Starlight-Intelligence/starlight-design-intelligence/pull/185) has them in full.

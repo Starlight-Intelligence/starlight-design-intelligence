@@ -43,6 +43,7 @@ export function Approval({ request, run, runtime, className }: Props) {
         <Button
           data-agent-confirm={`${intent.action}${intent.total ? ` for ${money(intent.total)}` : ''}`}
           disabled={!request.print || read !== words}
+          focusableWhenDisabled
           onClick={(press) => { if (press.nativeEvent.isTrusted) runtime.decide(request.id, request.print, 'approved') }}
         >
           {request.yes}{intent.total && <span className="orb-figures">{money(intent.total)}</span>}

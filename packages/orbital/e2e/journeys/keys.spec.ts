@@ -53,6 +53,7 @@ test('a letter can be approved without a mouse, and the focus is always visible'
     found = now.text.startsWith('Send it')
   }
   expect(found, 'the button that agrees is reachable with Tab').toBe(true)
+  await expect(page.getByRole('button', { name: /^Send it/ })).toBeEnabled()
   await page.keyboard.press('Enter')
   await expect(page.getByRole('region', { name: /^Receipt/ })).toBeVisible({ timeout: 10_000 })
 })
