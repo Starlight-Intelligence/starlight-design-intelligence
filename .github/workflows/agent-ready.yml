@@ -14,7 +14,7 @@ defaults:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -25,27 +25,4 @@ jobs:
       - run: pnpm test
       - run: pnpm exec next typegen && pnpm typecheck
       - run: pnpm build
-      - run: pnpm exec playwright install --with-deps chromium
-      - run: pnpm test:e2e
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: agent-ready-evidence
-          path: packages/agent-ready/test-results/
-          retention-days: 7
-  clean-install:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-        with: { package_json_file: packages/agent-ready/package.json }
-      - uses: actions/setup-node@v4
-        with: { node-version: '24', cache: pnpm, cache-dependency-path: packages/agent-ready/pnpm-lock.yaml }
-      # Runs the install test from the ZIP a buyer would download, not from this checkout.
-      - run: bash tests/package.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: agent-ready-kit-zip
-          path: packages/agent-ready/dist/
-          retention-days: 7
+      - run: pnpm registry:build

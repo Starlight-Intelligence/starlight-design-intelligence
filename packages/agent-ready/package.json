@@ -2,7 +2,7 @@
   "name": "@starlight/agent-ready",
   "version": "0.1.0",
   "private": true,
-  "description": "Three finished journeys an AI agent can operate, with an approval locked to one exact request and a receipt at the end.",
+  "description": "A Buy page an AI agent can operate, with an approval locked to one exact request and a receipt at the end.",
   "license": "UNLICENSED",
   "type": "module",
   "packageManager": "pnpm@10.18.0",
@@ -15,8 +15,6 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/**/*.test.mjs\"",
-    "test:e2e": "playwright test",
-    "test:clean": "bash tests/clean-install.sh",
     "registry:build": "shadcn build registry.json --output public/r"
   },
   "dependencies": {
@@ -27,8 +25,6 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.1",
-    "@playwright/test": "1.66.1",
     "@types/node": "^22.19.0",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",

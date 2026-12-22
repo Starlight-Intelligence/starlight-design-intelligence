@@ -6,8 +6,8 @@
     {
       "name": "agent-ready",
       "type": "registry:block",
-      "title": "Agent-ready journeys",
-      "description": "Buy, book and account journeys an AI agent can operate, with a person's approval locked to one exact request and a receipt at the end.",
+      "title": "Agent-ready Buy page",
+      "description": "A Buy page an AI agent can operate, with a person's approval locked to one exact request and a receipt at the end.",
       "dependencies": ["@ui-sdk/core@0.1.0-beta.24", "@ui-sdk/react@0.1.0-beta.24"],
       "files": [
         { "path": "kit/index.ts", "type": "registry:file", "target": "~/components/agent-ready/index.ts" },
@@ -21,11 +21,9 @@
         { "path": "kit/react/use-journey.ts", "type": "registry:file", "target": "~/components/agent-ready/react/use-journey.ts" },
         { "path": "kit/react/ActionBar.tsx", "type": "registry:file", "target": "~/components/agent-ready/react/ActionBar.tsx" },
         { "path": "kit/react/ReceiptCard.tsx", "type": "registry:file", "target": "~/components/agent-ready/react/ReceiptCard.tsx" },
-        { "path": "kit/journeys/Buy.tsx", "type": "registry:file", "target": "~/components/agent-ready/journeys/Buy.tsx" },
-        { "path": "kit/journeys/Book.tsx", "type": "registry:file", "target": "~/components/agent-ready/journeys/Book.tsx" },
-        { "path": "kit/journeys/Account.tsx", "type": "registry:file", "target": "~/components/agent-ready/journeys/Account.tsx" }
+        { "path": "kit/journeys/Buy.tsx", "type": "registry:file", "target": "~/components/agent-ready/journeys/Buy.tsx" }
       ],
-      "docs": "Import components/agent-ready/agent-ready.css once, in your root layout. The journeys follow your shadcn colours. Check prices again on your server before you charge."
+      "docs": "Import components/agent-ready/agent-ready.css once, in your root layout. The page follows your shadcn colours. Check prices again on your server before you charge."
     }
   ]
 }

@@ -2,13 +2,12 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { type ReactNode, useEffect, useState } from 'react'
+import { DAYLIGHT, PAGES } from '@/app/pages'
 import { getAgent } from '@/kit/index'
 
 declare global {
   interface Window { starlightAgent?: ReturnType<typeof getAgent> }
 }
-
-const PAGES = [['/buy', 'Buy'], ['/book', 'Book'], ['/account', 'Account']] as const
 
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname()
@@ -19,10 +18,10 @@ export function Shell({ children }: { children: ReactNode }) {
     if (new URLSearchParams(location.search).get('look') === 'brand') setLook('brand')
   }, [])
   return (
-    <div className="shell" data-look={look} data-scene={path === '/book' ? 'day' : undefined}>
+    <div className="shell" data-look={look} data-scene={DAYLIGHT.includes(path) ? 'day' : undefined}>
       <header className="top">
         <Link href="/" className="mark">Agent-ready</Link>
-        <nav aria-label="Journeys">{PAGES.map(([href, name]) => <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>{name}</Link>)}</nav>
+        <nav aria-label="Journeys">{PAGES.map(({ href, name }) => <Link key={href} href={href} aria-current={path === href ? 'page' : undefined}>{name}</Link>)}</nav>
         <button type="button" onClick={() => setLook(look === 'glass' ? 'brand' : 'glass')}>{look === 'glass' ? 'Plain look' : 'Glass look'}</button>
       </header>
       <main>{children}</main>

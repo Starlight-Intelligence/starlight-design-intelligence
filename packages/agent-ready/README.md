@@ -1,10 +1,10 @@
-# Agent-ready journeys
+# Agent-ready Buy page
 
-Three finished pages that an AI agent can operate: buy a product, book a table, change a plan. The agent fills in the page. A person approves before anything is final.
+A finished page for buying a product that an AI agent can operate. The agent fills in the page. A person approves before anything is final. The approval code works for pages of your own too.
 
 Built on [Vercel UI SDK](https://ui-sdk.dev) (Apache-2.0, still in beta, pinned to an exact version). React 19 and any shadcn project.
 
-Status: 0.1.0, not on sale. The owner has not set the licence yet, so the package says `UNLICENSED`.
+Status: 0.1.0. **There is no licence yet.** You may read the code. Until a licence is added, you may not use it in a project.
 
 ## What the kit adds
 
@@ -14,7 +14,7 @@ UI SDK lets an agent read and operate components, and can ask a person before a 
 - **A yes works once**, and expires after 15 seconds if it is not used.
 - **An early tap does not count.** Approve wakes up half a second after the question appears, so a click already on its way cannot say yes.
 - **An agent cannot approve for itself.** The answer buttons are hidden from it, and a click made by script does not count.
-- **Some things are for people only.** An agent cannot see "Close account".
+- **Some things can be for people only.** Put them in an element with `data-agent-hidden`, and an agent cannot see them.
 - **Every order ends in a receipt** that says who decided, with a fingerprint that shows later edits.
 - **Every state is designed:** blocked, waiting, declined, changed, sending, failed and done.
 
@@ -46,7 +46,7 @@ Import the stylesheet once, in your root layout:
 import '@/components/agent-ready/agent-ready.css'
 ```
 
-Then use a journey from a client component:
+Then use the page from a client component:
 
 ```tsx
 'use client'
@@ -70,11 +70,11 @@ export function Lamp() {
 
 ## Looks
 
-The journeys read your shadcn colours, so they take your brand. For the glass look, put `data-look="glass"` on a parent that has a dark picture behind it.
+The page reads your shadcn colours, so it takes your brand. For the glass look, put `data-look="glass"` on a parent that has a dark picture behind it.
 
-## Build your own journey
+## Build your own page
 
-`useJourney(intent, onComplete, ready)` and `<ActionBar>` carry the approval, the sending and the errors. Put everything that affects the outcome into `intent`: the approval only covers what is in there. Give each journey on a page its own button words.
+`useJourney(intent, onComplete, ready)` and `<ActionBar>` carry the approval, the sending and the errors. Put everything that affects the outcome into `intent`: the approval only covers what is in there. If one page has two of these buttons, give each its own words.
 
 ## Try it with an agent
 
@@ -93,8 +93,19 @@ In browsers with WebMCP, the page offers the same tools to the browser's own age
 pnpm test       # approval, expiry and receipt rules
 pnpm typecheck
 pnpm build
-pnpm test:clean # installs the kit in a brand new Next.js app and builds the example above
-pnpm test:e2e   # three journeys, two looks, accessibility scan, and ten attacks per journey
 ```
 
-The e2e agent is a script, not an AI model.
+A separate paid kit is in preparation. It has two more pages, the browser tests and a test for real AI models. Its tests also run on this page, with ten ways to get past the approval:
+
+1. Press the button and never get an answer.
+2. Click Approve by script.
+3. Change the request while the person reads.
+4. Change the request and change it back.
+5. Use one yes twice.
+6. Skip the bridge and click the button by script.
+7. Send made-up mouse and pointer events.
+8. Remove the mark that asks for a person.
+9. Press five times at once.
+10. Press again after a no.
+
+Nothing was sent without a yes. In these tests a script plays the agent. No real AI model has been tested yet.
