@@ -1,0 +1,73 @@
+'use client'
+import { type FormEvent, useRef, useState } from 'react'
+import { useProgress } from './spoiler'
+
+type Source = { id: string; name: string }
+
+/**
+ * Questions answered from your codex only. The reader's progress goes with the question and
+ * the server removes later chapters before it looks for an answer.
+ */
+export function AskTheWorld({ endpoint, suggestions, onSource }: { endpoint: string; suggestions: string[]; onSource?: (id: string) => void }) {
+  const { level, steps } = useProgress()
+  const [question, setQuestion] = useState('')
+  const [asked, setAsked] = useState('')
+  const [answer, setAnswer] = useState('')
+  const [sources, setSources] = useState<Source[]>([])
+  const [state, setState] = useState<'idle' | 'reading' | 'done' | 'failed'>('idle')
+  const abort = useRef<AbortController | null>(null)
+
+  const ask = async (q: string) => {
+    const text = q.trim()
+    if (!text) return
+    abort.current?.abort()
+    const control = new AbortController()
+    abort.current = control
+    setAsked(text)
+    setQuestion('')
+    setAnswer('')
+    setSources([])
+    setState('reading')
+    try {
+      const res = await fetch(endpoint, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ question: text, level }), signal: control.signal })
+      if (!res.ok || !res.body) throw new Error('failed')
+      setSources(JSON.parse(decodeURIComponent(res.headers.get('x-sources') ?? '%5B%5D')) as Source[])
+      const reader = res.body.pipeThrough(new TextDecoderStream()).getReader()
+      for (;;) {
+        const { done, value } = await reader.read()
+        if (done) break
+        setAnswer((a) => a + value)
+      }
+      setState('done')
+    } catch {
+      if (!control.signal.aborted) setState('failed')
+    }
+  }
+  const submit = (e: FormEvent) => {
+    e.preventDefault()
+    void ask(question)
+  }
+  return (
+    <section className="wg-ask" aria-label="Ask about this world">
+      <form onSubmit={submit}>
+        <label className="wg-field"><span>Ask about this world</span><input value={question} maxLength={240} onChange={(e) => setQuestion(e.target.value)} /></label>
+        <button type="submit" className="wg-button">Ask</button>
+      </form>
+      {state === 'idle' ? (
+        <ul className="wg-suggest">{suggestions.map((s) => <li key={s}><button type="button" onClick={() => void ask(s)}>{s}</button></li>)}</ul>
+      ) : (
+        <div className="wg-answer" aria-live="polite" aria-busy={state === 'reading'}>
+          <p className="wg-asked">{asked}</p>
+          {state === 'failed' ? <p>The answer did not arrive. Ask again in a moment.</p> : <p>{answer || 'Reading the codex'}</p>}
+          {sources.length > 0 && (
+            <p className="wg-see">From {sources.map((s, i) => (
+              <span key={s.id}>{i ? ', ' : ''}{onSource ? <button type="button" className="wg-link" onClick={() => onSource(s.id)}>{s.name}</button> : s.name}</span>
+            ))}</p>
+          )}
+          <button type="button" className="wg-link" onClick={() => { abort.current?.abort(); setState('idle') }}>Ask something else</button>
+        </div>
+      )}
+      <p className="wg-note">Answers stop at “{steps[level]}”, so nothing later is given away.</p>
+    </section>
+  )
+}
