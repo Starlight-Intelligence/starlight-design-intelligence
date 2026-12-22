@@ -1,0 +1,24 @@
+{
+  "asset": "lens-tall-1000.webp",
+  "provider": "Blender",
+  "model": "Blender 4.5.18 LTS Cycles CPU",
+  "prompt": null,
+  "generativeModel": null,
+  "scene": "packages/orbital/art/scenes.py --scene lens",
+  "render": {
+    "scene": "lens-tall",
+    "renderer": "Blender 4.5.18 LTS Cycles CPU",
+    "width": 1200,
+    "height": 2000,
+    "samples": 320,
+    "seconds": 455.9,
+    "lightAngle": 23.5,
+    "generativeModel": null
+  },
+  "sourceSha256": "42c84a054126e83d99bd4bea9255317d731de737fff344f9bd5a74ce17bcf90e",
+  "derivation": "Exposure and white balance matched to #ecdacb, then resized",
+  "agent": {
+    "coding_agent": "Claude Code"
+  },
+  "rights_status": "generated-owned"
+}
