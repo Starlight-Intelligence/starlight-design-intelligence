@@ -106,6 +106,8 @@ textarea.orb-letter-body { width: 100%; min-height: 26rem; border: 0; resize: ve
 .orb-desk-body > * + * { border-inline-start: 1px solid var(--line); }
 .orb-desk-body > :last-child { position: relative; isolation: isolate; padding-inline-end: 0; display: grid; gap: 1rem; align-content: start; }
 .orb-desk-quiet { color: var(--ink-faint); max-width: 22em; }
+.orb-desk-body > section > .orb-head { font-size: calc(clamp(1.75rem, 1.1rem + 1.5vw, 2.625rem) * var(--display-scale)); margin-bottom: 1.5rem; }
+.orb-desk-body > :last-child > .orb-head { margin-bottom: 0.5rem; }
 
 @media (width < 68rem) {
   .orb-desk-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }

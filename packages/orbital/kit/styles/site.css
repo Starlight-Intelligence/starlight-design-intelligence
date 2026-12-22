@@ -10,6 +10,9 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-picture { display: block; }
 .orb-picture > img { width: 100%; height: 100%; object-fit: cover; }
 
+.orb { --under: 0rem; }
+.orb:has(.orb-masthead) { --under: calc(4.75rem + env(safe-area-inset-top)); }
+@media (width < 56rem) { .orb:has(.orb-masthead) { --under: calc(4rem + env(safe-area-inset-top)); } }
 .orb-masthead-top { position: absolute; top: 0; height: 1.5rem; width: 1px; }
 .orb-masthead { --bar: 4.75rem; position: sticky; top: 0; z-index: 50; height: calc(var(--bar) + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
 .orb-masthead-row { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); align-items: center; max-width: calc(var(--measure) + 2 * var(--gutter)); height: 100%; margin-inline: auto; padding-inline: var(--gutter); }
@@ -21,7 +24,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-masthead nav a[aria-current] { box-shadow: inset 0 -1px 0 0 var(--ink); }
 .orb-masthead-menu { display: none; }
 /* The glass is a layer of its own, so nothing inside it is trapped by it. */
-.orb-masthead::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: color-mix(in oklab, var(--ground) 66%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--ink) 13%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
+.orb-masthead::before { content: ''; position: absolute; inset: 0; z-index: -1; opacity: 0; background: color-mix(in oklab, var(--ground) 84%, transparent); border-bottom: 1px solid color-mix(in oklab, var(--ink) 13%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.5); backdrop-filter: blur(20px) saturate(1.5); }
 .orb-masthead[data-over]::before { opacity: 1; }
 @media (prefers-reduced-transparency: reduce) { .orb-masthead::before { background: var(--ground); -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-reduced-motion: no-preference) { .orb-masthead::before { transition: opacity var(--time-move); } }
@@ -37,15 +40,15 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 }
 
 /* The crossing. The split runs along the ring's own long axis, so both halves meet at its two ends. */
-.orb-crossing { --ring: clamp(40rem, 86vw, 86rem); position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 100svh; margin-top: -4.75rem; padding-top: 4.75rem; overflow: clip; background: var(--ground); isolation: isolate; }
+.orb-crossing { --ring: clamp(40rem, 86vw, 86rem); position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 100svh; margin-top: calc(-1 * var(--under)); padding-top: var(--under); overflow: clip; background: var(--ground); isolation: isolate; }
 .orb-crossing-stage { position: relative; display: grid; align-items: center; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
-.orb-crossing h1 { position: relative; z-index: 1; font-size: clamp(3.5rem, 0.9rem + 8.9vw, 9.25rem); }
-.orb-crossing h1 span { display: block; }
-.orb-crossing h1 span + span { margin-inline-start: 40%; }
+.orb-crossing-title { position: relative; z-index: 1; font-size: clamp(3.5rem, 0.9rem + 8.9vw, 9.25rem); }
+.orb-crossing-title span { display: block; }
+.orb-crossing-title span + span { margin-inline-start: 40%; }
 .orb-ring { --far: polygon(0 0, 100% 0, 100% 27.6%, 0 77.9%); --near: polygon(0 77.8%, 100% 27.5%, 100% 100%, 0 100%); position: absolute; left: calc(59% - var(--ring) / 2); top: calc(53% - var(--ring) * 0.3125); width: var(--ring); aspect-ratio: 8 / 5; background: url('/orbital/art/ring-light.webp') center / 100% 100% no-repeat; mix-blend-mode: screen; pointer-events: none; }
 .orb-ring[data-side='far'] { z-index: 0; clip-path: var(--far); }
 .orb-ring[data-side='near'] { z-index: 2; clip-path: var(--near); }
-.orb-ring[data-tint] { background: #3f74e8; mix-blend-mode: multiply; -webkit-mask: url('/orbital/art/ring-shape.webp') center / 100% 100% no-repeat; mask: url('/orbital/art/ring-shape.webp') center / 100% 100% no-repeat; }
+.orb-ring[data-tint] { background: #7aa4ff; mix-blend-mode: multiply; -webkit-mask: url('/orbital/art/ring-shape.webp') center / 100% 100% no-repeat; mask: url('/orbital/art/ring-shape.webp') center / 100% 100% no-repeat; }
 .orb-ring[data-light] { --band: linear-gradient(calc(90deg + var(--light)), transparent 42%, #000 50%, transparent 58%); opacity: 0; filter: brightness(2.4) saturate(0.7); -webkit-mask: var(--band) 100% 0 / 300% 100% no-repeat; mask: var(--band) 100% 0 / 300% 100% no-repeat; }
 @media (prefers-reduced-motion: no-preference) {
   /* One pass of light, once, as the page arrives. */
@@ -59,11 +62,11 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-crossing-foot { position: relative; z-index: 3; display: grid; gap: 1.75rem; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: 0 var(--gutter) clamp(2rem, 6svh, 4.5rem); }
 .orb-crossing-foot > * { max-width: 28rem; }
 @media (width < 56rem) {
-  .orb-crossing { --ring: 168vw; margin-top: -4rem; padding-top: 4rem; }
-  .orb-crossing h1 { font-size: clamp(3.5rem, 17.2vw, 8rem); }
-  .orb-crossing h1 span + span { margin-inline-start: 0; }
+  .orb-crossing { --ring: 168vw; }
+  .orb-crossing-title { font-size: clamp(3.5rem, 17.2vw, 8rem); }
+  .orb-crossing-title span + span { margin-inline-start: 0; }
   .orb-ring { left: calc(54% - var(--ring) / 2); background-image: url('/orbital/art/ring-light-1100.webp'); }
-  .orb-ring[data-tint] { background: #3f74e8; -webkit-mask-image: url('/orbital/art/ring-shape-1100.webp'); mask-image: url('/orbital/art/ring-shape-1100.webp'); }
+  .orb-ring[data-tint] { background: #7aa4ff; -webkit-mask-image: url('/orbital/art/ring-shape-1100.webp'); mask-image: url('/orbital/art/ring-shape-1100.webp'); }
 }
 
 .orb-live { margin-top: var(--space-8); }
@@ -140,7 +143,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-footer nav a:hover { text-decoration: underline; }
 
 /* A picture that fills the first screen, with words on its quiet side. */
-.orb-stage { position: relative; display: grid; min-height: min(100svh, 68rem); margin-top: -4.75rem; padding-top: 4.75rem; overflow: clip; background: var(--ground); isolation: isolate; }
+.orb-stage { position: relative; display: grid; min-height: min(100svh, 68rem); margin-top: calc(-1 * var(--under)); padding-top: var(--under); overflow: clip; background: var(--ground); isolation: isolate; }
 .orb-stage-art { position: absolute; inset: 0; }
 .orb-stage-art > img { object-position: 80% 50%; }
 .orb-stage[data-night] .orb-stage-art { mix-blend-mode: screen; }
@@ -150,7 +153,7 @@ html:has(.orb-page[data-expression='first-light']) { background: #ecdacb; color-
 .orb-stage-words > h1 { max-width: min(100%, 37rem); }
 @media (width < 56rem) {
   /* The phone picture is composed for this: its upper half is empty and slides under the words. */
-  .orb-stage { grid-template-rows: auto auto; min-height: 0; margin-top: -4rem; padding-top: 4rem; }
+  .orb-stage { grid-template-rows: auto auto; min-height: 0; }
   .orb-stage-words { align-content: start; padding-block: 3.5rem 0; }
   .orb-stage-art { position: relative; grid-row: 2; margin-top: -56vw; -webkit-mask: linear-gradient(transparent, #000 34%); mask: linear-gradient(transparent, #000 34%); }
   .orb-stage-art > img { height: auto; aspect-ratio: 3 / 5; object-position: 50% 50%; }
