@@ -1,0 +1,39 @@
+{
+  "$schema": "https://frankx.ai/schemas/vis-provenance-sidecar.schema.json",
+  "schema_version": "1.0.0",
+  "asset": {
+    "asset_id": "sha256:024860381a43401c",
+    "media_type": "image",
+    "sha256": "024860381a43401c54310ed28b9bbd0a97afd7a9a406eb0c665e1ddcfcdebf4f",
+    "relative_path": "packages/worldgate/public/art/walkers.webp",
+    "derived_from_sha256": "2af7cc085bed4fdf73e3b65179d8d74d086a00fd7e8e50ecfa779a42cbc69758"
+  },
+  "generation": {
+    "provider": "google",
+    "model": "not recorded (Gemini app export)",
+    "prompt": "Not recorded. The owner supplied the finished picture on 2026-12-22.",
+    "negative_prompt": null,
+    "seed": null,
+    "settings": {
+      "edit": "Cropped and resized."
+    },
+    "output_paths": [
+      "[local file, not published]"
+    ],
+    "created_at": "2026-12-22T02:33:45Z"
+  },
+  "agent": {
+    "coding_agent": "claude-code",
+    "session_ref": null,
+    "summary": "Cut from an owner-supplied picture for the Worldgate templates"
+  },
+  "evaluation": {
+    "brand": "arcanea",
+    "status": "inspected-by-maker",
+    "notes": "Awaiting review by someone other than the maker"
+  },
+  "rights": {
+    "rights_status": "generated-owned",
+    "license": "Demo use only. Not licensed to kit buyers."
+  }
+}

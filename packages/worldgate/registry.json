@@ -1,0 +1,165 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "worldgate",
+  "homepage": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/packages/worldgate",
+  "items": [
+    {
+      "name": "worldgate",
+      "type": "registry:block",
+      "title": "Worldgate",
+      "description": "Story maps, a codex that hides spoilers, press kits, agent run logs and a crest maker, in four looks.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.24",
+        "@ui-sdk/react@0.1.0-beta.24"
+      ],
+      "files": [
+        {
+          "path": "kit/agent/agent-demo.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/agent/agent-demo.tsx"
+        },
+        {
+          "path": "kit/agent/bridge.ts",
+          "type": "registry:file",
+          "target": "~/components/worldgate/agent/bridge.ts"
+        },
+        {
+          "path": "kit/book/cover.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/book/cover.tsx"
+        },
+        {
+          "path": "kit/book/draft-progress.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/book/draft-progress.tsx"
+        },
+        {
+          "path": "kit/book/editions.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/book/editions.tsx"
+        },
+        {
+          "path": "kit/book/reading-order.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/book/reading-order.tsx"
+        },
+        {
+          "path": "kit/book/sampler.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/book/sampler.tsx"
+        },
+        {
+          "path": "kit/brand/crest-forge.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/brand/crest-forge.tsx"
+        },
+        {
+          "path": "kit/brand/crest-parts.ts",
+          "type": "registry:file",
+          "target": "~/components/worldgate/brand/crest-parts.ts"
+        },
+        {
+          "path": "kit/brand/crest.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/brand/crest.tsx"
+        },
+        {
+          "path": "kit/brand/sigil.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/brand/sigil.tsx"
+        },
+        {
+          "path": "kit/form/signup.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/form/signup.tsx"
+        },
+        {
+          "path": "kit/game/phase.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/game/phase.tsx"
+        },
+        {
+          "path": "kit/game/quiz.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/game/quiz.tsx"
+        },
+        {
+          "path": "kit/game/roster.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/game/roster.tsx"
+        },
+        {
+          "path": "kit/game/specs.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/game/specs.tsx"
+        },
+        {
+          "path": "kit/index.ts",
+          "type": "registry:file",
+          "target": "~/components/worldgate/index.ts"
+        },
+        {
+          "path": "kit/press/press-kit.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/press/press-kit.tsx"
+        },
+        {
+          "path": "kit/product/mandate.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/product/mandate.tsx"
+        },
+        {
+          "path": "kit/product/pricing.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/product/pricing.tsx"
+        },
+        {
+          "path": "kit/product/run-log.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/product/run-log.tsx"
+        },
+        {
+          "path": "kit/world/ask.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/ask.tsx"
+        },
+        {
+          "path": "kit/world/codex.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/codex.tsx"
+        },
+        {
+          "path": "kit/world/find.ts",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/find.ts"
+        },
+        {
+          "path": "kit/world/isle.ts",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/isle.ts"
+        },
+        {
+          "path": "kit/world/lineage.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/lineage.tsx"
+        },
+        {
+          "path": "kit/world/map.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/map.tsx"
+        },
+        {
+          "path": "kit/world/spoiler.tsx",
+          "type": "registry:file",
+          "target": "~/components/worldgate/world/spoiler.tsx"
+        },
+        {
+          "path": "kit/worldgate.css",
+          "type": "registry:file",
+          "target": "~/components/worldgate/worldgate.css"
+        }
+      ],
+      "docs": "Needs Next.js 16 and React 19. Import components/worldgate/worldgate.css once, then put data-world=\"castle\", \"forest\", \"city\" or \"gate\" on a wrapper. Load the fonts from app/fonts.ts in the template, or set --wg-display and --wg-body to your own."
+    }
+  ]
+}
