@@ -62,6 +62,28 @@ test('the closing words can be read when the film never comes', async ({ page })
   await clean(page, '.orb-film-close')
 })
 
+test('the closing words can be read when the film stops arriving half way', async ({ page }) => {
+  await page.addInitScript(() => {
+    const get = window.fetch
+    window.fetch = async (...ask) => {
+      const answer = await get(...ask)
+      if (!String(ask[0]).endsWith('.film')) return answer
+      const all = new Uint8Array(await answer.arrayBuffer())
+      return new Response(new ReadableStream({ start(out) { out.enqueue(all.slice(0, all.length * 0.3)) } }))
+    }
+  })
+  await page.goto('/private/')
+  const picture = page.locator('.orb-film-stage > canvas')
+  await expect(picture).toHaveAttribute('data-on', '', { timeout: 10_000 })
+  await page.evaluate(() => { location.hash = 'hand' })
+  await expect(page.locator('.orb-film-close > div')).toHaveCSS('opacity', '1')
+  await expect(picture).not.toHaveAttribute('data-on')
+  await expect(page.locator('.orb-film-stage img')).toBeHidden()
+  await clean(page, '.orb-film-close')
+  await jump(page, 0)
+  await expect(picture).toHaveAttribute('data-on', '')
+})
+
 test('a film for wide windows stops in a narrow one, and every film stops for people who want less motion', async ({ page }, info) => {
   test.skip(info.project.name !== 'desktop', 'this film only plays in wide windows')
   await page.goto('/founder/')

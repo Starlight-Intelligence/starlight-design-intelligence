@@ -51,7 +51,7 @@ export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, 
   let asked = false
   let soon = false
   let lost = false
-  // Tools whose last call did not work. A later call that does work clears it.
+  // Calls that did not work, each under exactly what was asked. Only the same request, done again and answered, clears one.
   const broken = new Map<string, string>()
   for (const message of messages) {
     if (message.role === 'user') { out.push({ type: 'begin', question: message.parts.filter((p) => p.type === 'text').map((p) => p.text).join(' ') }); open = asked = soon = lost = false; broken.clear(); continue }
@@ -71,8 +71,9 @@ export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, 
       // No result, and nothing is running any more: nobody knows whether it happened.
       const unknown = !live && said !== false && (part.state === 'input-available' || part.state === 'approval-responded')
       lost ||= unknown
-      if (part.state === 'output-error') broken.set(part.type, title)
-      if (part.state === 'output-available') broken.delete(part.type)
+      const request = part.type + canonical(part.input ?? null)
+      if (part.state === 'output-error') broken.set(request, title)
+      if (part.state === 'output-available') broken.delete(request)
       out.push({ type: 'step', step: {
         id: part.toolCallId,
         by: tool?.by ?? options.parties[0]?.id ?? 'agent',

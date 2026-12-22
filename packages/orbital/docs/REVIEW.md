@@ -68,6 +68,8 @@ Nine findings, all real, all fixed at the cause. The [pull request](https://gith
 
 Seven unit tests and four browser tests were added for these.
 
+Codex looked again, at commit `387fb45`, and found two edges of the fixes themselves, both P2 and both fixed: a failed call was cleared by a later success of the same tool with another request, and a film that stopped arriving half way left light words on a light picture. One browser test and one more case in a unit test cover them.
+
 Found in the same files while fixing them: a run that a person had stopped was announced as finished, two quick presses could answer one approval twice, and for a moment after a yes the page could say that the connection had dropped. All three are fixed. The first and the last need a live chat to see, so no test covers them yet.
 
 ### Code, by DeepSeek on commit `21c175f`
@@ -80,7 +82,6 @@ The page jumped when the approval appeared behind the ring, because a browser ca
 
 ## Still open
 
-1. A second look by Codex at the fixes above.
-2. A second round of design scores after the fixes.
-3. A person who uses a screen reader. The automatic checks pass, and they cannot tell whether it makes sense when spoken.
-4. Real phones. Every phone picture comes from Chromium at phone size.
+1. A second round of design scores after the fixes.
+2. A person who uses a screen reader. The automatic checks pass, and they cannot tell whether it makes sense when spoken.
+3. Real phones. Every phone picture comes from Chromium at phone size.

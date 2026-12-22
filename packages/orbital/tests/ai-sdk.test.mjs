@@ -72,12 +72,15 @@ test('a chat that is ready is not finished while a call has no result', () => {
   assert.equal(show({ messages: [user, letter('input-streaming')], status: 'ready' }).state, 'interrupted')
 })
 
-test('a call that failed is never announced as finished, unless a later one worked', () => {
+test('a call that failed is never announced as finished, unless the same request worked later', () => {
   const failed = { ...letter('output-error'), id: 'b' }
   const run = show({ messages: [user, failed], status: 'ready' })
   assert.equal(run.state, 'failed')
   assert.match(run.halt.unknown, /Sending a letter to Maasbrug/)
   assert.equal(show({ messages: [user, failed, letter('output-available')], status: 'ready' }).state, 'done')
+  const other = letter('output-available')
+  other.parts[1].input = { to: 'Somebody else' }
+  assert.equal(show({ messages: [user, failed, other], status: 'ready' }).state, 'failed')
 })
 
 test('a tool that waits for a yes without a description still waits for a person', () => {

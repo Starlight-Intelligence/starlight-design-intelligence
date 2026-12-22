@@ -48,7 +48,7 @@ export function Film({ src, alt, moments, focus = 62, id, children, close, end, 
     const tall = innerHeight > innerWidth
     let film: ReturnType<typeof openFilm> | undefined
     let gone = false
-    let shown = 0, before = -1, then = 0
+    let shown = 0, before = -1, then = 0, waited = 0
     host.dataset.ready = ''
     // The film is over where the moments are.
     const track = () => middle.current!.offsetTop + middle.current!.offsetHeight - innerHeight
@@ -61,15 +61,19 @@ export function Film({ src, alt, moments, focus = 62, id, children, close, end, 
       const head = film?.head
       if (!film || !head) return false
       // Between two frames only while it moves. At rest it settles on a whole one, so nothing is seen twice.
-      const exact = at * (head.sizes.length - 1), rests = at === before
+      const exact = at * (head.sizes.length - 1), rests = at === before, passed = Math.min(64, now - then)
       const goal = rests ? Math.round(exact) : exact
-      shown = rests ? goal + (shown - goal) * Math.exp(-Math.min(64, now - then) / 110) : goal
+      shown = rests ? goal + (shown - goal) * Math.exp(-passed / 110) : goal
       if (Math.abs(goal - shown) < 0.02) shown = goal
       before = at
       then = now
       const i = Math.floor(shown), rest = shown - i
       const got = film.frame(i)
-      if (!got) return false
+      // The closing words are light. If the dark picture behind them is still missing after a moment, the room goes dark without it.
+      const late = !!dark && over && (!got || Math.abs(got.index - i) > 2)
+      waited = late ? waited + passed : 0
+      if (waited > 250) delete canvas.dataset.on
+      if (!got || waited > 250) return late && waited <= 250
       const { pen, w, h } = fit(canvas, head.width)
       if (!pen) return false
       const scale = Math.max(w / head.width, h / head.height)
