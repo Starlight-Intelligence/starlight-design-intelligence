@@ -27,20 +27,22 @@ export function Masthead({ name, home, places, action, current, mark }: Props) {
             {mark ?? <Orbit size={34} state="ready" label="" />}
             <span>{name}</span>
           </a>
-          <nav aria-label="Main"><ul>{list}</ul></nav>
-          <ButtonLink href={action.href} size="small" tone={over ? 'action' : 'line'}>{action.label}</ButtonLink>
-          <Dialog>
-            <DialogTrigger className="orb-button orb-masthead-menu" data-tone="quiet" data-size="small">Menu</DialogTrigger>
-            <DialogBackdrop className="orb-backdrop" />
-            <DialogContent className="orb-sheet orb-glass">
-              <div className="orb-sheet-top">
-                <DialogTitle className="orb-masthead-name">{name}</DialogTitle>
-                <DialogClose className="orb-button" data-tone="quiet" data-size="small">Close</DialogClose>
-              </div>
-              <ul className="orb-sheet-places">{list}</ul>
-              <ButtonLink href={action.href}>{action.label}</ButtonLink>
-            </DialogContent>
-          </Dialog>
+          <div className="orb-masthead-end">
+            <nav aria-label="Main"><ul>{list}</ul></nav>
+            <ButtonLink href={action.href} size="small" tone={over ? 'action' : 'line'}>{action.label}</ButtonLink>
+            <Dialog>
+              <DialogTrigger className="orb-button orb-masthead-menu" data-tone="quiet" data-size="small">Menu</DialogTrigger>
+              <DialogBackdrop className="orb-backdrop" />
+              <DialogContent className="orb-sheet orb-glass">
+                <div className="orb-sheet-top">
+                  <DialogTitle className="orb-masthead-name">{name}</DialogTitle>
+                  <DialogClose className="orb-button" data-tone="quiet" data-size="small">Close</DialogClose>
+                </div>
+                <ul className="orb-sheet-places">{list}</ul>
+                <ButtonLink href={action.href}>{action.label}</ButtonLink>
+              </DialogContent>
+            </Dialog>
+          </div>
         </div>
       </header>
     </>

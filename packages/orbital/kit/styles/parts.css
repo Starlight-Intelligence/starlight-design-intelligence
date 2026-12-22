@@ -1,11 +1,11 @@
 /* Orbit: the status instrument. Its geometry comes from the signature, its colours from the expression. */
 .orb-orbit { display: block; height: auto; aspect-ratio: 142 / 128; overflow: visible; flex: none; }
 .orb-orbit :is(path, circle) { fill: none; }
-.orb-orbit-track { stroke: color-mix(in oklab, var(--ink) 26%, var(--ground)); stroke-width: 1.6; }
-.orb-orbit-trail { stroke: var(--pearl-text); stroke-width: 2.4; }
-.orb-orbit-second { stroke: var(--pearl-text); stroke-width: 1.4; stroke-dasharray: 1 1; }
+.orb-orbit-track { stroke: color-mix(in oklab, var(--ink) 26%, var(--ground)); stroke-width: var(--stroke); }
+.orb-orbit-trail { stroke: var(--pearl-text); stroke-width: calc(var(--stroke) * 1.5); }
+.orb-orbit-second { stroke: var(--pearl-text); stroke-width: var(--stroke); stroke-dasharray: 1 1; }
 .orb-orbit-centre { fill: var(--ink) !important; }
-.orb-orbit-gap { stroke: var(--orbit-ground, var(--ground)); stroke-width: 7; }
+.orb-orbit-gap { stroke: var(--orbit-ground, var(--ground)); stroke-width: calc(var(--stroke) * 1.5 + 5); }
 .orb-orbit-pearl {
   fill: var(--pearl) !important;
   stroke: var(--orbit-ground, var(--ground));

@@ -1,0 +1,24 @@
+{
+  "asset": "lens-2000.avif",
+  "provider": "Blender",
+  "model": "Blender 4.5.18 LTS Cycles CPU",
+  "prompt": null,
+  "generativeModel": null,
+  "scene": "packages/orbital/art/scenes.py --scene lens",
+  "render": {
+    "scene": "lens",
+    "renderer": "Blender 4.5.18 LTS Cycles CPU",
+    "width": 2400,
+    "height": 1600,
+    "samples": 320,
+    "seconds": 699.5,
+    "lightAngle": 23.5,
+    "generativeModel": null
+  },
+  "sourceSha256": "6ffafdebf3ae81af7eee7bafe9c6545290bf11dd739d5d55b433b8e6d588566c",
+  "derivation": "Exposure and white balance matched to #ecdacb, then resized",
+  "agent": {
+    "coding_agent": "Claude Code"
+  },
+  "rights_status": "generated-owned"
+}
