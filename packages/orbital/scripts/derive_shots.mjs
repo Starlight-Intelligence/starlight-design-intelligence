@@ -16,8 +16,7 @@ const make = (source, name, width) => {
   ffmpeg('-i', join(from, source), '-vf', `${size},format=yuv444p10le`, '-frames:v', '1', '-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '24', '-cpu-used', '6', join(shots, `${name}-${width}.avif`))
   ffmpeg('-i', join(from, source), '-vf', size, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '86', '-compression_level', '6', join(shots, `${name}-${width}.webp`))
 }
-for (const name of ['company', 'workspace', 'docs']) if (have(`large-${name}.png`)) for (const w of [1200, 2400]) make(`large-${name}.png`, name, w)
-for (const name of ['private-phone', 'founder-phone']) if (have(`large-${name}.png`)) for (const w of [480, 960]) make(`large-${name}.png`, name, w)
+for (const name of ['company', 'workspace', 'private', 'founder', 'docs']) if (have(`large-${name}.png`)) for (const w of [1200, 2400]) make(`large-${name}.png`, name, w)
 
 const places = { store: 'app', company: 'app/company', product: 'app/company/product', workspace: 'app/workspace', private: 'app/private', founder: 'app/founder' }
 for (const [name, dir] of Object.entries(places)) if (have(`share-${name}.png`)) ffmpeg('-i', join(from, `share-${name}.png`), '-frames:v', '1', '-q:v', '3', join(root, dir, 'opengraph-image.jpg'))

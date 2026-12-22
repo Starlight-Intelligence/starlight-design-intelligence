@@ -43,11 +43,11 @@ const styles = readdirSync(join(kit, 'styles')).filter((f) => f.endsWith('.css')
 const pin = (names) => names.map((n) => `${n}@${dependencies[n] ?? 'latest'}`)
 
 const items = [
-  { name: 'styles', title: 'Styles and tokens', description: 'The three expressions, the type, and the look of every part. Import components/orbital/styles/index.css once. With Tailwind, import tailwind.css from the same folder as well.', files: styles.map(file), dependencies: pin(['@ui-sdk/core']) },
+  { name: 'styles', title: 'Styles and tokens', description: 'The three looks, the type, and the style of every part. Import components/orbital/styles/index.css once. With Tailwind, import tailwind.css from the same folder as well.', files: styles.map(file), dependencies: pin(['@ui-sdk/core']) },
   ...parts.map((p) => {
     const { files, packages } = closure([p.entry, ...(p.extra ?? [])])
     const needs = packages.includes('@ui-sdk/react') ? [...packages, '@ui-sdk/core'] : packages
-    return { name: p.name, title: p.title, description: p.what, docs: `Needs the styles item. ${p.art ? `Copy these pictures from public/orbital/art: ${p.art.join(', ')}. ` : ''}Use it: ${p.use} Avoid: ${p.avoid}`, files: files.map(file), dependencies: pin(needs) }
+    return { name: p.name, title: p.title, description: p.what, docs: `Needs the styles item. ${p.art ? `Copy these pictures from public/orbital/art: ${p.art.join(', ')}. ` : ''}${p.film ? `Copy the films from public/orbital/film: every file whose name starts with ${p.film.join(' or ')}. ` : ''}Use it: ${p.use} Avoid: ${p.avoid}`, files: files.map(file), dependencies: pin(needs) }
   }),
 ]
 
@@ -60,10 +60,10 @@ put('public/r/parts.json', `${JSON.stringify({ version, parts: parts.map(({ entr
 const groups = [...new Set(parts.map((p) => p.group))]
 put('public/llms.txt', `# Orbital ${version}
 
-> A design kit for companies that put agents to work. React 19, plain CSS, Vercel UI SDK underneath. Three expressions of one language: meridian (dark, products), porcelain (ivory, institutions), first-light (champagne, people).
+> A design kit for AI companies. React 19, plain CSS, Vercel UI SDK underneath. One language in three looks: meridian (dark, products), porcelain (ivory, institutions), first-light (champagne, people).
 
 Install a part: \`npx shadcn add <host>/r/<name>.json\`. Install \`styles\` first and import \`components/orbital/styles/index.css\` once.
-Choose an expression with \`data-expression="meridian | porcelain | first-light"\` on any element.
+Choose a look with \`data-expression="meridian | porcelain | first-light"\` on any element.
 Machine-readable list with states, uses and limits: /r/parts.json
 
 ## Rules that matter
@@ -71,6 +71,7 @@ Machine-readable list with states, uses and limits: /r/parts.json
 - Never show an agent's own "done" as checked. Use the standing() function, which knows the difference.
 - After a lost connection, say what is unknown and look it up before trying again.
 - Keep \`data-agent-confirm\` on every button that sends, signs, pays, books or deletes.
+- One film on a page, with a button that stops it. Everything else moves because a person scrolled or pressed.
 - Sentence case everywhere. No capitals for labels, no gradient text, no glass where nothing passes behind.
 - The four-pointed star is Starlight's own signature. Do not use it for another company. Use the orbit and the pearl.
 ${groups.map((g) => `\n## ${g}\n${parts.filter((p) => p.group === g).map((p) => `- [${p.title}](/r/${p.name}.json): ${p.what} Use: ${p.use} Avoid: ${p.avoid}`).join('\n')}`).join('\n')}
