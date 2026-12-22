@@ -107,7 +107,7 @@
       "what": "One decision about one exact action, tied to a fingerprint of the text a person is reading. The receipt keeps the moment of approval apart from the moment it happened.",
       "use": "Before anything is sent, signed, paid, booked or deleted.",
       "avoid": "For reading or drafting. If everything asks, nobody reads.",
-      "access": "Focus is not stolen. The less harmful answer comes first. The last press is marked so that an agent has to hand it to a person.",
+      "access": "Focus is not stolen. The less harmful answer comes first. The yes is marked as a person's to press. It ignores a click made by a script, and any click in its first half second.",
       "source": "kit/ax/Approval.tsx",
       "install": "/r/approval.json"
     },

@@ -121,6 +121,26 @@ test('a yes holds for exactly the words that were read', async ({ page }, info) 
   await expect(seal.getByRole('heading', { name: 'Your yes holds, for this text' })).toBeVisible()
 })
 
+test('a yes ignores a script, and a click on words nobody can have read yet', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/#yes')
+  const seal = page.locator('.orb-seal')
+  const yes = seal.getByRole('button', { name: 'Approve this letter' })
+  await expect(yes).toBeEnabled()
+  await yes.evaluate((button: HTMLElement) => button.click())
+  await expect(seal.getByRole('heading', { name: 'Your yes holds, for this text' })).toHaveCount(0)
+
+  await page.clock.pauseAt(Date.now() + 60_000)
+  await seal.getByRole('textbox').fill('We accept your offer of €84,000 for the east unit.')
+  await expect(yes).toBeDisabled()
+  await page.clock.runFor(400)
+  await expect(yes).toBeDisabled()
+  await page.clock.runFor(1000)
+  await expect(yes).toBeEnabled()
+  await yes.click()
+  await expect(seal.getByRole('heading', { name: 'Your yes holds, for this text' })).toBeVisible()
+})
+
 test('the menu closes and takes you to a place on the same page', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'the menu only exists on a phone')
   await page.goto('/founder/')

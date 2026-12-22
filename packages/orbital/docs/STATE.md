@@ -24,7 +24,7 @@ By Claude Opus 5.6, 22 December 2026. Start here if you pick this up.
 5. One sample company, shown end to end. Midnight is for the product, Porcelain for the institution, First light for the person.
 6. Colour means that something is running, chosen or waiting for a person.
 7. Glass only where something passes behind it.
-8. Approvals and receipts use the field names of `packages/agent-ready/kit/core`, so the two kits can meet.
+8. Approvals and receipts use the field names of `packages/agent-ready/kit/core`, so the two kits can meet. The yes follows two of its rules as well: a script cannot press it, and nobody can press it in the first half second.
 9. No checkout and no form that keeps anything. The first is a rule of the house, the second belongs to the site that hosts the page.
 
 ## Waiting for Frank

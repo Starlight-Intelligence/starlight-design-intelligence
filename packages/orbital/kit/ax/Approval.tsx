@@ -1,20 +1,30 @@
 'use client'
 
-import { useId } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { Button } from '../ui/Button'
 import { money, standing, type Receipt as Proof, type Request, type Run, type Runtime } from './contracts'
 
 type Props = { request: Request; run: Run; runtime: Runtime; className?: string }
 
+/** The sheet can appear under a moving finger. Its yes listens once these words have been up this long. */
+const ARM_MS = 500
+
 /**
  * One decision about one exact action. The fingerprint covers everything on the sheet and the text
  * behind it, so an approval cannot be carried over to anything else. Agents may read it and prepare
- * it, and `data-agent-confirm` keeps the last press with a person.
+ * it. `data-agent-confirm` tells the ones that use the UI SDK bridge to leave the yes to a person,
+ * and a click made by a script does nothing. Your server still has to check: a page can be changed.
  */
 export function Approval({ request, run, runtime, className }: Props) {
   const id = useId()
   const { intent } = request
   const late = standing(run) === 'out of date'
+  const words = `${request.id} ${request.print}`
+  const [read, setRead] = useState('')
+  useEffect(() => {
+    const timer = setTimeout(() => setRead(words), ARM_MS)
+    return () => clearTimeout(timer)
+  }, [words])
   return (
     <section className={['orb-approval', className].filter(Boolean).join(' ')} aria-labelledby={`${id}t`} aria-describedby={`${id}d`}>
       <h3 className="orb-title" id={`${id}t`}>{intent.action}</h3>
@@ -32,8 +42,8 @@ export function Approval({ request, run, runtime, className }: Props) {
         <Button tone="line" onClick={() => runtime.decide(request.id, request.print, 'declined')}>Not now</Button>
         <Button
           data-agent-confirm={`${intent.action}${intent.total ? ` for ${money(intent.total)}` : ''}`}
-          disabled={!request.print}
-          onClick={() => runtime.decide(request.id, request.print, 'approved')}
+          disabled={!request.print || read !== words}
+          onClick={(press) => { if (press.nativeEvent.isTrusted) runtime.decide(request.id, request.print, 'approved') }}
         >
           {request.yes}{intent.total && <span className="orb-figures">{money(intent.total)}</span>}
         </Button>
