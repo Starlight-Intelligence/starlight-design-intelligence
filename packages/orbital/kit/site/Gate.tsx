@@ -54,6 +54,9 @@ export function Gate({ beyond, onSight, id, children }: Props) {
       place = at
       host.style.setProperty('--at', at.toFixed(4))
       host.toggleAttribute('data-open', at > 0.09)
+      // Once through, what lies beyond is an ordinary part of the page again. A browser keeps the view steady when
+      // something grows, but never by holding on to a sticky element.
+      host.toggleAttribute('data-through', -host.getBoundingClientRect().top >= track())
       host.dataset.ready = ''
       if (at > 0.06) tell()
       const head = film?.head

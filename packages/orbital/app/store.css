@@ -67,7 +67,7 @@
 
 /* The sites, each in its own light. */
 .orb-sites-head { padding-bottom: 0; }
-.orb-sites-index { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 1rem; font-size: var(--text-ui); }
+.orb-sites-index { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 1rem; font-size: var(--text-ui); }
 .orb-sites-index a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink-soft); text-underline-offset: 0.35em; text-decoration-color: var(--edge); }
 .orb-sites-index a:hover { color: var(--ink); }
 .orb-shot { position: relative; overflow: clip; border-radius: var(--radius-cut); background: var(--sunken); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent), 1.4rem 3.2rem 5rem -2.6rem color-mix(in oklab, black 46%, transparent); }

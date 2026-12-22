@@ -81,6 +81,23 @@ test('a connection lost while sending is reported as unknown, then settled witho
   assert.equal(run.receipts.length, 1)
 })
 
+test('if the outside world says nothing arrived there is no receipt, and the person is asked again', async () => {
+  const beats = LEASE.beats.map((b) => (b.ask ? { ...b, ask: { ...b.ask, arrived: false } } : b))
+  const r = scripted({ ...LEASE, beats }, { pace: 0.004 })
+  r.begin(LEASE.question)
+  await until(r, openRequest)
+  const request = openRequest(r.get())
+  r.decide(request.id, request.print, 'approved')
+  await until(r, (x) => x.steps.some((s) => s.id === 'post' && s.state === 'running'))
+  r.lose()
+  r.resume()
+  const run = await until(r, openRequest)
+  assert.equal(run.receipts.length, 0)
+  assert.equal(run.steps.at(-1).state, 'failed')
+  assert.notEqual(openRequest(run).id, request.id)
+  assert.equal(openRequest(run).print, request.print)
+})
+
 test('work stops before it passes the limit and carries on when the limit is raised', async () => {
   const r = scripted(LEASE, { pace: 0.004 })
   r.setLimit(1)

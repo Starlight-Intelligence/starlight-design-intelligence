@@ -17,6 +17,20 @@ test('scrolling goes through the ring and arrives at a product that is already w
   await clean(page, '.orb-gate-beyond')
 })
 
+test('the page holds still while the work behind the ring grows', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
+  const track = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-gate')!.offsetHeight - document.querySelector<HTMLElement>('.orb-gate-beyond')!.offsetHeight)
+  await jump(page, track + 4)
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-through', '')
+  await page.waitForTimeout(300)
+  const top = async () => (await page.locator('.orb-working .orb-run-head').boundingBox())!.y
+  const before = await top()
+  await expect(page.getByRole('button', { name: /^Send it/ }).first()).toBeVisible({ timeout: 25_000 })
+  await page.waitForTimeout(400)
+  expect(Math.abs(await top() - before)).toBeLessThanOrEqual(1)
+})
+
 test('the first button takes you through the ring', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')

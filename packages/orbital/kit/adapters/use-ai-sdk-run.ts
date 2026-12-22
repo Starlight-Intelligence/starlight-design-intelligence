@@ -26,13 +26,17 @@ export function useAiSdkRun(chat: Chat, options: Options): { run: Run; runtime: 
 
   const now = useRef(run)
   now.current = run
+  // Two quick presses arrive before the chat has redrawn. Only the first one counts.
+  const answered = useRef(new Set<string>())
   const runtime = useMemo<Runtime>(() => ({
     get: () => now.current,
     subscribe: () => () => {},
     begin: (question) => { setOwn([]); chat.sendMessage({ text: question }) },
     decide: (id, print, decision) => {
       const request = now.current.requests.find((r) => r.id === id)
-      if (request?.state === 'open' && request.print === print) chat.addToolApprovalResponse({ id, approved: decision === 'approved' })
+      if (request?.state !== 'open' || request.print !== print || answered.current.has(id)) return
+      answered.current.add(id)
+      chat.addToolApprovalResponse({ id, approved: decision === 'approved' })
     },
     pause: () => { chat.stop() },
     stop: () => { chat.stop() },

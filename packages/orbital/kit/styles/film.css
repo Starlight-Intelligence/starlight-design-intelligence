@@ -25,6 +25,8 @@
 .orb-gate-beyond { position: relative; min-height: 100svh; padding-block: 6.5rem var(--space-section); }
 /* With script and motion, the product stands behind the first screen from the first paint on, so nothing jumps later. */
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* While the way through is open the browser finds nothing to hold on to in here. It must not take the next part of the page instead. */
+  .orb-gate:not([data-still], [data-through]) ~ * { overflow-anchor: none; }
   .orb-gate:not([data-still]) {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -32,6 +34,7 @@
     & > .orb-gate-stage { position: sticky; top: 0; align-self: start; pointer-events: none; }
     &[data-ready] > .orb-gate-stage { background: none; }
     & .orb-gate-beyond { position: sticky; top: 0; }
+    &[data-through] .orb-gate-beyond { position: relative; top: var(--track); }
     & .orb-gate-room::after { content: ''; display: block; height: var(--track); }
     /* Links land once the ring has gone by, below the bar that stays on top of the page. */
     & .orb-gate-mark { top: calc(var(--track) + 6.6rem); }

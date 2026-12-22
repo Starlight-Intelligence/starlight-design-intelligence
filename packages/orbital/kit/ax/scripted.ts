@@ -1,4 +1,4 @@
-import { emptyRun, fingerprint, openRequest, reduce, type Intent, type Party, type Receipt, type Request, type Run, type RunEvent, type Runtime } from './contracts'
+import { emptyRun, fingerprint, openRequest, reduce, type Intent, type Party, type Receipt, type Request, type Run, type RunEvent, type Runtime, type Step } from './contracts'
 
 type Ask = {
   id: string
@@ -15,8 +15,13 @@ type Ask = {
   done: RunEvent[]
   /** If the connection drops in between: ask the outside world what happened before trying again. */
   recheck: RunEvent[]
+  /** What it answers. False means nothing arrived: no receipt is written and the person is asked again. */
+  arrived?: boolean
   declined: RunEvent[]
 }
+
+/** The steps in a list of events, with something changed about each of them. */
+const steps = (events: RunEvent[], change: Partial<Step>) => events.flatMap((e): RunEvent[] => (e.type === 'step' ? [{ type: 'step', step: { ...e.step, ...change } }] : []))
 
 /** One beat of a script: wait, then say something. `ask` holds the script until a person decides. */
 export type Beat = { after: number; events: RunEvent[]; ask?: Ask }
@@ -139,12 +144,20 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
       if (asleep) { wake(); return }
       if (!['stopped', 'paused', 'interrupted'].includes(run.state)) return
       send({ type: 'state', state: run.check?.state === 'running' ? 'checking' : 'working' })
-      if (sending) { send(...sending.ask.recheck); wait(sending.ask.takes, () => void finish()) } else play()
+      if (!sending) { play(); return }
+      const { request: asked, ask: item } = sending
+      send(...item.recheck)
+      wait(item.takes, () => {
+        if (item.arrived !== false) { void finish(); return }
+        sending = null
+        send(...steps(item.doing, { state: 'failed', result: 'It never arrived. Nothing was sent' }))
+        void ask(item, `${asked.id}+`)
+      })
     },
     lose() {
       if (!active()) return
       clearTimeout(timer)
-      if (sending) send(...sending.ask.doing.flatMap((e): RunEvent[] => (e.type === 'step' ? [{ type: 'step', step: { ...e.step, state: 'unknown' } }] : [])))
+      if (sending) send(...steps(sending.ask.doing, { state: 'unknown' }))
       send({ type: 'state', state: 'interrupted', halt: sending
         ? { cause: 'connection', reason: 'The connection dropped', kept: kept(), notDone: 'Nothing will be sent twice', unknown: `Whether this went through: ${sending.request.intent.action.toLowerCase()}` }
         : { cause: 'connection', reason: 'The connection dropped', kept: kept(), notDone: 'Nothing was sent' } })

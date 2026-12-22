@@ -15,14 +15,17 @@ const ease = (t: number) => (t < 0.5 ? 4 * t ** 3 : 1 - (2 - 2 * t) ** 3 / 2)
 function setup() {
   let now = 0
   const begun = new Map<Animation, number>()
+  // An animation that keeps its last picture stays in the list after its end. It has had its turn.
+  const over = new WeakSet<Animation>()
   Object.assign(window, {
     async tick(step: number, x: number, y: number, down: boolean) {
       now += step
       for (const a of document.getAnimations()) {
+        if (over.has(a)) continue
         if (!begun.has(a)) { begun.set(a, now); a.pause() }
         const at = now - begun.get(a)!
         const end = Number(a.effect?.getComputedTiming().endTime ?? 0)
-        if (at >= end) { begun.delete(a); a.finish() } else a.currentTime = at
+        if (at >= end) { begun.delete(a); over.add(a); a.finish() } else a.currentTime = at
       }
       for (const v of document.querySelectorAll('video')) {
         const { top, bottom } = v.getBoundingClientRect()
