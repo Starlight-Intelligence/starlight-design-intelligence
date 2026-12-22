@@ -32,7 +32,7 @@ for (const c of CASES) {
       const { sent } = await open(page, c.path)
       await act(page, c.fill)
       await page.getByRole('button', { name: c.action }).click()
-      await expect(page.getByText('That did not go through')).toBeVisible()
+      await expect(page.getByText('We could not confirm that this went through')).toBeVisible()
       fail = false
       await page.getByRole('button', { name: c.action }).click()
       await expect(page.getByRole('heading', { name: c.done })).toBeVisible()
@@ -93,6 +93,7 @@ test('a person can answer the agent by keyboard, and focus is never taken', asyn
   const { asked } = await agentAsks(page, c)
   await expect(page.getByLabel('Quantity')).toBeFocused()
   await approve(page).focus()
+  await expect(approve(page)).toBeEnabled()
   await page.keyboard.press('Enter')
   expect((await asked).ok).toBe(true)
   await expect(page.getByRole('heading', { name: 'Order placed' })).toBeVisible()
