@@ -19,11 +19,13 @@ export function Approval({ request, run, runtime, className }: Props) {
   const id = useId()
   const { intent } = request
   const late = standing(run) === 'out of date'
-  const words = `${request.id} ${request.print}`
+  // The fingerprint covers the action. The reasons beside it can change on their own, so they count too.
+  const words = [request.id, request.print, request.why, request.ifNot, request.undo, request.yes].join('\n')
   const [read, setRead] = useState('')
   useEffect(() => {
     const timer = setTimeout(() => setRead(words), ARM_MS)
-    return () => clearTimeout(timer)
+    // Forget the old words at every change, or a text that comes back would be ready at once.
+    return () => { clearTimeout(timer); setRead('') }
   }, [words])
   return (
     <section className={['orb-approval', className].filter(Boolean).join(' ')} aria-labelledby={`${id}t`} aria-describedby={`${id}d`}>
