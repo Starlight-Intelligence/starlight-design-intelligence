@@ -60,6 +60,11 @@
       "reason": "Common generated or corporate wording"
     },
     {
+      "id": "retired-promise",
+      "pattern": "\\b(?:unlock(?:ing)? your (?:full |true )?potential|AI[- ]powered solutions?|revolutioni[sz]e your|10x your|future[- ]?proof your(?:self| \\w+)|master(?:ing)? AI tools|automated passive income)\\b",
+      "reason": "Retired promise; name the specific result, product or skill"
+    },
+    {
       "id": "formal-transition",
       "pattern": "^\\s*(?:furthermore|moreover|additionally|thus|hence)[,;:]",
       "reason": "Stacked formal transition"

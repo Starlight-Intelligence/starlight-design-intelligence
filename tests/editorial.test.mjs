@@ -30,6 +30,27 @@ test("typeset slogans trigger the same rules as their plain-text originals", () 
   assert.deepEqual(auditText("It isn’t available offline. It is available on the web.", { policy }), []);
 });
 
+test("retired promises are flagged for review and precise wording passes", () => {
+  const retired = [
+    "Unlock your full potential.",
+    "AI-powered solutions for teams.",
+    "Revolutionize your workflow.",
+    "10x your business.",
+    "Future-proof yourself.",
+    "Future-proof your career.",
+    "Master AI tools.",
+    "Automated passive income."
+  ];
+  for (const line of retired) {
+    const hit = auditText(line, { policy }).find((finding) => finding.rule === "retired-promise");
+    assert.ok(hit, line);
+    assert.notEqual(hit.severity, "hard_fail");
+  }
+  for (const line of ["Unlock the door to the archive.", "The kit needs two hours of upkeep a month.", "Design and run your own agent system."]) {
+    assert.deepEqual(auditText(line, { policy }), [], line);
+  }
+});
+
 test("allows literal negation required for accuracy", () => {
   const findings = auditText("This plan is not available in Germany.", { policy });
   assert.equal(findings.filter((finding) => finding.severity === "hard_fail").length, 0);
