@@ -31,6 +31,7 @@ jobs:
     outputs:
       covered: ${{ steps.scope.outputs.covered }}
       publication: ${{ steps.scope.outputs.publication }}
+      fast_track: ${{ steps.scope.outputs.fast_track }}
     steps:
       - name: Load the pinned scope classifier
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
@@ -39,12 +40,14 @@ jobs:
           ref: ${{ job.workflow_sha }}
           sparse-checkout: |
             /scripts/classify-frontier-surface.mjs
+            /scripts/classify-metadata-fast-track.mjs
             /tests/frontier-surface.test.mjs
+            /tests/metadata-fast-track.test.mjs
             /scripts/verify-design-decision.mjs
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - name: Exercise trusted scope fixtures
-        run: node --test tests/frontier-surface.test.mjs
+        run: node --test tests/frontier-surface.test.mjs tests/metadata-fast-track.test.mjs
       - name: Read complete PR inventory
         id: scope
         env:
@@ -63,6 +66,12 @@ jobs:
           gh api --paginate --slurp "$endpoint/files?per_page=100" > "$scratch/files.json"
           gh api "$endpoint" > "$scratch/after.json"
           node scripts/classify-frontier-surface.mjs "$scratch/before.json" "$scratch/files.json" "$scratch/after.json"
+          covered="$(grep '^covered=' "$GITHUB_OUTPUT" | tail -n 1 | cut -d= -f2)"
+          if [[ "$covered" == "true" ]]; then
+            node scripts/classify-metadata-fast-track.mjs "$scratch/before.json" "$scratch/files.json" "$scratch/after.json"
+          else
+            echo "fast_track=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Load the prior design decision
         if: steps.scope.outputs.covered == 'true' && inputs.design-decision != ''
@@ -92,7 +101,7 @@ jobs:
 
   frontier:
     needs: scope
-    if: needs.scope.outputs.covered == 'true'
+    if: needs.scope.outputs.covered == 'true' && needs.scope.outputs.fast_track != 'true'
     uses: ./.github/workflows/frontier-review.yml
     with:
       publication-required: ${{ needs.scope.outputs.publication == 'true' }}
@@ -109,13 +118,15 @@ jobs:
         env:
           SCOPE_RESULT: ${{ needs.scope.result }}
           COVERED: ${{ needs.scope.outputs.covered }}
+          FAST_TRACK: ${{ needs.scope.outputs.fast_track }}
           PUBLICATION: ${{ needs.scope.outputs.publication }}
           REVIEW_RESULT: ${{ needs.frontier.result }}
         run: |
           set -euo pipefail
-          [[ "$SCOPE_RESULT" == success && "$PUBLICATION" =~ ^(true|false)$ ]]
-          case "$COVERED/$REVIEW_RESULT" in
-            true/success) echo "Covered surface passed the canonical review." ;;
-            false/skipped) echo "Complete inventory contained no covered path or review opt-in." ;;
+          [[ "$SCOPE_RESULT" == success && "$PUBLICATION" =~ ^(true|false)$ && "$FAST_TRACK" =~ ^(true|false)$ ]]
+          case "$COVERED/$FAST_TRACK/$REVIEW_RESULT" in
+            true/true/skipped) echo "Metadata-only fast track validated against the destination base policy; all other required checks still apply." ;;
+            true/false/success) echo "Covered surface passed the canonical review." ;;
+            false/false/skipped) echo "Complete inventory contained no covered path or review opt-in." ;;
             *) echo "Review missing, failed, or canceled for this scope."; exit 1 ;;
           esac
