@@ -1,0 +1,98 @@
+name: Orbital kit
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths: ['packages/orbital/**', '.github/workflows/orbital.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orbital-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: packages/orbital
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/orbital/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/cache@v4
+        with: { path: ~/.local/share/pnpm/store, key: "orbital-store-${{ hashFiles('packages/orbital/package.json') }}" }
+      - run: pnpm install --ignore-workspace ${{ hashFiles('packages/orbital/pnpm-lock.yaml') != '' && '--frozen-lockfile' || '--no-frozen-lockfile' }}
+      - run: node scripts/build-tokens.mjs --check
+      - run: node scripts/build-registry.mjs --check
+      - run: node scripts/record_art.mjs --check
+      - run: pnpm test
+      - run: pnpm typecheck
+      - run: pnpm build
+      - uses: actions/upload-artifact@v4
+        with: { name: orbital-site, path: packages/orbital/out, retention-days: 14, include-hidden-files: true }
+      - uses: actions/upload-artifact@v4
+        with: { name: orbital-lock, path: packages/orbital/pnpm-lock.yaml, retention-days: 14 }
+
+  browser:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [look, access, parts, journeys, gallery]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/orbital/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/cache@v4
+        with: { path: ~/.local/share/pnpm/store, key: "orbital-store-${{ hashFiles('packages/orbital/package.json') }}" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "orbital-browser-${{ hashFiles('packages/orbital/package.json') }}" }
+      - run: pnpm install --ignore-workspace ${{ hashFiles('packages/orbital/pnpm-lock.yaml') != '' && '--frozen-lockfile' || '--no-frozen-lockfile' }}
+      - uses: actions/download-artifact@v4
+        with: { name: orbital-site, path: packages/orbital/out }
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e e2e/${{ matrix.suite }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbital-check-${{ matrix.suite }}
+          include-hidden-files: true
+          retention-days: 14
+          path: |
+            packages/orbital/e2e/.shots
+            packages/orbital/e2e/.report
+            packages/orbital/e2e/.results
+
+  # The way a buyer meets the kit: an empty project and the install command.
+  install:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/orbital/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node scripts/try-install.mjs "$RUNNER_TEMP/empty-project"
+
+  speed:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { name: orbital-site, path: packages/orbital/out }
+      - run: node scripts/speed.mjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: orbital-speed, path: packages/orbital/e2e/.report, include-hidden-files: true, retention-days: 14 }

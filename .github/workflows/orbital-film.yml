@@ -1,0 +1,80 @@
+name: Orbital film
+# Path traces the films in art/films.json on free public runners, then packs them small enough for a page.
+on:
+  push:
+    branches: ['agent/claude/orbital-kit']
+    paths: ['packages/orbital/art/films.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orbital-film-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  BLENDER: blender-4.5.18-linux-x64
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: { jobs: '${{ steps.read.outputs.jobs }}', whole: '${{ steps.read.outputs.whole }}' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: packages/orbital/art }
+      - id: read
+        run: |
+          node -e '
+            const films = JSON.parse(require("fs").readFileSync("packages/orbital/art/films.json", "utf8")).films, jobs = []
+            for (const f of films) {
+              const base = `--film ${f.film} --frame ${f.frame ?? "wide"} --scale ${f.scale} --samples ${f.samples}`
+              const name = f.film + (f.frame === "tall" ? "-tall" : "")
+              if (f.at) { jobs.push({ name: `${name}-test`, args: `${base} --count ${f.count ?? 96} --at ${f.at}` }); continue }
+              const each = Math.ceil(f.count / f.jobs)
+              for (let a = 0; a < f.count; a += each) jobs.push({ name: `${name}-${String(a).padStart(4, "0")}`, args: `${base} --count ${f.count} --from ${a} --to ${Math.min(f.count, a + each)}` })
+            }
+            const out = require("fs").createWriteStream(process.env.GITHUB_OUTPUT, { flags: "a" })
+            out.write(`jobs=${JSON.stringify(jobs)}\nwhole=${films.some((f) => !f.at)}\n`)
+          '
+  render:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 14
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: packages/orbital/art }
+      - uses: actions/cache@v4
+        id: blender
+        with: { path: '~/blender', key: '${{ env.BLENDER }}' }
+      - if: steps.blender.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          curl -fsSL "https://download.blender.org/release/Blender4.5/$BLENDER.tar.xz" | tar -xJ -C ~/blender --strip-components=1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6 > /dev/null
+      - working-directory: packages/orbital/art
+        env: { ARGS: '${{ matrix.args }}' }
+        run: |
+          set -o pipefail
+          ~/blender/blender -b --factory-startup --python-exit-code 1 -P films.py -- $ARGS --out out 2>&1 | grep -vE '^(Fra:|Saved:| Time:)' | tail -40
+          ls out | head -60
+      - uses: actions/upload-artifact@v4
+        with: { name: 'film-${{ matrix.name }}', path: packages/orbital/art/out/, retention-days: 7 }
+  pack:
+    needs: [plan, render]
+    if: needs.plan.outputs.whole == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: packages/orbital }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'film-*', path: frames, merge-multiple: true }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: node packages/orbital/scripts/pack_films.mjs frames packed
+      - uses: actions/upload-artifact@v4
+        with: { name: packed-films, path: packed/, retention-days: 14 }

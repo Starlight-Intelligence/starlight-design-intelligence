@@ -1,0 +1,35 @@
+{
+  "name": "@starlight/orbital",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A design kit for AI companies: five finished sites, the screens agents work in, and three looks, in React code you own.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.18" },
+  "packageManager": "pnpm@10.18.0",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "tokens": "node scripts/build-tokens.mjs",
+    "registry": "node scripts/build-registry.mjs",
+    "test": "node --import ./tests/ts.mjs --test --test-reporter=spec \"tests/*.test.mjs\"",
+    "typecheck": "next typegen && tsc --noEmit",
+    "preview": "node scripts/serve.mjs",
+    "e2e": "playwright test"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "22.19.0",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

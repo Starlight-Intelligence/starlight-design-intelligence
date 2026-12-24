@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+e2e/.shots
+e2e/.report
+e2e/.results
+art/out
+e2e/.clips
+packed

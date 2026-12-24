@@ -1,0 +1,85 @@
+{
+  "script": "scripts/derive_art.py",
+  "made": [
+    {
+      "file": "midnight-1254.webp",
+      "bytes": 82450,
+      "sha256": "e009f0fb46d7ff46f0ca10c16304239d2ddf4485527384de982aecd789a02af7",
+      "source": "Orbital Glass - Midnight Meridian.png",
+      "sourceSha256": "d6caff6d0edb41dc371621d25cd515e778e2535d27f7a2d24890925488e6ec5e",
+      "method": "lossy WebP, quality 86, no change to the picture"
+    },
+    {
+      "file": "midnight-760.webp",
+      "bytes": 39266,
+      "sha256": "865c2bf93fbb2d5b4a5b571748075b4c1510bd2e8d67a7ece47690791aa4cb11",
+      "source": "Orbital Glass - Midnight Meridian.png",
+      "sourceSha256": "d6caff6d0edb41dc371621d25cd515e778e2535d27f7a2d24890925488e6ec5e",
+      "method": "scaled to 760 pixels wide, quality 86"
+    },
+    {
+      "file": "emblem-alpha-1254.webp",
+      "bytes": 381460,
+      "sha256": "92ca0ca86fdae42a6ac5e7b5f85cdfc20ba2374c2db8158743267a8723b91f18",
+      "source": "Blue orbital glass emblem.png",
+      "sourceSha256": "98541324423b1fc1d7572759fc6fd1da254d137a775c2a65a3b965e358d543f8",
+      "method": "pure black background turned into transparency, colour unpremultiplied"
+    },
+    {
+      "file": "emblem-alpha-560.webp",
+      "bytes": 91592,
+      "sha256": "5a2c291d4ea6fbb4f59faf16fc1e2b6e433be93a70a74397b7a5fab856d1c43c",
+      "source": "Blue orbital glass emblem.png",
+      "sourceSha256": "98541324423b1fc1d7572759fc6fd1da254d137a775c2a65a3b965e358d543f8",
+      "method": "as above, scaled to 560 pixels wide"
+    },
+    {
+      "file": "paper-1122.webp",
+      "bytes": 100616,
+      "sha256": "42c182ff0d5f59aaa5b2ca1647303defba31d563daab477ec1b3cbda103d6b0f",
+      "source": "Orbital Glass - Porcelain Eclipse.png",
+      "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63",
+      "method": "lossy WebP, quality 86, no change to the picture"
+    },
+    {
+      "file": "paper-720.webp",
+      "bytes": 43580,
+      "sha256": "dcbbfc167eedd5a4e64f13ee4bbc64af7104c8afe1c1f83e7a9e6897c7a60ac1",
+      "source": "Orbital Glass - Porcelain Eclipse.png",
+      "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63",
+      "method": "scaled to 720 pixels wide, quality 86"
+    },
+    {
+      "file": "porcelain-1122.webp",
+      "bytes": 93420,
+      "sha256": "5570d469385f9201955c01f498920aef2e013da07f37ced1aababe7ac95b307a",
+      "source": "Orbital Glass - Porcelain Eclipse.png",
+      "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63",
+      "method": "warm chroma reduced to 22 percent in OKLab, teal pearl kept, lightness times 1.032"
+    },
+    {
+      "file": "porcelain-720.webp",
+      "bytes": 39470,
+      "sha256": "07bc37c22ecc979dbf7bbe69675bb003cbf9549214138bb08560ff323dcc10d1",
+      "source": "Orbital Glass - Porcelain Eclipse.png",
+      "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63",
+      "method": "as above, scaled to 720 pixels wide"
+    },
+    {
+      "file": "stage-1672.webp",
+      "bytes": 65682,
+      "sha256": "d814ce81a2e7309cba6e56a12838a53a013f7175c7372a4bbe9cebcdfe53d193",
+      "source": "Orbital Glass - First Light.png",
+      "sourceSha256": "44950f0c7be24a74bbb5b879a94096251a09ef2e53083246f3a5d7b3feb14169",
+      "method": "lossy WebP, quality 86, no change to the picture"
+    },
+    {
+      "file": "stage-960.webp",
+      "bytes": 30194,
+      "sha256": "9e7c2c25f4cc9880fc5feaeccb45b52ace4d10a9e314e80230860af397460b5b",
+      "source": "Orbital Glass - First Light.png",
+      "sourceSha256": "44950f0c7be24a74bbb5b879a94096251a09ef2e53083246f3a5d7b3feb14169",
+      "method": "scaled to 960 pixels wide, quality 86"
+    }
+  ]
+}

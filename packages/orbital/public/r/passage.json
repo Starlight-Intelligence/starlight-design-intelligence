@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "passage",
+  "type": "registry:block",
+  "title": "Passage",
+  "description": "Choose a finding and the page lights up at the line it came from.",
+  "docs": "Needs the styles item. Use it: Contracts, letters, policies and research. Avoid: Text you may not reproduce.",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "files": [
+    {
+      "path": "kit/site/Passage.tsx",
+      "type": "registry:file",
+      "target": "~/components/orbital/site/Passage.tsx",
+      "content": "'use client'\n\nimport { useId, useState } from 'react'\nimport { Button } from '../ui/Button'\n\nexport type Finding = { id: string; text: string; how: string; at: string[] }\nexport type Page = { title: string; note: string; clauses: { id: string; n?: string; text: string }[]; foot: string }\n\n/** Choose a finding and the page lights up at the passage it rests on. */\nexport function Passage({ findings, page }: { findings: Finding[]; page: Page }) {\n  const id = useId()\n  const [at, setAt] = useState(0)\n  const now = findings[at]!\n  // Numbered clauses are terms and definitions. A letter is only paragraphs.\n  const numbered = page.clauses.some((c) => c.n)\n  const lit = (clause: string) => now.at.includes(clause) || undefined\n  const line = (c: Page['clauses'][number]) => (lit(c.id) ? <mark key={now.id}>{c.text}</mark> : c.text)\n  return (\n    <div className=\"orb-passage\">\n      <ul>\n        {findings.map((f, i) => (\n          <li key={f.id}>\n            <Button tone=\"quiet\" className=\"orb-passage-pick\" aria-pressed={i === at} aria-controls={id} onClick={() => setAt(i)}>\n              <span>{f.text}</span>\n              <small>{f.how}</small>\n            </Button>\n          </li>\n        ))}\n      </ul>\n      <article id={id} className=\"orb-paper\" aria-label={page.title} data-prose={numbered ? undefined : \"\"}>\n        <header><h3>{page.title}</h3><p>{page.note}</p></header>\n        {numbered\n          ? <dl>{page.clauses.map((c) => <div key={c.id} data-lit={lit(c.id)}><dt>{c.n}</dt><dd>{line(c)}</dd></div>)}</dl>\n          : <div>{page.clauses.map((c) => <p key={c.id} data-lit={lit(c.id)}>{line(c)}</p>)}</div>}\n        <footer>{page.foot}</footer>\n      </article>\n    </div>\n  )\n}\n"
+    },
+    {
+      "path": "kit/ui/Button.tsx",
+      "type": "registry:file",
+      "target": "~/components/orbital/ui/Button.tsx",
+      "content": "import { Button as Base } from '@ui-sdk/react/button'\nimport type { ComponentProps, ReactNode } from 'react'\n\nexport type Tone = 'action' | 'line' | 'quiet' | 'danger'\nexport type ButtonProps = ComponentProps<typeof Base> & { tone?: Tone; size?: 'full' | 'small' }\n\nexport function Button({ tone = 'action', size = 'full', className, ...props }: ButtonProps) {\n  return <Base className={['orb-button', className].filter(Boolean).join(' ')} data-tone={tone} data-size={size} {...props} />\n}\n\ntype LinkProps = { href: string; tone?: Tone; size?: 'full' | 'small'; children: ReactNode; className?: string } & Omit<ComponentProps<'a'>, 'href' | 'children'>\n\n/** A link that looks like a button. It stays a link, so it opens in a new tab and reads as one. */\nexport function ButtonLink({ tone = 'action', size = 'full', className, ...props }: LinkProps) {\n  return <a className={['orb-button', className].filter(Boolean).join(' ')} data-tone={tone} data-size={size} {...props} />\n}\n"
+    }
+  ]
+}

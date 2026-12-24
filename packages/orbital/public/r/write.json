@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "write",
+  "type": "registry:block",
+  "title": "Write",
+  "description": "A short form with labels, hints and errors. An agent may fill it in, and a person presses the button.",
+  "docs": "Needs the styles item. Use it: Contact, requests and applications of up to five fields. Avoid: Payment details, passwords, or anything longer than one screen.",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "files": [
+    {
+      "path": "kit/site/Write.tsx",
+      "type": "registry:file",
+      "target": "~/components/orbital/site/Write.tsx",
+      "content": "'use client'\n\nimport { Field, FieldDescription, FieldError, FieldLabel } from '@ui-sdk/react/field'\nimport { Input } from '@ui-sdk/react/input'\nimport { Textarea } from '@ui-sdk/react/textarea'\nimport { useState, type FormEvent } from 'react'\nimport { Button } from '../ui/Button'\n\nexport type Ask = { name: string; label: string; hint?: string; type?: 'text' | 'email'; long?: boolean; optional?: boolean; autoComplete?: string }\n\ntype Props = {\n  fields: Ask[]\n  action: string\n  /** What a person agrees to by pressing. Agents may fill in the form, the press stays with a person. */\n  confirm: string\n  /** Leave it out on a sample page: the form then says that nothing was sent. */\n  onSend?: (values: Record<string, string>) => Promise<void>\n}\n\nexport function Write({ fields, action, confirm, onSend }: Props) {\n  const [state, setState] = useState<'open' | 'sending' | 'sent' | 'sample' | 'failed'>('open')\n  const send = async (event: FormEvent<HTMLFormElement>) => {\n    event.preventDefault()\n    if (!onSend) { setState('sample'); return }\n    const values = Object.fromEntries([...new FormData(event.currentTarget)].map(([k, v]) => [k, String(v)]))\n    setState('sending')\n    try { await onSend(values); setState('sent') } catch { setState('failed') }\n  }\n  if (state === 'sent') return <p className=\"orb-title\" role=\"status\">It has arrived. A person will answer.</p>\n  return (\n    <form className=\"orb-write\" onSubmit={send}>\n      {fields.map((f) => (\n        <Field key={f.name} name={f.name} className=\"orb-field\">\n          <FieldLabel>{f.label}{f.optional && <small> (optional)</small>}</FieldLabel>\n          {f.long ? <Textarea rows={4} required={!f.optional} /> : <Input type={f.type ?? 'text'} required={!f.optional} autoComplete={f.autoComplete} />}\n          {f.hint && <FieldDescription>{f.hint}</FieldDescription>}\n          <FieldError />\n        </Field>\n      ))}\n      <div className=\"orb-row\">\n        <Button type=\"submit\" disabled={state === 'sending'} data-agent-confirm={confirm}>{state === 'sending' ? 'Sending' : action}</Button>\n        <p className=\"orb-note\" role=\"status\">\n          {state === 'sample' && 'This is a sample page, so nothing was sent and nothing was kept.'}\n          {state === 'failed' && 'It did not go through. Your words are still here, so you can try again.'}\n        </p>\n      </div>\n    </form>\n  )\n}\n"
+    },
+    {
+      "path": "kit/ui/Button.tsx",
+      "type": "registry:file",
+      "target": "~/components/orbital/ui/Button.tsx",
+      "content": "import { Button as Base } from '@ui-sdk/react/button'\nimport type { ComponentProps, ReactNode } from 'react'\n\nexport type Tone = 'action' | 'line' | 'quiet' | 'danger'\nexport type ButtonProps = ComponentProps<typeof Base> & { tone?: Tone; size?: 'full' | 'small' }\n\nexport function Button({ tone = 'action', size = 'full', className, ...props }: ButtonProps) {\n  return <Base className={['orb-button', className].filter(Boolean).join(' ')} data-tone={tone} data-size={size} {...props} />\n}\n\ntype LinkProps = { href: string; tone?: Tone; size?: 'full' | 'small'; children: ReactNode; className?: string } & Omit<ComponentProps<'a'>, 'href' | 'children'>\n\n/** A link that looks like a button. It stays a link, so it opens in a new tab and reads as one. */\nexport function ButtonLink({ tone = 'action', size = 'full', className, ...props }: LinkProps) {\n  return <a className={['orb-button', className].filter(Boolean).join(' ')} data-tone={tone} data-size={size} {...props} />\n}\n"
+    }
+  ]
+}

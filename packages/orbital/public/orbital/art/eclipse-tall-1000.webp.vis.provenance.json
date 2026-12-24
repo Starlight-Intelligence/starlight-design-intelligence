@@ -1,0 +1,24 @@
+{
+  "asset": "eclipse-tall-1000.webp",
+  "provider": "Blender",
+  "model": "Blender 4.5.18 LTS Cycles CPU",
+  "prompt": null,
+  "generativeModel": null,
+  "scene": "packages/orbital/art/scenes.py --scene eclipse",
+  "render": {
+    "scene": "eclipse-tall",
+    "renderer": "Blender 4.5.18 LTS Cycles CPU",
+    "width": 1200,
+    "height": 2000,
+    "samples": 320,
+    "seconds": 364.0,
+    "lightAngle": 23.5,
+    "generativeModel": null
+  },
+  "sourceSha256": "19ac5536e2da07716e66019bf69f2c3f1070eaf48e0c0423bbc4ed8742c8e70d",
+  "derivation": "Exposure and white balance matched to #efede7, then resized",
+  "agent": {
+    "coding_agent": "Claude Code"
+  },
+  "rights_status": "generated-owned"
+}

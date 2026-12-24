@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "questions",
+  "type": "registry:block",
+  "title": "Questions",
+  "description": "Questions that open to their answers.",
+  "docs": "Needs the styles item. Use it: Four to eight real questions, answered in two sentences. Avoid: Hiding something a person must know before paying.",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "files": [
+    {
+      "path": "kit/site/Questions.tsx",
+      "type": "registry:file",
+      "target": "~/components/orbital/site/Questions.tsx",
+      "content": "'use client'\n\nimport { Collapsible, CollapsiblePanel, CollapsibleTrigger } from '@ui-sdk/react/collapsible'\n\nexport function Questions({ items }: { items: { q: string; a: string }[] }) {\n  return (\n    <ul className=\"orb-questions\">\n      {items.map((i) => (\n        <li key={i.q}>\n          <Collapsible>\n            <h3><CollapsibleTrigger className=\"orb-questions-q orb-title\">{i.q}</CollapsibleTrigger></h3>\n            <CollapsiblePanel className=\"orb-questions-a\"><p className=\"orb-text\">{i.a}</p></CollapsiblePanel>\n          </Collapsible>\n        </li>\n      ))}\n    </ul>\n  )\n}\n"
+    }
+  ]
+}

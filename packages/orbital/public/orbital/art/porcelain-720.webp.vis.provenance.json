@@ -1,0 +1,18 @@
+{
+  "asset": "porcelain-720.webp",
+  "provider": "OpenAI, through ChatGPT",
+  "model": "gpt-image, version not stated in the file",
+  "prompt": null,
+  "promptNote": "Not stored in the board. It is in the ChatGPT history of the person who made it.",
+  "generativeModel": "gpt-image",
+  "evidence": "Signed content credentials (C2PA) inside the source board",
+  "source": "Orbital Glass - Porcelain Eclipse.png",
+  "sourceSha256": "f6b55f42eba3396f88ce47bae783d1a0d98d8675c365e3394b64c0191bdc3c63",
+  "derivation": "as above, scaled to 720 pixels wide",
+  "script": "packages/orbital/scripts/derive_art.py",
+  "agent": {
+    "coding_agent": "Claude Code",
+    "did": "the crop and the colour, not the picture"
+  },
+  "rights_status": "supplied-by-founder"
+}

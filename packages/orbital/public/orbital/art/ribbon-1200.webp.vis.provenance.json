@@ -1,0 +1,24 @@
+{
+  "asset": "ribbon-1200.webp",
+  "provider": "Blender",
+  "model": "Blender 4.5.18 LTS Cycles CPU",
+  "prompt": null,
+  "generativeModel": null,
+  "scene": "packages/orbital/art/scenes.py --scene ribbon",
+  "render": {
+    "scene": "ribbon",
+    "renderer": "Blender 4.5.18 LTS Cycles CPU",
+    "width": 2400,
+    "height": 1500,
+    "samples": 320,
+    "seconds": 357.2,
+    "lightAngle": 23.5,
+    "generativeModel": null
+  },
+  "sourceSha256": "99c2a50f11ec798b319a44e5e7d23be953dd44b8dd2919027d7d0a6531f0a365",
+  "derivation": "Black floor removed so the page ground shows through, then resized",
+  "agent": {
+    "coding_agent": "Claude Code"
+  },
+  "rights_status": "generated-owned"
+}
