@@ -2,45 +2,49 @@
 
 ## Reader and decision
 
-Write for AI architects, technical founders, institutions, investors, and operators designing long-lived intelligence infrastructure. The reader should understand the architectural consequence and the next decision.
+Write for engineers, technical founders, and operators building real multi-agent systems. Open public pages with what the visitor gets or makes, in words they already use (`editorial/worldview-language.md`). Put technical architecture, verification details, and limits directly underneath or on `docs.starlightintelligence.ai`.
 
 ## Voice
 
-- Curious, confident, warm, systemic, and benevolent; Operator/control copy remains precise and restrained.
-- Move from consequence to architecture to decision.
-- Use technical nouns with stable meanings.
-- Label deployed systems, active experiments, proposals, and aspirations accurately.
-- Support important claims with primary evidence, traces, evaluations, or working artifacts.
+- Direct, confident, warm, and exact.
+- Name the real product, agent role, model, tool, and outcome.
+- Lead with concrete results and recognizable Studio scenes. Put logs, diffs, and receipts right beside the promise.
+- Use sentence case everywhere, body text at least 16px, and natural sentence rhythm.
+- Keep technical caveats short: at most **1** `"preview"` note on a marketing page; detailed status notes, revision hashes, and open review items belong on `docs.starlightintelligence.ai`.
 
 ## Native language
 
-Agent owner, memory boundary, trace, evaluation, provenance, control, handoff, operator, cost, latency, risk, evidence.
+Multi-agent orchestration, Kernel receipt, tool contract, memory boundary, isolated tenant, hard spend cap, BYOK, cross-vendor verification, handoff, trace, evaluation, cost, latency, recovery.
 
-Celestial terms can organize information. They should never replace the system state being described.
+Celestial terms may organize navigation or visual motifs. Keep them clear of operational state, prices, and permissions.
+
+## Real-workflow proof
+
+Every example, walkthrough, or artifact must come from a real recorded multi-agent run, a real diff or Kernel receipt, or a real interactive tool. Do not invent stand-in businesses or fictional client letters (`ceramics studio`, `climbing gym cancellation`, `Kestrel`, `Salt Gate`, `Harbour Bakery`, `"Made-up example"`).
 
 ## Avoid
 
-- Science-fiction fog and AGI prophecy.
-- Cosmic decoration presented as architecture.
-- Institutional boilerplate.
-- Claims about humanity without a concrete mechanism or source.
-- Mythic Arcanea language.
+- Defensive or apologetic disclaimers repeated across marketing pages.
+- Poetic riddles, question headlines, and stock promises listed in `editorial/worldview-language.md`.
+- Rhetorical contrast slogans, em-dash chains, period-fragment triplets, and tracked all-caps labels.
+- Science-fiction fog, AGI prophecy, and mythic Arcanea lore bleed.
+- Unsupported claims such as `"unlimited frontier intelligence"`, `"fully autonomous 24/7 team"`, `"guaranteed ROI"`, or `"official partner"` without written evidence.
 
-## Examples
+## Product ladder framing
 
-“Every agent needs an owner, a memory boundary, and a visible record of action.”
+Match copy to the four-rung ladder (`PRODUCT-MARKETING.md`):
 
-“This evaluation shows where the workflow failed, who owns the next decision, and which evidence is still missing.”
+- **Free (Starlight Kernel):** "Start with the open-source Kernel: agent contracts, memory boundaries, and receipt checks you run on your own machine."
+- **Do it yourself (Multi-agent Ops, €149–199 / €349 all-access, waitlist-first):** "Run coordinated coding agents with your own keys, clear handoffs, and second-vendor checks before merge."
+- **Done for you (Managed agent teams on Cloudflare):** "An isolated agent team on Workers for Platforms with hard spend caps and a Kernel receipt on every outcome."
+- **Founder collaborators (max 3, application-only):** "Hands-on tenant delivery for founder-led companies, combining agent-run execution with a monthly decision block and quarterly deep session."
 
-## Research Foundry and owned-work language — proposal, 4 Nov 2026
+## Operational examples
 
-**Customer's progress, not platform inventory:** a meaningful question → inspected sources → a decision with uncertainty → an editable artifact → a measured improvement. The Research Foundry composes existing approved research/Capability Foundry systems; never advertise a second system or imply a new runtime is deployed.
+- "Every agent task carries an owner, a memory boundary, a spend cap, and a diff or receipt you can inspect."
+- "This run paused at the review gate. The draft diff is saved, checks are incomplete, and no paid action ran."
+- "Read the full contract, revision history, and open limits on docs.starlightintelligence.ai."
 
-- Horizon: "Bring the question you cannot leave alone. Follow the evidence. Build what matters."
-- Operator: "The decision draft is saved. The source check is incomplete. No paid action has been dispatched."
-- Academy: "Build a small working method. Trace the evidence. Then adapt it to your own project."
-- Public promise (candidate): "Research you can inspect. Decisions you can defend. Work you can keep."
+Queen may sound attentive, candid, and lightly mischievous inside interactive experiences. Her personality never changes her permissions, costs, or status labels.
 
-Use durable control language for agency, costs, ledger allowances, human approvals, tenant boundaries, interruptions and recovery. Show the difference between a source-backed finding, an independently accepted customer outcome and a proposal. Platform orchestration fees and third-party inference use have different units; explain them plainly before checkout. Queen may be attentive, candid and lightly mischievous, but she cannot fabricate a running team, successful experiment, price or permission.
-
-Public copy never states "unlimited frontier intelligence", "fully autonomous 24/7 team" or "we are an official partner" without exact verified evidence. A credit award, startup program, public tutorial or experimental model is not revenue, customer traction or corporate endorsement. Use related accepted work: `brand-packs/sis/NARRATIVE.md`, `BRAND.md`, and the source-only proposal https://github.com/frankxai/agentic-ops/pull/471 . This draft does not change production surface availability or approved API names.
+Platform orchestration fees and third-party inference costs have different units; state both plainly before any checkout. Distinguish live functionality, waitlist-first products, and concepts clearly without filling marketing screens with internal boilerplate.
