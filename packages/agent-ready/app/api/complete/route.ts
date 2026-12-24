@@ -8,8 +8,8 @@ const refuse = (error: string, status: number) => Response.json({ error }, { sta
 function check(journey: unknown, data: Record<string, unknown>): { total: Money } | null {
   const quantity = Number(data.quantity)
   if (journey !== 'buy' || typeof data.quantity !== 'number' || !Number.isInteger(quantity) || quantity < 1 || quantity > product.stock) return null
-  if (data.sku !== product.sku || !product.options.some((o) => o.value === data.option)) return null
-  return { total: { amount: quantity * product.price + (data.giftWrap === true ? product.giftWrap : 0), currency } }
+  if (typeof data.giftWrap !== 'boolean' || data.sku !== product.sku || !product.options.some((o) => o.value === data.option)) return null
+  return { total: { amount: quantity * product.price + (data.giftWrap ? product.giftWrap : 0), currency } }
 }
 
 /**
