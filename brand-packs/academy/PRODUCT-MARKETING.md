@@ -10,7 +10,7 @@ Retires six competing sub-names under one roof (`starlightintelligence.academy`)
 
 ## 2. Exact learner
 
-- **Practicing engineers, technical founders, and operators** who already use a coding agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) and want to ship reliable multi-agent workflows instead of watching passive video lectures.
+- **Practicing engineers, technical founders, and operators** who already use a coding agent (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) and want to ship reliable multi-agent workflows instead of watching passive video lectures. Note: BYOK coding agents include Cursor, while Foundry compiles **5** package targets (`claude`, `codex`, `chatgpt`, `grok`, `antigravity`; not Cursor) and only Claude Code receives native agent files.
 - **Not a beginner quiz funnel.** Respect learners as peers solving real failure modes with real tools.
 
 ## 3. Core learning loop (approved 2026-12-23)
@@ -27,7 +27,7 @@ Every drill and lab follows the same three-beat cycle:
 2. **Live arena and fault-injection labs:** Controlled breakage exercises where learners diagnose retries, prompt drift, merge collisions, spend-cap leaks, and stale context using cross-vendor verification.
 3. **Orchestrator Lab (guided cohort):** Applied multi-week build where members assemble a working multi-agent system they own. Note: final public naming of `"Orchestrator Lab"` is under review (`taste-frankx-my0wmtyl`, 2026-12-24); keep the cohort outcome front and center and avoid grey timeline bars or invented client letters.
 
-**Funnel bridge:** Learners who want ready-made playbooks, an isolated managed tenant on Cloudflare, or founder-level collaboration step directly across to the four-rung ladder on **`starlightintelligence.ai`**. Specs and grading contracts live on **`docs.starlightintelligence.ai`**.
+**Funnel bridge:** Learners who want ready-made playbooks, an isolated managed tenant on Cloudflare, or founder-level collaboration step directly across to the four-rung ladder on **`starlightintelligence.ai`**. Specs and grading contracts live on **`docs.starlightintelligence.ai`** (verified HTTP 200, 2026-12-24).
 
 ## 5. Primary action
 

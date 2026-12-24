@@ -15,13 +15,15 @@ Every product page places itself cleanly on one ladder and uses honest stage lab
 
 1. **Free: Starlight Kernel.** Open-source core substrate (contracts, receipts, and local harness conventions). Gives builders a real working foundation before paying a cent.
 2. **Do it yourself: Multi-agent Ops.** Premium playbooks at €149–199 (all-access €349, ruled 2026-10-22). First pack: Multi-agent Ops. Runs inside the buyer's own coding agent with their own keys (BYOK). Waitlist-first until gate PASS.
-3. **Done for you: Managed agent teams on Cloudflare.** Isolated customer tenants built on Workers for Platforms with hard spend caps and a Kernel receipt on every outcome. Fixed scope with setup fee plus monthly fee set by Frank (including the proposed €4,500 10-day Foundry ramp; no checkout live yet and nothing billed hourly).
+3. **Done for you: Managed agent teams on Cloudflare.** Isolated customer tenants built on Workers for Platforms with hard spend caps and a Kernel receipt on every outcome. Fixed scope with setup fee plus monthly fee set by Frank (including the €4,500 ex VAT 10-day Foundry ramp approved 2026-12-22 in `SI#547`, with open reconciliation against `TRUTH.md` §6.15, the `#556` invented-scenario ban, and the `ACAD#142` Founder's Circle band; no checkout live yet and nothing billed hourly).
 4. **Founder collaborators: application-only circle.** At most **3** founder-led companies at a time (ruled 2026-11-29). Default economics are a Frank-set fee plus small upside (equity or success share). Agents deliver on the tenant platform; Frank appears at a fixed monthly decision block plus a quarterly deep session. Every collaboration emits reusable product artifacts.
+
+**Host compatibility note:** BYOK coding agents include Claude Code, Codex, Cursor, Gemini CLI, and Antigravity. Foundry compiles **5** package targets (`claude`, `codex`, `chatgpt`, `grok`, `antigravity`; not Cursor), and only Claude Code receives native agent files.
 
 Three-host web architecture:
 - **`starlightintelligence.ai`:** Product, commercial front door, and demand capture.
 - **`starlightintelligence.academy`:** Applied operator and engineering gym (drills, fault-injection labs, guided cohort).
-- **`docs.starlightintelligence.ai`:** Specifications, API contracts, verification guides, receipts, and technical caveats.
+- **`docs.starlightintelligence.ai`:** Specifications, API contracts, verification guides, receipts, and technical caveats (verified HTTP 200, 2026-12-24).
 
 Do not invent customer counts, revenue totals, or live checkout buttons for any product still in concept or building stage.
 
