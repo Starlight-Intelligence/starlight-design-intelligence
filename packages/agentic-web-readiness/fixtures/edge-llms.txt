@@ -1,0 +1,5 @@
+# Edge Example
+
+> Fixture for edge-case statuses.
+
+- [Home](https://edge.example/): fixture homepage.

@@ -1,0 +1,188 @@
+# @starlight/agentic-web-readiness
+
+One deterministic CLI run scores how well a live site works for **AI agents** as well as it
+works for **humans**, emits a stable JSON report, and cites a live official spec for every
+check. Built for Frank's three properties first (agenticincome.ai, frankx.ai,
+realityarchitect.ai) and for any operator or stranger auditing any site.
+
+Zero runtime dependencies — Node 24 built-ins only (`fetch`, `fs`, `path`, `url`,
+`node:test`, `assert`). No `node_modules`, no Playwright, no XML/CSS libraries. Tests make
+**zero live network calls**: the engine takes an injected fetch function and the test suite
+stubs `globalThis.fetch` to throw, so any accidental real request fails the test.
+
+## Quickstart
+
+```pwsh
+node packages/agentic-web-readiness/bin/audit.mjs agenticincome.ai frankx.ai realityarchitect.ai --json out.json
+node packages/agentic-web-readiness/bin/audit.mjs https://example.com --json report.json --html report.html
+```
+
+Bare domains default to `https://`. Page-layer checks (H1–H5) audit the exact URL given
+(default `/`); agent-layer well-known checks always audit the origin.
+
+## CLI
+
+```
+node bin/audit.mjs <url> [url2 url3 ...] [--url <url>]... [--json <path>] [--html <path>] [--gift] [--timeout <ms>] [--fail-fast]
+```
+
+| Option | Meaning |
+|---|---|
+| `--url <url>` | additional target (repeatable) |
+| `--json <path>` | write the report JSON to `<path>` (2-space indent + trailing newline) |
+| `--html <path>` | render a standalone HTML report from the same JSON (renderer module: `src/render-html.mjs`, built by the renderer lane; if it is missing or throws the run exits **3** with stage `html-render` — no placeholder renderer is shipped here) |
+| `--gift` | include the staged waitlist-gift section in the HTML report (off by default; an honest carved-out slice — no fake counts, no prices, no dead links) |
+| `--timeout <ms>` | per-request timeout in milliseconds (default 15000; must be a positive integer) |
+| `--fail-fast` | stop at the first runtime failure |
+
+Programmatic use: `runCli(argv, inject)` from `src/cli.mjs` accepts `inject.fetchImpl`
+(mock fetch), `inject.retries` (default 2 retries → 3 attempts on **network errors only**;
+HTTP 4xx/5xx are results and are never retried), `inject.renderHtml` (test seam) and
+`inject.stdout`/`inject.stderr` (stream collectors).
+
+### Exit codes
+
+| Code | Meaning |
+|---|---|
+| **0** | every requested audit was performed — each target either completed or is reported as `unreachable`. Findings never affect the exit code. |
+| **2** | usage/input error: no URL, invalid URL or scheme, non-positive/non-numeric `--timeout`, missing option value, unknown option. No network call is made. |
+| **3** | runtime failure: a target's sub-resource fetch failed after retries, an internal error escaped, or `--html` rendering failed. stderr names the failing target and the check id (or stage: `homepage-fetch`, `html-render`, `json-write`, `internal`). Also exit 3 when **no target completed** (all unreachable) — PRD §4.2. |
+
+Semantics (documented interpretation): an unreachable homepage is a *finding* — the target
+stays in the report as `unreachable` and the run exits 0 as long as at least one target
+completed. A sub-resource (well-known file, MCP endpoint, stylesheet) failing at the network
+level after retries is a *tool failure* — the run aborts, nothing is written, exit 3. The one
+optional resource `/llms-full.txt` never aborts; its evidence line says "not probed".
+With `--json` requested, a run that audited every target writes the file even when the exit
+is 3 (all-unreachable); aborted runs write nothing.
+
+## JSON contract (frozen)
+
+```json
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "<ISO>",
+  "tool": { "name": "Starlight Agentic Web Readiness Audit", "version": "0.1.0" },
+  "targets": [
+    {
+      "url", "origin", "auditedAt",
+      "overallLevel": "ready | partial | not-ready | unreachable",
+      "layers": { "human": { "level" }, "agent": { "level" } },
+      "summary": { "pass", "warn", "fail", "notApplicable" },
+      "checks": [
+        {
+          "id", "layer": "human|agent", "title",
+          "status": "pass|fail|warn|not-applicable",
+          "evidence", "remediation",
+          "source": { "title", "url", "fetchedAt", "status" },
+          "evidenceUrl"
+        }
+      ]
+    }
+  ]
+}
+```
+
+No numeric scores anywhere — levels only. Determinism: fixed check order, stable JSON
+formatting, only `generatedAt`/`auditedAt` vary between identical runs.
+
+### Level thresholds (also in `src/levels.mjs`)
+
+Weights: `pass = 2`, `warn = 1`, `fail = 0`; `not-applicable` checks are excluded entirely.
+`share = earned / (scored × 2)`, computed per layer and (jointly, over all 15 checks) for
+`overallLevel` — the overall level is **not** min/max of the layers.
+
+| Level | Condition |
+|---|---|
+| `ready` | share ≥ 0.85 **and** no fails |
+| `partial` | share ≥ 0.5 |
+| `not-ready` | anything else, including zero scored checks |
+| `unreachable` | homepage fetch failed after retries; every check `not-applicable` with the fetch error |
+
+## The 15 checks (fixed order, PRD §3)
+
+| # | Layer | Check | Primary source |
+|---|---|---|---|
+| H1 | human | viewport meta: `width=device-width`, zoom not blocked | WCAG 2.2, 1.4.4 — <https://www.w3.org/TR/WCAG22/> |
+| H2 | human | CSS custom properties (design tokens) declared in served CSS | CSS Custom Properties L1 — <https://www.w3.org/TR/css-variables-1/> |
+| H3 | human | base font-size ≥ 16px; no text selector < 12px | WCAG 2.2, 1.4.4 — <https://www.w3.org/TR/WCAG22/> |
+| H4 | human | focus styles declared (suppression without replacement = warn) | WCAG 2.2, 2.4.7/2.4.11 — <https://www.w3.org/TR/WCAG22/> |
+| H5 | human | `<html lang>`, `<title>`, `<meta name="description">` | WCAG 2.2, 3.1.1/2.4.2 — <https://www.w3.org/TR/WCAG22/> |
+| A1 | agent | `/llms.txt` reachable, non-empty, format hints (notes `/llms-full.txt`) | llmstxt.org v2.1 — <https://llmstxt.org/> |
+| A2 | agent | `/robots.txt` valid, parseable | RFC 9309 — <https://www.rfc-editor.org/rfc/rfc9309.txt> |
+| A3 | agent | `/sitemap.xml` well-formed XML | sitemaps.org — <https://www.sitemaps.org/protocol.html> |
+| A4 | agent | Schema.org JSON-LD with parseable `@context` + typed graph | <https://schema.org/> |
+| A5 | agent | `/.well-known/agent-card.json` with all 8 required A2A v1.0 fields | A2A v1.0.0 — <https://a2a-protocol.org/latest/specification/> |
+| A6 | agent | MCP discovery/endpoint responds MCP-valid | MCP 2025-06-18 lifecycle — <https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle> |
+| A7 | agent | MCP authorization declaration (optional — absence is N/A, never fail) | MCP 2025-06-18 authorization — <https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization> |
+| A8 | agent | `/.well-known/security.txt` with `Contact` + `Expires` | RFC 9116 — <https://www.rfc-editor.org/rfc/rfc9116.txt> |
+| A9 | agent | `/.well-known/oauth-protected-resource` with `resource` | RFC 9728 — <https://www.rfc-editor.org/rfc/rfc9728.txt> |
+| A10 | agent | WebMCP signal (experimental; absence is expected → N/A) | WebMCP — <https://webmachinelearning.github.io/webmcp/> |
+
+Grounding: every source was measured live on **2026-12-21** (HTTP 200) and is recorded with
+title, url, publisher, timestamp, status and a measured SHA-256 content hash in `src/sources.mjs`.
+The audit never re-fetches sources at runtime; `scripts/verify-sources.mjs` re-fetches them with
+up to 3 attempts, reports hash match or drift, and exits non-zero on any non-200.
+
+Check-specific conventions (mirroring the grounded sources):
+
+- **A1** follows the Lighthouse Agentic Browsing convention: a **404** llms.txt is
+  `not-applicable`, not a failure (said in the evidence and remediation); 5xx/other 4xx fail.
+- **A6** resolves the endpoint from `/.well-known/mcp.json` (`endpoint`, or
+  `remotes[0].url` for a SEP-2127 server card), else `mcp.endpoint`/`discovery.mcpEndpoint`
+  in `/.well-known/agent.json`, else the conventional `https://<origin>/api/mcp`. GET 200
+  with an MCP-shaped body passes; **405 passes with honest evidence that POST was not
+  probed** (v0 limitation, PRD R3); 401/403 with `WWW-Authenticate` passes as auth-gated;
+  404 fails when declared and is N/A when nothing was declared; 5xx fails.
+- **A7** looks for `authorization`/`oauth`/`securitySchemes`/`auth` in the manifests and
+  `WWW-Authenticate` on the endpoint. Valid declaration passes; ambiguous (auth hinted, not
+  verifiable — e.g. bare `Bearer` without `resource_metadata`) warns; structurally invalid
+  fails; absence is N/A because authorization is optional in MCP.
+- **A9** is N/A when absent and nothing declared auth (A7 N/A); when auth **is** declared,
+  an absent protected-resource metadata file fails.
+- **A10** passes only on a real API signature in the HTML (`document.modelContext`,
+  `navigator.modelContext`, `window.toolManager`, or `registerTool` alongside
+  `modelContext`); a manifest claiming webMCP without a script signal warns; otherwise N/A.
+  A10 has no fail state by design (experimental surface, PRD R2).
+
+## Static-signal limitation (honest by design, PRD R4)
+
+All human-layer checks are **regex-based static reads** of the served HTML and CSS — they
+approximate rendering and say so in every evidence string ("static signal"). Concretely:
+
+- CSS is read from inline `<style>` blocks, `style=""` attributes and **same-origin**
+  stylesheets only (max 10 files, 2 MB each; cross-origin links are recorded, never fetched;
+  `data:` URLs are skipped; `@import` is not followed). Capping and truncation are disclosed
+  in the evidence.
+- Relative font sizes (`em`/`rem`/`%`/`calc`) are not resolved; `px`/`pt` are.
+- Media-query context is ignored: a declaration inside any `@media` block counts as if
+  unconditional.
+- A `maximum-scale` below 2 is flagged as zoom-blocking (WCAG 1.4.4 requires 200% resize) —
+  a superset of the PRD's literal `maximum-scale=1`.
+- The sitemap XML check is a structural scan (balanced tags, quoted attributes, no raw
+  `&`), not a full parser.
+
+## Development
+
+```pwsh
+cd packages/agentic-web-readiness
+node --test                      # offline, zero network: 55 tests (engine, CLI, renderer)
+node scripts/verify-sources.mjs  # re-fetch the 12 grounding URLs (network; manual)
+node scripts/smoke-live.mjs      # live audit of the three estate properties (network; manual)
+```
+
+From the repo root the same suite runs as
+`node --test "packages/agentic-web-readiness/tests/*.test.mjs"` (Node 24 on Windows treats a
+directory argument to `--test` as a module, so pass the glob or run from the package directory).
+
+- **Tests**: 55 tests, zero network (helpers stub `globalThis.fetch` to throw). Fixtures
+  under `fixtures/` model four sites:
+  `ready.example` (all pass), `partial.example` (warn-heavy), `missing.example`
+  (fails + N/A), `edge.example` (remaining status cells). The mock fetch maps exact URLs and
+  answers 404 for anything unmapped. `tests/render-html.test.mjs` covers the renderer
+  (escaping, href allow-list, determinism, and the staged gift section).
+- **HTML renderer**: `src/render-html.mjs` + `src/report-styles.mjs`. `--html` imports
+  `renderHtml(report, { includeGift })` dynamically; a missing or throwing renderer exits 3
+  with stage `html-render`.
+- **smoke-live** writes to `C:/Users/frank/starlight/logs/agentic-web-readiness/<date>/`
+  by default (`--out` overrides); pass `--gift` to include the staged waitlist-gift band.
