@@ -49,7 +49,7 @@
 .ar-switch[data-checked] > * { transform: translateX(22px); background: var(--ar-on-act); }
 
 .ar :is(.ar-times, .ar-plans) { display: grid; gap: 8px; }
-.ar-times { grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); margin: 4px 0 18px; }
+.ar-times { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); margin: 4px 0 18px; }
 .ar-times label { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; border: 1px solid var(--ar-line); border-radius: var(--ar-radius); font-variant-numeric: tabular-nums; }
 .ar-plans { margin-bottom: 16px; }
 .ar-plans label { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--ar-line); border-radius: var(--ar-radius); }
