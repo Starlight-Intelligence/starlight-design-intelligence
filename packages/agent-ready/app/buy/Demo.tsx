@@ -3,7 +3,7 @@ import { AgentDock } from '@/app/AgentDock'
 import { product } from '@/app/catalog'
 import { complete } from '@/app/complete'
 import { LampPicture } from '@/app/LampPicture'
-import { Buy } from '@/kit/index'
+import { Buy } from '@/components/agent-ready'
 
 export function Demo({ soldOut }: { soldOut: boolean }) {
   return (

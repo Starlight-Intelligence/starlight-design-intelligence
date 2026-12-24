@@ -1,4 +1,4 @@
-import type { Product } from '@/kit/index'
+import type { Product } from '@/components/agent-ready'
 
 export const currency = 'EUR'
 

@@ -1,6 +1,6 @@
 'use client'
 import { useRef, useState } from 'react'
-import { getAgent } from '@/kit/index'
+import { getAgent } from '@/components/agent-ready'
 
 export type Move = { say: string; step: { ref: string; action: string; args?: unknown[] } }
 

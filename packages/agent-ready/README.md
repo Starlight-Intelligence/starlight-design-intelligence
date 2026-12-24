@@ -2,7 +2,7 @@
 
 A finished page for buying a product that an AI agent can operate. The agent fills in the page. A person approves before anything is final. The approval code works for pages of your own too.
 
-Built on [Vercel UI SDK](https://ui-sdk.dev) (Apache-2.0, still in beta, pinned to an exact version). React 19 and any shadcn project.
+Built on [Vercel UI SDK](https://ui-sdk.dev) (Apache-2.0, still in beta, pinned to an exact version). For React 19 and shadcn projects. Starlight makes this kit. Vercel and shadcn did not make, review or approve it.
 
 Status: 0.1.0. **There is no licence yet.** You may read the code. Until a licence is added, you may not use it in a project.
 
@@ -22,55 +22,57 @@ UI SDK lets an agent read and operate components, and can ask a person before a 
 
 A program that moves the real mouse, or drives the browser from outside, looks like a person to any web page. The kit cannot tell them apart. For costly actions, confirm again on your server, for example with a passkey or your payment provider.
 
-The page is never the authority on price. `app/api/complete/route.ts` shows a server that works out the price itself and answers a repeated request with its first result. It takes the same body as the example below. Store `idempotencyKey` on your own server too: after a failure the page tells people that trying again is safe, and that is only true if you do.
+The page is never the authority on price. `app/api/complete/route.ts` shows a server that works out the price itself and answers a repeated request with its first result. The example below uses it. Store `idempotencyKey` on your own server too: after a failure the page tells people that trying again is safe, and that is only true if you do.
 
 The fingerprint shows edits. It is not a signature.
 
 ## Install
 
-In this folder:
+You need Node 22.18 or newer, pnpm, and a project with React 19 and shadcn. No shadcn yet? Run `npx shadcn@latest init` in your project first.
+
+**1.** In this folder:
 
 ```bash
-pnpm install && pnpm registry:build
+pnpm install
+pnpm registry:build
 ```
 
-Then in your own project, with the path to this folder:
+**2.** In your own project, with the path to this folder:
 
 ```bash
-npx shadcn@latest add path/to/this-folder/public/r/agent-ready.json
+npx shadcn@latest add "path/to/this-folder/public/r/agent-ready.json"
 ```
 
-Import the stylesheet once, in your root layout:
+**3.** Import the stylesheet once, in your root layout:
 
 ```tsx
 import '@/components/agent-ready/agent-ready.css'
 ```
 
-Then use the page from a client component:
+**4.** Copy the sample data and server. Take `app/catalog.ts`, `app/complete.ts` and the folder `app/api` from here, and put them in the `app` folder of your project, or in `src/app` if that is where yours is. They need no changes to run.
+
+**5.** Make a client component, and put it on a page:
 
 ```tsx
 'use client'
-import { Buy, type Complete } from '@/components/agent-ready'
-
-const complete: Complete = async (intent, { idempotencyKey }) => {
-  const response = await fetch('/api/orders', { method: 'POST', body: JSON.stringify({ ...intent, idempotencyKey }) })
-  if (!response.ok) throw new Error('Not placed')
-  return response.json() // { reference: string }
-}
+import { product } from '@/app/catalog'
+import { complete } from '@/app/complete'
+import { Buy } from '@/components/agent-ready'
 
 export function Lamp() {
-  return (
-    <Buy
-      product={{ sku: 'lamp', name: 'Table lamp', about: 'Warm and dimmable.', price: 180, currency: 'EUR', optionName: 'Finish', options: [{ value: 'brass', label: 'Brass' }], giftWrap: 12, stock: 12 }}
-      onComplete={complete}
-    />
-  )
+  return <Buy product={product} onComplete={complete} />
 }
 ```
 
+Start your project and press "Place order". You get a receipt with a reference from the server.
+
+**Then make it yours.** Put your own products in `app/catalog.ts`. In `app/api/complete/route.ts`, replace the `seen` map with your database and place the real order. The sample forgets everything when it restarts.
+
 ## Looks
 
-The page reads your shadcn colours, so it takes your brand. For the glass look, put `data-look="glass"` on a parent that has a dark picture behind it.
+The page reads your shadcn colours, so it takes your brand. For the glass look, put `data-look="glass"` on a parent that has a dark background.
+
+The words are in `components/agent-ready/journeys/` and `components/agent-ready/react/`. Dates and money use the format `en-IE`: search for it to change it. The files are yours to edit.
 
 ## Build your own page
 
@@ -78,7 +80,7 @@ The page reads your shadcn colours, so it takes your brand. For the glass look, 
 
 ## Try it with an agent
 
-`pnpm build && pnpm start`, then open `/buy`. "Let the agent do it" plays a fixed script through the real bridge. From the browser console:
+In this folder, run `pnpm build` and then `pnpm start`, and open `http://localhost:3000/buy`. "Let the agent do it" plays a fixed script through the real bridge. From the browser console:
 
 ```js
 starlightAgent.snapshot()
@@ -91,8 +93,8 @@ In browsers with WebMCP, the page offers the same tools to the browser's own age
 
 ```bash
 pnpm test       # approval, expiry and receipt rules
-pnpm typecheck
 pnpm build
+pnpm typecheck
 ```
 
 A separate paid kit is in preparation. It has two more pages, the browser tests and a test for real AI models. Its tests also run on this page, with ten ways to get past the approval:

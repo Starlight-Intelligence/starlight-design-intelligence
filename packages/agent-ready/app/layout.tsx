@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Instrument_Sans } from 'next/font/google'
 import type { ReactNode } from 'react'
 import './globals.css'
-import '@/kit/agent-ready.css'
+import '@/components/agent-ready/agent-ready.css'
 import { Shell } from './Shell'
 
 const sans = Instrument_Sans({ subsets: ['latin'], display: 'swap' })

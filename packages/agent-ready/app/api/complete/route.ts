@@ -1,5 +1,5 @@
 import { currency, product } from '@/app/catalog'
-import { canonical, type Money } from '@/kit/core/intent'
+import { canonical, type Money } from '@/components/agent-ready/core/intent'
 
 const seen = new Map<string, { request: string; reference: string }>()
 const refuse = (error: string, status: number) => Response.json({ error }, { status })

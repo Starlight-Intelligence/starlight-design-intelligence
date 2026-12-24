@@ -1,4 +1,4 @@
-import type { Complete } from '@/kit/index'
+import type { Complete } from '@/components/agent-ready'
 
 export const complete: Complete = async (intent, { idempotencyKey }) => {
   const response = await fetch('/api/complete', {
