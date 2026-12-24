@@ -78,7 +78,7 @@ export function buildResolveRequest(name) {
 
 /**
  * Validate one resolver result. Anything not `resolved` is allowed (it is simply not usable);
- * a `resolved` result must carry identity_id and matched_alias. Rights and approval may never
+ * a resolved result must carry identity_id and an alias or an exact name match. Rights and approval may never
  * be asserted: only `unknown` (or `pending` for vendor guests' rights) is accepted.
  */
 export function validateResult(res) {
@@ -87,7 +87,7 @@ export function validateResult(res) {
   if (typeof res.status !== "string" || !res.status) errors.push("result.status is required");
   if (res.status === RESOLVED) {
     if (!res.identity_id) errors.push("resolved result needs identity_id");
-    if (!res.matched_alias) errors.push("resolved result needs matched_alias");
+    if (!res.matched_alias && !(res.matched_alias === null && res.identity_name && norm(res.identity_name) === norm(res.query))) errors.push("resolved result needs matched_alias");
   }
   const guest = res.class === "vendor-guest";
   if (guest) {
@@ -227,7 +227,7 @@ export function resolveCasting({ brief, transport = null, routing = ROUTING }) {
     const errs = validateResult(res);
     if (errs.length) { blocked.push({ id: e.id, reason: `invalid resolver result: ${errs.join("; ")}` }); continue; }
     if (res.status !== RESOLVED) { blocked.push({ id: e.id, reason: `status ${res.status}; not resolved, no substitute generated`, status: res.status }); continue; }
-    const codes = (res.conflicts ?? []).map((c) => (typeof c === "string" ? c : c.code));
+    const codes = (res.conflicts ?? []).map((c) => (typeof c === "string" ? c : c.type ?? c.code));
     if (codes.length) { blocked.push({ id: e.id, reason: `conflicts: ${codes.join(", ")}; resolve with the identity owner`, conflicts: codes }); continue; }
     const isGuest = e.kind === "vendor-guest" || res.class === "vendor-guest";
     if (res.class === "vendor-guest" && e.kind !== "vendor-guest" && brief.cobrand) { blocked.push({ id: e.id, reason: "vendor guest co-branding requires permission and approval" }); continue; }
@@ -235,7 +235,13 @@ export function resolveCasting({ brief, transport = null, routing = ROUTING }) {
     if (asserted && (asserted !== res.identity_id || (res.rejected_lineages ?? []).some((l) => (l.id ?? l) === asserted))) { blocked.push({ id: e.id, reason: `identity mismatch (${res.identity_id} != ${asserted}) or lineage rejected; lineages are never substituted` }); continue; }
     const hashes = verifyReferenceHashes(res, { cacheDir: brief.cache_dir });
     const positives = res.positive_references ?? [];
-    revision = revision ?? res.fixture_revision ?? null;
+    if (e.id === 'mini-frank' && !res.fixture &&
+        (!hashes.all_verified || positives.length !== 1 ||
+         sha256(positives[0].sha256) !== 'ffbc71301d7a0aebcd6c0c07eac40d8c0fd07b0adea1345076d2e338094e91a3')) {
+      blocked.push({id:e.id, reason:'Verified Mini Frank V5 source required'});
+      continue;
+    }
+    revision = e.id === "mini-frank" ? "V5" : revision ?? res.fixture_revision ?? null;
     cast.push({
       id: e.id, identity_id: res.identity_id, matched_alias: res.matched_alias,
       positive_reference_editions: positives.map((p) => p.edition),

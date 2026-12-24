@@ -5,6 +5,8 @@ description: "Use to produce a sourced infographic, technical diagram, data visu
 
 # InfoGenius (vNext orchestrator)
 
+For FrankX Mini Me, resolve `host.frank` V5 (`AST-MF-V5-SHEET`) and `mini-cast-model` as separate anchors. Retire the October host sheet even when a historical manifest verifies it. Use clear sky or steel-blue visible eyes, swept warm brown curls, full trimmed beard and black crew neck. Amsterdam governs Living Worlds styling and opaque sunglasses only. Distinguish Nilo, Brio and Riff from unnamed robots and provider mascots. Verify the actual model inputs and inspect every output crop. Reference approval never grants publication.
+
 One orchestration skill. It routes to existing owned sources; it does not duplicate them.
 Read first, once: `AGENTS.md`, `DESIGN.md`, the owning `brand-packs/<brand>/`, and
 `evals/generated-asset-quality-gate.md`. Load more only when a stage needs it
