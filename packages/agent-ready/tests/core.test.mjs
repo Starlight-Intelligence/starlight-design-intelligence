@@ -9,6 +9,9 @@ const intent = (quantity = 2) => ({
   journey: 'buy', action: 'Place order', lines: [{ label: 'Lamp', value: `${quantity}, smoke` }],
   total: { amount: quantity * 180, currency: 'EUR' }, data: { quantity, finish: 'smoke' },
 })
+const decision = { by: 'agent-with-approval', approvedAt: '2026-12-24T10:00:00Z' }
+/** One browser tab's storage. */
+const tab = () => { const m = new Map(), s = { getItem: (k) => m.get(k) ?? null, setItem: (k, v) => void m.set(k, v), removeItem: (k) => void m.delete(k) }; return () => s }
 /** A clock that moves a second each time it is read, so a question is never brand new. */
 const ticking = (t = 0) => () => (t += 1000)
 const open = (now = ticking()) => { const d = new ApprovalDesk(now); d.setIntent(intent()); return d }
@@ -86,10 +89,34 @@ test('rendering the same request again changes nothing', async () => {
   d.approve(true); assert.equal(await asked, 'approved')
 })
 
-test('a request without an answer keeps its id, also after another request in between', () => {
-  let n = 0; const a = new Attempts(() => `id${++n}`)
-  assert.equal(a.idFor('A'), 'id1'); assert.equal(a.idFor('B'), 'id2'); assert.equal(a.idFor('A'), 'id1')
-  a.settle('A'); assert.equal(a.idFor('A'), 'id3'); assert.equal(a.idFor('B'), 'id2')
+test('a request without an answer keeps its id, also after another request in between', async () => {
+  let n = 0; const a = new Attempts('buy', tab(), () => `id${++n}`), id = async (q) => (await a.begin(intent(q), decision)).id
+  assert.equal(await id(1), 'id1'); assert.equal(await id(2), 'id2'); assert.equal(await id(1), 'id1')
+  await a.settle(intent(1)); assert.equal(await id(1), 'id3'); assert.equal(await id(2), 'id2')
+})
+
+test('a reloaded page finds the id and the first decision again, and no order details are stored', async () => {
+  const storage = tab(), first = await new Attempts('buy', storage).begin(intent(), decision)
+  const reloaded = new Attempts('buy', storage), again = await reloaded.begin({ ...intent(), lines: [], action: 'Bestellen' }, { by: 'person', approvedAt: 'later' })
+  assert.deepEqual(again, { ...first, again: true }); assert.equal(first.again, false)
+  assert.equal(await reloaded.unanswered(intent()), 'this'); assert.equal(await reloaded.unanswered(intent(5)), 'earlier')
+  assert.equal(await new Attempts('book', storage).unanswered(intent()), null)
+  assert.doesNotMatch(storage().getItem('agent-ready:buy'), /smoke|quantity|360/)
+  await reloaded.settle(intent()); assert.equal(await reloaded.unanswered(intent()), null); assert.equal(storage().getItem('agent-ready:buy'), null)
+})
+
+test('blocked or full storage still keeps the id while the page is open', async () => {
+  const full = () => ({ getItem: () => null, setItem() { throw new Error('full') }, removeItem() {} })
+  for (const storage of [() => { throw new Error('blocked') }, full]) {
+    const a = new Attempts('buy', storage), first = await a.begin(intent(), decision)
+    assert.equal((await a.begin(intent(), decision)).id, first.id); assert.equal(await a.unanswered(intent()), 'this')
+    await a.settle(intent()); assert.equal(await a.unanswered(intent()), null)
+  }
+})
+
+test('nobody is asked while a request is being sent', async () => {
+  const d = open(); d.hold(true); assert.equal(await d.request(), 'busy'); assert.equal(d.getState().waiting, null)
+  d.hold(false); const asked = d.request(); assert.ok(d.getState().waiting); d.decline(); await asked
 })
 
 test('a receipt shows when it was edited', async () => {

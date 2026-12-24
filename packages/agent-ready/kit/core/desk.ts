@@ -22,6 +22,7 @@ export class ApprovalDesk {
   #settle: ((v: Verdict) => void) | null = null
   #grant: Grant | null = null
   #askedAt = 0
+  #held = false
   #state: DeskState = { waiting: null, last: null }
   #listeners = new Set<() => void>()
   #now: () => number
@@ -47,11 +48,16 @@ export class ApprovalDesk {
     if (this.#settle) this.#close('changed')
   }
 
+  /** While a request is being sent there is nothing to ask. */
+  hold(on: boolean) {
+    this.#held = on
+  }
+
   /** Asks the person. Resolves once, with what happened. */
   request(signal?: AbortSignal): Promise<Verdict> {
     if (!this.#intent || signal?.aborted) return Promise.resolve('expired')
     // One question at a time, so a second call cannot swap what the person is reading.
-    if (this.#settle) return Promise.resolve('busy')
+    if (this.#settle || this.#held) return Promise.resolve('busy')
     this.#grant = null
     this.#askedAt = this.#now()
     return new Promise((resolve) => {

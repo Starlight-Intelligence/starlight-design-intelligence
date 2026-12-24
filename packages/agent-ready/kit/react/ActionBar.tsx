@@ -6,9 +6,15 @@ import { describe, formatMoney, type Intent } from '../core/intent'
 import type { Journey } from './use-journey'
 
 const NOTICE: Partial<Record<Verdict, string>> = {
-  changed: 'Something changed while your agent was waiting, so the question closed. Nothing was sent.',
-  declined: 'You said no. Nothing was sent.',
-  expired: 'The question timed out. Nothing was sent.',
+  changed: 'Something changed while your agent was waiting, so the question closed. This was not sent.',
+  declined: 'You said no, so this was not sent.',
+  expired: 'The question timed out, so this was not sent.',
+}
+
+/** Both stay true after a no: that stops the new try, and says nothing about the one before. */
+const LOST = {
+  this: 'We could not confirm that this went through. Press the button again to check: the same request is never carried out twice. Stay in this tab until it is confirmed.',
+  earlier: 'An earlier request was never confirmed, so it may have gone through. Sending the same details again is safe. Check it before you send different ones.',
 }
 
 export type ActionBarProps = {
@@ -23,8 +29,9 @@ export type ActionBarProps = {
 
 /** The total, the button that commits, and the question for the person when an agent presses it. */
 export function ActionBar({ journey, intent, ask, ready = true, blocked }: ActionBarProps) {
-  const { desk, waiting, last, status, press } = journey
-  const notice = status === 'failed' ? 'We could not confirm that this went through. You can safely try again: the same request is never carried out twice.' : last ? NOTICE[last] : undefined
+  const { desk, waiting, last, status, unanswered, reason, press } = journey
+  const notice = last ? NOTICE[last] : status === 'refused' ? `This did not go through. ${reason || 'The price or what is available may have changed.'} Reload the page to see what changed.` : undefined
+  const lost = unanswered && status !== 'sending' ? LOST[unanswered] : undefined
   return (
     <div className="ar-bar" data-waiting={waiting ? '' : undefined}>
       <div className="ar-commit">
@@ -38,6 +45,7 @@ export function ActionBar({ journey, intent, ask, ready = true, blocked }: Actio
       {!ready && blocked ? <p className="ar-hint">{blocked}</p> : null}
       {/* Hidden from the agent: it can ask the question and cannot see or press the answer. */}
       <div data-agent-hidden aria-live="polite">
+        {lost ? <p className="ar-notice">{lost}</p> : null}
         {waiting ? <Question intent={waiting} ask={ask} onApprove={(t) => desk.approve(t)} onDecline={() => desk.decline()} /> : null}
         {!waiting && notice ? <p className="ar-notice">{notice}</p> : null}
       </div>

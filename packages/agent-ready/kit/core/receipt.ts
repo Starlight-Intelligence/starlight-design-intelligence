@@ -1,9 +1,10 @@
 import { canonical, type Intent } from './intent'
 
 export type Decision = { by: 'person' | 'agent-with-approval'; approvedAt: string }
-export type Receipt = Decision & { intent: Intent; reference: string; completedAt: string; fingerprint: string | null }
+/** `again`: an earlier answer got lost, and the server confirmed the same request later. */
+export type Receipt = Decision & { intent: Intent; again?: boolean; reference: string; completedAt: string; fingerprint: string | null }
 
-async function sha256(text: string): Promise<string | null> {
+export async function sha256(text: string): Promise<string | null> {
   if (!globalThis.crypto?.subtle) return null
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')

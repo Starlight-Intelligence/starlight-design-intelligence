@@ -1,4 +1,4 @@
-import type { Complete } from '@/components/agent-ready'
+import { type Complete, Refused } from '@/components/agent-ready'
 
 export const complete: Complete = async (intent, { idempotencyKey }) => {
   const response = await fetch('/api/complete', {
@@ -6,6 +6,8 @@ export const complete: Complete = async (intent, { idempotencyKey }) => {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ ...intent, idempotencyKey }),
   })
+  // These two mean that the server looked at it and placed nothing. Anything else means that we do not know.
+  if (response.status === 400 || response.status === 409) throw new Refused((await response.json()).error)
   if (!response.ok) throw new Error(`The server answered ${response.status}`)
   return response.json()
 }

@@ -41,7 +41,7 @@ export function Buy({ product, onComplete, picture }: { product: Product; onComp
 
   return (
     <section className="ar" aria-label={`Buy ${product.name}`}>
-      {picture ? <div className="ar-stage">{picture(option)}</div> : null}
+      {picture ? <div className="ar-stage">{picture(String(journey.receipt?.intent.data.option ?? option))}</div> : null}
       <div className="ar-panel">
         {journey.receipt ? (
           <ReceiptCard receipt={journey.receipt} title="Order placed" again="Order another" onAgain={journey.reset} />

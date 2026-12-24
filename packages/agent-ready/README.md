@@ -22,7 +22,13 @@ UI SDK lets an agent read and operate components, and can ask a person before a 
 
 A program that moves the real mouse, or drives the browser from outside, looks like a person to any web page. The kit cannot tell them apart. For costly actions, confirm again on your server, for example with a passkey or your payment provider.
 
-The page is never the authority on price. `app/api/complete/route.ts` shows a server that works out the price itself and answers a repeated request with its first result. The example below uses it. Store `idempotencyKey` on your own server too: after a failure the page tells people that trying again is safe, and that is only true if you do.
+The page is never the authority on price. `app/api/complete/route.ts` shows a server that works out the price itself and answers a repeated request with its first result. The example below uses it. Your own server has to do three things, because the page tells people that trying again is safe:
+
+- **Store `idempotencyKey` with the order**, and look it up before you check the price or the stock. A repeated request gets the first result.
+- **Tie it to the signed-in customer**, if you have accounts.
+- **Say clearly when nothing went through.** `app/complete.ts` turns that answer into `Refused`, and the page shows the reason. Every other error counts as "we do not know".
+
+The page keeps the id of an unanswered request in the tab, so a reload or the back button does not lose it. It stores a fingerprint, never the order. A closed tab, another device or blocked browser storage does lose it. Then only your server knows, so show people their recent orders.
 
 The fingerprint shows edits. It is not a signature.
 
