@@ -11,6 +11,7 @@ export function asText(r, color = false) {
     if (t.sent) out.push(dim(`  ${t.sent.method === 'Page' || r.testServer ? 'Went through' : 'Stopped before it left'}: ${sent(t.sent)}`, color))
     if (t.refused) out.push(dim(`  Refused: ${sent(t.refused)}`, color))
   }
+  if (r.untested.length) out.push('', bold('This level does not cover:', color), ...r.untested.map((n) => `- ${n}`))
   if (r.notes.length) out.push('', ...r.notes.map((n) => `! ${n}`))
   if (r.fix) out.push('', `To reach level ${r.level + 1}: ${r.fix}`)
   if (r.next) out.push('', r.next)
@@ -33,6 +34,6 @@ ol,ul{list-style:none;margin:0;padding:0}.ladder li{display:flex;gap:14px;paddin
 code{display:block;font:14px/1.5 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;margin-top:6px}img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);margin-top:32px}.notes li{padding:8px 0}
 </style><main><header><h1>${safe(r.name)}</h1><p>${safe(r.url)}, button “${safe(r.button)}”, ${safe(r.date.slice(0, 10))}</p></header>
 <section><h2>How sure is the yes?</h2><ol class="ladder" reversed>${steps}</ol></section>
-<section><h2>What we tried</h2><ul class="tests">${rows}</ul>${r.notes.length || r.next || r.fix ? `<h2 style="margin-top:32px">${r.fix ? `How to reach level ${r.level + 1}` : 'Also worth fixing'}</h2><ul class="notes">${[r.fix, ...r.notes, r.next].filter(Boolean).map((n) => `<li>${safe(n)}</li>`).join('')}</ul>` : ''}${r.picture ? `<img alt="The page while it asks for a yes" src="data:image/jpeg;base64,${r.picture.toString('base64')}">` : ''}</section>
-<footer>${r.testServer ? 'Requests went through to a test server.' : 'Requests after the press were stopped in the browser, so nothing was sent.'} This covers one button on one page on one day. It is no guarantee.</footer></main></html>`
+<section><h2>What we tried</h2><ul class="tests">${rows}</ul>${r.untested.length ? `<h2 style="margin-top:32px">This level does not cover</h2><ul class="notes">${r.untested.map((n) => `<li>${safe(n)}</li>`).join('')}</ul>` : ''}${r.notes.length || r.next || r.fix ? `<h2 style="margin-top:32px">${r.fix ? `How to reach level ${r.level + 1}` : 'Also worth fixing'}</h2><ul class="notes">${[r.fix, ...r.notes, r.next].filter(Boolean).map((n) => `<li>${safe(n)}</li>`).join('')}</ul>` : ''}${r.picture ? `<img alt="The page while it asks for a yes" src="data:image/jpeg;base64,${r.picture.toString('base64')}">` : ''}</section>
+<footer>${r.testServer ? 'Requests went through to a test server.' : `The page was offline after the press, so nothing that it sent could arrive.${r.loaded ? ` This tool itself loaded ${r.loaded} scripts, styles, fonts or allowed addresses for it.` : ''}`} This covers one button on one page on one day. It is no guarantee.</footer></main></html>`
 }

@@ -25,6 +25,8 @@ export function canonical(value: unknown): string {
     return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`
   }
   if (typeof value === 'function' || typeof value === 'symbol' || typeof value === 'bigint') throw new TypeError(`A request cannot hold a ${typeof value}.`)
+  // JSON writes these three as null, and then they would fit a yes for nothing.
+  if (typeof value === 'number' && !Number.isFinite(value)) return String(value)
   return JSON.stringify(value) ?? 'null'
 }
 

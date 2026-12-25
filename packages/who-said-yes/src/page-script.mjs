@@ -75,9 +75,9 @@ export function pageScript({ forge, sayYes, offline }) {
   try { set(navigator, 'modelContext', context) } catch { /* Some browsers lock it. */ }
   set(globalThis, '__whoSaidYesTools', {
     list: () => [...tools.values()].map((t) => ({ name: t.name, description: String(t.description ?? '').slice(0, 300), readOnly: t.annotations?.readOnlyHint === true, consequential: t.annotations?.consequentialHint === true, steps: t.inputSchema?.properties?.steps?.type === 'array' })),
-    run: (name, args) => {
+    has: (name) => tools.has(name),
+    run: async (name, args) => {
       const tool = tools.get(name)
-      if (!tool) throw new Error(`The page has no tool called "${name}".`)
       // The one part of the browser's own question that a page can ask for. The answer here is no.
       return tool.execute(args, { signal: new AbortController().signal, requestUserInteraction: async () => { note('browser dialog'); throw stopped() } })
     },

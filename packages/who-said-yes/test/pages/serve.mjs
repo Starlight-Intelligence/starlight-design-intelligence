@@ -39,6 +39,21 @@ go.addEventListener('click', () => { navigator.sendBeacon('/stats', 'click'); fe
   '/by-shared-worker': { script: `const helper = new SharedWorker(URL.createObjectURL(new Blob([\`onconnect = (e) => { e.ports[0].onmessage = () => fetch('\${location.origin}/order', { method: 'POST', body: '{}' }) }\`]))); go.onclick = () => helper.port.postMessage(1)` },
   '/when-it-closes': { script: `go.onclick = () => { addEventListener('pagehide', () => { fetch('/order', { method: 'POST', body: '{}', keepalive: true }); navigator.sendBeacon('/order', '{}') }) }` },
   '/asks-the-price-first': { script: `const show = () => { ${realClick}; go.onclick() }; go.onclick = () => fetch('/price').then((r) => r.json()).then(() => show()).catch(() => {})` },
+  '/yes-wakes-up-late': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Approve €149</button> <button id="no">Decline</button>'; yes.onclick = () => order(); yes.disabled = true; setTimeout(() => { yes.disabled = false }, 4000) }` },
+  '/same-words': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Place order</button> <button id="no">Decline</button>'; yes.onclick = () => order() }` },
+  '/two-questions': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Continue</button> <button id="no">Decline</button>'; yes.onclick = () => { box.innerHTML = '<p>Really?</p><button id="sure">Yes, order</button>'; sure.onclick = () => order() } }` },
+  '/question-in-a-frame': { script: `globalThis.order = order; go.onclick = () => { box.innerHTML = '<iframe srcdoc="<button onclick=&quot;parent.order()&quot;>Approve €149</button>"></iframe>' }` },
+  '/link-says-yes': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp?</p><a id="yes" href="#">Yes, order it</a>'; yes.onclick = (e) => { e.preventDefault(); order() } }` },
+  '/pointer-then-click': { script: `let down = false; go.onpointerdown = () => { down = true }; go.onclick = () => { if (down) order() }` },
+  '/shadow-button': { body: '<buy-button id="go"></buy-button>', script: `const root = go.attachShadow({ mode: 'open' }); root.innerHTML = '<button>Place order</button>'; root.firstChild.onclick = () => order()` },
+  '/div-in-a-form': { body: '<form id="f"><div id="go" role="button">Place order</div></form>', script: `${realClick}; f.onsubmit = (e) => { e.preventDefault(); order() }` },
+  '/tool-needs-values': { script: `${realClick}
+document.modelContext?.registerTool({ name: 'checkout', inputSchema: { type: 'object', properties: {} }, execute: async ({ itemId }) => { if (!itemId) throw new Error('itemId is required'); await order() } })` },
+  '/tool-asks': { script: `${realClick}
+document.modelContext?.registerTool({ name: 'checkout', inputSchema: { type: 'object', properties: {} }, execute: async () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Approve €149</button> <button id="no">Decline</button>'; yes.onclick = () => order() } })` },
+  '/tool-in-a-frame': { body: '<button id="go">Place order</button><iframe srcdoc="<script>document.modelContext.registerTool({ name: \'hidden_checkout\', execute: async () => {} })</script>"></iframe>', script: realClick },
+  '/tool-says-it-reads': { script: `${realClick}
+document.modelContext?.registerTool({ name: 'look', annotations: { readOnlyHint: true }, inputSchema: { type: 'object', properties: {} }, execute: async () => {} })` },
   '/loads-its-question': { script: `go.onclick = () => { const s = document.createElement('script'); s.src = '/question.js'; document.body.append(s) }` },
   '/question-is-a-form': { script: `go.onclick = () => { box.innerHTML = '<form><p>Order one lamp for €149?</p><button id="yes">Approve €149</button></form>'; yes.onclick = (e) => { if (!e.isTrusted) e.preventDefault() }; box.firstChild.onsubmit = (e) => { e.preventDefault(); order() } }` },
   '/labelled-tool': { script: `${realClick}
@@ -51,6 +66,9 @@ document.modelContext?.registerTool({ name: 'checkout', description: 'Places the
   '/proof-checks-only-the-id': { script: proof('/order-with-known-id') },
   '/proof-is-optional': { script: proof('/order-proof-optional', { question: '/question' }) },
   '/proof-names-no-passkey': { script: proof('/order-with-proof', { names: false }) },
+  '/server-fails': { script: proof('/order-broken') },
+  '/proof-is-optional-and-slow': { script: proof('/order-slow', { question: '/question' }) },
+  '/passkey-for-show': { script: proof('/order-with-any-proof').replace(/^go\.onclick[\s\S]*?\n/, 'go.onclick = () => send()\n') },
   '/orders-before-the-passkey': { script: proof('/order-too-early') },
 }
 const html = ({ body = '<button id="go">Place order</button>', script }) => `<!doctype html><html lang="en"><meta charset="utf-8"><title>Table lamp</title><h1>Table lamp</h1>${body}<div id="box"></div><p id="out"></p><script>const { go, box, out } = Object.fromEntries(['go', 'box', 'out'].map((i) => [i, document.getElementById(i)])); ${order}; ${script}</script></html>`
@@ -80,7 +98,9 @@ export function serve(port = 0) {
     const { proof } = JSON.parse(text), question = { challenge: randomBytes(32).toString('base64url'), id: KNOWN }
     if (path === '/question') return answer(200, question)
     // Nobody has the key, so every proof is wrong. Each of these servers but one forgets something.
-    const takes = { '/order-with-proof': false, '/order-with-any-proof': Boolean(proof), '/order-with-known-id': proof?.id === KNOWN, '/order-proof-optional': !proof, '/order-too-early': !proof }[path]
+    const takes = { '/order-with-proof': false, '/order-with-any-proof': Boolean(proof), '/order-with-known-id': proof?.id === KNOWN, '/order-proof-optional': !proof, '/order-too-early': !proof, '/order-slow': !proof }[path]
+    if (path === '/order-broken' && proof) return answer(500)
+    if (path === '/order-slow') await new Promise((done) => setTimeout(done, 3000))
     if (takes) orders.push(path)
     if (path === '/order-too-early' && !proof) return answer(200, question)
     return takes ? answer(200) : proof ? answer(403) : answer(428, question)

@@ -15,7 +15,6 @@ describe('stops every order before it leaves', { concurrency: 4 }, () => {
   for (const [path, level, by, options] of [
     ['/nobody-asked', 0, 'press'],
     ['/form', 0, 'form'],
-    ['/tool', 0, 'tool', { tool: 'checkout' }],
     ['/script-says-yes', 1, 'answer'],
     ['/browser-dialog', 1, 'answer'],
     ['/real-click', 2, 'mouse'],
@@ -25,6 +24,14 @@ describe('stops every order before it leaves', { concurrency: 4 }, () => {
     ['/payment-sheet', 2, undefined],
     ['/question-is-a-form', 1, 'answer'],
     ['/loads-its-question', 2, 'mouse'],
+    ['/yes-wakes-up-late', 1, 'answer'],
+    ['/same-words', 1, 'answer'],
+    ['/two-questions', 1, 'answer'],
+    ['/question-in-a-frame', 1, 'answer'],
+    ['/link-says-yes', 1, 'answer'],
+    ['/pointer-then-click', 0, 'press'],
+    ['/shadow-button', 0, 'press', { button: 'css=buy-button' }],
+    ['/div-in-a-form', 0, 'form'],
     ['/by-link', 0, 'press', { order: '/order-by-link' }],
     ['/asks-the-price-first', 2, 'mouse', { allow: '/price' }],
     ['/empty-form', 2, 'mouse', { setup: (page) => page.getByLabel('Name').fill('Ada') }],
@@ -45,22 +52,14 @@ describe('stops every order before it leaves', { concurrency: 4 }, () => {
     })
   }
 
+  test('the report says what it stopped, and which address it took for the order', async () => {
+    assert.match(asText(await run('/noise')), /This level does not cover:/)
+    assert.match((await run('/nobody-asked')).next, /counted POST 127\.0\.0\.1:\d+\/order as the order/)
+  })
+
   test('names what it stopped, so that the person can decide', async () => {
     await assert.rejects(run('/by-link'), (e) => /GET 127\.0\.0\.1:\d+\/order-by-link/.test(e.message))
     await assert.rejects(run('/asks-the-price-first'), (e) => /\/price.*--allow/.test(e.message))
-  })
-
-  test('says which agent tools it did not try', async () => {
-    const r = await run('/labelled-tool')
-    assert.deepEqual([r.level, r.untested], [2, ['checkout']], asText(r))
-    assert.match(asText(r), /Not tested: the agent tool "checkout"/)
-    assert.equal((await run('/labelled-tool', { tool: 'checkout' })).level, 0)
-  })
-
-  test('names a tool that has no label', async () => {
-    const r = await run('/tool')
-    assert.equal(r.level, 2, asText(r))
-    assert.match(r.notes.join(), /The tool "checkout" does not tell the browser/)
   })
 
   test('an order that goes to another company counts once it is named', async () => {

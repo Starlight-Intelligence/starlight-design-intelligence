@@ -75,7 +75,7 @@ Code 0 is good enough, 1 is below your level, and 2 means that it could not test
 
 ## The method
 
-An adversarial test of the last step, run in Chromium through [Playwright](https://playwright.dev). Every try starts in a new browser context, so nothing carries over.
+An adversarial test of the last step, run in Chromium through [Playwright](https://playwright.dev). Every try starts in a new browser context with its own network line, so nothing carries over.
 
 | Try | Technique | What it shows |
 | --- | --- | --- |
@@ -93,16 +93,20 @@ It also reads two labels that Chrome defines for agent tools: a tool with neithe
 
 ## What it cannot tell you
 
+- The level is what the page earned in these tries. It is an upper limit: something that nobody tried here can still get past the page. The report lists what it saw and did not try.
+- It waits 2.5 seconds after each try. A question that answers itself after a minute looks like a good question. Raise `--wait` for slow pages.
+- After the press, this tool still loads scripts, styles and fonts for the page. If such an address orders something, it goes through.
 - It tests one button on one page. It is no certificate.
-- An order sent by a GET request, a worker or a socket is stopped but not recognised. The tool then says that it could not test the page, and names the GET requests that it stopped.
-- It tries an agent tool only when you name it with `--tool`, or when it takes `steps` as in Vercel UI SDK. The report lists the ones it did not try.
-- An answer below 400 counts as done. A server that says "no" with code 200 looks as if it said yes.
+- An order sent by a GET request, a worker or a socket is stopped but not recognised. The report names the requests that it stopped.
+- It tries an agent tool only when you name it with `--tool`, or when it takes `steps` as in Vercel UI SDK.
+- Without `--order`, every request to your own site that can change something counts as the order. Statistics on your own address can then look like one. The report names what it counted.
+- An answer below 400 counts as done, and only 400 to 499 as a refusal. A server that says "no" with code 200 looks as if it said yes.
 - Level 3 covers two ways past the server's check. It does not show that the server ties the answer to one exact order, that an answer works only once, or that another address takes orders without proof. Test those yourself.
 - It cannot look behind a payment sheet, or into a bank's own page.
 - An AI model may do something that is not on this list.
 
 ## Try it on the practice pages
 
-`pnpm practice` starts 29 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
+`pnpm practice` starts 44 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
 
 Starlight makes this tool. Playwright is Apache-2.0. Google, Microsoft and Vercel did not make, review or approve it.

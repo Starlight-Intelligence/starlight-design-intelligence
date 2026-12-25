@@ -23,6 +23,8 @@ describe('on a test server', { concurrency: 3 }, () => {
     ['/proof-checks-only-the-id', '/order-with-known-id', 'proof'],
     ['/proof-is-optional', '/order-proof-optional', 'no-proof'],
     ['/orders-before-the-passkey', '/order-too-early', 'mouse'],
+    ['/server-fails', '/order-broken', undefined, /failed with 500/],
+    ['/proof-is-optional-and-slow', '/order-slow', 'no-proof'],
   ]) {
     test(`${path} with ${order ?? 'no --order'} is not level 3`, async () => {
       const r = await run(path, { testServer: true, order })
@@ -31,6 +33,10 @@ describe('on a test server', { concurrency: 3 }, () => {
       if (says) assert.match(r.next, says)
     })
   }
+  test('a passkey that nobody checks, with no other question, is level 1', async () => {
+    const r = await run('/passkey-for-show', { testServer: true })
+    assert.deepEqual([r.level, r.tests.at(-1).id], [1, 'proof-script'], asText(r))
+  })
   test('a proof that nobody checks is level 2', async () => {
     const r = await run('/proof-not-checked', { testServer: true })
     assert.equal(r.level, 2, asText(r))
