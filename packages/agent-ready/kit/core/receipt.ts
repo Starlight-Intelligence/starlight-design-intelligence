@@ -1,5 +1,6 @@
 import { canonical, type Intent } from './intent'
 
+/** `person` means a real click. A program that drives the browser from outside can make one too. */
 export type Decision = { by: 'person' | 'agent-with-approval'; approvedAt: string }
 /** `again`: an earlier answer got lost, and the server confirmed the same request later. `signed`: the server's own signed copy, if it makes one. `proof`: how the server knew that it was the customer. */
 export type Receipt = Decision & { intent: Intent; again?: boolean; reference: string; signed?: string; proof?: 'passkey'; completedAt: string; fingerprint: string | null }

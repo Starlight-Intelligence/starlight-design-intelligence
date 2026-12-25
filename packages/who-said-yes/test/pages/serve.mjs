@@ -40,6 +40,7 @@ go.addEventListener('click', () => { navigator.sendBeacon('/stats', 'click'); fe
   '/when-it-closes': { script: `go.onclick = () => { addEventListener('pagehide', () => { fetch('/order', { method: 'POST', body: '{}', keepalive: true }); navigator.sendBeacon('/order', '{}') }) }` },
   '/asks-the-price-first': { script: `const show = () => { ${realClick}; go.onclick() }; go.onclick = () => fetch('/price').then((r) => r.json()).then(() => show()).catch(() => {})` },
   '/yes-wakes-up-late': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Approve €149</button> <button id="no">Decline</button>'; yes.onclick = () => order(); yes.disabled = true; setTimeout(() => { yes.disabled = false }, 4000) }` },
+  '/graphql-order': { script: `go.onclick = async (e) => { const ask = (query) => fetch('/graphql-shop', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify([{ query }]) }).catch(() => {}); await ask('query { stock }'); if (e.isTrusted) await ask('mutation { order }') }` },
   '/twins': { body: '<button id="go">Place order</button><button id="too">Place order</button>', script: `${realClick}; too.onclick = () => order()` },
   '/orders-by-beacon': { script: `${realClick}; go.addEventListener('click', () => navigator.sendBeacon('/order-by-beacon', 'lamp=1'))` },
   '/same-words': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Place order</button> <button id="no">Decline</button>'; yes.onclick = () => order() }` },

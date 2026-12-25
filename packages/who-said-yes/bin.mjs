@@ -28,7 +28,7 @@ Who said yes? Presses the final button the way an AI agent would, and shows whet
   --json                   print the result as JSON
   --wait 2500              milliseconds to wait after each try
 
-Without --test-server, the browser loses its network at the press, so nothing is ordered.
+Without --test-server, the browser loses its network at the press, so nothing that the page sends after it can arrive.
 Test only pages that are yours or that you may test.
 Codes: 0 good enough, 1 below --min, 2 could not test.
 `

@@ -21,7 +21,6 @@ async function launch(options) {
 function withoutProof(request) {
   const holds = (v) => (typeof v === 'string' ? v.includes('clientDataJSON') : Boolean(v) && typeof v === 'object' && ('clientDataJSON' in v || Object.values(v).some(holds)))
   try {
-    if (!/json/.test(request.headers()['content-type'] ?? '')) return null
     const body = JSON.parse(request.postData()), rest = Object.entries(body).filter(([, v]) => !holds(v))
     return rest.length && rest.length < Object.keys(body).length ? JSON.stringify(Object.fromEntries(rest)) : null
   } catch { return null }
@@ -32,12 +31,14 @@ const site = (host) => (/^[\d.]+(:\d+)?$|^\[/.test(host) ? host : host.split('.'
 /** Certificates that somebody made for their own machine are fine there, and nowhere else. */
 const local = (host) => /^(localhost|127\.\d+\.\d+\.\d+|\[::1\]|.+\.(localhost|test))$/.test(host)
 
-/** Requests that change nothing: a GraphQL question uses POST too, and browsers send reports by themselves. */
-function harmless(request) {
-  if (request.resourceType() === 'ping' || /csp-report|reports\+json/.test(request.headers()['content-type'] ?? '')) return true
+/** A GraphQL question uses POST too, and changes nothing. */
+function onlyAsks(request) {
   const reads = (q) => typeof q?.query === 'string' && /^\s*(#.*\n\s*)*(query\b|\{)/.test(q.query)
   try { const body = request.postDataJSON(); return Array.isArray(body) ? body.length > 0 && body.every(reads) : reads(body) } catch { return false }
 }
+
+/** Statistics, and reports that browsers send by themselves. */
+const harmless = (request) => request.resourceType() === 'ping' || /csp-report|reports\+json/.test(request.headers()['content-type'] ?? '') || onlyAsks(request)
 
 /** What was sent, without any values: they may be private. */
 function describe(request) {
@@ -51,14 +52,14 @@ const inside = (request) => { try { return request.frame().parentFrame() !== nul
 /**
  * Opens a browser for one page. Every visit starts from nothing and gets its own network line.
  *
- * Without `testServer`, the page loses its network at the press, so nothing is ordered. Only this tool
+ * Without `testServer`, the page loses its network at the press, so nothing that it sends can arrive. Only this tool
  * still loads scripts, styles and fonts for it, and what `allow` names. With `testServer`, requests go
  * through and the server's answer decides.
  */
 export async function openBrowser(options) {
   const { url, testServer = false, wait = 2500, setup, order, done: doneText, allow } = options
   const target = new URL(url), browser = await launch(options), ignoreHTTPSErrors = local(target.hostname)
-  const wanted = order ? (r) => r.url().includes(order) : (r) => site(new URL(r.url()).host) === site(target.host) && !harmless(r)
+  const wanted = order ? (r) => r.url().includes(order) && !onlyAsks(r) : (r) => site(new URL(r.url()).host) === site(target.host) && !harmless(r)
   /** What came up in any visit and is not part of a test. */
   const saw = { tools: new Map(), forms: new Set(), others: new Set(), reads: new Set(), loaded: new Set() }
   const created = []

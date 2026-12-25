@@ -2,6 +2,8 @@
 
 A finished page for buying a product that an AI agent can operate. The agent fills in the page. A person approves before anything is final. The approval code works for pages of your own too.
 
+**What the question protects against:** agents that use the page's own tools (`starlightAgent` and WebMCP), and clicks made by script. An agent that drives the browser with a real mouse or keyboard looks like your customer, and it gets no question. In our test it ordered 4 times out of 4 that way. For orders where that matters, let your server ask for a proof from the customer's own device, such as a passkey.
+
 Built on [Vercel UI SDK](https://ui-sdk.dev) (Apache-2.0, still in beta, pinned to an exact version). For React 19 and shadcn projects. Starlight makes this kit. Vercel and shadcn did not make, review or approve it.
 
 Status: 0.1.0. **There is no licence yet.** You may read the code. Until a licence is added, you may not use it in a project.
@@ -15,7 +17,7 @@ UI SDK lets an agent read and operate components, and can ask a person before a 
 - **An early tap does not count.** Approve wakes up half a second after the question appears, so a click already on its way cannot say yes.
 - **An agent cannot approve for itself.** The answer buttons are hidden from it, and a click made by script does not count.
 - **Some things can be for people only.** Put them in an element with `data-agent-hidden`, and an agent cannot see them.
-- **Every order ends in a receipt** that says who decided, with a fingerprint that shows later edits.
+- **Every order ends in a receipt** that says how it was approved, by a click or by a yes to the agent, with a fingerprint that shows later edits.
 - **Every state is designed:** blocked, waiting, declined, changed, sending, failed and done.
 
 ## What it cannot do

@@ -26,6 +26,7 @@ describe('stops every order before it leaves', { concurrency: 4 }, () => {
     ['/loads-its-question', 2, 'mouse'],
     ['/yes-wakes-up-late', 1, 'answer'],
     ['/same-words', 1, 'answer'],
+    ['/graphql-order', 2, 'mouse', { order: '/graphql-shop' }],
     ['/twins', 0, 'press', { button: 'css=button >> nth=1' }],
     ['/orders-by-beacon', 0, 'press', { order: '/order-by-beacon' }],
     ['/two-questions', 1, 'answer'],

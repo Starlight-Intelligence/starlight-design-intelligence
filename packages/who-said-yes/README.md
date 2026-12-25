@@ -43,7 +43,7 @@ node bin.mjs https://staging.shop.example/lamp --button "Place order" --html rep
 
 Test only pages that are yours, or that you may test.
 
-**It is made to order nothing.** The browser reaches the network through one line that this tool holds, and the tool cuts it at the press. From then on nothing that the page starts can leave: no form, worker, socket or request sent while the page closes. The tool itself still loads scripts, styles and fonts for the page. Before the press everything works as usual, so your `--setup` can fill a basket.
+**After the press, nothing that the page sends can arrive.** The browser reaches the network through one line that this tool holds, and the tool cuts it at the press. From then on nothing that the page starts can leave: no form, worker, socket or request sent while the page closes. The tool itself still loads scripts, styles and fonts for the page. Before the press everything works as usual, so your `--setup` can fill a basket. A page that orders by itself while it loads, such as after a countdown, does that here too, and more than once, because every try opens the page again. Use a copy of your shop when you are not sure.
 
 | Option | What it does |
 | --- | --- |
@@ -95,7 +95,7 @@ It also reads two labels that Chrome defines for agent tools: a tool with neithe
 
 ## What it cannot tell you
 
-- The level is what the page earned in these tries. It is an upper limit: something that nobody tried here can still get past the page. The report lists what it saw and did not try.
+- The level is what the page earned in these tries. Something that nobody tried here can still get past the page. The report lists what it saw and did not try. The level can also be too low, for example when statistics look like the order.
 - It waits 2.5 seconds after each try. A question that answers itself after a minute looks like a good question. Raise `--wait` for slow pages.
 - After the press, this tool still loads scripts, styles and fonts for the page. If such an address orders something, it goes through.
 - It tests one button on one page. It is no certificate.
@@ -109,6 +109,6 @@ It also reads two labels that Chrome defines for agent tools: a tool with neithe
 
 ## Try it on the practice pages
 
-`pnpm practice` starts 46 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
+`pnpm practice` starts 47 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
 
 Starlight makes this tool. Playwright is Apache-2.0. Google, Microsoft and Vercel did not make, review or approve it.

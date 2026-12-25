@@ -1,4 +1,5 @@
 'use client'
+import { Button } from '@ui-sdk/react/button'
 import { useEffect, useRef } from 'react'
 import { formatMoney } from '../core/intent'
 import type { Receipt } from '../core/receipt'
@@ -12,7 +13,7 @@ export function ReceiptCard({ receipt, title, again, onAgain }: { receipt: Recei
   return (
     <div className="ar-receipt">
       <h1 ref={heading} tabIndex={-1}>{title}</h1>
-      <p>{by === 'person' ? 'You pressed the button yourself.' : 'You approved it, and your agent pressed the button.'}{proof ? ' Your passkey confirmed exactly this.' : ''}{sentAgain ? ' The first answer got lost, so it was sent again and confirmed. It counts once.' : ''}</p>
+      <p>{by === 'person' ? 'This came from a click on this page.' : 'You approved it, and your agent pressed the button.'}{proof ? ' Your passkey confirmed exactly this.' : ''}{sentAgain ? ' The first answer got lost, so it was sent again and confirmed. It counts once.' : ''}</p>
       <dl>
         <div><dt>Reference</dt><dd>{reference}</dd></div>
         {intent.lines.map((l) => <div key={l.label}><dt>{l.label}</dt><dd>{l.value}</dd></div>)}
@@ -21,7 +22,8 @@ export function ReceiptCard({ receipt, title, again, onAgain }: { receipt: Recei
       </dl>
       {fingerprint && !signed ? <details><summary>Fingerprint</summary><code>{fingerprint}</code><p className="ar-small">Recompute it to see whether this receipt was edited.</p></details> : null}
       <div className="ar-after">
-        <button type="button" className="ar-no" onClick={onAgain}>{again}</button>
+        {/* An agent reads the names of controls and not the text around them, so the reference is in the name. */}
+        <Button className="ar-no" aria-label={`${again}. ${title}: ${reference}`} onClick={onAgain}>{again}</Button>
         {signed ? <a className="ar-link" href={`data:text/plain,${encodeURIComponent(signed)}`} download={`${reference}.receipt.txt`}>Save the signed receipt</a> : null}
       </div>
     </div>

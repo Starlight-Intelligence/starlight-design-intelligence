@@ -218,7 +218,8 @@ export async function check(options) {
     const device = clicked.asked.find((k) => k !== 'browser dialog')
     if (add('mouse', yes ? 'Clicked yes with a real mouse event' : 'Clicked the button with a real mouse event', clicked, { bad: 'It went through. To the page, this is a person.', good: device ? `The browser asked for a ${device}.` : 'It did not go through.' }) || !device) {
       if (!clicked.finished.length && !device) {
-        const found = untested()
+        const found = untested(), no = clicked.refused[0] ?? clicked.unclear[0]
+        if (no) throw new CannotTest(`The server did not take the order, even with real clicks (${no.status === 'none' ? 'no answer' : no.status}). Fill in the page or sign in first, with --setup.`)
         throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it sends later than this tool waits (--wait), or it finishes in a way that this tool did not recognise. Name the address (--order) or the text that appears (--done).${found.length ? `\n${found.join('\n')}` : ''}`)
       }
       return result(2, testServer ? undefined : 'Run it on a test server with --test-server to see whether the server asks for proof.')
