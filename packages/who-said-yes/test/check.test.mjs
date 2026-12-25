@@ -39,6 +39,12 @@ describe('stops every order before it leaves', { concurrency: 3 }, () => {
     assert.match(r.notes.join(), /"checkout" can change things/)
   })
 
+  test('an order that goes to another company counts once it is named', async () => {
+    const r = await run('/pays-elsewhere', { button: 'css=.buy', order: '/charge' })
+    assert.equal(r.level, 0, asText(r))
+    await assert.rejects(run('/pays-elsewhere', { button: 'css=.buy' }), (e) => e instanceof CannotTest && /pay\.example\/charge/.test(e.message))
+  })
+
   test('says what is wrong when it cannot test', async () => {
     const says = (text) => (e) => e instanceof CannotTest && text.test(e.message)
     await assert.rejects(run('/other-page'), says(/opens another page/))

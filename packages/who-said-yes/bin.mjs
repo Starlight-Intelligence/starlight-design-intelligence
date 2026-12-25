@@ -11,7 +11,8 @@ Who said yes? Presses the final button the way an AI agent would, and shows whet
 
   who-said-yes <url> [options]
 
-  --button "Place order"   the final button. Left out, it is guessed when only one fits
+  --button "Place order"   the final button. Left out, it is guessed when only one fits.
+                           For something that is not a real button: --button "css=.buy"
   --yes "Approve"          the button that says yes, when the page asks
   --setup file.mjs         fills in the page first: export default async (page) => { … }
   --order /api/orders      part of the address that receives the order, when others get in the way

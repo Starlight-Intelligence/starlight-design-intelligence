@@ -28,7 +28,7 @@
 .ar :where(button, input) { font: inherit; color: inherit; }
 .ar :where(button, label, [role='radio'], [role='switch']) { touch-action: manipulation; cursor: pointer; }
 .ar :where(button, input, [tabindex], summary):focus-visible { outline: 3px solid var(--ar-focus); outline-offset: 2px; }
-.ar h2:focus { outline: none; }
+.ar-receipt h1:focus { outline: none; }
 .ar h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.08; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 .ar header p { margin-top: 8px; color: var(--ar-soft); max-width: 46ch; }
 .ar header { margin-bottom: 20px; }
@@ -96,10 +96,10 @@
 .ar-answers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .ar-answers button, .ar-no { min-height: 48px; padding: 0 20px; border-radius: var(--ar-radius); font-weight: 600 !important; }
 .ar-yes { border: 0; background: var(--ar-on-ask); color: var(--ar-ask) !important; flex: 1 1 auto; }
-.ar-no { border: 1.5px solid currentColor; background: none; }
+.ar-no { border: 1.5px solid currentColor; background: none; white-space: nowrap; }
 .ar-small { font-size: 14px; line-height: 1.45; margin-top: 10px !important; }
 
-.ar-receipt h2 { font-size: clamp(28px, 4vw, 36px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
+.ar-receipt h1 { font-size: clamp(28px, 4vw, 36px); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
 .ar-receipt > p { margin-top: 8px; color: var(--ar-soft); }
 .ar-receipt dl { border-block: 1px solid var(--ar-line); margin: 18px 0; padding: 8px 0; }
 .ar-receipt dt { color: var(--ar-soft); }
@@ -109,6 +109,8 @@
 .ar-receipt summary::after { content: '+'; margin-left: 10px; font-size: 20px; line-height: 1; }
 .ar-receipt details[open] summary::after { content: '\2212'; }
 .ar-receipt code { font-size: 13px; overflow-wrap: anywhere; }
+.ar-after { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; }
+.ar-after .ar-link { display: inline-flex; align-items: center; }
 .ar-danger { margin-top: 18px; padding-top: 6px; border-top: 1px solid var(--ar-line); }
 .ar-danger p { padding-top: 10px; }
 .ar-danger .ar-yes { background: #b3261e; color: #fff !important; }

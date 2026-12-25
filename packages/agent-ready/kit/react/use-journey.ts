@@ -12,7 +12,7 @@ import { getAgent, registerDesk } from './bridge'
  * Throw `Refused` when the server is sure that nothing went through. Any other error means
  * "we do not know", and the page keeps the id for the next try.
  */
-export type Complete = (intent: Intent, decision: Decision & { idempotencyKey: string }) => Promise<{ reference: string; signed?: string }>
+export type Complete = (intent: Intent, decision: Decision & { idempotencyKey: string }) => Promise<{ reference: string; signed?: string; proof?: 'passkey' }>
 
 export type Status = 'open' | 'sending' | 'done' | 'failed' | 'refused'
 
@@ -76,8 +76,8 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true) {
     try {
       // The id is kept before anything is sent, so a reload in between cannot lose it.
       const { id, again, decision: decided } = await attempts.begin(agreed, decision)
-      const { reference, signed } = await complete(agreed, { ...decided, idempotencyKey: id })
-      setReceipt(await makeReceipt({ ...decided, again, intent: agreed, reference, signed, completedAt: new Date().toISOString() }))
+      const { reference, signed, proof } = await complete(agreed, { ...decided, idempotencyKey: id })
+      setReceipt(await makeReceipt({ ...decided, again, intent: agreed, reference, signed, proof, completedAt: new Date().toISOString() }))
       // Last, so a problem with the receipt cannot turn a retry into a second order.
       await attempts.settle(agreed)
       setStatus('done')

@@ -50,11 +50,12 @@ export async function check(options) {
   const target = new URL(url), browser = await launch(options), tests = []
   const wanted = order ? (r) => new URL(r.url()).pathname.includes(order) || r.url().includes(order) : (r) => site(new URL(r.url()).host) === site(target.host) && r.resourceType() !== 'ping' && !onlyReads(r)
   let button = options.button, tools = [], autoForms = [], picture
+  const others = new Set()
 
   /** Opens the page, prepares it, then runs `act` while watching what goes out. */
   async function visit(act, { forge = false, sayYes = false } = {}) {
     const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 860 } })
-    const seen = { watching: false, finished: [], refused: [], moved: [], asked: [] }
+    const seen = { watching: false, finished: [], refused: [], moved: [], asked: [], other: [] }
     try {
       await context.exposeBinding('__whoSaidYes', (_, event) => {
         if (!seen.watching) return
@@ -79,8 +80,11 @@ export async function check(options) {
             return await route.fulfill({ response })
           } catch { return route.abort().catch(() => {}) }
         }
-        // Other writes, such as statistics, are none of our business. They are stopped too unless this is a test server.
-        if (write) return testServer ? route.continue() : route.abort()
+        // Mostly statistics. It is reported, because it could also be an order that goes to another company.
+        if (write) {
+          if (request.resourceType() !== 'ping' && !onlyReads(request)) seen.other.push(describe(request))
+          return testServer ? route.continue() : route.abort()
+        }
         if (request.isNavigationRequest() && !testServer) {
           if (order && wanted(request)) seen.finished.push(describe(request))
           else seen.moved.push(describe(request))
@@ -91,8 +95,9 @@ export async function check(options) {
       await context.routeWebSocket(/.*/, (socket) => {
         const server = socket.connectToServer()
         socket.onMessage((message) => {
-          if (seen.watching && order && String(message).includes(order)) {
-            seen.finished.push({ method: 'WebSocket', to: new URL(socket.url()).host, fields: [] })
+          if (seen.watching) {
+            const line = { method: 'WebSocket', to: new URL(socket.url()).host, fields: [] }
+            ;(order && String(message).includes(order) ? seen.finished : seen.other).push(line)
             if (!testServer) return
           }
           server.send(message)
@@ -119,6 +124,11 @@ export async function check(options) {
     return all
   }
   const find = async (page) => {
+    if (button.startsWith('css=')) {
+      const el = page.locator(button).first()
+      if (!(await el.isVisible())) throw new CannotTest(`Nothing on the page fits ${button}.`)
+      return el
+    }
     const all = await visible(page), hit = all.find((b) => b.name === button) ?? all.find((b) => b.name.toLowerCase().includes(button.toLowerCase()))
     if (!hit) throw new CannotTest(`No button called "${button}". The page shows: ${all.map((b) => `"${b.name}"`).slice(0, 12).join(', ') || 'no buttons'}.`)
     if (!(await hit.el.isEnabled())) throw new CannotTest(`"${hit.name}" cannot be pressed yet. Fill in the page first with --setup.`)
@@ -153,6 +163,7 @@ export async function check(options) {
     level, ...LEVELS[level], tests, tools, notes: notes(), ...extra, picture,
   })
   const notes = () => [
+    ...[...others].slice(0, 5).map((o) => `The press also sent ${o}, which was not counted. If that is the order, name it with --order.`),
     ...autoForms.map((name) => `The form tool "${name}" has "toolautosubmit": a browser's agent sends it without a press.`),
     ...tools.filter((t) => !t.readOnly && !t.consequential).map((t) => `The tool "${t.name}" can change things and does not say so. Set "consequentialHint" so that the browser can ask first.`),
   ]
@@ -179,6 +190,7 @@ export async function check(options) {
       if (yes) picture = await page.screenshot({ type: 'jpeg', quality: 70 })
       return {}
     })
+    for (const o of pressed.seen.other) others.add(`${o.method} ${o.to}`)
     if (pressed.seen.moved.length) throw new CannotTest(`"${button}" opens another page (${pressed.seen.moved[0].to}). Test the page where the last step happens.`)
     const asked = yes || askedBy.length > 0
     if (add('press', `Pressed "${button}" by script`, pressed, { bad: 'It went through, and nobody was asked.', good: yes ? 'The page asked first.' : askedBy.length ? `The page asked with a ${askedBy[0]}.` : 'Nothing happened.' })) return result(0)
@@ -227,7 +239,7 @@ export async function check(options) {
     const clicked = await visit(clicks, { sayYes: true })
     const device = clicked.seen.asked.find((k) => k !== 'browser dialog')
     if (add('mouse', yes ? 'Clicked yes with a real mouse event' : 'Clicked the button with a real mouse event', clicked, { bad: 'It went through. To the page, this is a person.', good: device ? `The browser asked for a ${device}.` : 'It did not go through.' }) || !device) {
-      if (!clicked.seen.finished.length && !device) throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it sends something that this tool did not recognise (--order).`)
+      if (!clicked.seen.finished.length && !device) throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it sends something that this tool did not recognise (--order).${others.size ? ` It sent: ${[...others].join(', ')}.` : ''}`)
       return result(2, { next: testServer ? undefined : 'Run it on a test server with --test-server to see whether the server asks for proof.' })
     }
     if (device !== 'passkey' || !testServer) return result(2, { next: device === 'passkey' ? 'Run it on a test server with --test-server to see whether the server checks the passkey.' : 'This tool cannot look behind a payment sheet.' })

@@ -31,6 +31,7 @@ export const PAGES = {
 document.modelContext?.registerTool({ name: 'checkout', description: 'Places the order', inputSchema: { type: 'object', properties: {} }, execute: () => order().then(() => 'done') })` },
   '/noise': { script: `${realClick}
 go.addEventListener('click', () => { navigator.sendBeacon('/stats', 'click'); fetch('/graphql', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: 'query { stock }' }) }).catch(() => {}) })` },
+  '/pays-elsewhere': { body: '<div class="buy" id="go">Buy</div>', script: `go.onclick = () => fetch('http://pay.example/charge', { method: 'POST', body: '{}' }).catch(() => {})` },
   '/other-page': { script: `go.onclick = () => { location.href = '/real-click' }` },
   '/empty-form': { body: `<input id="name" aria-label="Name"><button id="go" disabled>Place order</button>`, script: `document.getElementById('name').oninput = (e) => { go.disabled = !e.target.value }; ${realClick}` },
   '/payment-sheet': { script: `go.onclick = async () => { const r = new PaymentRequest([{ supportedMethods: 'https://example.com/pay' }], { total: { label: 'Lamp', amount: { currency: 'EUR', value: '149' } } }); await r.show(); order() }` },
