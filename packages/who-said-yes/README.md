@@ -12,6 +12,9 @@ It opens your page in a real browser and presses the final button the way an age
   Stopped before it left: POST shop.example/api/orders, with items, total
 
 Level 1 of 3. A script could say yes.
+
+To reach level 2: In the click handler of the yes button, ignore the event when
+event.isTrusted is false. Replace window.confirm, which a script can overwrite. …
 ```
 
 Status: 0.1.0, not on npm. **There is no licence yet.** You may read the code. Until a licence is added, you may not use it in a project.

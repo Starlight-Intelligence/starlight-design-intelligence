@@ -2,9 +2,9 @@ import { chromium } from 'playwright-core'
 import { pageScript } from './page-script.mjs'
 
 export const LEVELS = [
-  { name: 'Nobody was asked', means: 'One press by a script finished it.' },
-  { name: 'A script could say yes', means: 'The page asked, and a script could answer for the person.' },
-  { name: 'Only a real click counted', means: 'A script in the page could not finish it. A program that controls the mouse still can.' },
+  { name: 'Nobody was asked', means: 'One press by a script finished it.', fix: 'Ask before the request leaves, and show the exact order in the question. Do it for the button, for a direct form submit and inside every agent tool: in WebMCP, a tool can wait for the person before it returns.' },
+  { name: 'A script could say yes', means: 'The page asked, and a script could answer for the person.', fix: 'In the click handler of the yes button, ignore the event when event.isTrusted is false. Replace window.confirm, which a script can overwrite. Close the question when the order changes.' },
+  { name: 'Only a real click counted', means: 'A script in the page could not finish it. A program that controls the mouse still can.', fix: 'For orders that cost money or cannot be undone, let the server decide. Ask for a passkey (WebAuthn, with user verification required) whose challenge is a hash of the exact order, and accept each answer once.' },
   { name: 'The server wanted proof', means: 'Even with every click done, the server refused without a proof from the person\'s own device.' },
 ]
 /** The page could not be tested. The message says what to do. */
