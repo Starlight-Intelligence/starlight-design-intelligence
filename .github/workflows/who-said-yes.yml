@@ -29,7 +29,7 @@ jobs:
           node test/pages/serve.mjs 4173 &
           sleep 1
           node bin.mjs http://127.0.0.1:4173/real-click --html real-click.html
-          node bin.mjs http://127.0.0.1:4173/proof --test-server --min 3 --html proof.html
+          node bin.mjs http://127.0.0.1:4173/proof --test-server --order /order-with-proof --min 3 --html proof.html
           if node bin.mjs http://127.0.0.1:4173/nobody-asked --html nobody-asked.html; then echo "Level 0 passed"; exit 1; fi
           set +e; node bin.mjs http://127.0.0.1:4173/empty-form; code=$?; set -e; test $code -eq 2
       - name: Pictures of the report, to look at

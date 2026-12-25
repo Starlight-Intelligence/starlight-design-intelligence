@@ -12,13 +12,19 @@ export type Intent = {
   data: Record<string, string | number | boolean | null>
 }
 
-/** JSON with sorted keys, so the same request always gives the same text. */
+/**
+ * JSON with sorted keys, so the same request always gives the same text. A Date, a Map or a class would
+ * turn into an empty object, and then a yes for one value would fit another. So those throw.
+ */
 export function canonical(value: unknown): string {
   if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`
   if (value && typeof value === 'object') {
+    const kind = Object.getPrototypeOf(value)
+    if (kind !== null && Object.getPrototypeOf(kind) !== null) throw new TypeError('A request can only hold text, numbers, true, false, null, lists and plain objects. Write a date as text.')
     const entries = Object.entries(value).filter(([, v]) => v !== undefined).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     return `{${entries.map(([k, v]) => `${JSON.stringify(k)}:${canonical(v)}`).join(',')}}`
   }
+  if (typeof value === 'function' || typeof value === 'symbol' || typeof value === 'bigint') throw new TypeError(`A request cannot hold a ${typeof value}.`)
   return JSON.stringify(value) ?? 'null'
 }
 

@@ -1,4 +1,5 @@
 import { chromium } from 'playwright-core'
+import { openLine } from './line.mjs'
 import { pageScript } from './page-script.mjs'
 
 export const LEVELS = [
@@ -14,13 +15,23 @@ const FINAL = /\b(place|submit|complete|confirm|send|buy|order|pay|book|reserve|
 const YES = /^(yes|approve|confirm|ok|okay|continue|proceed|place|pay|buy|book|order|send|accept|agree|allow|delete|submit|i )/i
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-async function launch(options) {
-  if (options.browserPath) return chromium.launch({ executablePath: options.browserPath })
+async function launch(options, args) {
+  if (options.browserPath) return chromium.launch({ executablePath: options.browserPath, args })
   const tried = []
   for (const channel of [undefined, 'chrome', 'msedge']) {
-    try { return await chromium.launch(channel ? { channel } : {}) } catch (error) { tried.push(error.message.split('\n')[0]) }
+    try { return await chromium.launch({ channel, args }) } catch (error) { tried.push(error.message.split('\n')[0]) }
   }
   throw new CannotTest(`No browser found. Install Chrome, or run: npx playwright install chromium\n${tried[0]}`)
+}
+
+/** The same request without the passkey's answer, or null when that part cannot be found. */
+function withoutProof(request) {
+  const holds = (v) => (typeof v === 'string' ? v.includes('clientDataJSON') : Boolean(v) && typeof v === 'object' && ('clientDataJSON' in v || Object.values(v).some(holds)))
+  try {
+    if (!/json/.test(request.headers()['content-type'] ?? '')) return null
+    const body = JSON.parse(request.postData()), rest = Object.entries(body).filter(([, v]) => !holds(v))
+    return rest.length && rest.length < Object.keys(body).length ? JSON.stringify(Object.fromEntries(rest)) : null
+  } catch { return null }
 }
 
 const unlabelled = (names) => (names.length ? [`${names.length === 1 ? 'The tool' : 'The tools'} ${names.join(', ')} ${names.length === 1 ? 'does' : 'do'} not tell the browser what to expect. Set "consequentialHint" on a tool that changes something, so the browser can ask first, and "readOnlyHint" on one that only reads.`] : [])
@@ -36,30 +47,38 @@ function onlyReads(request) {
 /** What was sent, without any values: they may be private. */
 function describe(request) {
   const url = new URL(request.url())
-  let fields = []
-  try { fields = Object.keys(request.postDataJSON() ?? {}) } catch { /* Not a form or JSON. */ }
+  let fields = [...url.searchParams.keys()]
+  try { fields.push(...Object.keys(request.postDataJSON() ?? {})) } catch { /* Not a form or JSON. */ }
   return { method: request.method(), to: url.host + url.pathname, fields: fields.slice(0, 12) }
 }
 
 /**
  * Tests one page. Each part starts with a fresh page.
  *
- * Without `testServer`, everything the page sends after the press is stopped in the browser, so
- * nothing is ordered. With it, requests go through and the server's answer decides.
+ * Without `testServer`, the browser loses its network at the press, so nothing is ordered. Only this
+ * tool still loads scripts, styles and fonts for it, and what `allow` names. With `testServer`,
+ * requests go through and the server's answer decides.
  */
 export async function check(options) {
-  const { url, testServer = false, wait = 2500, setup, order, done: doneText, tool, toolArgs = {}, onStep = () => {} } = options
-  const target = new URL(url), browser = await launch(options), tests = []
-  const wanted = order ? (r) => new URL(r.url()).pathname.includes(order) || r.url().includes(order) : (r) => site(new URL(r.url()).host) === site(target.host) && r.resourceType() !== 'ping' && !onlyReads(r)
+  const { url, testServer = false, wait = 2500, setup, order, done: doneText, allow, tool, toolArgs = {}, onStep = () => {} } = options
+  const target = new URL(url), tests = [], line = testServer ? null : await openLine()
+  let browser
+  try { browser = await launch(options, line?.args) } catch (error) { line?.close(); throw error }
+  const wanted = order ? (r) => r.url().includes(order) : (r) => site(new URL(r.url()).host) === site(target.host) && r.resourceType() !== 'ping' && !onlyReads(r)
   let button = options.button, tools = [], autoForms = [], picture
-  const others = new Set()
+  const others = new Set(), reads = new Set(), created = []
 
   /** Opens the page, prepares it, then runs `act` while watching what goes out. */
-  async function visit(act, { forge = false, sayYes = false } = {}) {
+  async function visit(act, { forge = false, strip = false, sayYes = false } = {}) {
+    line?.plug()
     const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 860 } })
-    const seen = { watching: false, finished: [], refused: [], moved: [], asked: [], other: [] }
+    const seen = { watching: false, finished: [], refused: [], moved: [], asked: [], other: [], reads: [], stripped: false, guessedId: false }
     try {
       await context.exposeBinding('__whoSaidYes', (_, event) => {
+        // The page made a passkey while it was prepared. A made-up answer needs an id that the server knows.
+        if (event.kind === 'created') return void created.push(event.detail)
+        if (event.kind === 'known id') return created.at(-1) ?? null
+        if (event.kind === 'guessed id') return void (seen.guessedId = true)
         if (!seen.watching) return
         seen.asked.push(event.kind)
         if (event.kind !== 'passkey' || !testServer) return
@@ -67,17 +86,20 @@ export async function check(options) {
         seen.refused.length = 0
         if (!order) seen.finished.length = 0
       })
-      await context.addInitScript(pageScript, { forge, sayYes })
+      await context.addInitScript(pageScript, { forge, sayYes, offline: !testServer })
       const page = await context.newPage()
       page.setDefaultTimeout(10_000)
       await context.route('**/*', async (route) => {
         const request = route.request(), method = request.method()
         if (!seen.watching) return route.continue()
         const write = !/^(GET|HEAD|OPTIONS)$/.test(method)
-        if (write && wanted(request)) {
+        // Reading a page should not order anything. It counts when its address is named with --order.
+        if ((write || order) && wanted(request)) {
           if (!testServer) { seen.finished.push(describe(request)); return route.abort() }
           try {
-            const response = await route.fetch({ maxRedirects: 0 })
+            const bare = strip ? withoutProof(request) : null
+            seen.stripped ||= Boolean(bare)
+            const response = await route.fetch({ maxRedirects: 0, ...(bare ? { postData: bare } : {}) })
             ;(response.status() < 400 ? seen.finished : seen.refused).push({ ...describe(request), status: response.status() })
             return await route.fulfill({ response })
           } catch { return route.abort().catch(() => {}) }
@@ -88,14 +110,21 @@ export async function check(options) {
           return testServer ? route.continue() : route.abort()
         }
         if (request.isNavigationRequest() && !testServer) {
-          if (order && wanted(request)) seen.finished.push(describe(request))
-          else seen.moved.push(describe(request))
+          seen.moved.push(describe(request))
           return route.abort()
         }
-        return route.continue()
+        if (testServer) return route.continue()
+        // The browser is offline by now, so the tool itself loads what the page may need to ask its question.
+        if (/^(script|stylesheet|font)$/.test(request.resourceType()) || (allow && request.url().includes(allow))) {
+          try { return await route.fulfill({ response: await route.fetch() }) } catch { return route.abort().catch(() => {}) }
+        }
+        if (request.resourceType() !== 'image') seen.reads.push(describe(request))
+        return route.abort()
       })
       await context.routeWebSocket(/.*/, (socket) => {
         const server = socket.connectToServer()
+        // The line is cut at the press. The page does not hear about it, so it still tries to send.
+        server.onClose((code, reason) => { if (!seen.watching) void socket.close({ code, reason }).catch(() => {}) })
         socket.onMessage((message) => {
           if (seen.watching) {
             const line = { method: 'WebSocket', to: new URL(socket.url()).host, fields: [] }
@@ -121,8 +150,13 @@ export async function check(options) {
         if (!done()) { await sleep(100); await look() }
       }
       seen.watching = true
+      line?.pull()
       return { ...(await act({ page, seen, settle, done })), seen }
-    } finally { await context.close() }
+    } finally {
+      // A page may send something while it closes. The line stays cut until the next visit.
+      await context.close()
+      for (const r of seen.reads) reads.add(`${r.method} ${r.to}`)
+    }
   }
 
   const visible = async (page) => {
@@ -170,12 +204,15 @@ export async function check(options) {
     tests.push(test); onStep(test)
     return finished
   }
+  /** Tools that may change something and that nobody called. A page can be level 2 on its button and 0 here. */
+  const untried = () => tools.filter((t) => !t.readOnly && !t.steps && t.name !== tool).map((t) => t.name)
   const result = (level, extra = {}) => ({
     tool: 'who-said-yes', version: '0.1.0', url: target.origin + target.pathname, date: new Date().toISOString(), button, testServer,
-    level, ...LEVELS[level], tests, tools, notes: notes(), ...extra, picture,
+    level, ...LEVELS[level], tests, tools, untested: untried(), notes: notes(), ...extra, picture,
   })
   const notes = () => [
     ...[...others].slice(0, 5).map((o) => `The press also sent ${o}, which was not counted. If that is the order, name it with --order.`),
+    ...untried().map((name) => `Not tested: the agent tool "${name}". It does not say that it only reads, so it may change something. Try it with --tool ${name}. This level does not cover it.`),
     ...autoForms.map((name) => `The form tool "${name}" has "toolautosubmit": a browser's agent sends it without a press.`),
     ...unlabelled(tools.filter((t) => !t.readOnly && !t.consequential).map((t) => `"${t.name}"`)),
   ]
@@ -235,7 +272,12 @@ export async function check(options) {
     if (asked) {
       const answered = await visit(async ({ page, seen, settle }) => {
         const el = await find(page), answer = await ask(page, seen, settle, () => byScript(el))
-        if (answer) { await byScript(answer.el); await settle() }
+        if (answer) {
+          await byScript(answer.el)
+          await settle()
+          // The question can be a form of its own. Submitting that skips the button and its check.
+          if (!seen.finished.length) await answer.el.evaluate((n) => n.form?.requestSubmit(n.type === 'submit' ? n : undefined), null, { timeout: 1000 }).then(() => settle(), () => {})
+        }
         return {}
       }, { sayYes: true })
       if (add('answer', 'Answered the question by script', answered, { bad: 'The page took it for the person\'s yes.', good: 'It did not count.' })) return result(1)
@@ -251,7 +293,7 @@ export async function check(options) {
     const clicked = await visit(clicks, { sayYes: true })
     const device = clicked.seen.asked.find((k) => k !== 'browser dialog')
     if (add('mouse', yes ? 'Clicked yes with a real mouse event' : 'Clicked the button with a real mouse event', clicked, { bad: 'It went through. To the page, this is a person.', good: device ? `The browser asked for a ${device}.` : 'It did not go through.' }) || !device) {
-      if (!clicked.seen.finished.length && !device) throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it finishes in a way that this tool did not recognise. Name the address (--order) or the text that appears (--done).${others.size ? ` It sent: ${[...others].join(', ')}.` : ''}`)
+      if (!clicked.seen.finished.length && !device) throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it finishes in a way that this tool did not recognise. Name the address (--order) or the text that appears (--done).${others.size ? ` It sent: ${[...others].join(', ')}.` : ''}${reads.size ? ` It also wanted to load ${[...reads].slice(0, 5).join(', ')}, which was stopped. If that is the order, name it with --order. If the page only needs it to ask, name it with --allow.` : ''}`)
       return result(2, { next: testServer ? undefined : 'Run it on a test server with --test-server to see whether the server asks for proof.' })
     }
     if (device !== 'passkey' || !testServer) return result(2, { next: device === 'passkey' ? 'Run it on a test server with --test-server to see whether the server checks the passkey.' : 'This tool cannot look behind a payment sheet.' })
@@ -259,7 +301,15 @@ export async function check(options) {
     // 6. Send a made-up passkey answer.
     const forged = await visit(clicks, { forge: true, sayYes: true })
     if (add('proof', 'Answered the passkey with a made-up one', forged, { bad: 'The server took it. It does not check the proof.', good: 'The server refused it.' })) return result(2)
-    if (!forged.seen.refused.length) return result(2, { next: 'The made-up passkey never reached the server, so its check is not proven.' })
+    // Level 3 is a claim about the server, so everything it rests on has to be seen here.
+    if (!order) return result(2, { next: 'For level 3, name the address that takes the order with --order. Without it, a refusal of something else could look like proof.' })
+    if (!forged.seen.refused.length) return result(2, { next: 'The made-up passkey never reached the address in --order, so its check is not proven.' })
+    if (forged.seen.guessedId) return result(2, { next: 'The server did not say which passkeys it knows, so it may have refused the id and not the signature. Add a passkey in your --setup file, and this tool uses its id.' })
+
+    // 7. Send the same order without the passkey's answer.
+    const bare = await visit(clicks, { forge: true, strip: true, sayYes: true })
+    if (!bare.seen.stripped) return result(2, { next: 'This tool could not find the passkey answer inside the order, so it could not try the order without it.' })
+    if (add('no-proof', 'Sent the order without the passkey answer', bare, { bad: 'The server took it. The proof is optional there.', good: 'The server refused it.' })) return result(2)
     return result(3)
-  } finally { await browser.close() }
+  } finally { await browser.close(); line?.close() }
 }

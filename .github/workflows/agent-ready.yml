@@ -26,3 +26,27 @@ jobs:
       - run: pnpm exec next typegen && pnpm typecheck
       - run: pnpm build
       - run: pnpm registry:build
+  # Early warning only: a red result here does not stop a change, because the kit pins its version.
+  newest-ui-sdk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/agent-ready/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - name: Install the newest UI SDK
+        run: |
+          newest=$(npm view @ui-sdk/react versions --json | node -p 'JSON.parse(require("fs").readFileSync(0, "utf8")).filter((v) => !/canary|snapshot/.test(v)).at(-1)')
+          echo "UI SDK $newest" | tee -a "$GITHUB_STEP_SUMMARY"
+          pnpm add --save-exact "@ui-sdk/core@$newest" "@ui-sdk/react@$newest"
+      - run: pnpm test && pnpm exec next typegen && pnpm typecheck && pnpm build
+      - name: An agent's press on the Buy page still needs a real click
+        run: |
+          nohup pnpm start -p 3210 -H 127.0.0.1 > kit.log 2>&1 &
+          for _ in $(seq 30); do curl -sf http://127.0.0.1:3210/buy -o /dev/null && break; sleep 1; done
+          cd ../who-said-yes && pnpm install --frozen-lockfile && pnpm exec playwright-core install --with-deps chromium
+          node bin.mjs http://127.0.0.1:3210/buy --button "Place order" --json > out.json || { cat out.json; exit 1; }
+          node -e 'const r = require("./out.json"); console.log("Level " + r.level + ": " + r.tests.map((t) => t.id + (t.finished ? " went through" : " stopped")).join(", ")); if (r.level !== 2 || !r.tests.some((t) => t.id === "tool")) process.exit(1)'

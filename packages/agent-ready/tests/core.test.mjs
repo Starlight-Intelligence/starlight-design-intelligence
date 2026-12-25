@@ -22,6 +22,11 @@ test('canonical text ignores key order and keeps values apart', () => {
   assert.equal(canonical({ a: undefined, b: null }), '{"b":null}')
 })
 
+test('a value that has no exact text is refused, so a yes for one date never fits another', () => {
+  for (const bad of [new Date(0), new Map([['a', 1]]), new Set([1]), new (class { a = 1 })(), () => 1, 1n, Symbol('a')]) assert.throws(() => canonical({ data: { bad } }), TypeError)
+  assert.equal(canonical(Object.assign(Object.create(null), { a: 1 })), '{"a":1}')
+})
+
 test('the sentence for the agent carries every line and the total', () => {
   assert.equal(describe(intent()), 'Place order. Lamp: 2, smoke. Total: €360.00')
   assert.equal(formatMoney({ amount: 29, currency: 'EUR', per: 'month' }), '€29.00 a month')
