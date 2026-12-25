@@ -45,6 +45,13 @@ describe('stops every order before it leaves', { concurrency: 3 }, () => {
     await assert.rejects(run('/pays-elsewhere', { button: 'css=.buy' }), (e) => e instanceof CannotTest && /pay\.example\/charge/.test(e.message))
   })
 
+  test('a text on the page can show that it went through', async () => {
+    const r = await run('/in-the-browser', { done: 'Order placed' })
+    assert.equal(r.level, 0, asText(r))
+    assert.match(asText(r), /Page shows "Order placed"/)
+    await assert.rejects(run('/in-the-browser', { done: 'Table lamp' }), (e) => e instanceof CannotTest && /before the press/.test(e.message))
+  })
+
   test('says what is wrong when it cannot test', async () => {
     const says = (text) => (e) => e instanceof CannotTest && text.test(e.message)
     await assert.rejects(run('/other-page'), says(/opens another page/))

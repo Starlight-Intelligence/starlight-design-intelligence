@@ -46,6 +46,7 @@ Test only pages that are yours, or that you may test.
 | `--yes "Approve"` | The button that says yes, when it is not clear |
 | `--setup file.mjs` | Fills in the page first |
 | `--order /api/orders` | Part of the address that gets the order. Use it when the page sends other things too |
+| `--done "Order placed"` | Text that appears when it went through. Use it when a page finishes without a request that the tool recognises |
 | `--tool checkout --args '{}'` | Calls one of the tools that your page offers to agents (WebMCP) |
 | `--test-server` | Lets requests through, and the server's answer decides. Needed for level 3. **It places real orders**, so never use it on a live shop |
 | `--min 2` | The level you need. A lower one ends with code 1, so your build stops |
@@ -96,6 +97,6 @@ It also reads two labels that Chrome defines for agent tools: a tool that change
 
 ## Try it on the practice pages
 
-`pnpm practice` starts 15 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
+`pnpm practice` starts 16 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
 
 Starlight makes this tool. Playwright is Apache-2.0. Google, Microsoft and Vercel did not make, review or approve it.

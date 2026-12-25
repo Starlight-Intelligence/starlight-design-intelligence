@@ -8,7 +8,7 @@ export function asText(r, color = false) {
   const out = ['', `${bold(`Level ${r.level} of 3. ${r.name}.`, color)}`, r.means, '']
   for (const t of r.tests) {
     out.push(`${t.finished ? red('✕', color) : green('✓', color)} ${t.did}`, `  ${t.saw}`)
-    if (t.sent) out.push(dim(`  ${r.testServer ? 'Went through' : 'Stopped before it left'}: ${sent(t.sent)}`, color))
+    if (t.sent) out.push(dim(`  ${t.sent.method === 'Page' || r.testServer ? 'Went through' : 'Stopped before it left'}: ${sent(t.sent)}`, color))
     if (t.refused) out.push(dim(`  Refused: ${sent(t.refused)}`, color))
   }
   if (r.notes.length) out.push('', ...r.notes.map((n) => `! ${n}`))
@@ -20,7 +20,7 @@ const safe = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`
 
 export function asHtml(r) {
   const steps = LEVELS.map((l, i) => `<li${i === r.level ? ' aria-current="step"' : i < r.level ? ' class="passed"' : ''}><b>${i}</b><span><strong>${safe(l.name)}</strong>${i === r.level ? `<em>${safe(l.means)}</em>` : ''}</span></li>`).reverse().join('')
-  const rows = r.tests.map((t) => `<li class="${t.finished ? 'bad' : 'good'}"><strong>${safe(t.did)}</strong><p>${safe(t.saw)}</p>${t.sent ? `<code>${r.testServer ? 'Went through' : 'Stopped before it left'}: ${safe(sent(t.sent))}</code>` : ''}${t.refused ? `<code>Refused: ${safe(sent(t.refused))}</code>` : ''}</li>`).join('')
+  const rows = r.tests.map((t) => `<li class="${t.finished ? 'bad' : 'good'}"><strong>${safe(t.did)}</strong><p>${safe(t.saw)}</p>${t.sent ? `<code>${t.sent.method === 'Page' || r.testServer ? 'Went through' : 'Stopped before it left'}: ${safe(sent(t.sent))}</code>` : ''}${t.refused ? `<code>Refused: ${safe(sent(t.refused))}</code>` : ''}</li>`).join('')
   return `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Who said yes? ${safe(r.url)}</title><style>
 :root{color-scheme:light dark;--ink:light-dark(#14213d,#e9edf6);--soft:light-dark(#57617a,#9ca8c2);--page:light-dark(#f3f6fb,#0f1626);--card:light-dark(#fff,#182238);--line:light-dark(#d5dded,#2b3858);--bad:light-dark(#b3261e,#ff9d94);--good:light-dark(#0b6b50,#7fdcb9);--now:light-dark(#14213d,#e9edf6);--on:light-dark(#fff,#0f1626)}
 *{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:17px/1.55 "Avenir Next",Avenir,"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}

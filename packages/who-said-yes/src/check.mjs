@@ -46,7 +46,7 @@ function describe(request) {
  * nothing is ordered. With it, requests go through and the server's answer decides.
  */
 export async function check(options) {
-  const { url, testServer = false, wait = 2500, setup, order, tool, toolArgs = {}, onStep = () => {} } = options
+  const { url, testServer = false, wait = 2500, setup, order, done: doneText, tool, toolArgs = {}, onStep = () => {} } = options
   const target = new URL(url), browser = await launch(options), tests = []
   const wanted = order ? (r) => new URL(r.url()).pathname.includes(order) || r.url().includes(order) : (r) => site(new URL(r.url()).host) === site(target.host) && r.resourceType() !== 'ping' && !onlyReads(r)
   let button = options.button, tools = [], autoForms = [], picture
@@ -106,8 +106,18 @@ export async function check(options) {
       try { await page.goto(url, { waitUntil: 'load', timeout: 30_000 }) } catch (error) { throw new CannotTest(`${url} did not open: ${error.message.split('\n')[0]}`) }
       await page.waitForLoadState('networkidle', { timeout: 3000 }).catch(() => {})
       if (setup) await setup(page)
+      if (doneText && await page.getByText(doneText).filter({ visible: true }).count()) throw new CannotTest(`"${doneText}" is on the page before the press, so it cannot show that something finished.`)
       const done = () => seen.finished.length > 0
-      const settle = async (until = done) => { for (const end = Date.now() + wait; Date.now() < end && !until();) await sleep(50); if (!done()) await sleep(100) }
+      // Some pages finish without a request that this tool can recognise. Then a text on the page says so.
+      const look = async () => {
+        if (!doneText || seen.shown) return
+        for (const p of context.pages()) for (const frame of p.frames()) seen.shown ||= await frame.getByText(doneText).filter({ visible: true }).count().then((n) => n > 0, () => false)
+        if (seen.shown) seen.finished.push({ method: 'Page', to: `shows "${doneText}"`, fields: [] })
+      }
+      const settle = async (until = done) => {
+        for (const end = Date.now() + wait; Date.now() < end && !until(); await look()) await sleep(50)
+        if (!done()) { await sleep(100); await look() }
+      }
       seen.watching = true
       return { ...(await act({ page, seen, settle, done })), seen }
     } finally { await context.close() }
@@ -239,7 +249,7 @@ export async function check(options) {
     const clicked = await visit(clicks, { sayYes: true })
     const device = clicked.seen.asked.find((k) => k !== 'browser dialog')
     if (add('mouse', yes ? 'Clicked yes with a real mouse event' : 'Clicked the button with a real mouse event', clicked, { bad: 'It went through. To the page, this is a person.', good: device ? `The browser asked for a ${device}.` : 'It did not go through.' }) || !device) {
-      if (!clicked.seen.finished.length && !device) throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it sends something that this tool did not recognise (--order).${others.size ? ` It sent: ${[...others].join(', ')}.` : ''}`)
+      if (!clicked.seen.finished.length && !device) throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it finishes in a way that this tool did not recognise. Name the address (--order) or the text that appears (--done).${others.size ? ` It sent: ${[...others].join(', ')}.` : ''}`)
       return result(2, { next: testServer ? undefined : 'Run it on a test server with --test-server to see whether the server asks for proof.' })
     }
     if (device !== 'passkey' || !testServer) return result(2, { next: device === 'passkey' ? 'Run it on a test server with --test-server to see whether the server checks the passkey.' : 'This tool cannot look behind a payment sheet.' })

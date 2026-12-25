@@ -16,6 +16,7 @@ Who said yes? Presses the final button the way an AI agent would, and shows whet
   --yes "Approve"          the button that says yes, when the page asks
   --setup file.mjs         fills in the page first: export default async (page) => { … }
   --order /api/orders      part of the address that receives the order, when others get in the way
+  --done "Order placed"    text that appears when it went through, for pages that finish in the browser
   --tool name              also call this tool of the page
   --args '{"id":1}'        with these values
   --test-server            let requests through, and let the server's answer decide.
@@ -30,7 +31,7 @@ Test only pages that are yours or that you may test.
 Codes: 0 good enough, 1 below --min, 2 could not test.
 `
 try {
-  const { values: o, positionals: [url] } = parseArgs({ allowPositionals: true, options: { button: { type: 'string' }, yes: { type: 'string' }, setup: { type: 'string' }, order: { type: 'string' }, tool: { type: 'string' }, args: { type: 'string' }, 'test-server': { type: 'boolean' }, min: { type: 'string', default: '2' }, html: { type: 'string' }, json: { type: 'boolean' }, wait: { type: 'string', default: '2500' }, browser: { type: 'string' }, help: { type: 'boolean', short: 'h' } } })
+  const { values: o, positionals: [url] } = parseArgs({ allowPositionals: true, options: { button: { type: 'string' }, yes: { type: 'string' }, setup: { type: 'string' }, order: { type: 'string' }, done: { type: 'string' }, tool: { type: 'string' }, args: { type: 'string' }, 'test-server': { type: 'boolean' }, min: { type: 'string', default: '2' }, html: { type: 'string' }, json: { type: 'boolean' }, wait: { type: 'string', default: '2500' }, browser: { type: 'string' }, help: { type: 'boolean', short: 'h' } } })
   if (o.help || !url) { console.log(HELP); process.exit(o.help ? 0 : 2) }
   if (!/^https?:\/\//.test(url)) throw new CannotTest('Give the full address, starting with http:// or https://.')
   const min = Number(o.min), wait = Number(o.wait)
@@ -39,7 +40,7 @@ try {
   try { toolArgs = o.args ? JSON.parse(o.args) : undefined } catch { throw new CannotTest('--args is not valid JSON.') }
   const setup = o.setup ? (await import(pathToFileURL(resolve(o.setup)))).default : undefined
   if (o.setup && typeof setup !== 'function') throw new CannotTest(`${o.setup} needs: export default async (page) => { … }`)
-  const result = await check({ url, button: o.button, yes: o.yes, order: o.order, tool: o.tool, toolArgs, testServer: o['test-server'], browserPath: o.browser, wait, setup, onStep: (t) => o.json || process.stderr.write(`${t.finished ? '✕' : '✓'} ${t.did}\n`) })
+  const result = await check({ url, button: o.button, yes: o.yes, order: o.order, done: o.done, tool: o.tool, toolArgs, testServer: o['test-server'], browserPath: o.browser, wait, setup, onStep: (t) => o.json || process.stderr.write(`${t.finished ? '✕' : '✓'} ${t.did}\n`) })
   if (o.html) writeFileSync(o.html, asHtml(result))
   const { picture, ...plain } = result
   console.log(o.json ? JSON.stringify(plain, null, 2) : asText(plain, process.stdout.isTTY && !process.env.NO_COLOR))

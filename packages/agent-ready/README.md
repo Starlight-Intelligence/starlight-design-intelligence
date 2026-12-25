@@ -20,7 +20,7 @@ UI SDK lets an agent read and operate components, and can ask a person before a 
 
 ## What it cannot do
 
-A program that moves the real mouse, or drives the browser from outside, looks like a person to any web page. The kit cannot tell them apart. For costly actions, confirm again on your server, for example with a passkey or your payment provider.
+A program that moves the real mouse, or drives the browser from outside, looks like a person to any web page. The kit cannot tell them apart. For costly actions, confirm again on your server, for example with a passkey (WebAuthn) signed over the exact order, or with your payment provider.
 
 The page is never the authority on price. `app/api/complete/route.ts` shows a server that works out the price itself and answers a repeated request with its first result. The example below uses it. Your own server has to do three things, because the page tells people that trying again is safe:
 
@@ -80,6 +80,10 @@ The page reads your shadcn colours, so it takes your brand. For the glass look, 
 
 The words are in `components/agent-ready/journeys/` and `components/agent-ready/react/`. Dates and money use the format `en-IE`: search for it to change it. The files are yours to edit.
 
+## Add your own parts
+
+`Buy` takes `children`, shown above the total. `onComplete` can return `signed`, a signed receipt from your server, and the page then offers it as a download.
+
 ## Build your own page
 
 `useJourney(intent, onComplete, ready)` and `<ActionBar>` carry the approval, the sending and the errors. Put everything that affects the outcome into `intent`: the approval only covers what is in there. If one page has two of these buttons, give each its own words.
@@ -103,7 +107,9 @@ pnpm build
 pnpm typecheck
 ```
 
-A separate paid kit is in preparation. It has two more pages, the browser tests and a test for real AI models. Its tests also run on this page, with ten ways to get past the approval:
+[Who said yes?](../who-said-yes), next to this package, tests any page of yours the way an agent would. This page reaches level 2 of 3 there: a script cannot finish an order, and a program that moves the mouse still can.
+
+A separate paid kit is in preparation. It has two more pages, a server that asks for the customer's passkey, signed receipts, the browser tests and a test for real AI models. Its tests also run on this page, with ten ways to get past the approval:
 
 1. Press the button and never get an answer.
 2. Click Approve by script.
