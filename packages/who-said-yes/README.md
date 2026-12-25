@@ -103,6 +103,6 @@ It also reads two labels that Chrome defines for agent tools: a tool with neithe
 
 ## Try it on the practice pages
 
-`pnpm practice` starts 28 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
+`pnpm practice` starts 29 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
 
 Starlight makes this tool. Playwright is Apache-2.0. Google, Microsoft and Vercel did not make, review or approve it.

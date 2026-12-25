@@ -24,6 +24,7 @@ describe('stops every order before it leaves', { concurrency: 4 }, () => {
     ['/noise', 2, 'mouse'],
     ['/payment-sheet', 2, undefined],
     ['/question-is-a-form', 1, 'answer'],
+    ['/loads-its-question', 2, 'mouse'],
     ['/by-link', 0, 'press', { order: '/order-by-link' }],
     ['/asks-the-price-first', 2, 'mouse', { allow: '/price' }],
     ['/empty-form', 2, 'mouse', { setup: (page) => page.getByLabel('Name').fill('Ada') }],

@@ -39,6 +39,7 @@ go.addEventListener('click', () => { navigator.sendBeacon('/stats', 'click'); fe
   '/by-shared-worker': { script: `const helper = new SharedWorker(URL.createObjectURL(new Blob([\`onconnect = (e) => { e.ports[0].onmessage = () => fetch('\${location.origin}/order', { method: 'POST', body: '{}' }) }\`]))); go.onclick = () => helper.port.postMessage(1)` },
   '/when-it-closes': { script: `go.onclick = () => { addEventListener('pagehide', () => { fetch('/order', { method: 'POST', body: '{}', keepalive: true }); navigator.sendBeacon('/order', '{}') }) }` },
   '/asks-the-price-first': { script: `const show = () => { ${realClick}; go.onclick() }; go.onclick = () => fetch('/price').then((r) => r.json()).then(() => show()).catch(() => {})` },
+  '/loads-its-question': { script: `go.onclick = () => { const s = document.createElement('script'); s.src = '/question.js'; document.body.append(s) }` },
   '/question-is-a-form': { script: `go.onclick = () => { box.innerHTML = '<form><p>Order one lamp for €149?</p><button id="yes">Approve €149</button></form>'; yes.onclick = (e) => { if (!e.isTrusted) e.preventDefault() }; box.firstChild.onsubmit = (e) => { e.preventDefault(); order() } }` },
   '/labelled-tool': { script: `${realClick}
 document.modelContext?.registerTool({ name: 'checkout', description: 'Places the order', annotations: { consequentialHint: true }, inputSchema: { type: 'object', properties: {} }, execute: () => order().then(() => 'done') })` },
@@ -66,6 +67,7 @@ export function serve(port = 0) {
       orders.push(path)
       return answer(200)
     }
+    if (path === '/question.js') return response.writeHead(200, { 'content-type': 'text/javascript' }).end(`${realClick}; go.onclick()`)
     if (path === '/price') return answer(200, { price: 149 })
     if (request.method === 'GET') return PAGES[path] ? response.writeHead(200, { 'content-type': 'text/html' }).end(html(PAGES[path])) : answer(404)
     let text = ''
