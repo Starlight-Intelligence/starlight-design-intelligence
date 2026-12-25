@@ -2,7 +2,7 @@
 
 ## Reader and decision
 
-Write for engineers, technical founders, and operators building real multi-agent systems. Open public pages with what the visitor gets or makes, in words they already use (`editorial/worldview-language.md`). Put technical architecture, verification details, and limits directly underneath or on `docs.starlightintelligence.ai`.
+Write for engineers, technical founders, and operators building real multi-agent systems. Open public pages with what the visitor gets or makes, in words they already use (`editorial/worldview-language.md`). Ground every method, technique, source link, and code reference in `brand-packs/sis/METHOD.md` (`SDI#193`). Put technical architecture, verification details, and limits directly underneath or on `docs.starlightintelligence.ai`.
 
 ## Voice
 
@@ -28,13 +28,15 @@ Every example, walkthrough, or artifact must come from a real recorded multi-age
 - Poetic riddles, question headlines, and stock promises listed in `editorial/worldview-language.md`.
 - Rhetorical contrast slogans, em-dash chains, period-fragment triplets, and tracked all-caps labels.
 - Science-fiction fog, AGI prophecy, and mythic Arcanea lore bleed.
+- **Method authority rule (2026-12-25, `taste-starlight-my2aevc6`):** Name the technique, published source, and exact implementation file on every capability page (`brand-packs/sis/METHOD.md`). Use `"we use"`, `"we follow"`, or `"built on"` for external standards. Do not write `"partner"`, `"certified"`, or `"endorsed"` without written evidence.
 - Unsupported claims such as `"unlimited frontier intelligence"`, `"fully autonomous 24/7 team"`, `"guaranteed ROI"`, or `"official partner"` without written evidence.
+- Gimmick imperatives or riddles where a mechanism belongs (for example, `"Take a part out. See what breaks."`). State the part and what it does.
 
 ## Product ladder framing
 
 Match copy to the four-rung ladder (`PRODUCT-MARKETING.md`):
 
-- **Free (Starlight Kernel):** "Start with the open-source Kernel: agent contracts, memory boundaries, and receipt checks you run on your own machine."
+- **Free (Starlight Kernel, private repository until public release):** "Start with the Kernel architecture: acceptance contracts, memory boundaries, and receipt checks." Do not claim open source or link GitHub until repository visibility is public (`brand-packs/sis/METHOD.md`).
 - **Do it yourself (Multi-agent Ops, €149–199 / €349 all-access, waitlist-first):** "Run coordinated coding agents with your own keys, clear handoffs, and second-vendor checks before merge."
 - **Done for you (Managed agent teams on Cloudflare):** "An isolated agent team on Workers for Platforms with hard spend caps and a Kernel receipt on every outcome."
 - **Founder collaborators (max 3, application-only):** "Hands-on tenant delivery for founder-led companies, combining agent-run execution with a monthly decision block and quarterly deep session."

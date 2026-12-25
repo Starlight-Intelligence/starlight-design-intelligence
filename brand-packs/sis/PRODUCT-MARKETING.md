@@ -1,7 +1,7 @@
 # Starlight Intelligence (`sis`): product marketing context
 
 Canonical brief for Starlight Intelligence public pages, offers, and product copy.
-Grounded in `starlight/TRUTH.md` (§1, §2, §6.15), `brand-packs/sis/CURRENT_SIGNATURE.md`, and `starlight/ops/TASTE_FEEDBACK_LEDGER.jsonl`.
+Grounded in `starlight/TRUTH.md` (§1, §2, §6.15), `brand-packs/sis/CURRENT_SIGNATURE.md`, `brand-packs/sis/METHOD.md` (`SDI#193`), and `starlight/ops/TASTE_FEEDBACK_LEDGER.jsonl`.
 Supersedes earlier notes that instructed defensive framing, consulting-style caution, or repeated preview disclaimers.
 
 ## 1. Exact buyer
@@ -13,7 +13,7 @@ Supersedes earlier notes that instructed defensive framing, consulting-style cau
 
 Every product page places itself cleanly on one ladder and uses honest stage labels. Pre-launch paid rungs stay waitlist-first (`packages/demand-capture/`) until they pass a fresh release gate.
 
-1. **Free: Starlight Kernel.** Open-source core substrate (contracts, receipts, and local harness conventions). Gives builders a real working foundation before paying a cent.
+1. **Free: Starlight Kernel.** Core substrate (contracts, receipts, and local harness conventions). **Visibility gate (2026-12-25):** `starlight-kernel` is a private repository until public release; do not claim open source or link GitHub until repository visibility is public. Give builders a working path via `/signal` or recorded walkthroughs on `/multi-agent-ops` in the meantime.
 2. **Do it yourself: Multi-agent Ops.** Premium playbooks at €149–199 (all-access €349, ruled 2026-10-22). First pack: Multi-agent Ops. Runs inside the buyer's own coding agent with their own keys (BYOK). Waitlist-first until gate PASS.
 3. **Done for you: Managed agent teams on Cloudflare.** Isolated customer tenants built on Workers for Platforms with hard spend caps and a Kernel receipt on every outcome. Fixed scope with setup fee plus monthly fee set by Frank (including the €4,500 ex VAT 10-day Foundry ramp approved 2026-12-22 in `SI#547`, with open reconciliation against `TRUTH.md` §6.15, the `#556` invented-scenario ban, and the `ACAD#142` Founder's Circle band; no checkout live yet and nothing billed hourly).
 4. **Founder collaborators: application-only circle.** At most **3** founder-led companies at a time (ruled 2026-11-29). Default economics are a Frank-set fee plus small upside (equity or success share). Agents deliver on the tenant platform; Frank appears at a fixed monthly decision block plus a quarterly deep session. Every collaboration emits reusable product artifacts.
@@ -66,6 +66,7 @@ Use real nouns with stable meanings: multi-agent orchestration, tool contracts, 
 - **No explaining walls on still pages:** Show the real product, real workflow recording, or Studio visual first (`2026-12-22`).
 - **No flat wireframe boards:** Use Orbital Glass depth, liquid glass panes, and authored Studio scenes (`2026-12-04`, `2026-12-09`, `2026-12-23`).
 - **No AI prose tells:** Zero rhetorical contrast formulas, zero em-dash chains, zero period-fragment triplets, zero `"helper"`, zero `"in one hour"`, zero retired stock promises (`editorial/worldview-language.md`).
+- **Method authority rule (Frank, 2026-12-25, `taste-starlight-my2aevc6`):** Ban gimmick imperatives (for example, `"Take a part out. See what breaks."`). Every capability page takes its claims from `brand-packs/sis/METHOD.md` (`SDI#193`) and names its technique, published source, and exact implementation file. `"We use"`, `"we follow"`, and `"built on"` are allowed. `"Partner"`, `"certified"`, `"endorsed"`, and third-party logos are banned without written evidence.
 
 ## 9. Four-point commercial and taste gate
 
