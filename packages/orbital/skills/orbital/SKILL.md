@@ -25,8 +25,10 @@ Orbital is React code that is copied into a project. It has page compositions, f
 
 1. Start with `useAiSdkRun` if the agent streams through the Vercel AI SDK. Otherwise send the events in `ax/contracts.ts`.
 2. Give every tool that sends, signs, pays, books or deletes an `ask`. Its `intent` holds the exact content.
-3. Work the fingerprint out again on the server before acting, and refuse a yes that differs or was used before. The page cannot enforce this.
-4. Show an agent's own word as its own word. Only someone who did not do the work can check it.
+3. Before a tool runs without asking, call `may()` on the server. No rule, an unknown amount and a permission that ran out all mean: ask.
+4. Refuse a yes after its `until`. Send the reason for a no back to the agent.
+5. Work the fingerprint out again on the server before acting, and refuse a yes that differs or was used before. The page cannot enforce this.
+6. Show an agent's own word as its own word. Only someone who did not do the work can check it.
 
 ## Check a page
 
