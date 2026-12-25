@@ -84,6 +84,7 @@ For major new experiences, use the existing `ambition` skill to size the journey
 ## Integrated specialist adapters
 
 - `design-orchestrator`
+- `design-factory` (brief to reviewed candidate: three directions, deterministic gate, render, adversarial critique, prompt-to-ui-kit handoff)
 - `taste-studio`
 - `impeccable-studio`
 - `browser-verify`

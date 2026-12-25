@@ -1,0 +1,28 @@
+{
+  "$comment": "Brand labels that name the same brand under different words. The alignment index applies these before it joins, so a short label in properties.graph.json resolves to the brand that owns a design system. Editing the source graphs stays a human decision; this file records the decision in one place instead of thirty findings. status 'proposed' still emits a finding so nothing is claimed silently.",
+  "schema": "starlight.brand_aliases.v1",
+  "updated": "2026-12-01",
+  "aliases": [
+    {
+      "from": "Starlight",
+      "to": "Starlight Intelligence",
+      "status": "proposed",
+      "evidence": "6 live properties (starlightintelligence.org, starlight.technology, starlight.you, starlightintelligence.academy, starlight.domains, starlightintelligence.ai) sit under the short label; design_starlight_intelligence owns pack sis and all six are Starlight domains.",
+      "decidedBy": null
+    },
+    {
+      "from": "Income",
+      "to": "Agentic Income",
+      "status": "proposed",
+      "evidence": "4 properties (agenticincome.ai, go.agenticincome.ai, agenticpassiveincome.com, disruptivepassiveincome.com); design_agentic_income is the only design system for that family and brand-packs/agentic-income exists.",
+      "decidedBy": null
+    },
+    {
+      "from": "AI-Architect",
+      "to": "AI Architect Academy",
+      "status": "proposed",
+      "evidence": "ecosystem brand label with no live property of its own; design_ai_architect_academy owns pack ai-coe and aiarchitectacademy.com is already filed under FrankX.",
+      "decidedBy": null
+    }
+  ]
+}

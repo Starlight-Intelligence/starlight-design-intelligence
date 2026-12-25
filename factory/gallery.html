@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Visual index of the Starlight design factory: brand packs, design systems, jobs, rendered variants and the live estate.">
+<title>Design factory · visual index</title>
+<style>
+  :root { --paper:#f7f5f0; --ink:#17150f; --ink-2:#5e594e; --ink-3:#7a7366; --rule:#d9d4c8; --accent:#2f5d50; }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;background:var(--paper)}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;font-size:15px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+  a{color:var(--accent);touch-action:manipulation}
+  button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .mono{font-family:"JetBrains Mono","SFMono-Regular",Consolas,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3)}
+  .wrap{max-width:1180px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 80px max(20px,env(safe-area-inset-left))}
+  header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--rule)}
+  h1{font-family:"Iowan Old Style",Georgia,serif;font-weight:400;font-size:clamp(28px,4vw,42px);margin:24px 0 6px;letter-spacing:-.02em}
+  h2{font-family:"Iowan Old Style",Georgia,serif;font-weight:400;font-size:clamp(21px,3vw,28px);margin:52px 0 6px;letter-spacing:-.01em}
+  p{margin:0 0 14px}
+  .lede{max-width:62ch;color:var(--ink-2)}
+  .state{display:flex;flex-wrap:wrap;gap:0;margin:22px 0 8px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .state div{flex:1 1 130px;padding:12px 14px 12px 0;border-right:1px solid var(--rule)}
+  .state b{display:block;font-family:"Iowan Old Style",Georgia,serif;font-size:26px;font-weight:400;line-height:1.1}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:14px 0}
+  th{text-align:left;font-family:"JetBrains Mono",Consolas,monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);font-weight:400;border-bottom:1px solid var(--rule);padding:8px 8px 8px 0}
+  td{padding:9px 8px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+  .job{margin:20px 0 34px;border-top:1px solid var(--rule)}
+  .jobhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;padding:14px 0}
+  .jobhead h3{font-family:"Iowan Old Style",Georgia,serif;font-weight:400;font-size:22px;margin:0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+  .card{border:1px solid var(--rule);background:#fff;padding:12px}
+  .card .pair{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .card img{width:100%;height:auto;display:block;border:1px solid var(--rule);background:#fff}
+  .card .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:10px 0 8px}
+  .card .links{display:flex;gap:14px;font-size:12.5px}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+  .chip{display:inline-block;border:1px solid var(--rule);padding:5px 10px;font-family:"JetBrains Mono",Consolas,monospace;font-size:11px;background:#fff}
+  .good{color:var(--accent)} .bad{color:#a33} .mute{color:var(--ink-3)}
+  code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;background:#eeeae2;padding:1px 5px}
+  pre{background:#eeeae2;padding:14px;overflow:auto;font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;line-height:1.6}
+  footer{margin-top:64px;padding-top:16px;border-top:1px solid var(--rule)}
+  @media (max-width:600px){ .state div{flex-basis:50%} table{font-size:12.5px} }
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="mono">Starlight · design factory</span>
+  <span class="mono">generated 2026-12-19 · branch agent/opencode/design-factory-v1</span>
+</header>
+
+<h1>Visual index</h1>
+<p class="lede">Everything the factory holds, in one page. Brand packs, design-system rows, the two
+real jobs with their rendered variants, and every live property. Captures and links are relative to
+this file, so it works opened straight from disk with no server.</p>
+
+<div class="state">
+  <div><b>12</b><span class="mono">brand packs</span></div>
+  <div><b>13</b><span class="mono">design-system rows</span></div>
+  <div><b>36</b><span class="mono">skills in repo</span></div>
+  <div><b>3</b><span class="mono">design jobs</span></div>
+  <div><b>24</b><span class="mono">live properties</span></div>
+  <div><b>16</b><span class="mono">gate failures</span></div>
+</div>
+<p class="mono">Tier-1 failing 0/3 · clean 8/24 · 21/21 factory tests</p>
+
+<h2>How to see it</h2>
+<p class="lede">Three ways, cheapest first. No dev server is running and none needs to be.</p>
+<table>
+  <tr><th>Way</th><th>What it gives you</th><th>When to use it</th></tr>
+  <tr><td>This file, opened in a browser</td><td>Every variant and every capture, one click away. <code>file://</code> path below.</td><td>Daily. Zero cost, zero setup.</td></tr>
+  <tr><td><code>factory surface</code> + <code>factory align</code></td><td>Fresh measurement of all 24 live URLs and the registry join.</td><td>When a repo or a URL changed.</td></tr>
+  <tr><td>Vercel preview</td><td>A link you can open on a phone or send to someone.</td><td>Only when a human outside the estate needs to look.</td></tr>
+</table>
+<pre>open this file:  file:///C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/gallery.html
+refresh views:   node factory/factory.mjs render --id gencreator-hero &amp;&amp; node factory/factory.mjs render --id sis-hub
+refresh state:   node factory/factory.mjs align &amp;&amp; node factory/factory.mjs surface
+one-shot serve:  npx --yes serve factory -l 4321   (stop it after looking)</pre>
+<p class="mute">The ideal shape is captured here: the artifact under review is the same HTML that
+ships, screenshots live beside it, and hashes sit in a receipt. A localhost server is a temporary
+lens, not evidence. A Vercel preview is for sharing, not for deciding.</p>
+
+<h2>Jobs and rendered variants</h2>
+<div class="job"><div class="jobhead"><h3>gate-demo</h3><span class="mono">stage ship · winner a · starlight · gate fixture, not a design</span></div>
+<p class="lede">Prove the factory gate separates a compliant surface from three named defects</p>
+<div class="grid">
+<div class="card">
+<div class="cap"><span class="mono">variant a</span><span class="mono good">pass 100%</span></div>
+<div class="links"><a href="jobs/gate-demo/variants/a.html">open live</a>
+<a href="jobs/gate-demo/ui_kit/gate-demo/">ui kit</a>
+<a href="jobs/gate-demo/audit.json">audit</a></div>
+</div>
+<div class="card">
+<div class="cap"><span class="mono">variant b</span><span class="mono bad">fail 53%</span></div>
+<div class="links"><a href="jobs/gate-demo/variants/b.html">open live</a>
+<a href="jobs/gate-demo/ui_kit/gate-demo/">ui kit</a>
+<a href="jobs/gate-demo/audit.json">audit</a></div>
+</div>
+<div class="card">
+<div class="cap"><span class="mono">variant c</span><span class="mono bad">fail 88%</span></div>
+<div class="links"><a href="jobs/gate-demo/variants/c.html">open live</a>
+<a href="jobs/gate-demo/ui_kit/gate-demo/">ui kit</a>
+<a href="jobs/gate-demo/audit.json">audit</a></div>
+</div>
+</div></div>
+<div class="job"><div class="jobhead"><h3>gencreator-hero</h3><span class="mono">stage audit · winner a · gencreator</span></div>
+<p class="lede">Give a creator one reason to sign up in the first viewport, and a second screen that proves it works</p>
+<div class="grid">
+<div class="card">
+<div class="cap"><span class="mono">variant a</span><span class="mono good">pass 100%</span></div>
+<div class="pair">
+<a href="jobs/gencreator-hero/captures/a-1440.png"><img src="jobs/gencreator-hero/captures/a-1440.png" alt="gencreator-hero variant a at 1440px" loading="lazy"></a>
+<a href="jobs/gencreator-hero/captures/a-390.png"><img src="jobs/gencreator-hero/captures/a-390.png" alt="gencreator-hero variant a at 390px" loading="lazy"></a>
+</div>
+<div class="links"><a href="jobs/gencreator-hero/variants/a.html">open live</a>
+<a href="jobs/gencreator-hero/ui_kit/gencreator-hero/">ui kit</a>
+<a href="jobs/gencreator-hero/audit.json">audit</a></div>
+</div>
+<div class="card">
+<div class="cap"><span class="mono">variant b</span><span class="mono good">pass 100%</span></div>
+<div class="pair">
+<a href="jobs/gencreator-hero/captures/b-1440.png"><img src="jobs/gencreator-hero/captures/b-1440.png" alt="gencreator-hero variant b at 1440px" loading="lazy"></a>
+<a href="jobs/gencreator-hero/captures/b-390.png"><img src="jobs/gencreator-hero/captures/b-390.png" alt="gencreator-hero variant b at 390px" loading="lazy"></a>
+</div>
+<div class="links"><a href="jobs/gencreator-hero/variants/b.html">open live</a>
+<a href="jobs/gencreator-hero/ui_kit/gencreator-hero/">ui kit</a>
+<a href="jobs/gencreator-hero/audit.json">audit</a></div>
+</div>
+<div class="card">
+<div class="cap"><span class="mono">variant c</span><span class="mono good">pass 100%</span></div>
+<div class="pair">
+<a href="jobs/gencreator-hero/captures/c-1440.png"><img src="jobs/gencreator-hero/captures/c-1440.png" alt="gencreator-hero variant c at 1440px" loading="lazy"></a>
+<a href="jobs/gencreator-hero/captures/c-390.png"><img src="jobs/gencreator-hero/captures/c-390.png" alt="gencreator-hero variant c at 390px" loading="lazy"></a>
+</div>
+<div class="links"><a href="jobs/gencreator-hero/variants/c.html">open live</a>
+<a href="jobs/gencreator-hero/ui_kit/gencreator-hero/">ui kit</a>
+<a href="jobs/gencreator-hero/audit.json">audit</a></div>
+</div>
+</div></div>
+<div class="job"><div class="jobhead"><h3>sis-hub</h3><span class="mono">stage audit · winner a · starlight-intelligence</span></div>
+<p class="lede">Let a stranger name what Starlight Intelligence does and reach any of its thirteen products in one step</p>
+<div class="grid">
+<div class="card">
+<div class="cap"><span class="mono">variant a</span><span class="mono good">pass 100%</span></div>
+<div class="pair">
+<a href="jobs/sis-hub/captures/a-1440.png"><img src="jobs/sis-hub/captures/a-1440.png" alt="sis-hub variant a at 1440px" loading="lazy"></a>
+<a href="jobs/sis-hub/captures/a-390.png"><img src="jobs/sis-hub/captures/a-390.png" alt="sis-hub variant a at 390px" loading="lazy"></a>
+</div>
+<div class="links"><a href="jobs/sis-hub/variants/a.html">open live</a>
+<a href="jobs/sis-hub/ui_kit/sis-hub/">ui kit</a>
+<a href="jobs/sis-hub/audit.json">audit</a></div>
+</div>
+<div class="card">
+<div class="cap"><span class="mono">variant b</span><span class="mono good">pass 100%</span></div>
+<div class="pair">
+<a href="jobs/sis-hub/captures/b-1440.png"><img src="jobs/sis-hub/captures/b-1440.png" alt="sis-hub variant b at 1440px" loading="lazy"></a>
+<a href="jobs/sis-hub/captures/b-390.png"><img src="jobs/sis-hub/captures/b-390.png" alt="sis-hub variant b at 390px" loading="lazy"></a>
+</div>
+<div class="links"><a href="jobs/sis-hub/variants/b.html">open live</a>
+<a href="jobs/sis-hub/ui_kit/sis-hub/">ui kit</a>
+<a href="jobs/sis-hub/audit.json">audit</a></div>
+</div>
+<div class="card">
+<div class="cap"><span class="mono">variant c</span><span class="mono good">pass 100%</span></div>
+<div class="pair">
+<a href="jobs/sis-hub/captures/c-1440.png"><img src="jobs/sis-hub/captures/c-1440.png" alt="sis-hub variant c at 1440px" loading="lazy"></a>
+<a href="jobs/sis-hub/captures/c-390.png"><img src="jobs/sis-hub/captures/c-390.png" alt="sis-hub variant c at 390px" loading="lazy"></a>
+</div>
+<div class="links"><a href="jobs/sis-hub/variants/c.html">open live</a>
+<a href="jobs/sis-hub/ui_kit/sis-hub/">ui kit</a>
+<a href="jobs/sis-hub/audit.json">audit</a></div>
+</div>
+</div></div>
+<h2>Design systems</h2>
+<p class="lede">The registry lives at <code>.starlight/audits/software-factory-20261016/registry/design_systems.yaml</code>, outside every repo. That is the root cause of the two blockers below.</p>
+<table><tr><th>Design system</th><th>Pack on disk</th><th>Adoption</th><th>Discipline</th></tr>
+<tr><td>design_agentic_income</td><td class="bad">null</td><td>blocked_until_pack_exists</td><td class="mute">offer, proof, education</td></tr>
+<tr><td>design_ai_architect_academy</td><td class="good">ai-coe</td><td>audit_required</td><td class="mute">academy, architecture, enterprise</td></tr>
+<tr><td>design_ana_cecilia_cancino</td><td class="bad">null</td><td>blocked_until_owner_approved</td><td class="mute">personal, service, workshop</td></tr>
+<tr><td>design_anime_legends</td><td class="bad">null</td><td>blocked_until_pack_is_centralized</td><td class="mute">story, character, community</td></tr>
+<tr><td>design_arcanea</td><td class="good">arcanea</td><td>audit_required</td><td class="mute">world, tool, lore</td></tr>
+<tr><td>design_blue_life_commons</td><td class="bad">null</td><td>blocked_until_pack_exists</td><td class="mute">commons, research, stewardship</td></tr>
+<tr><td>design_cecilia</td><td class="bad">null</td><td>blocked_until_owner_approved</td><td class="mute">conversation, consent, handoff</td></tr>
+<tr><td>design_frankx</td><td class="good">frankx</td><td>audit_required</td><td class="mute">editorial, product, soul</td></tr>
+<tr><td>design_gencreator</td><td class="good">gencreator</td><td>audit_required</td><td class="mute">activation, product, community</td></tr>
+<tr><td>design_ocean_intelligence</td><td class="bad">null</td><td>blocked_until_pack_exists</td><td class="mute">data, field, institution</td></tr>
+<tr><td>design_reality_architect</td><td class="good">reality-architect</td><td>audit_required</td><td class="mute">practice, editorial, experience</td></tr>
+<tr><td>design_starlight_intelligence</td><td class="good">sis</td><td>audit_required</td><td class="mute">institution, protocol, operator</td></tr>
+<tr><td>design_vibe_clubs</td><td class="good">vibeclubs</td><td>audit_required</td><td class="mute">club, event, ritual</td></tr>
+</table>
+<h2>Brand packs on disk</h2><div class="chips">
+<span class="chip">brand-packs/agentic-income</span>
+<span class="chip">brand-packs/ai-coe</span>
+<span class="chip">brand-packs/animelegends</span>
+<span class="chip">brand-packs/arcanea</span>
+<span class="chip">brand-packs/frankx</span>
+<span class="chip">brand-packs/gencreator</span>
+<span class="chip">brand-packs/reality-architect</span>
+<span class="chip">brand-packs/rial-energy</span>
+<span class="chip">brand-packs/sacred-visions</span>
+<span class="chip">brand-packs/sis</span>
+<span class="chip">brand-packs/starlight-technology</span>
+<span class="chip">brand-packs/vibeclubs</span>
+</div>
+<h2>Live estate</h2>
+<table><tr><th>Tier</th><th>URL</th><th>Brand label</th><th>Gate</th><th>Blocking</th></tr>
+<tr><td>tier-1</td><td><a href="https://www.frankx.ai/">frankx.ai</a></td><td class="mute">FrankX</td><td class="good">pass</td><td class="mute"></td></tr>
+<tr><td>tier-1</td><td><a href="https://www.arcanea.ai/">arcanea.ai</a></td><td class="mute">Arcanea</td><td class="good">pass</td><td class="mute"></td></tr>
+<tr><td>tier-1</td><td><a href="https://gencreator.ai/">gencreator.ai</a></td><td class="mute">GenCreator</td><td class="good">pass</td><td class="mute"></td></tr>
+<tr><td>tier-2</td><td><a href="https://www.realityarchitect.ai/">realityarchitect.ai</a></td><td class="mute">RealityArchitect</td><td class="good">pass</td><td class="mute"></td></tr>
+<tr><td>tier-2</td><td><a href="https://www.agenticincome.ai/">agenticincome.ai</a></td><td class="mute">Income</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-2</td><td><a href="https://www.animelegends.ai/">animelegends.ai</a></td><td class="mute">Anime Legends</td><td class="good">pass</td><td class="mute"></td></tr>
+<tr><td>tier-2</td><td><a href="https://starlightintelligence.org/">starlightintelligence.org</a></td><td class="mute">Starlight</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://go.agenticincome.ai/">go.agenticincome.ai</a></td><td class="mute">Income</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://www.agenticpassiveincome.com/">agenticpassiveincome.com</a></td><td class="mute">Income</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://vibeclubs.ai/">vibeclubs.ai</a></td><td class="mute">Tooling</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://arcanea.dev/">arcanea.dev</a></td><td class="mute">Arcanea</td><td class="good">pass</td><td class="mute"></td></tr>
+<tr><td>tier-3</td><td><a href="https://arcanean.org/">arcanean.org</a></td><td class="mute">Arcanea</td><td class="good">pass</td><td class="mute"></td></tr>
+<tr><td>tier-3</td><td><a href="https://arcanealabs.com/">arcanealabs.com</a></td><td class="mute">Arcanea</td><td class="good">pass</td><td class="mute"></td></tr>
+<tr><td>tier-3</td><td><a href="https://arcanea.academy/">arcanea.academy</a></td><td class="mute">Arcanea</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://oceanintelligence.app/">oceanintelligence.app</a></td><td class="mute">Mind Intelligence</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://starlight.technology/">starlight.technology</a></td><td class="mute">Starlight</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://starlight.you/">starlight.you</a></td><td class="mute">Starlight</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://starlightintelligence.academy/">starlightintelligence.academy</a></td><td class="mute">Starlight</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://starlight.domains/">starlight.domains</a></td><td class="mute">Starlight</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://bluelifecommons.org/">bluelifecommons.org</a></td><td class="mute">Blue Life Commons</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://cecilia.chat/">cecilia.chat</a></td><td class="mute">[OPEN]</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://www.anaceciliacancino.com/">anaceciliacancino.com</a></td><td class="mute">[OPEN] - not a Starlight brand. Personal site for a named individual.</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-2</td><td><a href="https://gencreator.community/">gencreator.community</a></td><td class="mute">GenCreator</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+<tr><td>tier-3</td><td><a href="https://starlightintelligence.ai/">starlightintelligence.ai</a></td><td class="mute">Starlight</td><td class="bad">fail</td><td class="mute">viewport-cover</td></tr>
+</table>
+<h2>Which layer is for what</h2>
+<table>
+  <tr><th>Layer</th><th>Use it for</th><th>Not for</th></tr>
+  <tr><td><code>variants/*.html</code></td><td>the artifact under judgement, same bytes that ship</td><td>editing after the repo exists</td></tr>
+  <tr><td><code>captures/</code> + receipt</td><td>review evidence someone else can re-open</td><td>a deployment</td></tr>
+  <tr><td>localhost / one-shot serve</td><td>exercising interactions while building</td><td>evidence that survives the session</td></tr>
+  <tr><td>Vercel preview</td><td>a URL to open on a phone or share</td><td>proof the repo builds</td></tr>
+  <tr><td>Open CoDesign / v0 / Figma Make</td><td>cold start before a repo and design language exist</td><td>the source of truth once the repo exists</td></tr>
+</table>
+
+<footer>
+  <p class="mono">Generated by build-gallery.mjs from alignment.json, surface-audit.json, job.json, audit.json and the pack and skill directories.</p>
+  <p class="mute">Counts are generated. Nothing on this page is an approval.</p>
+</footer>
+</div>
+</body>
+</html>
