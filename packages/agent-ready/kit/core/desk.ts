@@ -84,6 +84,11 @@ export class ApprovalDesk {
     if (this.#settle) this.#close('declined')
   }
 
+  /** The page is going away, so nobody can answer any more. */
+  leave() {
+    if (this.#settle) this.#close('expired')
+  }
+
   /** Uses up the yes. Returns null unless it is unused, recent and for the request as it stands now. */
   consume(): Grant | null {
     const grant = this.#grant

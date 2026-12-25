@@ -56,10 +56,9 @@ export class Attempts {
     return { ...now, again: Boolean(before) }
   }
 
-  /** Call when the server confirmed or refused it. The same request after this is a new one. */
-  async settle(intent: Intent) {
-    const key = await this.#key(intent), { [key]: _, ...rest } = this.#read()
-    this.#write(rest)
+  /** Call when the person saw what became of the request with this id. The same request after this is a new one. */
+  settle(id: string) {
+    this.#write(Object.fromEntries(Object.entries(this.#read()).filter(([, open]) => open.id !== id)))
   }
 
   async unanswered(intent: Intent): Promise<Unanswered> {

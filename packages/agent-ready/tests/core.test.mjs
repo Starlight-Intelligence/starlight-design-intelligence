@@ -98,7 +98,7 @@ test('rendering the same request again changes nothing', async () => {
 test('a request without an answer keeps its id, also after another request in between', async () => {
   let n = 0; const a = new Attempts('buy', tab(), () => `id${++n}`), id = async (q) => (await a.begin(intent(q), decision)).id
   assert.equal(await id(1), 'id1'); assert.equal(await id(2), 'id2'); assert.equal(await id(1), 'id1')
-  await a.settle(intent(1)); assert.equal(await id(1), 'id3'); assert.equal(await id(2), 'id2')
+  a.settle('id1'); assert.equal(await id(1), 'id3'); assert.equal(await id(2), 'id2')
 })
 
 test('a reloaded page finds the id and the first decision again, and no order details are stored', async () => {
@@ -108,7 +108,7 @@ test('a reloaded page finds the id and the first decision again, and no order de
   assert.equal(await reloaded.unanswered(intent()), 'this'); assert.equal(await reloaded.unanswered(intent(5)), 'earlier')
   assert.equal(await new Attempts('book', storage).unanswered(intent()), null)
   assert.doesNotMatch(storage().getItem('agent-ready:buy'), /smoke|quantity|360/)
-  await reloaded.settle(intent()); assert.equal(await reloaded.unanswered(intent()), null); assert.equal(storage().getItem('agent-ready:buy'), null)
+  reloaded.settle((await reloaded.begin(intent(), decision)).id); assert.equal(await reloaded.unanswered(intent()), null); assert.equal(storage().getItem('agent-ready:buy'), null)
 })
 
 test('blocked or full storage still keeps the id while the page is open', async () => {
@@ -116,7 +116,7 @@ test('blocked or full storage still keeps the id while the page is open', async 
   for (const storage of [() => { throw new Error('blocked') }, full]) {
     const a = new Attempts('buy', storage), first = await a.begin(intent(), decision)
     assert.equal((await a.begin(intent(), decision)).id, first.id); assert.equal(await a.unanswered(intent()), 'this')
-    await a.settle(intent()); assert.equal(await a.unanswered(intent()), null)
+    a.settle(first.id); assert.equal(await a.unanswered(intent()), null)
   }
 })
 

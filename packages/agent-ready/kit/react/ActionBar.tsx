@@ -14,7 +14,7 @@ const NOTICE: Partial<Record<Verdict, string>> = {
 /** Both stay true after a no: that stops the new try, and says nothing about the one before. */
 const LOST = {
   this: 'We could not confirm that this went through. Press the button again to check: the same request is never carried out twice. Stay in this tab until it is confirmed.',
-  earlier: 'An earlier request was never confirmed, so it may have gone through. Sending the same details again is safe. Check it before you send different ones.',
+  earlier: 'An earlier request was never confirmed, so it may have gone through. Sending exactly the same details at the same price again is safe. Check it before you send different ones.',
 }
 
 export type ActionBarProps = {
@@ -28,7 +28,8 @@ export type ActionBarProps = {
 }
 
 /** The total, the button that commits, and the question for the person when an agent presses it. */
-export function ActionBar({ journey, intent, ask, ready = true, blocked }: ActionBarProps) {
+export function ActionBar({ journey, intent, ask, ready: complete = true, blocked }: ActionBarProps) {
+  const ready = complete || journey.unanswered === 'this'
   const { desk, waiting, last, status, unanswered, reason, press } = journey
   const notice = last ? NOTICE[last] : status === 'refused' ? `This did not go through. ${reason.text || 'The price or what is available may have changed.'}${reason.reload ? ' Reload the page to see what changed.' : ''}` : undefined
   const lost = unanswered && status !== 'sending' ? LOST[unanswered] : undefined
