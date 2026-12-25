@@ -30,7 +30,7 @@ export type ActionBarProps = {
 /** The total, the button that commits, and the question for the person when an agent presses it. */
 export function ActionBar({ journey, intent, ask, ready = true, blocked }: ActionBarProps) {
   const { desk, waiting, last, status, unanswered, reason, press } = journey
-  const notice = last ? NOTICE[last] : status === 'refused' ? `This did not go through. ${reason || 'The price or what is available may have changed.'} Reload the page to see what changed.` : undefined
+  const notice = last ? NOTICE[last] : status === 'refused' ? `This did not go through. ${reason.text || 'The price or what is available may have changed.'}${reason.reload ? ' Reload the page to see what changed.' : ''}` : undefined
   const lost = unanswered && status !== 'sending' ? LOST[unanswered] : undefined
   return (
     <div className="ar-bar" data-waiting={waiting ? '' : undefined}>

@@ -2,8 +2,17 @@ import type { Intent } from './intent'
 import { canonical } from './intent'
 import { sha256, type Decision } from './receipt'
 
-/** Throw this from `onComplete` when your server is sure that nothing went through. The page shows the reason. */
-export class Refused extends Error {}
+/**
+ * Throw this from `onComplete` when your server is sure that nothing went through. The page shows the
+ * reason. Set `reload` to false when reloading the page would not help.
+ */
+export class Refused extends Error {
+  reload: boolean
+  constructor(message?: string, { reload = true }: { reload?: boolean } = {}) {
+    super(message)
+    this.reload = reload
+  }
+}
 
 type Open = Record<string, { id: string; decision: Decision }>
 /** `this`: the request on the page was sent before, without an answer. `earlier`: another one was. */

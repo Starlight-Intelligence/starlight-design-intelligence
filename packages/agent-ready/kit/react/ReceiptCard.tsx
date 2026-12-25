@@ -4,7 +4,7 @@ import { formatMoney } from '../core/intent'
 import type { Receipt } from '../core/receipt'
 
 export function ReceiptCard({ receipt, title, again, onAgain }: { receipt: Receipt; title: string; again: string; onAgain: () => void }) {
-  const { intent, by, again: sentAgain, reference, completedAt, fingerprint } = receipt
+  const { intent, by, again: sentAgain, reference, signed, completedAt, fingerprint } = receipt
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => {
     heading.current?.focus({ preventScroll: true })
@@ -20,6 +20,7 @@ export function ReceiptCard({ receipt, title, again, onAgain }: { receipt: Recei
         <div><dt>Confirmed</dt><dd><time dateTime={completedAt}>{new Date(completedAt).toLocaleString('en-IE', { dateStyle: 'medium', timeStyle: 'medium' })}</time></dd></div>
       </dl>
       {fingerprint ? <details><summary>Fingerprint</summary><code>{fingerprint}</code><p className="ar-small">Recompute it to see whether this receipt was edited.</p></details> : null}
+      {signed ? <p><a className="ar-link" href={`data:text/plain,${encodeURIComponent(signed)}`} download={`${reference}.receipt.txt`}>Save the signed receipt</a></p> : null}
       <button type="button" className="ar-no" onClick={onAgain}>{again}</button>
     </div>
   )

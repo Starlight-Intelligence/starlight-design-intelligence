@@ -1,8 +1,8 @@
 import { canonical, type Intent } from './intent'
 
 export type Decision = { by: 'person' | 'agent-with-approval'; approvedAt: string }
-/** `again`: an earlier answer got lost, and the server confirmed the same request later. */
-export type Receipt = Decision & { intent: Intent; again?: boolean; reference: string; completedAt: string; fingerprint: string | null }
+/** `again`: an earlier answer got lost, and the server confirmed the same request later. `signed`: the server's own signed copy, if it makes one. */
+export type Receipt = Decision & { intent: Intent; again?: boolean; reference: string; signed?: string; completedAt: string; fingerprint: string | null }
 
 export async function sha256(text: string): Promise<string | null> {
   if (!globalThis.crypto?.subtle) return null

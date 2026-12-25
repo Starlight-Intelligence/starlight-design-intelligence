@@ -12,7 +12,7 @@ import { getAgent, registerDesk } from './bridge'
  * Throw `Refused` when the server is sure that nothing went through. Any other error means
  * "we do not know", and the page keeps the id for the next try.
  */
-export type Complete = (intent: Intent, decision: Decision & { idempotencyKey: string }) => Promise<{ reference: string }>
+export type Complete = (intent: Intent, decision: Decision & { idempotencyKey: string }) => Promise<{ reference: string; signed?: string }>
 
 export type Status = 'open' | 'sending' | 'done' | 'failed' | 'refused'
 
@@ -23,7 +23,7 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true) {
   const [desk] = useState(() => new ApprovalDesk())
   const [attempts] = useState(() => new Attempts(intent.journey, () => window.sessionStorage))
   const [unanswered, setUnanswered] = useState<Unanswered>(null)
-  const [reason, setReason] = useState('')
+  const [reason, setReason] = useState({ text: '', reload: true })
   const [status, setStatus] = useState<Status>('open')
   const [receipt, setReceipt] = useState<Receipt | null>(null)
   const state = useSyncExternalStore(desk.subscribe, desk.getState, () => serverState)
@@ -76,15 +76,15 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true) {
     try {
       // The id is kept before anything is sent, so a reload in between cannot lose it.
       const { id, again, decision: decided } = await attempts.begin(agreed, decision)
-      const { reference } = await complete(agreed, { ...decided, idempotencyKey: id })
-      setReceipt(await makeReceipt({ ...decided, again, intent: agreed, reference, completedAt: new Date().toISOString() }))
+      const { reference, signed } = await complete(agreed, { ...decided, idempotencyKey: id })
+      setReceipt(await makeReceipt({ ...decided, again, intent: agreed, reference, signed, completedAt: new Date().toISOString() }))
       // Last, so a problem with the receipt cannot turn a retry into a second order.
       await attempts.settle(agreed)
       setStatus('done')
     } catch (error) {
       if (error instanceof Refused) {
         await attempts.settle(agreed)
-        setReason(error.message)
+        setReason({ text: error.message, reload: error.reload })
         setStatus('refused')
       } else setStatus('failed')
     } finally {
