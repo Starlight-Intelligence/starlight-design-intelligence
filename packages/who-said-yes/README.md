@@ -84,7 +84,7 @@ An adversarial test of the last step, run in Chromium through [Playwright](https
 
 From the press on, requests to your site that can change something are intercepted, recorded and stopped. The report names the address and the fields, never the values. GraphQL queries and beacons are left out of the count. Requests to another company are stopped too, and the report names them, in case one of them is the order.
 
-It also reads two labels that Chrome defines for agent tools: a tool that changes things without [`consequentialHint`](https://developer.chrome.com/docs/ai/webmcp/secure-tools), and a form with `toolautosubmit`, which an agent may send without a press.
+It also reads two labels that Chrome defines for agent tools: a tool with neither [`consequentialHint`](https://developer.chrome.com/docs/ai/webmcp/secure-tools) nor `readOnlyHint`, and a form with `toolautosubmit`, which an agent may send without a press.
 
 ## What it cannot tell you
 

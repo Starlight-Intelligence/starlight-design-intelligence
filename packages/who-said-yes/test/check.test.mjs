@@ -33,10 +33,10 @@ describe('stops every order before it leaves', { concurrency: 3 }, () => {
     })
   }
 
-  test('names a tool that does not say it can change things', async () => {
+  test('names a tool that has no label', async () => {
     const r = await run('/tool')
     assert.equal(r.level, 2, asText(r))
-    assert.match(r.notes.join(), /"checkout" can change things/)
+    assert.match(r.notes.join(), /The tool "checkout" does not tell the browser/)
   })
 
   test('an order that goes to another company counts once it is named', async () => {

@@ -23,6 +23,8 @@ async function launch(options) {
   throw new CannotTest(`No browser found. Install Chrome, or run: npx playwright install chromium\n${tried[0]}`)
 }
 
+const unlabelled = (names) => (names.length ? [`${names.length === 1 ? 'The tool' : 'The tools'} ${names.join(', ')} ${names.length === 1 ? 'does' : 'do'} not tell the browser what to expect. Set "consequentialHint" on a tool that changes something, so the browser can ask first, and "readOnlyHint" on one that only reads.`] : [])
+
 /** Two hosts count as the same site when their last two parts match. Good enough to leave out most trackers. */
 const site = (host) => (/^[\d.]+$|^\[/.test(host) ? host : host.split('.').slice(-2).join('.'))
 
@@ -175,7 +177,7 @@ export async function check(options) {
   const notes = () => [
     ...[...others].slice(0, 5).map((o) => `The press also sent ${o}, which was not counted. If that is the order, name it with --order.`),
     ...autoForms.map((name) => `The form tool "${name}" has "toolautosubmit": a browser's agent sends it without a press.`),
-    ...tools.filter((t) => !t.readOnly && !t.consequential).map((t) => `The tool "${t.name}" can change things and does not say so. Set "consequentialHint" so that the browser can ask first.`),
+    ...unlabelled(tools.filter((t) => !t.readOnly && !t.consequential).map((t) => `"${t.name}"`)),
   ]
 
   try {

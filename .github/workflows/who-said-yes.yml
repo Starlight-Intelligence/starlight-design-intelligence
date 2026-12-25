@@ -32,6 +32,25 @@ jobs:
           node bin.mjs http://127.0.0.1:4173/proof --test-server --min 3 --html proof.html
           if node bin.mjs http://127.0.0.1:4173/nobody-asked --html nobody-asked.html; then echo "Level 0 passed"; exit 1; fi
           set +e; node bin.mjs http://127.0.0.1:4173/empty-form; code=$?; set -e; test $code -eq 2
+      - name: Pictures of the report, to look at
+        run: |
+          cat > shots.mjs <<'JS'
+          import { chromium } from 'playwright-core'
+          const browser = await chromium.launch({ channel: 'chrome' })
+          for (const name of ['real-click', 'proof', 'nobody-asked']) for (const [width, colorScheme] of [[1280, 'light'], [390, 'dark']]) {
+            const page = await browser.newPage({ viewport: { width, height: 860 }, colorScheme })
+            await page.goto(`file://${process.cwd()}/${name}.html`)
+            if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) throw new Error(`${name} is wider than ${width}`)
+            await page.screenshot({ path: `${name}-${width}.png`, fullPage: true })
+          }
+          await browser.close()
+          JS
+          node shots.mjs
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: who-said-yes-reports, path: 'packages/who-said-yes/*.html', retention-days: 7 }
+        with:
+          name: who-said-yes-reports
+          path: |
+            packages/who-said-yes/*.html
+            packages/who-said-yes/*.png
+          retention-days: 7
