@@ -10,8 +10,8 @@
   "engines": { "node": ">=22.18.0" },
   "packageManager": "pnpm@10.18.0",
   "scripts": {
-    "test": "node --test --test-concurrency=4 \"test/**/*.test.mjs\"",
-    "practice": "node test/pages/serve.mjs 4173"
+    "test": "node --test --test-concurrency=4 \"tests/*.mjs\"",
+    "practice": "node practice/serve.mjs 4173"
   },
   "dependencies": { "playwright-core": "1.66.1" }
 }

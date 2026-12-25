@@ -26,7 +26,7 @@ jobs:
       - run: pnpm test
       - name: The command itself, with its exit codes and a report
         run: |
-          node test/pages/serve.mjs 4173 &
+          node practice/serve.mjs 4173 &
           sleep 1
           node bin.mjs http://127.0.0.1:4173/real-click --html real-click.html
           node bin.mjs http://127.0.0.1:4173/proof --test-server --order /order-with-proof --min 3 --html proof.html

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { after, before, describe, test } from 'node:test'
 import { CannotTest, check } from '../src/check.mjs'
 import { asHtml, asText } from '../src/report.mjs'
-import { serve } from './pages/serve.mjs'
+import { serve } from '../practice/serve.mjs'
 
 let shop
 before(async () => { shop = await serve() })

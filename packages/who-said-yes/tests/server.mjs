@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { after, before, describe, test } from 'node:test'
 import { check } from '../src/check.mjs'
 import { asText } from '../src/report.mjs'
-import { serve } from './pages/serve.mjs'
+import { serve } from '../practice/serve.mjs'
 
 // Here requests go through, so this shop does get orders.
 let shop
