@@ -2,9 +2,10 @@ import http from 'node:http'
 import net from 'node:net'
 
 /**
- * The browser's only way to the network. Pull it, and nothing the page starts can leave any more:
+ * One page's only way to the network. Pull it, and nothing the page starts can leave any more:
  * no worker, no socket, no request sent while the page closes. The tool does not have to know how a
- * page sends its order to stop it.
+ * page sends its order to stop it. A pulled line never opens again, so a request that was left over
+ * cannot slip out with the next try.
  */
 export async function openLine() {
   const live = new Set()
@@ -44,9 +45,8 @@ export async function openLine() {
   await new Promise((done, fail) => server.once('error', fail).listen(0, '127.0.0.1', done))
   return {
     // The second part sends even localhost through here, which Chrome would leave out.
-    args: [`--proxy-server=http://127.0.0.1:${server.address().port}`, '--proxy-bypass-list=<-loopback>', '--force-webrtc-ip-handling-policy=disable_non_proxied_udp'],
+    proxy: { server: `http://127.0.0.1:${server.address().port}`, bypass: '<-loopback>' },
     pull() { plugged = false; for (const thing of live) thing.destroy() },
-    plug() { plugged = true },
     close() { this.pull(); server.close() },
   }
 }

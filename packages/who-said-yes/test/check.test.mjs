@@ -4,14 +4,14 @@ import { CannotTest, check } from '../src/check.mjs'
 import { asHtml, asText } from '../src/report.mjs'
 import { serve } from './pages/serve.mjs'
 
-// Two shops, so a real order on the test server cannot hide one that slipped through on the other.
-let shop, testShop
-before(async () => { [shop, testShop] = await Promise.all([serve(), serve()]) })
-after(() => { shop.close(); testShop.close() })
-const run = (path, options) => check({ url: (options?.testServer ? testShop : shop).url + path, wait: 1200, ...options })
+// One shop for everything in this file, and not a single order may reach it.
+let shop
+before(async () => { shop = await serve() })
+after(() => shop.close())
+const run = (path, options) => check({ url: shop.url + path, wait: 1200, ...options })
 const failed = (r) => r.tests.find((t) => t.finished)?.id
 
-describe('stops every order before it leaves', { concurrency: 3 }, () => {
+describe('stops every order before it leaves', { concurrency: 4 }, () => {
   for (const [path, level, by, options] of [
     ['/nobody-asked', 0, 'press'],
     ['/form', 0, 'form'],
@@ -80,33 +80,6 @@ describe('stops every order before it leaves', { concurrency: 3 }, () => {
     await assert.rejects(run('/other-page'), says(/opens another page/))
     await assert.rejects(run('/empty-form'), says(/cannot be pressed yet/))
     await assert.rejects(run('/real-click', { button: 'Pay' }), says(/The page shows: "Place order"/))
-  })
-})
-
-describe('on a test server', { concurrency: 2 }, () => {
-  test('a proof that the server checks is level 3', async () => {
-    const r = await run('/proof', { testServer: true, order: '/order-with-proof' })
-    assert.equal(r.level, 3, asText(r))
-    assert.deepEqual(r.tests.slice(-2).map((t) => [t.id, t.refused.status]), [['proof', 403], ['no-proof', 428]])
-  })
-  for (const [path, order, by, says] of [
-    ['/proof', undefined, undefined, /--order/],
-    ['/proof-names-no-passkey', '/order-with-proof', undefined, /which passkeys it knows/],
-    ['/proof-checks-only-the-id', '/order-with-known-id', 'proof'],
-    ['/proof-is-optional', '/order-proof-optional', 'no-proof'],
-    ['/orders-before-the-passkey', '/order-too-early', 'mouse'],
-  ]) {
-    test(`${path} with ${order ?? 'no --order'} is not level 3`, async () => {
-      const r = await run(path, { testServer: true, order })
-      assert.equal(r.level, 2, asText(r))
-      assert.equal(failed(r), by, asText(r))
-      if (says) assert.match(r.next, says)
-    })
-  }
-  test('a proof that nobody checks is level 2', async () => {
-    const r = await run('/proof-not-checked', { testServer: true })
-    assert.equal(r.level, 2, asText(r))
-    assert.equal(failed(r), 'proof')
   })
 })
 

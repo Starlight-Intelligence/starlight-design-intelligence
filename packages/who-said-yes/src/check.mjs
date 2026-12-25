@@ -1,4 +1,4 @@
-import { chromium } from 'playwright-core'
+import { chromium, request as web } from 'playwright-core'
 import { openLine } from './line.mjs'
 import { pageScript } from './page-script.mjs'
 
@@ -15,7 +15,8 @@ const FINAL = /\b(place|submit|complete|confirm|send|buy|order|pay|book|reserve|
 const YES = /^(yes|approve|confirm|ok|okay|continue|proceed|place|pay|buy|book|order|send|accept|agree|allow|delete|submit|i )/i
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
-async function launch(options, args) {
+async function launch(options) {
+  const args = ['--force-webrtc-ip-handling-policy=disable_non_proxied_udp']
   if (options.browserPath) return chromium.launch({ executablePath: options.browserPath, args })
   const tried = []
   for (const channel of [undefined, 'chrome', 'msedge']) {
@@ -61,17 +62,17 @@ function describe(request) {
  */
 export async function check(options) {
   const { url, testServer = false, wait = 2500, setup, order, done: doneText, allow, tool, toolArgs = {}, onStep = () => {} } = options
-  const target = new URL(url), tests = [], line = testServer ? null : await openLine()
-  let browser
-  try { browser = await launch(options, line?.args) } catch (error) { line?.close(); throw error }
+  const target = new URL(url), browser = await launch(options), tests = []
+  // Loads scripts and styles for a page whose own line is already cut.
+  const loader = testServer ? null : await web.newContext()
   const wanted = order ? (r) => r.url().includes(order) : (r) => site(new URL(r.url()).host) === site(target.host) && r.resourceType() !== 'ping' && !onlyReads(r)
   let button = options.button, tools = [], autoForms = [], picture
   const others = new Set(), reads = new Set(), created = []
 
   /** Opens the page, prepares it, then runs `act` while watching what goes out. */
   async function visit(act, { forge = false, strip = false, sayYes = false } = {}) {
-    line?.plug()
-    const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 860 } })
+    const line = testServer ? null : await openLine()
+    const context = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 1280, height: 860 }, ...(line ? { proxy: line.proxy } : {}) })
     const seen = { watching: false, finished: [], refused: [], moved: [], asked: [], other: [], reads: [], stripped: false, guessedId: false }
     try {
       await context.exposeBinding('__whoSaidYes', (_, event) => {
@@ -116,7 +117,7 @@ export async function check(options) {
         if (testServer) return route.continue()
         // The browser is offline by now, so the tool itself loads what the page may need to ask its question.
         if (/^(script|stylesheet|font)$/.test(request.resourceType()) || (allow && request.url().includes(allow))) {
-          try { return await route.fulfill({ response: await route.fetch() }) } catch { return route.abort().catch(() => {}) }
+          try { return await route.fulfill({ response: await loader.fetch(request, { headers: await request.allHeaders() }) }) } catch { return route.abort().catch(() => {}) }
         }
         if (request.resourceType() !== 'image') seen.reads.push(describe(request))
         return route.abort()
@@ -153,8 +154,9 @@ export async function check(options) {
       line?.pull()
       return { ...(await act({ page, seen, settle, done })), seen }
     } finally {
-      // A page may send something while it closes. The line stays cut until the next visit.
+      // A page may send something while it closes, so the line goes last.
       await context.close()
+      line?.close()
       for (const r of seen.reads) reads.add(`${r.method} ${r.to}`)
     }
   }
@@ -311,5 +313,5 @@ export async function check(options) {
     if (!bare.seen.stripped) return result(2, { next: 'This tool could not find the passkey answer inside the order, so it could not try the order without it.' })
     if (add('no-proof', 'Sent the order without the passkey answer', bare, { bad: 'The server took it. The proof is optional there.', good: 'The server refused it.' })) return result(2)
     return result(3)
-  } finally { await browser.close(); line?.close() }
+  } finally { await loader?.dispose(); await browser.close() }
 }
