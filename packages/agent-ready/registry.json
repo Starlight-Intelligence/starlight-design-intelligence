@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "starlight-agent-ready",
+  "homepage": "https://github.com/Starlight-Intelligence/starlight-design-intelligence/tree/main/packages/agent-ready",
+  "items": [
+    {
+      "name": "agent-ready",
+      "type": "registry:block",
+      "title": "Agent-ready Buy page",
+      "description": "A Buy page an AI agent can operate, with a person's approval locked to one exact request and a receipt at the end.",
+      "dependencies": ["@ui-sdk/core@0.1.0-beta.24", "@ui-sdk/react@0.1.0-beta.24"],
+      "files": [
+        { "path": "kit/index.ts", "type": "registry:file", "target": "@components/agent-ready/index.ts" },
+        { "path": "kit/agent-ready.css", "type": "registry:file", "target": "@components/agent-ready/agent-ready.css" },
+        { "path": "kit/core/index.ts", "type": "registry:file", "target": "@components/agent-ready/core/index.ts" },
+        { "path": "kit/core/intent.ts", "type": "registry:file", "target": "@components/agent-ready/core/intent.ts" },
+        { "path": "kit/core/attempts.ts", "type": "registry:file", "target": "@components/agent-ready/core/attempts.ts" },
+        { "path": "kit/core/desk.ts", "type": "registry:file", "target": "@components/agent-ready/core/desk.ts" },
+        { "path": "kit/core/receipt.ts", "type": "registry:file", "target": "@components/agent-ready/core/receipt.ts" },
+        { "path": "kit/react/index.ts", "type": "registry:file", "target": "@components/agent-ready/react/index.ts" },
+        { "path": "kit/react/bridge.ts", "type": "registry:file", "target": "@components/agent-ready/react/bridge.ts" },
+        { "path": "kit/react/use-journey.ts", "type": "registry:file", "target": "@components/agent-ready/react/use-journey.ts" },
+        { "path": "kit/react/ActionBar.tsx", "type": "registry:file", "target": "@components/agent-ready/react/ActionBar.tsx" },
+        { "path": "kit/react/ReceiptCard.tsx", "type": "registry:file", "target": "@components/agent-ready/react/ReceiptCard.tsx" },
+        { "path": "kit/journeys/Buy.tsx", "type": "registry:file", "target": "@components/agent-ready/journeys/Buy.tsx" }
+      ],
+      "docs": "Import components/agent-ready/agent-ready.css once, in your root layout. The page follows your shadcn colours. Check prices again on your server before you charge."
+    }
+  ]
+}
