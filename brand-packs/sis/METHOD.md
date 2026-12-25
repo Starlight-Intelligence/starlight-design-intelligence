@@ -8,22 +8,38 @@ Status: proposed on 25 December 2026. All sources were read on that day at the a
 
 Agents make work quickly. The hard part is knowing which of it you can use. Our method moves that decision to the front: agree what counts as done, let agents work inside limits, have an outsider check the result, and keep the record.
 
-| Step | What happens | Technique | Published by | Where our code does it |
+| Step | What happens | Technique | Published by | Our part |
 |---|---|---|---|---|
 | 1. Choose the smallest setup | Start with one agent. Add a team only when the job splits into independent parts. | Architecture and task alignment | Google Research, Google DeepMind and MIT [1]; Anthropic [2] | Planner on `/build`: fixed rules, no model |
-| 2. Write the acceptance contract | State the result, the limits and the tests before any agent starts. | Success criteria before the run; evals | Anthropic [3] | Kernel `src/contract.mjs`: the contract's id is the hash of its content |
+| 2. Write the acceptance contract | State the result, the limits and the tests before any agent starts. | Success criteria before the run; evals | Anthropic [3] | The Kernel gives each contract an id made from its content, so a changed contract is a different contract |
 | 3. Give each role its own context | A planner, a maker and a checker each see what their job needs. | Orchestrator and workers; context engineering | Anthropic [2] [4] | Agent files and skills in the open `SKILL.md` format [5] |
-| 4. Contain the agents | Limit what an agent can reach. Ask a person only for actions that are sensitive or cannot be undone. | Containment first; approval by risk | Anthropic [6]; OpenAI [7] | Kernel `src/acceptance.mjs`: separate clone by default, container without network when the contract asks for it |
-| 5. Check with an outsider | An agent from another AI company reviews the work, and the contract's own tests run against it. | Evaluator separate from generator | Anthropic [8]. We add the rule that it comes from another company | Kernel `src/policy.mjs` refuses a maker and a checker from the same company |
-| 6. Keep the record | A signed receipt names the exact work, contract, checker and rules. Failures become the next tests. | Traces to evals | OpenAI [9] | Kernel `src/receipt.mjs`: Ed25519 signature; `src/experience.mjs`: a lesson is reused only after a person accepts it |
+| 4. Contain the agents | Limit what an agent can reach. Ask a person only for actions that are sensitive or cannot be undone. | Containment first; approval by risk | Anthropic [6]; OpenAI [7] | The Kernel runs the maker in a separate clone under your own account. Containers are a choice per contract |
+| 5. Check with an outsider | An agent from another AI company reviews the work, and the contract's own tests run against it. | Evaluator separate from generator | Anthropic [8]. We add the rule that it comes from another company | The Kernel refuses a maker and a checker from the same company |
+| 6. Keep the record | A signed receipt names the exact work, contract, checker and rules. Failures become the next tests. | Traces to evals | OpenAI [9] | The Kernel signs the receipt. A lesson is reused only after a person accepts it |
 
-Kernel claims were checked at commit `5996013`. Its tests finished with no failures and two skipped on 25 December 2026.
+Step 5 is what Anthropic also calls the evaluator-optimizer pattern: one call writes, another reviews, and the work goes back until it passes. [2]
+
+## Names for the ways agents work together
+
+Use the published name, then explain it in the same sentence.
+
+| Name | Plain meaning | Source |
+|---|---|---|
+| Prompt chaining | Fixed steps in order; each step uses the result of the last | [2] |
+| Routing | Sort the request first, then send it to the right specialist | [2] |
+| Parallelization | Several agents work at once on separate parts, or on the same task for a vote | [2] |
+| Orchestrator and workers | A lead agent decides the parts while it works and hands them out | [2] |
+| Evaluator-optimizer | One agent writes, another reviews, and the work goes back until it passes | [2] |
+| Handoff | One agent passes the conversation to another, which then carries on | [13] |
+| Agents as tools | A lead agent asks a specialist for one piece and keeps control | [13] |
+
+General terms, used without a source: least privilege (an agent gets only the access its job needs), baseline (the result without the new method, measured the same way) and human in the loop (a person decides at a named point).
 
 ## Findings a page may quote
 
 Always give the condition with the number.
 
-- **More agents can make it worse.** Compared with one agent, a coordinated team scored 80.8% higher on a finance benchmark and 39% to 70% lower on a planning benchmark whose steps depend on each other. The study ran 260 setups on six benchmarks with models up to GPT-5, Gemini 2.5 Pro and Claude Sonnet 4.5. [1]
+- **More agents can make it worse.** Compared with one agent, a coordinated team scored 80.8% higher on a finance benchmark and 39% to 70% lower on a planning benchmark whose steps depend on each other. The study ran 260 setups on six benchmarks with models up to GPT-5, Gemini 2.5 Pro and Claude Sonnet 4.5. Averaged over all six, one agent solved 46.6% of tasks, agents that did not talk to each other 37.0%, and the three coordinated setups 45.2% to 47.7%. On software issues (SWE-bench Verified, 20 issues) every team did 2.1% to 14.9% worse than one agent. Quote the losses with the gains. [1]
 - **Teams cost more.** Anthropic's research system used about 15 times the tokens of a chat. A single agent used about 4 times. [10]
 - **Agents praise their own work.** "Agents reliably skew positive when grading their own work." Anthropic also found the separate checker too lenient until it was tuned. [8]
 - **People stop reading approval prompts.** Users accept 93% of Claude Code's permission prompts. Anthropic gives no sample size or period. [11]
@@ -47,15 +63,16 @@ We use from others: the workflow patterns, separate evaluation, context engineer
 
 ## What we have not measured
 
-- That a checker from another company finds more faults than one from the same company. The published evidence that copies of one model share mistakes supports the idea and does not prove our rule.
+- That a checker from another company finds more faults than one from the same company. The published evidence that copies of one model share mistakes does not prove our rule.
+- The same Google and MIT study points the other way in one small case. A Gemini 2.5 Pro lead with GPT-5 agents solved 17% of web research tasks, against 37% for a team built only from the stronger model. It is one setup and it did not test review, so it does not settle the question. Say this wherever a page presents the rule as a benefit. [1]
 - That our method saves a customer time or money. We have no customer result to publish.
 - That the signature test predicts later mistakes. Twenty pieces cannot catch a fault that is rare.
 - How the whole system scores today. The last run in `starlight-evals` is from 10 June 2026 and is marked stale there.
 
-## Known limits of the code
+## Limits to state on the page
 
-- The Kernel repository is private on 25 December 2026. Until it is public, no page may call it open source, link to it or print its clone command.
-- By default the maker and the tests run under the operator's own user account. Code that sets out to reach the signing key can do so. Container isolation is a choice per contract.
+- The Kernel is not public on 25 December 2026. Until it is, no page may call it open source, link to its code or print a clone command.
+- Work runs in a separate clone under your own user account by default, and containers are a choice per contract. Treat a receipt for a maker you do not trust as advisory.
 - A receipt proves who signed which work under which contract. It does not prove that the work is good.
 
 ## How a page uses this
@@ -93,6 +110,7 @@ The order may change with the page. A short page can hold method, technology and
 10. How we built our multi-agent research system, 13 June 2025. https://www.anthropic.com/research/multi-agent-research-system
 11. How we built Claude Code auto mode, 25 March 2026. https://www.anthropic.com/research/claude-code-auto-mode
 12. Patterns and problems in emerging multiagent systems, 13 August 2026. https://www.anthropic.com/research/multiagent-systems
+13. Agent orchestration, OpenAI Agents SDK documentation, no date shown. https://openai.github.io/openai-agents-python/multi_agent/
 
 Model Context Protocol: an open standard run as a Linux Foundation series with named maintainers. https://modelcontextprotocol.io/community/governance
 
