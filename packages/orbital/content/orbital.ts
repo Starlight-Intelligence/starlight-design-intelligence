@@ -12,7 +12,20 @@ export const PLACES = [
   { href: '/#sites', label: 'Sites' },
   { href: '/docs/', label: 'Docs' },
 ]
-export const ACTION = { href: '/#name', label: 'Put your name on it' }
+/**
+ * The list opens when it has somewhere to store an address and a page that says what happens to it.
+ * Until both are set the page asks for nothing. The counts need their own address, and stay off without it.
+ */
+export const LIST = { endpoint: process.env.NEXT_PUBLIC_ORBITAL_LIST, privacy: process.env.NEXT_PUBLIC_ORBITAL_PRIVACY }
+export const OPEN = !!LIST.endpoint && !!LIST.privacy
+export const COUNTS = process.env.NEXT_PUBLIC_ORBITAL_COUNTS
+export const ACTION = OPEN ? { href: '/#list', label: 'Join the list' } : { href: '/#name', label: 'See it with your name' }
+
+export const FIRST = {
+  title: 'The interface kit for AI agents that ask first',
+  before: 'Build AI that people trust at first sight',
+  text: 'Approvals, sources, costs and errors, already designed and tested. With five finished sites around them, in React code you own.',
+}
 
 /** What people have to see before they trust an agent. Each heading stands over the part that shows it. */
 export const PROOF = ['It reads every page', 'It shows you the line', 'It waits for your yes'] as const
@@ -32,12 +45,13 @@ export const HOLDS = [
 ] as const
 
 export const TERMS = [
-  { title: 'You get', items: ['The code, copied into your project', 'Three looks for CSS, Tailwind and Figma', 'The agent parts, with their tests', 'Five sites, and twelve questions that make them yours', 'The films, and the scenes they came from'] },
+  { title: 'You get', items: ['The code, copied into your project', 'Three looks for CSS, Tailwind and Figma', 'The agent parts, with their tests', 'Five sites, and twelve questions that make them yours', 'A sign-up list, visitor counts and tests between two versions', 'The films, and the scenes they came from'] },
   { title: 'You bring', items: ['Your agents, through one adapter', 'A server that checks each approval', 'Your name and your own mark'] },
   { title: 'Not included', items: ['Charts, tables and text editors', 'Sign-in, payment and booking', 'Models, keys and databases'] },
 ]
 
 export const ASKED = [
+  { q: 'What can I use in the product I already have?', a: 'Any part by itself. Choose above what you need to do, and you see the files, how long they are and the one command that adds them. The styles sit in layers, so your own always win.' },
   { q: 'Do I own the code?', a: 'It is copied into your project and every line is yours to change. It stands on React, and on Vercel’s UI SDK for the controls. No script of ours runs on your site.' },
   { q: 'Will my site look like everyone else’s?', a: 'You choose the look, the type and the light, and the scene files come with it. Change the glass or the angle, render again, and the film is yours alone.' },
   { q: 'Does it work with the agents I already have?', a: 'Yes, through one adapter. The one for the Vercel AI SDK is included, and the contract behind it is plain TypeScript that any other agent can fill.' },

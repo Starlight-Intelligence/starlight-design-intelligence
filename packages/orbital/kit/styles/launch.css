@@ -1,0 +1,15 @@
+/* The parts that turn a visitor into somebody you may write to. */
+.orb-split > * { display: none; }
+.orb-split > [data-arm='a'], .orb-split[data-show='b'] > [data-arm='b'] { display: contents; }
+.orb-split[data-show='b'] > [data-arm='a'] { display: none; }
+
+.orb-list { display: grid; gap: 1.5rem; justify-items: start; max-width: 34rem; }
+.orb-list > :is(.orb-field, fieldset, header, .orb-tick) { width: 100%; }
+.orb-list header { display: grid; gap: 0.4rem; }
+.orb-list h3:focus { outline: none; }
+.orb-list legend { margin-bottom: 0.6rem; font-weight: 540; }
+.orb-list-wrong { font-size: var(--text-ui); color: var(--danger-text); }
+.orb-list-wrong:empty { display: none; }
+.orb-picks { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.orb-pick { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.5rem 1.05rem 0.5rem 0.8rem; border: 1px solid var(--edge); border-radius: var(--radius-round); font-size: var(--text-ui); cursor: pointer; }
+.orb-pick:has([aria-checked='true']) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }

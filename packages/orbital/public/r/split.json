@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "split",
+  "type": "registry:block",
+  "title": "Split: A/B test",
+  "description": "Shows half of the visitors another version of one thing, and tells you when there were enough of them to believe the result.",
+  "docs": "Needs the styles item. Use it: For one decision at a time, with enough visitors to answer it. Avoid: On a quiet page. With a few hundred visitors a month it cannot tell you anything.",
+  "dependencies": [],
+  "files": [
+    {
+      "path": "kit/launch/Split.tsx",
+      "type": "registry:file",
+      "target": "~/components/orbital/launch/Split.tsx",
+      "content": "import type { ReactNode } from 'react'\n\ntype Props = {\n  /** A short name in small letters. It names the test in the counts, and ?split-<id>=b shows the other version. */\n  id: string\n  a: ReactNode\n  b: ReactNode\n  /** Off means everybody sees `a`. Turn it on only when a Funnel counts, or the test teaches you nothing. */\n  on?: boolean\n  /** For a site with a content security policy. */\n  nonce?: string\n}\n\n/**\n * Two versions of one thing, half of the visitors each. The choice is made while the page is being\n * read, so nothing jumps, and it is kept nowhere: somebody who comes back may see the other one.\n * Without script everybody sees `a`.\n */\nexport function Split({ id, a, b, on = false, nonce }: Props) {\n  if (!/^[a-z0-9-]{1,40}$/.test(id)) throw new Error('Split: use small letters, digits and hyphens for the id')\n  const choose = `(function(s){var q=new URLSearchParams(location.search).get('split-${id}'),p=q==='a'||q==='b',v=p?q:${on}&&Math.random()<.5?'b':'a';s.parentNode.dataset.show=v;if(${on}&&!p)(window.orbitalArms=window.orbitalArms||{})['${id}']=v})(document.currentScript)`\n  return (\n    <span className=\"orb-split\" data-split={id} suppressHydrationWarning>\n      <span data-arm=\"a\">{a}</span>\n      <span data-arm=\"b\">{b}</span>\n      <script nonce={nonce} suppressHydrationWarning dangerouslySetInnerHTML={{ __html: choose }} />\n    </span>\n  )\n}\n"
+    },
+    {
+      "path": "kit/launch/reading.ts",
+      "type": "registry:file",
+      "target": "~/components/orbital/launch/reading.ts",
+      "content": "/** What the numbers of a test between two versions can say, and when they can say anything at all. */\nexport type Arm = { visitors: number; joined: number }\nexport type Reading =\n  | { say: 'too early'; needed: number; missing: number }\n  | { say: 'no clear difference'; chance: number }\n  | { say: 'a' | 'b'; chance: number }\n\nconst root = Math.sqrt\n/** How often a difference this large turns up by luck, two-sided. The error function follows Abramowitz and Stegun 7.1.26. */\nfunction luck(z: number): number {\n  const x = Math.abs(z) / Math.SQRT2, t = 1 / (1 + 0.3275911 * x)\n  return t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429)))) * Math.exp(-x * x)\n}\n\n/**\n * Visitors each version needs before the answer means something, with the usual 5 percent chance of\n * a false alarm and 80 percent chance of seeing a real change. `rate` is what you convert now and\n * `lift` the smallest improvement worth having: 0.2 is one fifth more.\n */\nexport function needed(rate: number, lift: number): number {\n  const better = rate * (1 + lift)\n  if (!(rate > 0 && lift > 0 && better < 1)) throw new Error('Give a rate between 0 and 1, and a lift above 0 that keeps it below 1')\n  const mean = (rate + better) / 2\n  return Math.ceil((1.95996 * root(2 * mean * (1 - mean)) + 0.84162 * root(rate * (1 - rate) + better * (1 - better))) ** 2 / (better - rate) ** 2)\n}\n\n/** Decide on the size before the test starts. Looking early and stopping at a good moment makes winners out of luck. */\nexport function read(a: Arm, b: Arm, size: number): Reading {\n  const missing = Math.max(0, size - Math.min(a.visitors, b.visitors))\n  if (missing) return { say: 'too early', needed: size, missing }\n  const pa = a.joined / a.visitors, pb = b.joined / b.visitors, p = (a.joined + b.joined) / (a.visitors + b.visitors)\n  const spread = root(p * (1 - p) * (1 / a.visitors + 1 / b.visitors))\n  const chance = spread ? luck((pb - pa) / spread) : 1\n  return chance < 0.05 ? { say: pb > pa ? 'b' : 'a', chance } : { say: 'no clear difference', chance }\n}\n"
+    }
+  ]
+}

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "questions",
   "type": "registry:block",
-  "title": "Questions",
+  "title": "Questions: FAQ, accordion",
   "description": "Questions that open to their answers.",
   "docs": "Needs the styles item. Use it: Four to eight real questions, answered in two sentences. Avoid: Hiding something a person must know before paying.",
   "dependencies": [

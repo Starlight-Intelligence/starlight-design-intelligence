@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "loop",
   "type": "registry:block",
-  "title": "Loop",
+  "title": "Loop: Background video",
   "description": "A still that comes to life while somebody is looking at it.",
   "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with sun. Use it: For slow light, or for a short recording of a product at work. Avoid: Two on one screen, or anything a person has to follow to understand the page.",
   "dependencies": [

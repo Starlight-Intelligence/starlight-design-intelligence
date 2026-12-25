@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "picture",
   "type": "registry:block",
-  "title": "Picture",
+  "title": "Picture: Responsive image",
   "description": "Ten-bit pictures in two sizes, with a separate composition for phones.",
   "docs": "Needs the styles item. Use it: For the first picture on a page and for full-width art. Avoid: Small images that a plain img serves better.",
   "dependencies": [],

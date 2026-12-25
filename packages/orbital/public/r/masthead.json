@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "masthead",
   "type": "registry:block",
-  "title": "Masthead and footer",
+  "title": "Masthead and footer: Header and footer",
   "description": "Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet.",
   "docs": "Needs the styles item. Use it: On every page of a site. Avoid: More than five places.",
   "dependencies": [

@@ -1,0 +1,26 @@
+[
+  {
+    "id": "start",
+    "need": "Start work with an agent"
+  },
+  {
+    "id": "show",
+    "need": "Show what it is doing and what it costs"
+  },
+  {
+    "id": "decide",
+    "need": "Ask a person before it acts"
+  },
+  {
+    "id": "trust",
+    "need": "Show where an answer comes from"
+  },
+  {
+    "id": "recover",
+    "need": "Recover when something goes wrong"
+  },
+  {
+    "id": "convince",
+    "need": "Explain the product and get sign-ups"
+  }
+]

@@ -70,6 +70,29 @@ jobs:
             packages/orbital/e2e/.report
             packages/orbital/e2e/.results
 
+  # The same page once it has somewhere to store an address. The answers of that server are played by the test.
+  open:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      NEXT_PUBLIC_ORBITAL_LIST: /api/list
+      NEXT_PUBLIC_ORBITAL_COUNTS: /api/counts
+      NEXT_PUBLIC_ORBITAL_PRIVACY: /docs/
+      ORBITAL_OPEN: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/orbital/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "orbital-browser-${{ hashFiles('packages/orbital/package.json') }}" }
+      - run: pnpm install --ignore-workspace --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm e2e e2e/journeys/launch
+
   # The way a buyer meets the kit: an empty project and the install command.
   install:
     runs-on: ubuntu-24.04

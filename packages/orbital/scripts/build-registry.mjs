@@ -47,7 +47,7 @@ const items = [
   ...parts.map((p) => {
     const { files, packages } = closure([p.entry, ...(p.extra ?? [])])
     const needs = packages.includes('@ui-sdk/react') ? [...packages, '@ui-sdk/core'] : packages
-    return { name: p.name, title: p.title, description: p.what, docs: `Needs the styles item. ${p.art ? `Copy these pictures from public/orbital/art: ${p.art.join(', ')}. ` : ''}${p.film ? `Copy the films from public/orbital/film: every file whose name starts with ${p.film.join(' or ')}. ` : ''}Use it: ${p.use} Avoid: ${p.avoid}`, files: files.map(file), dependencies: pin(needs) }
+    return { name: p.name, title: `${p.title}: ${p.plain}`, description: p.what, docs: `Needs the styles item. ${p.art ? `Copy these pictures from public/orbital/art: ${p.art.join(', ')}. ` : ''}${p.film ? `Copy the films from public/orbital/film: every file whose name starts with ${p.film.join(' or ')}. ` : ''}Use it: ${p.use} Avoid: ${p.avoid}`, files: files.map(file), dependencies: pin(needs) }
   }),
 ]
 
@@ -60,6 +60,7 @@ put('public/r/parts.json', `${JSON.stringify({ version, parts: parts.map(({ entr
 const blueprint = JSON.parse(read('kit/blueprint.json'))
 put('public/r/blueprint.json', `${JSON.stringify(blueprint, null, 2)}\n`)
 
+const JOBS = JSON.parse(read('kit/jobs.json'))
 const groups = [...new Set(parts.map((p) => p.group))]
 put('public/llms.txt', `# Orbital ${version}
 
@@ -70,15 +71,21 @@ Choose a look with \`data-expression="meridian | porcelain | first-light"\` on a
 Machine-readable list with states, uses and limits: /r/parts.json
 Making somebody's company out of it: ask the ${blueprint.answers.length} questions in /r/blueprint.json, one at a time, and use only facts they give you.
 
+## Find a part by what you need to do
+${JOBS.map((j) => `- ${j.need}: ${parts.filter((p) => p.job === j.id).map((p) => `${p.name} (${p.plain})`).join(', ')}`).join('\n')}
+
 ## Rules that matter
 - An approval is tied to a fingerprint of the exact text. If the text changes, ask again. Your server must check the fingerprint too.
 - Never show an agent's own "done" as checked. Use the standing() function, which knows the difference.
+- Before an agent acts without asking, call may() on the server. A missing rule, an unknown amount and a permission that ran out all mean: ask.
+- A yes that ran out is not a yes. Check \`until\` on the server as well.
+- Silence is never an answer. A question stays open until a person replies or says "you decide".
 - After a lost connection, say what is unknown and look it up before trying again.
 - Keep \`data-agent-confirm\` on every button that sends, signs, pays, books or deletes.
 - One film on a page, with a button that stops it. Everything else moves because a person scrolled or pressed.
 - Sentence case everywhere. No capitals for labels, no gradient text, no glass where nothing passes behind.
 - The four-pointed star is Starlight's own signature. Do not use it for another company. Use the orbit and the pearl.
-${groups.map((g) => `\n## ${g}\n${parts.filter((p) => p.group === g).map((p) => `- [${p.title}](/r/${p.name}.json): ${p.what} Use: ${p.use} Avoid: ${p.avoid}`).join('\n')}`).join('\n')}
+${groups.map((g) => `\n## ${g}\n${parts.filter((p) => p.group === g).map((p) => `- [${p.title}](/r/${p.name}.json), ${p.plain}: ${p.what} Use: ${p.use} Avoid: ${p.avoid}`).join('\n')}`).join('\n')}
 `)
 
 if (stale.length) { console.error(`Out of date: ${stale.join(', ')}. Run node scripts/build-registry.mjs`); process.exit(1) }

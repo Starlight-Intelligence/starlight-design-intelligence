@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stages",
   "type": "registry:block",
-  "title": "Stages",
+  "title": "Stages: How it works, in steps",
   "description": "One instrument keeps its place while the stages of a process pass it.",
   "docs": "Needs the styles item. Use it: Three to six stages in a true order. Avoid: A list of features that has no order.",
   "dependencies": [],

@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "write",
   "type": "registry:block",
-  "title": "Write",
+  "title": "Write: Contact form",
   "description": "A short form with labels, hints and errors. An agent may fill it in, and a person presses the button.",
   "docs": "Needs the styles item. Use it: Contact, requests and applications of up to five fields. Avoid: Payment details, passwords, or anything longer than one screen.",
   "dependencies": [

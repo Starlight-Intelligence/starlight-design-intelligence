@@ -1,6 +1,6 @@
 # Orbital
 
-A design kit for AI companies: five finished sites, the screens your agents work in, and three looks. All of it in React code you own.
+The interface kit for AI agents that ask first. Approvals, sources, costs and errors, already designed and tested, with five finished sites around them. All of it in React code you own.
 
 By Starlight Intelligence. Not on sale yet, and not licensed for use yet. See [docs/COMMERCIAL.md](docs/COMMERCIAL.md).
 
@@ -44,10 +44,12 @@ An automated check installs every part into an empty project, type-checks it and
 |---|---|
 | `kit/tokens.json` | The one source of colour, type, space and time. `pnpm tokens` writes the CSS, the Tailwind names and the Figma variables |
 | `kit/identity` | The orbit, a status instrument, and the pass of light |
-| `kit/ax` | The agent layer: contract, runtime, run head, steps, findings, approval, receipt, recovery, letter, memory |
+| `kit/ax` | The agent layer: contract, runtime, plan, question, run head, steps, findings, approval, receipt, permissions, handoff, recovery, letter, memory |
+| `kit/launch` | Sign-up list, counts without cookies, a test between two versions, and their server half. Off until they get an address: [docs/LAUNCH.md](docs/LAUNCH.md) |
 | `kit/adapters` | From the Vercel AI SDK to the contract |
 | `kit/site`, `kit/ui` | Page compositions, film stages and controls |
-| `kit/parts.json` | One entry per part: what it is, when to use it, when to leave it out. `pnpm registry` writes `/r` and `/llms.txt` |
+| `kit/jobs.json` | What people need to do, in their words. Each part names the job it is for |
+| `kit/parts.json` | One entry per part: its plain name, what it is, when to use it, when to leave it out. `pnpm registry` writes `/r` and `/llms.txt` |
 | `content` | Every word of the samples, apart from the code |
 | `art` | The Blender scenes behind the pictures and films, and the settings they were rendered with |
 | `public/orbital/film` | The films, each with a record of how it was made |
@@ -60,6 +62,8 @@ An automated check installs every part into an empty project, type-checks it and
 3. After a dropped connection, say what is unknown and look it up before trying again.
 4. Glass only where something passes behind it. Colour only where somebody works or waits. One film a page, with a button that stops it.
 5. The four-pointed star is Starlight's signature. It does not go out with the kit, and neither do the glass star pictures.
+
+6. Whatever is not clearly allowed is asked. `may()` runs on your server, right before acting.
 
 ## Checks
 

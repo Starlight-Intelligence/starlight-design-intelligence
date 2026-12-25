@@ -116,6 +116,19 @@
 .orb-files li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.25rem; padding-block: 0.75rem; border-top: 1px solid var(--line); }
 .orb-files span { color: var(--ink-soft); }
 
+.orb-under { margin-top: 1.25rem; }
+.orb-fit-ask, .orb-fit-get { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.orb-fit-ask .orb-option { min-height: 3.25rem; }
+.orb-own > .orb-fit-get { align-content: start; gap: 1.5rem; }
+.orb-fit-get legend { margin-bottom: 0.5rem; font-weight: 540; }
+.orb-fit-get .orb-tick small { display: inline; margin-inline-start: 0.35rem; }
+.orb-fit-get .orb-code[data-short] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.orb-fit-files { border-top: 1px solid var(--line); min-width: 0; }
+.orb-fit-files + .orb-fit-files { margin-top: -1.5rem; border-bottom: 1px solid var(--line); }
+.orb-fit-files > summary { display: flex; align-items: center; min-height: 3.25rem; font-size: var(--text-ui); font-weight: 520; cursor: pointer; }
+.orb-fit-files > .orb-files { margin-top: 0; }
+.orb-fit-files > :not(summary) { margin-bottom: 1rem; }
+
 /* The visitor's own name, in the glass. */
 .orb-name .orb-crossing { margin-top: 0; padding-top: 0; }
 .orb-name .orb-crossing-title { font-size: min(clamp(3.5rem, 0.9rem + 8.9vw, 9.25rem), 60vw / (var(--letters) * 0.5)); overflow-wrap: anywhere; }
@@ -144,6 +157,7 @@
 .orb-docs-list { position: sticky; top: 6rem; align-self: start; display: grid; gap: 1.5rem; max-height: calc(100svh - 7rem); padding-bottom: 3rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; -webkit-mask: linear-gradient(#000 calc(100% - 4rem), transparent); mask: linear-gradient(#000 calc(100% - 4rem), transparent); }
 .orb-docs-list h2 { font-size: var(--text-note); font-weight: 500; color: var(--ink-faint); }
 .orb-docs-list a { display: flex; align-items: center; min-height: 2.125rem; font-size: var(--text-ui); color: var(--ink-soft); text-decoration: none; }
+.orb-docs-list a small { display: block; margin-top: -0.15rem; padding-bottom: 0.35rem; font-size: 0.8125rem; line-height: 1.3; color: var(--ink-faint); }
 .orb-docs-list a:is(:hover, [aria-current]) { color: var(--ink); }
 .orb-docs-list a[aria-current]::before { content: ''; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.55rem; border-radius: 50%; background: var(--pearl); }
 .orb-docs-body { display: grid; align-content: start; gap: clamp(3rem, 6vw, 5rem); min-width: 0; }
@@ -151,6 +165,13 @@
 .orb-docs-body section { display: grid; gap: 1.25rem; min-width: 0; }
 .orb-docs-body .orb-head { font-size: calc(clamp(2.5rem, 1.9rem + 2vw, 3.75rem) * var(--display-scale)); }
 .orb-docs-body p a, .orb-docs-body li a { text-decoration-color: var(--pearl-text); }
+.orb-plain { margin-top: -0.5rem; font-size: var(--text-lead); color: var(--pearl-text); }
+.orb-find { display: grid; gap: 1.5rem; }
+.orb-find > .orb-field { max-width: 28rem; }
+.orb-find-jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 3rem; }
+.orb-find h3 { margin-bottom: 0.4rem; font-weight: 540; }
+.orb-find li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1rem; min-height: 2.75rem; padding-block: 0.4rem; border-top: 1px solid var(--line); font-size: var(--text-ui); }
+.orb-find li > span { color: var(--ink-faint); }
 .orb-demo { display: grid; gap: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-cut); }
 .orb-demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.9rem clamp(1rem, 2.4vw, 1.75rem); border-bottom: 1px solid var(--line); }
 .orb-demo-stage { min-width: 0; padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1rem, 3.2vw, 2.5rem); overflow-x: clip; }

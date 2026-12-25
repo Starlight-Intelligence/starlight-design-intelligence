@@ -25,7 +25,9 @@ By Claude Opus 5.6, 22 December 2026. Start here if you pick this up.
 6. Colour means that something is running, chosen or waiting for a person.
 7. Glass only where something passes behind it.
 8. Approvals and receipts use the field names of `packages/agent-ready/kit/core`, so the two kits can meet. The yes follows two of its rules as well: a script cannot press it, and nobody can press it in the first half second.
-9. No checkout and no form that keeps anything. The first is a rule of the house, the second belongs to the site that hosts the page.
+9. No checkout, and no form that keeps anything by itself. The list, the counts and the test of two first lines stay off until the site that hosts the page gives them an address. See [LAUNCH.md](LAUNCH.md).
+10. Every part has two names: ours, and the one people search for. The page and `llms.txt` show both.
+11. New examples come from this kit's own release, with its real open points, after Frank turned down made-up brands on 24 December 2026. The five older sites still use Caldane. Changing that is open.
 
 ## Waiting for Frank
 

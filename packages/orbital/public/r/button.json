@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button",
   "type": "registry:block",
-  "title": "Button",
+  "title": "Button: Button and link",
   "description": "Four tones and two sizes, plus a link that looks the same and stays a link.",
   "docs": "Needs the styles item. Use it: Name what happens: Send it, Release, Raise the limit. Avoid: Two action tones side by side, or a label like Submit.",
   "dependencies": [

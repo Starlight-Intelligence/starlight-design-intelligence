@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState, type ReactNode } from 'react'
+import { say } from '../../kit/launch/count'
 import { VOICES, type VoiceId } from '../../content/orbital'
 import { Button } from '../../kit/ui/Button'
 import { VoicePicker } from '../VoicePicker'
@@ -20,7 +21,7 @@ export function Stage({ children }: { children: ReactNode }) {
 }
 
 /** Code with a copy button. {HOST} becomes the address this page is served from. */
-export function Code({ children, short }: { children: string; short?: boolean }) {
+export function Code({ children, short, counts }: { children: string; short?: boolean; counts?: string }) {
   const [host, setHost] = useState('https://orbital.example')
   const [copied, setCopied] = useState(false)
   useEffect(() => setHost(location.origin), [])
@@ -28,6 +29,7 @@ export function Code({ children, short }: { children: string; short?: boolean })
   const copy = async () => {
     await navigator.clipboard.writeText(text)
     setCopied(true)
+    if (counts) say('copied', counts)
     setTimeout(() => setCopied(false), 1600)
   }
   return (
