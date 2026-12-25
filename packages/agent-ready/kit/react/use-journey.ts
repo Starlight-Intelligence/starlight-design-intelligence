@@ -20,7 +20,7 @@ const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : us
 const serverState = { waiting: null, last: null }
 
 /**
- * `latestCounts` is for settings: each confirmed change replaces the ones before it, so an older one
+ * `latestCounts` is for settings: each change that is sent replaces the ones before it, so an older one
  * without an answer is out of date, and the same choice later is a new request. Never use it for
  * orders. There an earlier one that went through still counts.
  */
@@ -34,11 +34,18 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true, {
   const state = useSyncExternalStore(desk.subscribe, desk.getState, () => serverState)
   const live = useRef({ intent, onComplete, ready })
   const sending = useRef(false)
+  const shown = useRef(false)
 
   useIsomorphicLayoutEffect(() => {
     live.current = { intent, onComplete, ready }
     desk.setIntent(intent)
   })
+  useEffect(() => {
+    shown.current = true
+    return () => {
+      shown.current = false
+    }
+  }, [])
   useEffect(() => {
     getAgent()
     return registerDesk(intent.action, desk)
@@ -80,12 +87,13 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true, {
     setStatus('sending')
     try {
       // The id is kept before anything is sent, so a reload in between cannot lose it.
-      const { id, again, decision: decided } = await attempts.begin(agreed, decision)
+      const { id, again, decision: decided } = await attempts.begin(agreed, decision, { replaces: latestCounts })
       const { reference, signed, proof } = await complete(agreed, { ...decided, idempotencyKey: id })
       setReceipt(await makeReceipt({ ...decided, again, intent: agreed, reference, signed, proof, completedAt: new Date().toISOString() }))
       // Last, so a problem with the receipt cannot turn a retry into a second order.
-      if (latestCounts) attempts.forget()
-      else await attempts.settle(agreed)
+      // Somebody who left the page did not see the answer. The id stays, so pressing again shows this
+      // order instead of making a second one.
+      if (shown.current) await attempts.settle(agreed)
       setStatus('done')
     } catch (error) {
       if (error instanceof Refused) {

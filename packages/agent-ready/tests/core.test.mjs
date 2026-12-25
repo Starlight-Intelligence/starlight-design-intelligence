@@ -136,9 +136,9 @@ test('a receipt shows when it was edited', async () => {
 test('after a later change, the same choice gets a new id', async () => {
   const a = new Attempts('account', tab())
   const first = await a.begin(intent(3), decision)
-  await a.begin(intent(4), decision)
-  a.forget()
-  assert.equal(await a.unanswered(intent(3)), null)
-  const again = await a.begin(intent(3), decision)
+  await a.begin(intent(4), decision, { replaces: true })
+  assert.equal(await a.unanswered(intent(3)), 'earlier')
+  assert.equal((await a.begin(intent(4), decision, { replaces: true })).again, true)
+  const again = await a.begin(intent(3), decision, { replaces: true })
   assert.deepEqual([again.again, again.id === first.id], [false, false])
 })

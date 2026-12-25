@@ -45,24 +45,21 @@ export class Attempts {
     this.#newId = newId
   }
 
-  /** Call before sending. `again` is true when this request was sent before. */
-  async begin(intent: Intent, decision: Decision) {
-    const key = await this.#key(intent), before = this.#read()[key]
-    if (before) return { ...before, again: true }
-    const first = { id: this.#newId(), decision }
-    this.#write({ ...this.#read(), [key]: first })
-    return { ...first, again: false }
+  /**
+   * Call before sending. `again` is true when this request was sent before. With `replaces`, sending
+   * this one makes all earlier ones out of date, so their ids go.
+   */
+  async begin(intent: Intent, decision: Decision, { replaces = false } = {}) {
+    const key = await this.#key(intent), open = this.#read(), before = open[key]
+    const now = before ?? { id: this.#newId(), decision }
+    this.#write({ ...(replaces ? {} : open), [key]: now })
+    return { ...now, again: Boolean(before) }
   }
 
   /** Call when the server confirmed or refused it. The same request after this is a new one. */
   async settle(intent: Intent) {
     const key = await this.#key(intent), { [key]: _, ...rest } = this.#read()
     this.#write(rest)
-  }
-
-  /** Call when a later request made all earlier ones out of date. */
-  forget() {
-    this.#write({})
   }
 
   async unanswered(intent: Intent): Promise<Unanswered> {
