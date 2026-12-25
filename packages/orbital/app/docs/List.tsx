@@ -7,7 +7,7 @@ const groups = [...new Set(parts.map((p) => p.group))]
 
 export function List() {
   const at = usePathname()
-  const link = (href: string, label: string) => <li key={href}><a href={href} aria-current={`${at}/`.replace(/\/+$/, '/').endsWith(href) ? 'page' : undefined}>{label}</a></li>
+  const link = (href: string, label: string, plain?: string) => <li key={href}><a href={href} aria-current={`${at}/`.replace(/\/+$/, '/').endsWith(href) ? 'page' : undefined}><span>{label}{plain && <small>{plain}</small>}</span></a></li>
   return (
     <nav className="orb-docs-list" aria-label="Docs">
       <div>
@@ -17,7 +17,7 @@ export function List() {
       {groups.map((g) => (
         <div key={g}>
           <h2>{g}</h2>
-          <ul>{parts.filter((p) => p.group === g).map((p) => link(`/docs/${p.name}/`, p.title))}</ul>
+          <ul>{parts.filter((p) => p.group === g).map((p) => link(`/docs/${p.name}/`, p.title, p.plain))}</ul>
         </div>
       ))}
     </nav>

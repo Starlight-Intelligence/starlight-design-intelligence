@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { VOICES } from '../../content/orbital'
 import parts from '../../kit/parts.json'
 import tokens from '../../kit/tokens.json'
+import { Find } from './Find'
 import { Code } from './Stage'
 
 export const metadata: Metadata = {
@@ -27,6 +28,11 @@ export default function Start() {
         <h1 className="orb-head">Start with one part</h1>
         <p className="orb-lead">Orbital is code you copy into a React project. There is nothing to sign up for and nothing that calls home. Take the styles, add the parts you need, and leave the rest.</p>
       </header>
+
+      <section id="find">
+        <h2 className="orb-title">What do you need to do?</h2>
+        <Find />
+      </section>
 
       <section id="styles">
         <h2 className="orb-title">Add the styles once</h2>

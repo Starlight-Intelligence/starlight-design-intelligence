@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
-import { ACTION, ASKED, HOLDS, PLACES, SITES, TERMS } from '../content/orbital'
+import { ACTION, ASKED, COUNTS, HOLDS, LIST, OPEN, PLACES, SITES, TERMS } from '../content/orbital'
+import { Funnel } from '../kit/launch/Funnel'
+import { Waitlist } from '../kit/launch/Waitlist'
 import { LightPass } from '../kit/identity/LightPass'
 import { Orbit } from '../kit/identity/Orbit'
 import { Footer } from '../kit/site/Footer'
@@ -7,7 +9,7 @@ import { Masthead } from '../kit/site/Masthead'
 import { Questions } from '../kit/site/Questions'
 import { ButtonLink } from '../kit/ui/Button'
 import { Clip } from './Clip'
-import { Files } from './Files'
+import { Fit } from './Fit'
 import { Hero } from './Hero'
 import { Looks } from './Looks'
 import { Seal } from './Seal'
@@ -16,8 +18,8 @@ import { Wall } from './Wall'
 import { YourName } from './YourName'
 
 export const metadata: Metadata = {
-  title: 'Orbital, a design kit for AI companies',
-  description: 'Five finished sites, the screens your agents work in, and three looks, in React code you own. Made by Starlight Intelligence.',
+  title: 'Orbital, the interface kit for AI agents that ask first',
+  description: 'Human approval, sources, costs and errors for AI agents, already designed and tested. Five finished sites around them, in React code you own.',
 }
 export const viewport: Viewport = { width: 'device-width', initialScale: 1, maximumScale: 5, viewportFit: 'cover', themeColor: '#04070e' }
 
@@ -37,10 +39,10 @@ export default function Storefront() {
       <main id="main">
         <Hero />
 
-        <section id="yes" className="orb-section orb-frame orb-yes" data-expression="porcelain">
+        <section id="yes" className="orb-section orb-frame orb-yes" data-expression="porcelain" data-reach="approval">
           <h2 className="orb-display" data-at="wide">Change one word and your yes is gone</h2>
           <p className="orb-lead">Approve this letter. Then change anything in it.</p>
-          <Seal />
+          <div data-try="approval"><Seal /></div>
           <ul className="orb-holds">
             {HOLDS.map((h) => (
               <li key={h.say}>
@@ -54,7 +56,7 @@ export default function Storefront() {
 
         <Looks />
 
-        <section id="sites" aria-labelledby="sites-title">
+        <section id="sites" aria-labelledby="sites-title" data-reach="sites">
           <div className="orb-section orb-frame orb-sites-head">
             <h2 id="sites-title" className="orb-display" data-at="wide">Five sites, finished to the last word</h2>
             <ul className="orb-sites-index">{ROOMS.map(({ site }) => <li key={site}><a href={SITES[site].href}>{SITES[site].name}</a></li>)}</ul>
@@ -75,7 +77,7 @@ export default function Storefront() {
         </section>
 
         <Wall />
-        <Files />
+        <Fit />
 
         <section id="box" className="orb-section orb-frame orb-tone">
           <h2 className="orb-head" data-at="wide">What comes with it, and what does not</h2>
@@ -96,6 +98,16 @@ export default function Storefront() {
 
         <YourName />
 
+        {OPEN && (
+          <section id="list" className="orb-section orb-frame orb-tone" data-reach="list">
+            <div data-at="before">
+              <h2 className="orb-head">Know when it opens</h2>
+              <p className="orb-lead orb-under">Leave your address. After that you can say what you would pay, which helps us set the price.</p>
+            </div>
+            <div data-at="after"><Waitlist productId="orbital" product="Orbital" endpoint={LIST.endpoint} privacy={{ href: LIST.privacy!, label: 'What we do with your address' }} /></div>
+          </section>
+        )}
+
         <section className="orb-maker orb-frame">
           <div data-at="before">
             <h2 className="orb-title">Made by Starlight Intelligence</h2>
@@ -108,7 +120,8 @@ export default function Storefront() {
         { title: 'Sites', places: [{ href: '/company/', label: 'Company' }, { href: '/workspace/', label: 'Workspace' }, { href: '/private/', label: 'Private office' }, { href: '/founder/', label: 'Founder' }] },
         { title: 'Kit', places: [{ href: '/docs/', label: 'Docs' }, { href: '/r/parts.json', label: 'Parts list' }, { href: '/llms.txt', label: 'Rules for agents' }] },
       ]}>
-        <p>This page sets no cookies and collects nothing.</p>
+        <p>{COUNTS ? 'This page counts how many people reach each part. It sets no cookies, and it cannot tell who you are.' : 'This page sets no cookies and collects nothing.'}{OPEN && ' It stores your address only if you join the list.'}</p>
+        <Funnel endpoint={COUNTS} />
       </Footer>
     </>
   )

@@ -4,7 +4,9 @@
     {
       "name": "orbit",
       "title": "Orbit",
+      "plain": "Status indicator",
       "group": "Identity",
+      "job": "show",
       "what": "A status instrument. The far side of the path is work nobody has to watch, the near side is the part that needs a person, and a second orbit means someone else checked it.",
       "use": "Beside anything that runs, waits or has been checked.",
       "avoid": "As a logo or a loading spinner for ordinary page loads.",
@@ -15,6 +17,7 @@
     {
       "name": "light-pass",
       "title": "Light pass",
+      "plain": "Image highlight",
       "group": "Identity",
       "what": "One pass of light over a finished picture, at the kit's angle of 23.5 degrees.",
       "use": "Once per page, on the picture that carries the brand.",
@@ -26,6 +29,7 @@
     {
       "name": "button",
       "title": "Button",
+      "plain": "Button and link",
       "group": "Controls",
       "what": "Four tones and two sizes, plus a link that looks the same and stays a link.",
       "use": "Name what happens: Send it, Release, Raise the limit.",
@@ -37,6 +41,7 @@
     {
       "name": "write",
       "title": "Write",
+      "plain": "Contact form",
       "group": "Controls",
       "what": "A short form with labels, hints and errors. An agent may fill it in, and a person presses the button.",
       "use": "Contact, requests and applications of up to five fields.",
@@ -48,7 +53,9 @@
     {
       "name": "questions",
       "title": "Questions",
+      "plain": "FAQ, accordion",
       "group": "Controls",
+      "job": "convince",
       "what": "Questions that open to their answers.",
       "use": "Four to eight real questions, answered in two sentences.",
       "avoid": "Hiding something a person must know before paying.",
@@ -59,7 +66,9 @@
     {
       "name": "ask",
       "title": "Ask",
+      "plain": "Prompt with files and budget",
       "group": "Agents",
+      "job": "start",
       "what": "A question, the files that may be opened for it, a spending limit and the expected cost, before anything starts.",
       "use": "At the start of any run that opens files or costs money.",
       "avoid": "For a chat message that needs no permission.",
@@ -68,9 +77,24 @@
       "install": "/r/ask.json"
     },
     {
+      "name": "plan",
+      "title": "Plan",
+      "plain": "Editable plan",
+      "group": "Agents",
+      "job": "start",
+      "what": "What the agent wants to do, before it does any of it. A person can reword a step, move it or leave it out, and what depends on it goes along.",
+      "use": "For work with three or more steps, or with a step that cannot be taken back.",
+      "avoid": "For one quick answer. A plan nobody reads teaches people to press start.",
+      "access": "Every step has a checkbox and named buttons, so nothing needs dragging. Each change is read aloud with what else it changed. A script cannot start it.",
+      "source": "kit/ax/Plan.tsx",
+      "install": "/r/plan.json"
+    },
+    {
       "name": "run-head",
       "title": "Run head",
+      "plain": "Task progress and cost meter",
       "group": "Agents",
+      "job": "show",
       "what": "Where the work is, in one sentence, with pause and stop. Includes the spend line, where the estimate is a mark and never the bar.",
       "use": "At the top of every run.",
       "avoid": "More than one per screen, because it owns the live region.",
@@ -79,9 +103,24 @@
       "install": "/r/run-head.json"
     },
     {
+      "name": "question",
+      "title": "Question",
+      "plain": "Clarifying question",
+      "group": "Agents",
+      "job": "decide",
+      "what": "The agent needs something only a person knows. It holds still, says what it would choose and why, and waits for an answer.",
+      "use": "When a wrong guess would cost more than the wait.",
+      "avoid": "For things the agent can look up, or to ask for permission. That is the approval.",
+      "access": "One group of radio buttons with arrow keys. Nothing is chosen in advance, and each choice is read with its explanation.",
+      "source": "kit/ax/Question.tsx",
+      "install": "/r/question.json"
+    },
+    {
       "name": "steps",
       "title": "Steps and crew",
+      "plain": "Tool calls and agent list",
       "group": "Agents",
+      "job": "show",
       "what": "What was asked, what ran and what came back, as three separate facts. Crew adds who did it, the estimate and the real cost.",
       "use": "When a person may want to know how an answer came about.",
       "avoid": "As the main thing on a screen that already has an answer.",
@@ -92,7 +131,9 @@
     {
       "name": "findings",
       "title": "Findings",
+      "plain": "Answer with citations",
       "group": "Agents",
+      "job": "trust",
       "what": "The answer, how far it can be trusted, and every claim with the passage it rests on. Not found is a finding.",
       "use": "For any answer that somebody will act on.",
       "avoid": "For opinions or creative writing that has no source.",
@@ -103,7 +144,9 @@
     {
       "name": "approval",
       "title": "Approval and receipt",
+      "plain": "Human approval and audit receipt",
       "group": "Agents",
+      "job": "decide",
       "what": "One decision about one exact action, tied to a fingerprint of the text a person is reading. The receipt keeps the moment of approval apart from the moment it happened.",
       "use": "Before anything is sent, signed, paid, booked or deleted.",
       "avoid": "For reading or drafting. If everything asks, nobody reads.",
@@ -112,9 +155,37 @@
       "install": "/r/approval.json"
     },
     {
+      "name": "why",
+      "title": "A no that helps",
+      "plain": "Decline with a reason",
+      "group": "Agents",
+      "job": "decide",
+      "what": "Not now, with what should change. The reason goes to the agent together with the no, so the next try is a better one.",
+      "use": "In an approval that will come back after a no. Give the approval a list of likely reasons.",
+      "avoid": "Asking for a reason a person has to give. A no without one always works.",
+      "access": "The question takes the focus when it opens, and Back returns it. The reasons are buttons that say whether they are chosen.",
+      "source": "kit/ax/Why.tsx",
+      "install": "/r/why.json"
+    },
+    {
+      "name": "permissions",
+      "title": "Permissions",
+      "plain": "Agent permissions, always allow",
+      "group": "Agents",
+      "job": "decide",
+      "what": "What an agent may do alone, up to which amount and until when, how often it used that, and a way to take each permission back.",
+      "use": "Once people meet the same small question again and again. An approval can offer it.",
+      "avoid": "For anything that cannot be taken back. Lock those, and they always ask.",
+      "access": "Each action has a named group of three choices. Agents that use the UI SDK bridge cannot see this part.",
+      "source": "kit/ax/Permissions.tsx",
+      "install": "/r/permissions.json"
+    },
+    {
       "name": "halted",
       "title": "Halted",
+      "plain": "Error and recovery",
       "group": "Agents",
+      "job": "recover",
       "what": "After any stop: what is safe, what did not happen, and what nobody knows yet.",
       "use": "Lost connections, limits, errors and a person pressing stop.",
       "avoid": "Offering to try again before saying whether anything went out.",
@@ -125,7 +196,9 @@
     {
       "name": "letter",
       "title": "Letter and notes",
+      "plain": "Document with versions, and memory",
       "group": "Agents",
+      "job": "trust",
       "what": "The thing being made, with every version, its author and the changed words. Notes shows what is remembered, who said it, and a way to take it back.",
       "use": "For documents that a person may edit before they go out.",
       "avoid": "For source code, which needs a real editor.",
@@ -136,7 +209,9 @@
     {
       "name": "run-list",
       "title": "Run list",
+      "plain": "Task inbox",
       "group": "Agents",
+      "job": "show",
       "what": "Questions sorted by who has to act: waiting for you, working, finished.",
       "use": "As the way into a workspace with more than two runs.",
       "avoid": "Sorting by time alone.",
@@ -145,9 +220,24 @@
       "install": "/r/run-list.json"
     },
     {
+      "name": "handoff",
+      "title": "Handoff",
+      "plain": "Handoff to an agent or a person",
+      "group": "Agents",
+      "job": "recover",
+      "what": "Work changes hands, between agents or to a person, together with what is done, what is open and what nobody has checked.",
+      "use": "Whenever somebody else goes on, above all when that is a person.",
+      "avoid": "Between steps of the same agent. The list of steps shows those.",
+      "access": "Who has the work is said in words, and read aloud when it changes. The drawing is decoration.",
+      "source": "kit/ax/Handoff.tsx",
+      "install": "/r/handoff.json"
+    },
+    {
       "name": "desk",
       "title": "Desk",
+      "plain": "Agent workspace",
       "group": "Agents",
+      "job": "show",
       "what": "A whole run on one sheet: what is happening, what it found, what needs you.",
       "use": "To embed a live run in a page.",
       "avoid": "Inside a narrow column. Use the parts instead.",
@@ -158,7 +248,9 @@
     {
       "name": "runtime",
       "title": "Contract and sample runtime",
+      "plain": "Mock agent for tests and demos",
       "group": "Agents",
+      "job": "start",
       "what": "The types, the reducer and a runtime with no server that plays a script through the same contract. Swap it for an adapter to go live.",
       "use": "For prototypes, tests and client demonstrations.",
       "avoid": "Trusting it for security. Your server must check the fingerprint again.",
@@ -169,7 +261,9 @@
     {
       "name": "ai-sdk",
       "title": "Vercel AI SDK adapter",
+      "plain": "Vercel AI SDK adapter",
       "group": "Agents",
+      "job": "start",
       "what": "Turns the messages of an AI SDK chat into the events of the contract. A receipt appears when your server hands one over.",
       "use": "When your agent already streams through the AI SDK.",
       "avoid": "As a place for policy. It only translates.",
@@ -180,6 +274,7 @@
     {
       "name": "masthead",
       "title": "Masthead and footer",
+      "plain": "Header and footer",
       "group": "Pages",
       "alone": true,
       "what": "Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet.",
@@ -192,7 +287,9 @@
     {
       "name": "gate",
       "title": "Gate",
+      "plain": "Scroll hero",
       "group": "Pages",
+      "job": "convince",
       "alone": true,
       "film": [
         "orbit",
@@ -208,7 +305,9 @@
     {
       "name": "film",
       "title": "Film",
+      "plain": "Scroll video",
       "group": "Pages",
+      "job": "convince",
       "alone": true,
       "film": [
         "day"
@@ -223,7 +322,9 @@
     {
       "name": "loop",
       "title": "Loop",
+      "plain": "Background video",
       "group": "Pages",
+      "job": "convince",
       "film": [
         "sun"
       ],
@@ -237,7 +338,9 @@
     {
       "name": "crossing",
       "title": "Crossing",
+      "plain": "Hero with headline",
       "group": "Pages",
+      "job": "convince",
       "alone": true,
       "film": [
         "orbit"
@@ -258,7 +361,9 @@
     {
       "name": "passage",
       "title": "Passage",
+      "plain": "Source highlighter",
       "group": "Pages",
+      "job": "trust",
       "what": "Choose a finding and the page lights up at the line it came from.",
       "use": "Contracts, letters, policies and research.",
       "avoid": "Text you may not reproduce.",
@@ -269,7 +374,9 @@
     {
       "name": "stages",
       "title": "Stages",
+      "plain": "How it works, in steps",
       "group": "Pages",
+      "job": "convince",
       "what": "One instrument keeps its place while the stages of a process pass it.",
       "use": "Three to six stages in a true order.",
       "avoid": "A list of features that has no order.",
@@ -280,6 +387,7 @@
     {
       "name": "picture",
       "title": "Picture",
+      "plain": "Responsive image",
       "group": "Pages",
       "what": "Ten-bit pictures in two sizes, with a separate composition for phones.",
       "use": "For the first picture on a page and for full-width art.",
@@ -287,6 +395,45 @@
       "access": "Needs a description, or an empty one when it only decorates.",
       "source": "kit/site/Picture.tsx",
       "install": "/r/picture.json"
+    },
+    {
+      "name": "waitlist",
+      "title": "Waitlist",
+      "plain": "Waitlist form with price question",
+      "group": "Launch",
+      "job": "convince",
+      "what": "One field to join. After that, what people expect to pay and when they need it. It comes with the server half.",
+      "use": "Before there is something to buy, to find out who wants it and at what price.",
+      "avoid": "When people can already buy. Then this is a detour.",
+      "access": "Labels, a real error message for each mistake, and the focus moves to the next question. Joining works with the address alone.",
+      "source": "kit/launch/Waitlist.tsx",
+      "install": "/r/waitlist.json"
+    },
+    {
+      "name": "funnel",
+      "title": "Funnel",
+      "plain": "Conversion counts without cookies",
+      "group": "Launch",
+      "job": "convince",
+      "what": "Counts how many people reach each step, without cookies, without storing anything on their device and without knowing who they are.",
+      "use": "On a page with one goal, to see where people stop.",
+      "avoid": "To recognise somebody who comes back. It cannot do that, on purpose.",
+      "access": "Nothing to see or hear. People whose browser asks not to be tracked are not counted.",
+      "source": "kit/launch/Funnel.tsx",
+      "install": "/r/funnel.json"
+    },
+    {
+      "name": "split",
+      "title": "Split",
+      "plain": "A/B test",
+      "group": "Launch",
+      "job": "convince",
+      "what": "Shows half of the visitors another version of one thing, and tells you when there were enough of them to believe the result.",
+      "use": "For one decision at a time, with enough visitors to answer it.",
+      "avoid": "On a quiet page. With a few hundred visitors a month it cannot tell you anything.",
+      "access": "Only the chosen version is read aloud. Nothing moves, because the choice is made before the page is drawn.",
+      "source": "kit/launch/Split.tsx",
+      "install": "/r/split.json"
     }
   ]
 }

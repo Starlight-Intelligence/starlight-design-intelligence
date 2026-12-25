@@ -1,4 +1,4 @@
-import { canonical, type Intent, type Party, type Receipt, type RunEvent, type Step } from '../ax/contracts'
+import { canonical, type Party, type Receipt, type Request, type RunEvent, type Step } from '../ax/contracts'
 
 /**
  * From the messages of a Vercel AI SDK chat to the events of the contract. The types below describe
@@ -23,7 +23,7 @@ export type Chat = {
   status: 'submitted' | 'streaming' | 'ready' | 'error'
   stop(): unknown
   sendMessage(message: { text: string }): unknown
-  addToolApprovalResponse(answer: { id: string; approved: boolean }): unknown
+  addToolApprovalResponse(answer: { id: string; approved: boolean; reason?: string }): unknown
 }
 
 /** How one tool is described to a person. `ask` is needed only for tools that wait for a yes. */
@@ -31,7 +31,7 @@ export type Tool = {
   by?: string
   doing: (input: never) => string
   done?: (input: never, output: never) => string
-  ask?: (input: never) => { intent: Intent; why: string; ifNot: string; undo: string; yes: string }
+  ask?: (input: never) => Pick<Request, 'intent' | 'why' | 'ifNot' | 'undo' | 'yes' | 'risk' | 'until' | 'reasons'>
   /** The proof your server wrote. Without it the page shows a finished step and no receipt. */
   receipt?: (input: never, output: never) => Receipt | undefined
 }
@@ -78,7 +78,7 @@ export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, 
         id: part.toolCallId,
         by: tool?.by ?? options.parties[0]?.id ?? 'agent',
         title,
-        result: said === false ? 'Not done, because you said no' : part.state === 'output-error' ? part.errorText : part.state === 'output-available' ? tool?.done?.(input, part.output as never) : undefined,
+        result: said === false ? (part.approval?.reason ? `Not done. You said: ${part.approval.reason}` : 'Not done, because you said no') : part.state === 'output-error' ? part.errorText : part.state === 'output-available' ? tool?.done?.(input, part.output as never) : undefined,
         state: unknown ? 'unknown' : said === false ? 'done' : STATE[part.state],
       } })
       const proof = part.state === 'output-available' ? tool?.receipt?.(input, part.output as never) : undefined
@@ -90,7 +90,7 @@ export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, 
       const print = prints[canonical(intent)]
       if (!print) { soon ||= waits; continue }
       const state = said === undefined ? 'open' : said ? 'approved' : 'declined'
-      out.push({ type: 'ask', request: { id: part.approval.id, by: tool.by ?? 'agent', intent, print, state, ...rest, why: part.approval.requestReason ?? rest.why } })
+      out.push({ type: 'ask', request: { id: part.approval.id, by: tool.by ?? 'agent', intent, print, state, ...rest, why: part.approval.requestReason ?? rest.why, ...(said === false && part.approval.reason ? { because: part.approval.reason } : {}) } })
       if (state === 'open') open = true
     }
   }

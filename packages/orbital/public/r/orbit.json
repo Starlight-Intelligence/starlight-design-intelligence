@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "orbit",
   "type": "registry:block",
-  "title": "Orbit",
+  "title": "Orbit: Status indicator",
   "description": "A status instrument. The far side of the path is work nobody has to watch, the near side is the part that needs a person, and a second orbit means someone else checked it.",
   "docs": "Needs the styles item. Use it: Beside anything that runs, waits or has been checked. Avoid: As a logo or a loading spinner for ordinary page loads.",
   "dependencies": [],

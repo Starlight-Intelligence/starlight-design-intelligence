@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "gate",
   "type": "registry:block",
-  "title": "Gate",
+  "title": "Gate: Scroll hero",
   "description": "The first screen is a ring of glass. Scrolling takes a visitor through it and into a product that is already working.",
   "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with orbit or through. Use it: Once, on the first page of something you can show at work. Avoid: On a page people come back to every day, or with nothing real behind the ring.",
   "dependencies": [

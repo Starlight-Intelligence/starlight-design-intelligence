@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { canonical, emptyRun, fingerprint, reduce, type Run, type RunEvent, type Runtime } from '../ax/contracts'
+import { canonical, emptyRun, fingerprint, ranOut, reduce, type Run, type RunEvent, type Runtime } from '../ax/contracts'
 import { events, isTool, type Chat, type Options } from './ai-sdk'
 
 /** Put the result of `useChat()` in, and draw the run with the parts of the kit. */
@@ -46,12 +46,14 @@ export function useAiSdkRun(chat: Chat, options: Options): { run: Run; runtime: 
     get: () => now.current,
     subscribe: () => () => {},
     begin: (question) => { setOwn([]); setHeld(null); chat.sendMessage({ text: question }) },
-    decide: (id, print, decision) => {
+    decide: (id, print, decision, because) => {
       const request = now.current.requests.find((r) => r.id === id)
       if (request?.state !== 'open' || request.print !== print || answered.current.has(id)) return
+      if (decision === 'approved' && ranOut(request)) return
       answered.current.add(id)
       setSent(true)
-      chat.addToolApprovalResponse({ id, approved: decision === 'approved' })
+      // The SDK shows the reason to the model only when it comes with the no.
+      chat.addToolApprovalResponse({ id, approved: decision === 'approved', ...(decision === 'declined' && because ? { reason: because } : {}) })
     },
     pause: () => { setHeld('paused'); chat.stop() },
     stop: () => { setHeld('stopped'); chat.stop() },

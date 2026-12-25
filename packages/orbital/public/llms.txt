@@ -7,9 +7,20 @@ Choose a look with `data-expression="meridian | porcelain | first-light"` on any
 Machine-readable list with states, uses and limits: /r/parts.json
 Making somebody's company out of it: ask the 12 questions in /r/blueprint.json, one at a time, and use only facts they give you.
 
+## Find a part by what you need to do
+- Start work with an agent: ask (Prompt with files and budget), plan (Editable plan), runtime (Mock agent for tests and demos), ai-sdk (Vercel AI SDK adapter)
+- Show what it is doing and what it costs: orbit (Status indicator), run-head (Task progress and cost meter), steps (Tool calls and agent list), run-list (Task inbox), desk (Agent workspace)
+- Ask a person before it acts: question (Clarifying question), approval (Human approval and audit receipt), why (Decline with a reason), permissions (Agent permissions, always allow)
+- Show where an answer comes from: findings (Answer with citations), letter (Document with versions, and memory), passage (Source highlighter)
+- Recover when something goes wrong: halted (Error and recovery), handoff (Handoff to an agent or a person)
+- Explain the product and get sign-ups: questions (FAQ, accordion), gate (Scroll hero), film (Scroll video), loop (Background video), crossing (Hero with headline), stages (How it works, in steps), waitlist (Waitlist form with price question), funnel (Conversion counts without cookies), split (A/B test)
+
 ## Rules that matter
 - An approval is tied to a fingerprint of the exact text. If the text changes, ask again. Your server must check the fingerprint too.
 - Never show an agent's own "done" as checked. Use the standing() function, which knows the difference.
+- Before an agent acts without asking, call may() on the server. A missing rule, an unknown amount and a permission that ran out all mean: ask.
+- A yes that ran out is not a yes. Check `until` on the server as well.
+- Silence is never an answer. A question stays open until a person replies or says "you decide".
 - After a lost connection, say what is unknown and look it up before trying again.
 - Keep `data-agent-confirm` on every button that sends, signs, pays, books or deletes.
 - One film on a page, with a button that stops it. Everything else moves because a person scrolled or pressed.
@@ -17,33 +28,43 @@ Making somebody's company out of it: ask the 12 questions in /r/blueprint.json, 
 - The four-pointed star is Starlight's own signature. Do not use it for another company. Use the orbit and the pearl.
 
 ## Identity
-- [Orbit](/r/orbit.json): A status instrument. The far side of the path is work nobody has to watch, the near side is the part that needs a person, and a second orbit means someone else checked it. Use: Beside anything that runs, waits or has been checked. Avoid: As a logo or a loading spinner for ordinary page loads.
-- [Light pass](/r/light-pass.json): One pass of light over a finished picture, at the kit's angle of 23.5 degrees. Use: Once per page, on the picture that carries the brand. Avoid: On photographs of people, on more than one picture at a time, or in a loop.
+- [Orbit](/r/orbit.json), Status indicator: A status instrument. The far side of the path is work nobody has to watch, the near side is the part that needs a person, and a second orbit means someone else checked it. Use: Beside anything that runs, waits or has been checked. Avoid: As a logo or a loading spinner for ordinary page loads.
+- [Light pass](/r/light-pass.json), Image highlight: One pass of light over a finished picture, at the kit's angle of 23.5 degrees. Use: Once per page, on the picture that carries the brand. Avoid: On photographs of people, on more than one picture at a time, or in a loop.
 
 ## Controls
-- [Button](/r/button.json): Four tones and two sizes, plus a link that looks the same and stays a link. Use: Name what happens: Send it, Release, Raise the limit. Avoid: Two action tones side by side, or a label like Submit.
-- [Write](/r/write.json): A short form with labels, hints and errors. An agent may fill it in, and a person presses the button. Use: Contact, requests and applications of up to five fields. Avoid: Payment details, passwords, or anything longer than one screen.
-- [Questions](/r/questions.json): Questions that open to their answers. Use: Four to eight real questions, answered in two sentences. Avoid: Hiding something a person must know before paying.
+- [Button](/r/button.json), Button and link: Four tones and two sizes, plus a link that looks the same and stays a link. Use: Name what happens: Send it, Release, Raise the limit. Avoid: Two action tones side by side, or a label like Submit.
+- [Write](/r/write.json), Contact form: A short form with labels, hints and errors. An agent may fill it in, and a person presses the button. Use: Contact, requests and applications of up to five fields. Avoid: Payment details, passwords, or anything longer than one screen.
+- [Questions](/r/questions.json), FAQ, accordion: Questions that open to their answers. Use: Four to eight real questions, answered in two sentences. Avoid: Hiding something a person must know before paying.
 
 ## Agents
-- [Ask](/r/ask.json): A question, the files that may be opened for it, a spending limit and the expected cost, before anything starts. Use: At the start of any run that opens files or costs money. Avoid: For a chat message that needs no permission.
-- [Run head](/r/run-head.json): Where the work is, in one sentence, with pause and stop. Includes the spend line, where the estimate is a mark and never the bar. Use: At the top of every run. Avoid: More than one per screen, because it owns the live region.
-- [Steps and crew](/r/steps.json): What was asked, what ran and what came back, as three separate facts. Crew adds who did it, the estimate and the real cost. Use: When a person may want to know how an answer came about. Avoid: As the main thing on a screen that already has an answer.
-- [Findings](/r/findings.json): The answer, how far it can be trusted, and every claim with the passage it rests on. Not found is a finding. Use: For any answer that somebody will act on. Avoid: For opinions or creative writing that has no source.
-- [Approval and receipt](/r/approval.json): One decision about one exact action, tied to a fingerprint of the text a person is reading. The receipt keeps the moment of approval apart from the moment it happened. Use: Before anything is sent, signed, paid, booked or deleted. Avoid: For reading or drafting. If everything asks, nobody reads.
-- [Halted](/r/halted.json): After any stop: what is safe, what did not happen, and what nobody knows yet. Use: Lost connections, limits, errors and a person pressing stop. Avoid: Offering to try again before saying whether anything went out.
-- [Letter and notes](/r/letter.json): The thing being made, with every version, its author and the changed words. Notes shows what is remembered, who said it, and a way to take it back. Use: For documents that a person may edit before they go out. Avoid: For source code, which needs a real editor.
-- [Run list](/r/run-list.json): Questions sorted by who has to act: waiting for you, working, finished. Use: As the way into a workspace with more than two runs. Avoid: Sorting by time alone.
-- [Desk](/r/desk.json): A whole run on one sheet: what is happening, what it found, what needs you. Use: To embed a live run in a page. Avoid: Inside a narrow column. Use the parts instead.
-- [Contract and sample runtime](/r/runtime.json): The types, the reducer and a runtime with no server that plays a script through the same contract. Swap it for an adapter to go live. Use: For prototypes, tests and client demonstrations. Avoid: Trusting it for security. Your server must check the fingerprint again.
-- [Vercel AI SDK adapter](/r/ai-sdk.json): Turns the messages of an AI SDK chat into the events of the contract. A receipt appears when your server hands one over. Use: When your agent already streams through the AI SDK. Avoid: As a place for policy. It only translates.
+- [Ask](/r/ask.json), Prompt with files and budget: A question, the files that may be opened for it, a spending limit and the expected cost, before anything starts. Use: At the start of any run that opens files or costs money. Avoid: For a chat message that needs no permission.
+- [Plan](/r/plan.json), Editable plan: What the agent wants to do, before it does any of it. A person can reword a step, move it or leave it out, and what depends on it goes along. Use: For work with three or more steps, or with a step that cannot be taken back. Avoid: For one quick answer. A plan nobody reads teaches people to press start.
+- [Run head](/r/run-head.json), Task progress and cost meter: Where the work is, in one sentence, with pause and stop. Includes the spend line, where the estimate is a mark and never the bar. Use: At the top of every run. Avoid: More than one per screen, because it owns the live region.
+- [Question](/r/question.json), Clarifying question: The agent needs something only a person knows. It holds still, says what it would choose and why, and waits for an answer. Use: When a wrong guess would cost more than the wait. Avoid: For things the agent can look up, or to ask for permission. That is the approval.
+- [Steps and crew](/r/steps.json), Tool calls and agent list: What was asked, what ran and what came back, as three separate facts. Crew adds who did it, the estimate and the real cost. Use: When a person may want to know how an answer came about. Avoid: As the main thing on a screen that already has an answer.
+- [Findings](/r/findings.json), Answer with citations: The answer, how far it can be trusted, and every claim with the passage it rests on. Not found is a finding. Use: For any answer that somebody will act on. Avoid: For opinions or creative writing that has no source.
+- [Approval and receipt](/r/approval.json), Human approval and audit receipt: One decision about one exact action, tied to a fingerprint of the text a person is reading. The receipt keeps the moment of approval apart from the moment it happened. Use: Before anything is sent, signed, paid, booked or deleted. Avoid: For reading or drafting. If everything asks, nobody reads.
+- [A no that helps](/r/why.json), Decline with a reason: Not now, with what should change. The reason goes to the agent together with the no, so the next try is a better one. Use: In an approval that will come back after a no. Give the approval a list of likely reasons. Avoid: Asking for a reason a person has to give. A no without one always works.
+- [Permissions](/r/permissions.json), Agent permissions, always allow: What an agent may do alone, up to which amount and until when, how often it used that, and a way to take each permission back. Use: Once people meet the same small question again and again. An approval can offer it. Avoid: For anything that cannot be taken back. Lock those, and they always ask.
+- [Halted](/r/halted.json), Error and recovery: After any stop: what is safe, what did not happen, and what nobody knows yet. Use: Lost connections, limits, errors and a person pressing stop. Avoid: Offering to try again before saying whether anything went out.
+- [Letter and notes](/r/letter.json), Document with versions, and memory: The thing being made, with every version, its author and the changed words. Notes shows what is remembered, who said it, and a way to take it back. Use: For documents that a person may edit before they go out. Avoid: For source code, which needs a real editor.
+- [Run list](/r/run-list.json), Task inbox: Questions sorted by who has to act: waiting for you, working, finished. Use: As the way into a workspace with more than two runs. Avoid: Sorting by time alone.
+- [Handoff](/r/handoff.json), Handoff to an agent or a person: Work changes hands, between agents or to a person, together with what is done, what is open and what nobody has checked. Use: Whenever somebody else goes on, above all when that is a person. Avoid: Between steps of the same agent. The list of steps shows those.
+- [Desk](/r/desk.json), Agent workspace: A whole run on one sheet: what is happening, what it found, what needs you. Use: To embed a live run in a page. Avoid: Inside a narrow column. Use the parts instead.
+- [Contract and sample runtime](/r/runtime.json), Mock agent for tests and demos: The types, the reducer and a runtime with no server that plays a script through the same contract. Swap it for an adapter to go live. Use: For prototypes, tests and client demonstrations. Avoid: Trusting it for security. Your server must check the fingerprint again.
+- [Vercel AI SDK adapter](/r/ai-sdk.json), Vercel AI SDK adapter: Turns the messages of an AI SDK chat into the events of the contract. A receipt appears when your server hands one over. Use: When your agent already streams through the AI SDK. Avoid: As a place for policy. It only translates.
 
 ## Pages
-- [Masthead and footer](/r/masthead.json): Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet. Use: On every page of a site. Avoid: More than five places.
-- [Gate](/r/gate.json): The first screen is a ring of glass. Scrolling takes a visitor through it and into a product that is already working. Use: Once, on the first page of something you can show at work. Avoid: On a page people come back to every day, or with nothing real behind the ring.
-- [Film](/r/film.json): A film that keeps its place and moves with the scroll, while short lines come and go beside it. Use: For one thing that happens over time, such as a day, a journey or a build. Avoid: For a list of features, or for more than four moments.
-- [Loop](/r/loop.json): A still that comes to life while somebody is looking at it. Use: For slow light, or for a short recording of a product at work. Avoid: Two on one screen, or anything a person has to follow to understand the page.
-- [Crossing](/r/crossing.json): A headline threaded through a glass ring. The near half tints the words it covers, and the pearl travels round. Use: Once, on the first screen of the first page. Avoid: Headlines longer than four words, or on a light ground.
-- [Passage](/r/passage.json): Choose a finding and the page lights up at the line it came from. Use: Contracts, letters, policies and research. Avoid: Text you may not reproduce.
-- [Stages](/r/stages.json): One instrument keeps its place while the stages of a process pass it. Use: Three to six stages in a true order. Avoid: A list of features that has no order.
-- [Picture](/r/picture.json): Ten-bit pictures in two sizes, with a separate composition for phones. Use: For the first picture on a page and for full-width art. Avoid: Small images that a plain img serves better.
+- [Masthead and footer](/r/masthead.json), Header and footer: Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet. Use: On every page of a site. Avoid: More than five places.
+- [Gate](/r/gate.json), Scroll hero: The first screen is a ring of glass. Scrolling takes a visitor through it and into a product that is already working. Use: Once, on the first page of something you can show at work. Avoid: On a page people come back to every day, or with nothing real behind the ring.
+- [Film](/r/film.json), Scroll video: A film that keeps its place and moves with the scroll, while short lines come and go beside it. Use: For one thing that happens over time, such as a day, a journey or a build. Avoid: For a list of features, or for more than four moments.
+- [Loop](/r/loop.json), Background video: A still that comes to life while somebody is looking at it. Use: For slow light, or for a short recording of a product at work. Avoid: Two on one screen, or anything a person has to follow to understand the page.
+- [Crossing](/r/crossing.json), Hero with headline: A headline threaded through a glass ring. The near half tints the words it covers, and the pearl travels round. Use: Once, on the first screen of the first page. Avoid: Headlines longer than four words, or on a light ground.
+- [Passage](/r/passage.json), Source highlighter: Choose a finding and the page lights up at the line it came from. Use: Contracts, letters, policies and research. Avoid: Text you may not reproduce.
+- [Stages](/r/stages.json), How it works, in steps: One instrument keeps its place while the stages of a process pass it. Use: Three to six stages in a true order. Avoid: A list of features that has no order.
+- [Picture](/r/picture.json), Responsive image: Ten-bit pictures in two sizes, with a separate composition for phones. Use: For the first picture on a page and for full-width art. Avoid: Small images that a plain img serves better.
+
+## Launch
+- [Waitlist](/r/waitlist.json), Waitlist form with price question: One field to join. After that, what people expect to pay and when they need it. It comes with the server half. Use: Before there is something to buy, to find out who wants it and at what price. Avoid: When people can already buy. Then this is a detour.
+- [Funnel](/r/funnel.json), Conversion counts without cookies: Counts how many people reach each step, without cookies, without storing anything on their device and without knowing who they are. Use: On a page with one goal, to see where people stop. Avoid: To recognise somebody who comes back. It cannot do that, on purpose.
+- [Split](/r/split.json), A/B test: Shows half of the visitors another version of one thing, and tells you when there were enough of them to believe the result. Use: For one decision at a time, with enough visitors to answer it. Avoid: On a quiet page. With a few hundred visitors a month it cannot tell you anything.

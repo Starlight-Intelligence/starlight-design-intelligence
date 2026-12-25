@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "crossing",
   "type": "registry:block",
-  "title": "Crossing",
+  "title": "Crossing: Hero with headline",
   "description": "A headline threaded through a glass ring. The near half tints the words it covers, and the pearl travels round.",
   "docs": "Needs the styles item. Copy these pictures from public/orbital/art: ring-light.webp, ring-light-1100.webp, ring-shape.webp, ring-shape-1100.webp. Copy the films from public/orbital/film: every file whose name starts with orbit. Use it: Once, on the first screen of the first page. Avoid: Headlines longer than four words, or on a light ground.",
   "dependencies": [

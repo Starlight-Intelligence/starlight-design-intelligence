@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "light-pass",
   "type": "registry:block",
-  "title": "Light pass",
+  "title": "Light pass: Image highlight",
   "description": "One pass of light over a finished picture, at the kit's angle of 23.5 degrees.",
   "docs": "Needs the styles item. Use it: Once per page, on the picture that carries the brand. Avoid: On photographs of people, on more than one picture at a time, or in a loop.",
   "dependencies": [],

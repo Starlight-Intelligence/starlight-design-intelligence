@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "passage",
   "type": "registry:block",
-  "title": "Passage",
+  "title": "Passage: Source highlighter",
   "description": "Choose a finding and the page lights up at the line it came from.",
   "docs": "Needs the styles item. Use it: Contracts, letters, policies and research. Avoid: Text you may not reproduce.",
   "dependencies": [

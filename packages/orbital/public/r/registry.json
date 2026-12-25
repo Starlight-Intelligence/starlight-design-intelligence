@@ -33,6 +33,11 @@
           "target": "~/components/orbital/styles/index.css"
         },
         {
+          "path": "kit/styles/launch.css",
+          "type": "registry:file",
+          "target": "~/components/orbital/styles/launch.css"
+        },
+        {
           "path": "kit/styles/parts.css",
           "type": "registry:file",
           "target": "~/components/orbital/styles/parts.css"
@@ -61,7 +66,7 @@
     },
     {
       "name": "orbit",
-      "title": "Orbit",
+      "title": "Orbit: Status indicator",
       "description": "A status instrument. The far side of the path is work nobody has to watch, the near side is the part that needs a person, and a second orbit means someone else checked it.",
       "docs": "Needs the styles item. Use it: Beside anything that runs, waits or has been checked. Avoid: As a logo or a loading spinner for ordinary page loads.",
       "dependencies": [],
@@ -76,7 +81,7 @@
     },
     {
       "name": "light-pass",
-      "title": "Light pass",
+      "title": "Light pass: Image highlight",
       "description": "One pass of light over a finished picture, at the kit's angle of 23.5 degrees.",
       "docs": "Needs the styles item. Use it: Once per page, on the picture that carries the brand. Avoid: On photographs of people, on more than one picture at a time, or in a loop.",
       "dependencies": [],
@@ -91,7 +96,7 @@
     },
     {
       "name": "button",
-      "title": "Button",
+      "title": "Button: Button and link",
       "description": "Four tones and two sizes, plus a link that looks the same and stays a link.",
       "docs": "Needs the styles item. Use it: Name what happens: Send it, Release, Raise the limit. Avoid: Two action tones side by side, or a label like Submit.",
       "dependencies": [
@@ -109,7 +114,7 @@
     },
     {
       "name": "write",
-      "title": "Write",
+      "title": "Write: Contact form",
       "description": "A short form with labels, hints and errors. An agent may fill it in, and a person presses the button.",
       "docs": "Needs the styles item. Use it: Contact, requests and applications of up to five fields. Avoid: Payment details, passwords, or anything longer than one screen.",
       "dependencies": [
@@ -132,7 +137,7 @@
     },
     {
       "name": "questions",
-      "title": "Questions",
+      "title": "Questions: FAQ, accordion",
       "description": "Questions that open to their answers.",
       "docs": "Needs the styles item. Use it: Four to eight real questions, answered in two sentences. Avoid: Hiding something a person must know before paying.",
       "dependencies": [
@@ -150,7 +155,7 @@
     },
     {
       "name": "ask",
-      "title": "Ask",
+      "title": "Ask: Prompt with files and budget",
       "description": "A question, the files that may be opened for it, a spending limit and the expected cost, before anything starts.",
       "docs": "Needs the styles item. Use it: At the start of any run that opens files or costs money. Avoid: For a chat message that needs no permission.",
       "dependencies": [
@@ -177,8 +182,41 @@
       ]
     },
     {
+      "name": "plan",
+      "title": "Plan: Editable plan",
+      "description": "What the agent wants to do, before it does any of it. A person can reword a step, move it or leave it out, and what depends on it goes along.",
+      "docs": "Needs the styles item. Use it: For work with three or more steps, or with a step that cannot be taken back. Avoid: For one quick answer. A plan nobody reads teaches people to press start.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/ax/Plan.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Plan.tsx"
+        },
+        {
+          "path": "kit/ax/contracts.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/planning.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/planning.ts"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
+        }
+      ]
+    },
+    {
       "name": "run-head",
-      "title": "Run head",
+      "title": "Run head: Task progress and cost meter",
       "description": "Where the work is, in one sentence, with pause and stop. Includes the spend line, where the estimate is a mark and never the bar.",
       "docs": "Needs the styles item. Use it: At the top of every run. Avoid: More than one per screen, because it owns the live region.",
       "dependencies": [
@@ -210,8 +248,31 @@
       ]
     },
     {
+      "name": "question",
+      "title": "Question: Clarifying question",
+      "description": "The agent needs something only a person knows. It holds still, says what it would choose and why, and waits for an answer.",
+      "docs": "Needs the styles item. Use it: When a wrong guess would cost more than the wait. Avoid: For things the agent can look up, or to ask for permission. That is the approval.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/ax/Question.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Question.tsx"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
+        }
+      ]
+    },
+    {
       "name": "steps",
-      "title": "Steps and crew",
+      "title": "Steps and crew: Tool calls and agent list",
       "description": "What was asked, what ran and what came back, as three separate facts. Crew adds who did it, the estimate and the real cost.",
       "docs": "Needs the styles item. Use it: When a person may want to know how an answer came about. Avoid: As the main thing on a screen that already has an answer.",
       "dependencies": [],
@@ -231,7 +292,7 @@
     },
     {
       "name": "findings",
-      "title": "Findings",
+      "title": "Findings: Answer with citations",
       "description": "The answer, how far it can be trusted, and every claim with the passage it rests on. Not found is a finding.",
       "docs": "Needs the styles item. Use it: For any answer that somebody will act on. Avoid: For opinions or creative writing that has no source.",
       "dependencies": [
@@ -254,7 +315,7 @@
     },
     {
       "name": "approval",
-      "title": "Approval and receipt",
+      "title": "Approval and receipt: Human approval and audit receipt",
       "description": "One decision about one exact action, tied to a fingerprint of the text a person is reading. The receipt keeps the moment of approval apart from the moment it happened.",
       "docs": "Needs the styles item. Use it: Before anything is sent, signed, paid, booked or deleted. Avoid: For reading or drafting. If everything asks, nobody reads.",
       "dependencies": [
@@ -269,9 +330,90 @@
           "target": "~/components/orbital/ax/Approval.tsx"
         },
         {
+          "path": "kit/ax/Why.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Why.tsx"
+        },
+        {
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/rules.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/rules.ts"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "why",
+      "title": "A no that helps: Decline with a reason",
+      "description": "Not now, with what should change. The reason goes to the agent together with the no, so the next try is a better one.",
+      "docs": "Needs the styles item. Use it: In an approval that will come back after a no. Give the approval a list of likely reasons. Avoid: Asking for a reason a person has to give. A no without one always works.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/ax/Approval.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Approval.tsx"
+        },
+        {
+          "path": "kit/ax/Why.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Why.tsx"
+        },
+        {
+          "path": "kit/ax/contracts.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/rules.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/rules.ts"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "permissions",
+      "title": "Permissions: Agent permissions, always allow",
+      "description": "What an agent may do alone, up to which amount and until when, how often it used that, and a way to take each permission back.",
+      "docs": "Needs the styles item. Use it: Once people meet the same small question again and again. An approval can offer it. Avoid: For anything that cannot be taken back. Lock those, and they always ask.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/ax/Permissions.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Permissions.tsx"
+        },
+        {
+          "path": "kit/ax/contracts.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/rules.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/rules.ts"
         },
         {
           "path": "kit/ui/Button.tsx",
@@ -282,7 +424,7 @@
     },
     {
       "name": "halted",
-      "title": "Halted",
+      "title": "Halted: Error and recovery",
       "description": "After any stop: what is safe, what did not happen, and what nobody knows yet.",
       "docs": "Needs the styles item. Use it: Lost connections, limits, errors and a person pressing stop. Avoid: Offering to try again before saying whether anything went out.",
       "dependencies": [
@@ -310,7 +452,7 @@
     },
     {
       "name": "letter",
-      "title": "Letter and notes",
+      "title": "Letter and notes: Document with versions, and memory",
       "description": "The thing being made, with every version, its author and the changed words. Notes shows what is remembered, who said it, and a way to take it back.",
       "docs": "Needs the styles item. Use it: For documents that a person may edit before they go out. Avoid: For source code, which needs a real editor.",
       "dependencies": [
@@ -338,7 +480,7 @@
     },
     {
       "name": "run-list",
-      "title": "Run list",
+      "title": "Run list: Task inbox",
       "description": "Questions sorted by who has to act: waiting for you, working, finished.",
       "docs": "Needs the styles item. Use it: As the way into a workspace with more than two runs. Avoid: Sorting by time alone.",
       "dependencies": [
@@ -375,8 +517,36 @@
       ]
     },
     {
+      "name": "handoff",
+      "title": "Handoff: Handoff to an agent or a person",
+      "description": "Work changes hands, between agents or to a person, together with what is done, what is open and what nobody has checked.",
+      "docs": "Needs the styles item. Use it: Whenever somebody else goes on, above all when that is a person. Avoid: Between steps of the same agent. The list of steps shows those.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/ax/Handoff.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Handoff.tsx"
+        },
+        {
+          "path": "kit/ax/contracts.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
+        }
+      ]
+    },
+    {
       "name": "desk",
-      "title": "Desk",
+      "title": "Desk: Agent workspace",
       "description": "A whole run on one sheet: what is happening, what it found, what needs you.",
       "docs": "Needs the styles item. Use it: To embed a live run in a page. Avoid: Inside a narrow column. Use the parts instead.",
       "dependencies": [
@@ -416,9 +586,19 @@
           "target": "~/components/orbital/ax/Steps.tsx"
         },
         {
+          "path": "kit/ax/Why.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Why.tsx"
+        },
+        {
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/rules.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/rules.ts"
         },
         {
           "path": "kit/identity/Orbit.tsx",
@@ -434,7 +614,7 @@
     },
     {
       "name": "runtime",
-      "title": "Contract and sample runtime",
+      "title": "Contract and sample runtime: Mock agent for tests and demos",
       "description": "The types, the reducer and a runtime with no server that plays a script through the same contract. Swap it for an adapter to go live.",
       "docs": "Needs the styles item. Use it: For prototypes, tests and client demonstrations. Avoid: Trusting it for security. Your server must check the fingerprint again.",
       "dependencies": [],
@@ -459,7 +639,7 @@
     },
     {
       "name": "ai-sdk",
-      "title": "Vercel AI SDK adapter",
+      "title": "Vercel AI SDK adapter: Vercel AI SDK adapter",
       "description": "Turns the messages of an AI SDK chat into the events of the contract. A receipt appears when your server hands one over.",
       "docs": "Needs the styles item. Use it: When your agent already streams through the AI SDK. Avoid: As a place for policy. It only translates.",
       "dependencies": [],
@@ -484,7 +664,7 @@
     },
     {
       "name": "masthead",
-      "title": "Masthead and footer",
+      "title": "Masthead and footer: Header and footer",
       "description": "Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet.",
       "docs": "Needs the styles item. Use it: On every page of a site. Avoid: More than five places.",
       "dependencies": [
@@ -517,7 +697,7 @@
     },
     {
       "name": "gate",
-      "title": "Gate",
+      "title": "Gate: Scroll hero",
       "description": "The first screen is a ring of glass. Scrolling takes a visitor through it and into a product that is already working.",
       "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with orbit or through. Use it: Once, on the first page of something you can show at work. Avoid: On a page people come back to every day, or with nothing real behind the ring.",
       "dependencies": [
@@ -550,7 +730,7 @@
     },
     {
       "name": "film",
-      "title": "Film",
+      "title": "Film: Scroll video",
       "description": "A film that keeps its place and moves with the scroll, while short lines come and go beside it.",
       "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with day. Use it: For one thing that happens over time, such as a day, a journey or a build. Avoid: For a list of features, or for more than four moments.",
       "dependencies": [],
@@ -570,7 +750,7 @@
     },
     {
       "name": "loop",
-      "title": "Loop",
+      "title": "Loop: Background video",
       "description": "A still that comes to life while somebody is looking at it.",
       "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with sun. Use it: For slow light, or for a short recording of a product at work. Avoid: Two on one screen, or anything a person has to follow to understand the page.",
       "dependencies": [
@@ -598,7 +778,7 @@
     },
     {
       "name": "crossing",
-      "title": "Crossing",
+      "title": "Crossing: Hero with headline",
       "description": "A headline threaded through a glass ring. The near half tints the words it covers, and the pearl travels round.",
       "docs": "Needs the styles item. Copy these pictures from public/orbital/art: ring-light.webp, ring-light-1100.webp, ring-shape.webp, ring-shape-1100.webp. Copy the films from public/orbital/film: every file whose name starts with orbit. Use it: Once, on the first screen of the first page. Avoid: Headlines longer than four words, or on a light ground.",
       "dependencies": [
@@ -636,7 +816,7 @@
     },
     {
       "name": "passage",
-      "title": "Passage",
+      "title": "Passage: Source highlighter",
       "description": "Choose a finding and the page lights up at the line it came from.",
       "docs": "Needs the styles item. Use it: Contracts, letters, policies and research. Avoid: Text you may not reproduce.",
       "dependencies": [
@@ -659,7 +839,7 @@
     },
     {
       "name": "stages",
-      "title": "Stages",
+      "title": "Stages: How it works, in steps",
       "description": "One instrument keeps its place while the stages of a process pass it.",
       "docs": "Needs the styles item. Use it: Three to six stages in a true order. Avoid: A list of features that has no order.",
       "dependencies": [],
@@ -679,7 +859,7 @@
     },
     {
       "name": "picture",
-      "title": "Picture",
+      "title": "Picture: Responsive image",
       "description": "Ten-bit pictures in two sizes, with a separate composition for phones.",
       "docs": "Needs the styles item. Use it: For the first picture on a page and for full-width art. Avoid: Small images that a plain img serves better.",
       "dependencies": [],
@@ -689,6 +869,94 @@
           "path": "kit/site/Picture.tsx",
           "type": "registry:file",
           "target": "~/components/orbital/site/Picture.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waitlist",
+      "title": "Waitlist: Waitlist form with price question",
+      "description": "One field to join. After that, what people expect to pay and when they need it. It comes with the server half.",
+      "docs": "Needs the styles item. Use it: Before there is something to buy, to find out who wants it and at what price. Avoid: When people can already buy. Then this is a detour.",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.24",
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/launch/Waitlist.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/Waitlist.tsx"
+        },
+        {
+          "path": "kit/launch/count.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/count.ts"
+        },
+        {
+          "path": "kit/launch/list.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/list.ts"
+        },
+        {
+          "path": "kit/launch/server.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/server.ts"
+        },
+        {
+          "path": "kit/ui/Button.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ui/Button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "funnel",
+      "title": "Funnel: Conversion counts without cookies",
+      "description": "Counts how many people reach each step, without cookies, without storing anything on their device and without knowing who they are.",
+      "docs": "Needs the styles item. Use it: On a page with one goal, to see where people stop. Avoid: To recognise somebody who comes back. It cannot do that, on purpose.",
+      "dependencies": [],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/launch/Funnel.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/Funnel.tsx"
+        },
+        {
+          "path": "kit/launch/count.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/count.ts"
+        },
+        {
+          "path": "kit/launch/list.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/list.ts"
+        },
+        {
+          "path": "kit/launch/server.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/server.ts"
+        }
+      ]
+    },
+    {
+      "name": "split",
+      "title": "Split: A/B test",
+      "description": "Shows half of the visitors another version of one thing, and tells you when there were enough of them to believe the result.",
+      "docs": "Needs the styles item. Use it: For one decision at a time, with enough visitors to answer it. Avoid: On a quiet page. With a few hundred visitors a month it cannot tell you anything.",
+      "dependencies": [],
+      "type": "registry:block",
+      "files": [
+        {
+          "path": "kit/launch/Split.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/Split.tsx"
+        },
+        {
+          "path": "kit/launch/reading.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/launch/reading.ts"
         }
       ]
     }

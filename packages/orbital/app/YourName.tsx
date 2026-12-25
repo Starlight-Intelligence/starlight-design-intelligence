@@ -16,7 +16,7 @@ export function YourName() {
     <div id="name" className="orb-name" style={{ '--letters': Math.max(4, shown.length) } as CSSProperties}>
       <Crossing as="p" behind="Meet" front={shown} film="/orbital/film/orbit">
         <div className="orb-name-ask">
-          <h2 className="orb-head">Put your name on it</h2>
+          <h2 className="orb-head">See it with your name</h2>
           <Field className="orb-field">
             <FieldLabel>What is your company called?</FieldLabel>
             <Input className="orb-input" maxLength={24} autoComplete="organization" spellCheck={false} value={name} onValueChange={keep} />

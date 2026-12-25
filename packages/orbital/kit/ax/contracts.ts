@@ -72,7 +72,15 @@ export type Request = {
   undo: string
   /** The words on the button that agrees, naming what happens. */
   yes: string
-  state: 'open' | 'approved' | 'declined' | 'changed'
+  /** How much is at stake, and why. A high risk has to be ticked before the yes works. */
+  risk?: { level: 'low' | 'high'; why: string }
+  /** The yes counts until this moment (ISO). Later it has to ask again, and nothing happens by itself. */
+  until?: string
+  /** Likely reasons to say no. With these, "Not now" first asks what should change. */
+  reasons?: string[]
+  /** What the person wanted changed. The agent gets it together with the no. */
+  because?: string
+  state: 'open' | 'approved' | 'declined' | 'changed' | 'expired'
 }
 
 /** Proof of what ran. Being approved is not the same as having happened, so both times are kept. */
@@ -123,7 +131,7 @@ export type RunEvent =
   | { type: 'forget'; id: string }
   | { type: 'draft'; title: string; version: Version }
   | { type: 'ask'; request: Request }
-  | { type: 'decide'; id: string; decision: 'approved' | 'declined' | 'changed' }
+  | { type: 'decide'; id: string; decision: 'approved' | 'declined' | 'changed' | 'expired'; because?: string }
   | { type: 'receipt'; receipt: Receipt }
   | { type: 'check'; check: Check }
   | { type: 'state'; state: RunState; halt?: Halt }
@@ -154,7 +162,7 @@ export function reduce(run: Run, event: RunEvent): Run {
       return { ...run, draft: { title: event.title, versions }, check: moved ? { ...run.check!, state: 'stale' } : run.check }
     }
     case 'ask': return { ...run, state: 'needs-you', requests: put(run.requests, event.request) }
-    case 'decide': return { ...run, requests: run.requests.map((r) => (r.id === event.id ? { ...r, state: event.decision } : r)) }
+    case 'decide': return { ...run, requests: run.requests.map((r) => (r.id === event.id ? { ...r, state: event.decision, ...(event.because ? { because: event.because } : {}) } : r)) }
     case 'receipt': return { ...run, receipts: [...run.receipts, event.receipt] }
     case 'check': {
       const latest = run.draft?.versions.at(-1)?.id
@@ -185,7 +193,9 @@ export interface Runtime {
   get(): Run
   subscribe(listener: () => void): () => void
   begin(question: string): void
-  decide(requestId: string, print: string, decision: 'approved' | 'declined'): void
+  decide(requestId: string, print: string, decision: 'approved' | 'declined', because?: string): void
+  /** Puts a question that ran out to the person again, with a fresh fingerprint and a new time. */
+  askAgain?(requestId: string): void
   /** Holds the work where it is. */
   pause(): void
   /** Ends the work. Different from closing the page, which leaves it running. */
@@ -217,6 +227,8 @@ export function money({ amount, currency, per }: Money, locale = 'en-IE'): strin
   return per ? `${text} a ${per}` : text
 }
 
+/** True once the time for a yes has passed. The page and the server both have to ask. */
+export const ranOut = (request: Pick<Request, 'until'>, now: Date = new Date()) => !!request.until && now.getTime() >= Date.parse(request.until)
 export const openRequest = (run: Run) => run.requests.findLast((r) => r.state === 'open')
 export const latest = (run: Run) => run.draft?.versions.at(-1)
 

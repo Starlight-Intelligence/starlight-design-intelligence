@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "film",
   "type": "registry:block",
-  "title": "Film",
+  "title": "Film: Scroll video",
   "description": "A film that keeps its place and moves with the scroll, while short lines come and go beside it.",
   "docs": "Needs the styles item. Copy the films from public/orbital/film: every file whose name starts with day. Use it: For one thing that happens over time, such as a day, a journey or a build. Avoid: For a list of features, or for more than four moments.",
   "dependencies": [],

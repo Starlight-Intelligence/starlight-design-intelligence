@@ -1,4 +1,4 @@
-import { emptyRun, fingerprint, openRequest, reduce, type Intent, type Party, type Receipt, type Request, type Run, type RunEvent, type Runtime, type Step } from './contracts'
+import { emptyRun, fingerprint, openRequest, ranOut, reduce, type Intent, type Party, type Receipt, type Request, type Run, type RunEvent, type Runtime, type Step } from './contracts'
 
 type Ask = {
   id: string
@@ -18,6 +18,10 @@ type Ask = {
   /** What it answers. False means nothing arrived: no receipt is written and the person is asked again. */
   arrived?: boolean
   declined: RunEvent[]
+  risk?: Request['risk']
+  reasons?: string[]
+  /** How long a yes counts, in minutes from the moment it is asked. */
+  minutes?: number
 }
 
 /** The steps in a list of events, with something changed about each of them. */
@@ -57,7 +61,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
   const tooDear = () => run.spent + (script.beats[next]?.events ?? []).reduce((sum, e) => sum + (e.type === 'spend' ? e.amount : 0), 0) > run.limit
   const limited = (): RunEvent => ({ type: 'state', state: 'stopped', halt: { cause: 'limit', reason: 'The next step would go over your spending limit', kept: kept(), notDone: 'Nothing was sent or bought' } })
 
-  const request = (item: Ask, print: string, id = item.id): Request => ({ id, by: item.by, intent: item.intent(run), print, why: item.why, ifNot: item.ifNot, undo: item.undo, yes: item.yes, state: 'open' })
+  const request = (item: Ask, print: string, id = item.id): Request => ({ id, by: item.by, intent: item.intent(run), print, why: item.why, ifNot: item.ifNot, undo: item.undo, yes: item.yes, state: 'open', ...(item.risk ? { risk: item.risk } : {}), ...(item.reasons ? { reasons: item.reasons } : {}) })
 
   let asleep = ahead > 0
   if (asleep) {
@@ -72,7 +76,8 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
     const mine = turn
     const asked = request(item, '', id)
     const print = (await fingerprint(asked.intent)) ?? 'unavailable'
-    if (mine === turn) send({ type: 'ask', request: { ...asked, print } })
+    // The time starts when it is really asked, and not while a page is being built.
+    if (mine === turn) send({ type: 'ask', request: { ...asked, print, ...(item.minutes ? { until: new Date(now().getTime() + item.minutes * 60_000).toISOString() } : {}) } })
   }
 
   const play = () => {
@@ -114,21 +119,29 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
       return () => { listeners.delete(listener) }
     },
     begin(question) { asleep = false; clearTimeout(timer); turn++; next = 0; sending = null; send({ type: 'begin', question }); play() },
-    decide(id, print, decision) {
+    decide(id, print, decision, because) {
       const asked = run.requests.find((r) => r.id === id)
       const item = script.beats[next - 1]?.ask
       if (!asked || !asked.print || asked.state !== 'open' || !item) return
+      if (decision === 'approved' && ranOut(asked, now())) { send({ type: 'decide', id, decision: 'expired' }); return }
       const mine = turn
       void (async () => {
         const same = print === asked.print && ((await fingerprint(item.intent(run))) ?? 'unavailable') === print
         if (mine !== turn || run.requests.find((r) => r.id === id)?.state !== 'open') return
         if (!same) { send({ type: 'decide', id, decision: 'changed' }); await ask(item, `${id}+`); return }
-        send({ type: 'decide', id, decision }, { type: 'state', state: 'working' })
+        send({ type: 'decide', id, decision, ...(because ? { because } : {}) }, { type: 'state', state: 'working' })
         if (decision === 'declined') { send(...item.declined); play(); return }
         sending = { request: asked, ask: item, at: now().toISOString() }
         send(...item.doing)
         wait(item.takes, () => void finish())
       })()
+    },
+    askAgain(id) {
+      const old = run.requests.find((r) => r.id === id)
+      const item = script.beats[next - 1]?.ask
+      if (!old || !item || sending || (old.state !== 'expired' && !(old.state === 'open' && ranOut(old, now())))) return
+      if (old.state === 'open') send({ type: 'decide', id, decision: 'expired' })
+      void ask(item, `${id}+`)
     },
     pause() {
       if (!active() || sending) return

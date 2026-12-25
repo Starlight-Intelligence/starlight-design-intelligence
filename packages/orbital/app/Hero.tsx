@@ -1,7 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { PROOF } from '../content/orbital'
+import { COUNTS, FIRST, PROOF } from '../content/orbital'
+import { Split } from '../kit/launch/Split'
 import { Gate } from '../kit/site/Gate'
 import { ButtonLink } from '../kit/ui/Button'
 import { LiveRun } from './company/LiveRun'
@@ -20,11 +21,11 @@ export function Hero() {
         </div>
       )}
     >
-      <h1 className="orb-display">Build AI that people trust at first sight</h1>
-      <p className="orb-lead">Orbital is a design kit for AI companies: five finished sites, the screens your agents work in, and three looks. All of it in React code you own.</p>
+      <h1 className="orb-display"><Split id="first-line" on={!!COUNTS} a={FIRST.title} b={FIRST.before} /></h1>
+      <p className="orb-lead">{FIRST.text}</p>
       <div className="orb-row">
-        <ButtonLink href="#working">Watch it work</ButtonLink>
-        <ButtonLink href="/docs/" tone="line">Read the docs</ButtonLink>
+        <ButtonLink href="#yes" data-try="first-approval">Try an approval</ButtonLink>
+        <ButtonLink href="#working" tone="line" data-try="first-work">Watch it work</ButtonLink>
       </div>
     </Gate>
   )

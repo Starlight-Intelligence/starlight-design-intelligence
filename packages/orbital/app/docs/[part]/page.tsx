@@ -11,7 +11,7 @@ const find = async ({ params }: Props) => { const { part } = await params; retur
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const part = await find(props)
-  return { title: `${part.title}, an Orbital part`, description: part.what }
+  return { title: `${part.plain} for React: ${part.title}, an Orbital part`, description: part.what }
 }
 
 export default async function Part(props: Props) {
@@ -22,6 +22,7 @@ export default async function Part(props: Props) {
     <>
       <header>
         <h1 className="orb-head">{part.title}</h1>
+        <p className="orb-plain">{part.plain}</p>
         <p className="orb-lead">{part.what}</p>
       </header>
       <section aria-labelledby="running">
@@ -39,7 +40,7 @@ export default async function Part(props: Props) {
       </section>
       <section>
         <h2 className="orb-title">Add it to your project</h2>
-        <Code short>{`npx shadcn@latest add {HOST}/r/${part.name}.json`}</Code>
+        <Code short counts={part.name}>{`npx shadcn@latest add {HOST}/r/${part.name}.json`}</Code>
         <p className="orb-note">The files are copied to components/orbital. Add <a href="/docs/#styles">the styles</a> once, before the first part.{part.art ? ` This part also needs these pictures in public/orbital/art: ${part.art.join(', ')}.` : ''}{part.film ? ` Copy its ${part.film.length > 1 ? 'films' : 'film'} from public/orbital/film: every file whose name starts with ${part.film.join(' or ')}.` : ''}</p>
       </section>
       <section id="code">
