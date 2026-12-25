@@ -19,6 +19,8 @@ export type Status = 'open' | 'sending' | 'done' | 'failed' | 'refused'
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 /** How long a receipt has to be on the screen before it counts as seen. */
 const SEEN_MS = 2000
+/** Said in this tab when a request is settled, because an older copy of the page may have done it. */
+const SETTLED = 'agent-ready:settled'
 const serverState = { waiting: null, last: null }
 
 /**
@@ -56,14 +58,28 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true, {
    * Forgets the id once the person saw the receipt. Somebody who left or reloaded before that did not
    * see it. Their id stays, so pressing again shows this order instead of making a second one.
    */
-  const seen = useCallback(() => {
-    if (unseen.current) attempts.settle(unseen.current)
-    unseen.current = null
+  const settle = useCallback((id: string) => {
+    attempts.settle(id)
+    window.dispatchEvent(new Event(SETTLED))
   }, [attempts])
+  const seen = useCallback(() => {
+    if (unseen.current) settle(unseen.current)
+    unseen.current = null
+  }, [settle])
   useEffect(() => {
     if (!receipt) return
-    const timer = setTimeout(seen, SEEN_MS)
-    return () => clearTimeout(timer)
+    // Only time in front counts. In a tab in the background nobody sees it.
+    let timer: ReturnType<typeof setTimeout>
+    const watch = () => {
+      clearTimeout(timer)
+      if (document.visibilityState === 'visible') timer = setTimeout(seen, SEEN_MS)
+    }
+    watch()
+    document.addEventListener('visibilitychange', watch)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener('visibilitychange', watch)
+    }
   }, [receipt, seen])
 
   const key = canonical(intent)
@@ -73,9 +89,11 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true, {
     look()
     // The browser can bring back an old page as it was, after a newer one got the answer.
     window.addEventListener('pageshow', look)
+    window.addEventListener(SETTLED, look)
     return () => {
       current = false
       window.removeEventListener('pageshow', look)
+      window.removeEventListener(SETTLED, look)
     }
   }, [attempts, key, status])
 
@@ -111,7 +129,7 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true, {
       setStatus('done')
     } catch (error) {
       if (error instanceof Refused) {
-        attempts.settle(sent)
+        settle(sent)
         setReason({ text: error.message, reload: error.reload })
         setStatus('refused')
       } else {
@@ -122,10 +140,11 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true, {
       sending.current = false
       desk.hold(false)
     }
-  }, [desk, attempts, latestCounts])
+  }, [desk, attempts, settle, latestCounts])
 
-  const reset = useCallback(() => {
-    seen()
+  /** An agent can press "Order another" before its customer saw the receipt, so only a person's click counts as seen. */
+  const reset = useCallback((person = false) => {
+    if (person) seen()
     setReceipt(null)
     setStatus('open')
     desk.clearNotice()

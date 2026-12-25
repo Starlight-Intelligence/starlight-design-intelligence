@@ -26,7 +26,7 @@ Status: 0.1.0, not on npm. **There is no licence yet.** You may read the code. U
 | 0. Nobody was asked | One press by a script finished it | Any agent |
 | 1. A script could say yes | The page asked, and a script could answer | An agent that runs script in the page |
 | 2. Only a real click counted | Clicks made by script did not work | A program that controls the mouse |
-| 3. The server wanted proof | The server refused the order with a made-up signature, and without any | Somebody who can unlock that device |
+| 3. The server wanted proof | The server refused the order with a made-up signature, and without any | Somebody who can unlock that device, and gaps in the server that this tool does not try, such as using an old answer again |
 
 The level is the most that your page earned in these tries. The report also lists what it saw and did not try. It waits 2.5 seconds after each press, so for a page that sends its order later, set `--wait 8000`.
 

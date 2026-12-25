@@ -13,8 +13,8 @@ const NOTICE: Partial<Record<Verdict, string>> = {
 
 /** Both stay true after a no: that stops the new try, and says nothing about the one before. */
 const LOST = {
-  this: 'We could not confirm that this went through. Press the button again to check: the same request is never carried out twice. Stay in this tab until it is confirmed.',
-  earlier: 'An earlier request was never confirmed, so it may have gone through. Sending exactly the same details at the same price again is safe. Check it before you send different ones.',
+  this: 'We could not confirm that this went through. Press the button again: you see that one, or it is carried out now if it never arrived. It is never carried out twice. Stay in this tab until it is confirmed.',
+  earlier: 'An earlier request was never confirmed, so it may have gone through. Ask the shop about it before you send a different one. Sending exactly the same details at the same price shows it, or carries it out if it never arrived.',
 }
 
 export type ActionBarProps = {
