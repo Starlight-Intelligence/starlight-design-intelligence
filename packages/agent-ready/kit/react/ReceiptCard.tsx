@@ -19,7 +19,7 @@ export function ReceiptCard({ receipt, title, again, onAgain }: { receipt: Recei
         {intent.total ? <div className="ar-sum"><dt>Total</dt><dd>{formatMoney(intent.total)}</dd></div> : null}
         <div><dt>Confirmed</dt><dd><time dateTime={completedAt}>{new Date(completedAt).toLocaleString('en-IE', { dateStyle: 'medium', timeStyle: 'medium' })}</time></dd></div>
       </dl>
-      {fingerprint ? <details><summary>Fingerprint</summary><code>{fingerprint}</code><p className="ar-small">Recompute it to see whether this receipt was edited.</p></details> : null}
+      {fingerprint && !signed ? <details><summary>Fingerprint</summary><code>{fingerprint}</code><p className="ar-small">Recompute it to see whether this receipt was edited.</p></details> : null}
       <div className="ar-after">
         <button type="button" className="ar-no" onClick={onAgain}>{again}</button>
         {signed ? <a className="ar-link" href={`data:text/plain,${encodeURIComponent(signed)}`} download={`${reference}.receipt.txt`}>Save the signed receipt</a> : null}
