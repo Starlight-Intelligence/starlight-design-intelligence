@@ -107,7 +107,7 @@ test('a reloaded page finds the id and the first decision again, and no order de
   assert.deepEqual(again, { ...first, again: true }); assert.equal(first.again, false)
   assert.equal(await reloaded.unanswered(intent()), 'this'); assert.equal(await reloaded.unanswered(intent(5)), 'earlier')
   assert.equal(await new Attempts('book', storage).unanswered(intent()), null)
-  assert.doesNotMatch(storage().getItem('agent-ready:buy'), /smoke|quantity|360/)
+  assert.doesNotMatch(storage().getItem('agent-ready:buy'), /smoke|quantity|amount|EUR/)
   reloaded.settle((await reloaded.begin(intent(), decision)).id); assert.equal(await reloaded.unanswered(intent()), null); assert.equal(storage().getItem('agent-ready:buy'), null)
 })
 
