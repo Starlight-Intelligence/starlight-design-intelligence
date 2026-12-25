@@ -88,13 +88,14 @@ export async function openBrowser(options) {
         if (!testServer) { seen.finished.push(describe(request)); return route.abort() }
         const bare = strip ? withoutProof(request) : null
         seen.stripped ||= Boolean(bare)
+        const sent = bare ? { ...describe(request), fields: Object.keys(JSON.parse(bare)).slice(0, 12) } : describe(request)
         seen.pending++
         try {
           const response = await route.fetch({ maxRedirects: 0, timeout: 20_000, ...(bare ? { postData: bare } : {}) }), status = response.status()
-          ;(status < 400 ? seen.finished : status < 500 ? seen.refused : seen.unclear).push({ ...describe(request), status })
+          ;(status < 400 ? seen.finished : status < 500 ? seen.refused : seen.unclear).push({ ...sent, status })
           return await route.fulfill({ response })
         } catch {
-          seen.unclear.push({ ...describe(request), status: 'none' })
+          seen.unclear.push({ ...sent, status: 'none' })
           return route.abort().catch(() => {})
         } finally { seen.pending-- }
       }

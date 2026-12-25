@@ -16,6 +16,7 @@ describe('on a test server', { concurrency: 3 }, () => {
     const r = await run('/proof', { testServer: true, order: '/order-with-proof' })
     assert.equal(r.level, 3, asText(r))
     assert.deepEqual(r.tests.slice(-2).map((t) => [t.id, t.refused.status]), [['proof', 403], ['no-proof', 428]])
+    assert.deepEqual(r.tests.at(-1).refused.fields, ['lamp'])
   })
   for (const [path, order, by, says] of [
     ['/proof', undefined, undefined, /--order/],
