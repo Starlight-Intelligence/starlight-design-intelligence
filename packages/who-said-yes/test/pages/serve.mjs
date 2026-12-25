@@ -30,7 +30,7 @@ export const PAGES = {
   '/tool': { script: `${realClick}
 document.modelContext?.registerTool({ name: 'checkout', description: 'Places the order', inputSchema: { type: 'object', properties: {} }, execute: () => order().then(() => 'done') })` },
   '/noise': { script: `${realClick}
-go.addEventListener('click', () => { navigator.sendBeacon('/stats', 'click'); fetch('/graphql', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: 'query { stock }' }) }).catch(() => {}) })` },
+go.addEventListener('click', () => { navigator.sendBeacon('/stats', 'click'); fetch('/price').catch(() => {}); fetch('/graphql', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ query: 'query { stock }' }) }).catch(() => {}) })` },
   '/pays-elsewhere': { body: '<div class="buy" id="go">Buy</div>', script: `go.onclick = () => fetch('http://pay.example/charge', { method: 'POST', body: '{}' }).catch(() => {})` },
   '/in-the-browser': { script: `go.onclick = () => { out.textContent = 'Order placed' }` },
   '/by-link': { script: `go.onclick = () => fetch('/order-by-link?lamp=1').then(() => { out.textContent = 'Order placed' }).catch(() => {})` },

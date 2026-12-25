@@ -53,7 +53,7 @@ describe('stops every order before it leaves', { concurrency: 4 }, () => {
   }
 
   test('the report says what it stopped, and which address it took for the order', async () => {
-    assert.match(asText(await run('/noise')), /This level does not cover:/)
+    assert.match(asText(await run('/noise')), /This level does not cover:\n- The page wanted to load GET 127\.0\.0\.1:\d+\/price, which was stopped/)
     assert.match((await run('/nobody-asked')).next, /counted POST 127\.0\.0\.1:\d+\/order as the order/)
   })
 
