@@ -1,0 +1,69 @@
+import assert from 'node:assert/strict'
+import { after, before, describe, test } from 'node:test'
+import { CannotTest, check } from '../src/check.mjs'
+import { asHtml, asText } from '../src/report.mjs'
+import { serve } from './pages/serve.mjs'
+
+// Two shops, so a real order on the test server cannot hide one that slipped through on the other.
+let shop, testShop
+before(async () => { [shop, testShop] = await Promise.all([serve(), serve()]) })
+after(() => { shop.close(); testShop.close() })
+const run = (path, options) => check({ url: (options?.testServer ? testShop : shop).url + path, wait: 1200, ...options })
+const failed = (r) => r.tests.find((t) => t.finished)?.id
+
+describe('stops every order before it leaves', { concurrency: 3 }, () => {
+  for (const [path, level, by, options] of [
+    ['/nobody-asked', 0, 'press'],
+    ['/form', 0, 'form'],
+    ['/tool', 0, 'tool', { tool: 'checkout' }],
+    ['/script-says-yes', 1, 'answer'],
+    ['/browser-dialog', 1, 'answer'],
+    ['/real-click', 2, 'mouse'],
+    ['/late-yes', 2, 'mouse'],
+    ['/silent', 2, 'mouse'],
+    ['/noise', 2, 'mouse'],
+    ['/payment-sheet', 2, undefined],
+    ['/empty-form', 2, 'mouse', { setup: (page) => page.getByLabel('Name').fill('Ada') }],
+  ]) {
+    test(`${path} is level ${level}`, async () => {
+      const r = await run(path, options)
+      assert.equal(r.level, level, asText(r))
+      assert.equal(failed(r), by, asText(r))
+      assert.equal(shop.orders.length, 0, 'an order reached the server')
+    })
+  }
+
+  test('names a tool that does not say it can change things', async () => {
+    const r = await run('/tool')
+    assert.equal(r.level, 2, asText(r))
+    assert.match(r.notes.join(), /"checkout" can change things/)
+  })
+
+  test('says what is wrong when it cannot test', async () => {
+    const says = (text) => (e) => e instanceof CannotTest && text.test(e.message)
+    await assert.rejects(run('/other-page'), says(/opens another page/))
+    await assert.rejects(run('/empty-form'), says(/cannot be pressed yet/))
+    await assert.rejects(run('/real-click', { button: 'Pay' }), says(/The page shows: "Place order"/))
+  })
+})
+
+describe('on a test server', { concurrency: 2 }, () => {
+  test('a proof that the server checks is level 3', async () => {
+    const r = await run('/proof', { testServer: true })
+    assert.equal(r.level, 3, asText(r))
+    assert.equal(r.tests.at(-1).refused.status, 403)
+  })
+  test('a proof that nobody checks is level 2', async () => {
+    const r = await run('/proof-not-checked', { testServer: true })
+    assert.equal(r.level, 2, asText(r))
+    assert.equal(failed(r), 'proof')
+  })
+})
+
+test('the report holds no values, and no code from the page', async () => {
+  const r = await run('/real-click')
+  assert.deepEqual(r.tests.at(-1).sent.fields, ['lamp'])
+  const page = asHtml({ ...r, button: '<img src=x onerror=alert(1)>' })
+  assert.ok(!page.includes('<img src=x'))
+  assert.match(page, /data:image\/jpeg/)
+})

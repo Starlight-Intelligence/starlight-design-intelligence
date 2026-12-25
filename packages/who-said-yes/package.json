@@ -1,0 +1,17 @@
+{
+  "name": "who-said-yes",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Presses the final button on your page the way an AI agent would, and shows whether a person was asked first.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": { "who-said-yes": "./bin.mjs" },
+  "exports": "./src/check.mjs",
+  "engines": { "node": ">=22.18.0" },
+  "packageManager": "pnpm@10.18.0",
+  "scripts": {
+    "test": "node --test --test-concurrency=4 \"test/**/*.test.mjs\"",
+    "practice": "node test/pages/serve.mjs 4173"
+  },
+  "dependencies": { "playwright-core": "1.66.1" }
+}

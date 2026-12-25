@@ -1,0 +1,37 @@
+name: Who said yes
+on:
+  pull_request:
+    paths: ['packages/who-said-yes/**', '.github/workflows/who-said-yes.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: who-said-yes-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: packages/who-said-yes
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/who-said-yes/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: '24' }
+      - run: pnpm install --frozen-lockfile
+      # Uses the Chrome that the machine already has, as a first-time user would.
+      - run: pnpm test
+      - name: The command itself, with its exit codes and a report
+        run: |
+          node test/pages/serve.mjs 4173 &
+          sleep 1
+          node bin.mjs http://127.0.0.1:4173/real-click --html real-click.html
+          node bin.mjs http://127.0.0.1:4173/proof --test-server --min 3 --html proof.html
+          if node bin.mjs http://127.0.0.1:4173/nobody-asked --html nobody-asked.html; then echo "Level 0 passed"; exit 1; fi
+          set +e; node bin.mjs http://127.0.0.1:4173/empty-form; code=$?; set -e; test $code -eq 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: who-said-yes-reports, path: 'packages/who-said-yes/*.html', retention-days: 7 }
