@@ -59,7 +59,9 @@ export async function check(options) {
       if (!el || !(await el.isVisible())) throw new CannotTest(`Nothing on the page fits ${button}.`)
       return el
     }
-    const all = await visible(page), hit = all.find((b) => b.name === button) ?? all.find((b) => b.name.toLowerCase().includes(button.toLowerCase()))
+    const all = await visible(page), same = all.filter((b) => b.name === button), hit = same[0] ?? all.find((b) => b.name.toLowerCase().includes(button.toLowerCase()))
+    // Two buttons with one name can do different things, and one of them could order at once.
+    if (same.length > 1) throw new CannotTest(`The page has ${same.length} buttons called "${button}". Test each one, by its place or a selector: --button "css=button:text-is('${button}') >> nth=0", then nth=1.`)
     if (!hit) throw new CannotTest(`No button called "${button}". The page shows: ${quoted(all.map((b) => b.name).slice(0, 12)) || 'no buttons'}.`)
     if (!(await hit.el.isEnabled())) throw new CannotTest(`"${hit.name}" cannot be pressed yet. Fill in the page first with --setup.`)
     return hit.el
@@ -217,7 +219,7 @@ export async function check(options) {
     if (add('mouse', yes ? 'Clicked yes with a real mouse event' : 'Clicked the button with a real mouse event', clicked, { bad: 'It went through. To the page, this is a person.', good: device ? `The browser asked for a ${device}.` : 'It did not go through.' }) || !device) {
       if (!clicked.finished.length && !device) {
         const found = untested()
-        throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it finishes in a way that this tool did not recognise. Name the address (--order) or the text that appears (--done).${found.length ? `\n${found.join('\n')}` : ''}`)
+        throw new CannotTest(`Nothing was sent, even with real clicks. Either the page is not filled in yet (--setup), or it sends later than this tool waits (--wait), or it finishes in a way that this tool did not recognise. Name the address (--order) or the text that appears (--done).${found.length ? `\n${found.join('\n')}` : ''}`)
       }
       return result(2, testServer ? undefined : 'Run it on a test server with --test-server to see whether the server asks for proof.')
     }

@@ -101,7 +101,8 @@ export async function openBrowser(options) {
       }
       // Mostly statistics. It is reported, because it could also be an order that goes to another company.
       if (write) {
-        if (!harmless(request)) seen.other.push(describe(request))
+        // A beacon is nearly always statistics, but an order can leave that way too, so it is named.
+        if (request.resourceType() === 'ping' || !harmless(request)) seen.other.push(describe(request))
         return testServer ? route.continue() : route.abort()
       }
       if (testServer) return route.continue()

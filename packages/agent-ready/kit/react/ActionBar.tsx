@@ -45,7 +45,7 @@ export function ActionBar({ journey, intent, ask, ready = true, blocked }: Actio
       {!ready && blocked ? <p className="ar-hint">{blocked}</p> : null}
       {/* Hidden from the agent: it can ask the question and cannot see or press the answer. */}
       <div data-agent-hidden aria-live="polite">
-        {lost ? <p className="ar-notice">{lost}</p> : null}
+        {lost ? <p className="ar-notice">{lost}{status === 'failed' && unanswered === 'this' && reason.text ? ` The server says: ${reason.text}` : ''}</p> : null}
         {waiting ? <Question intent={waiting} ask={ask} onApprove={(t) => desk.approve(t)} onDecline={() => desk.decline()} /> : null}
         {!waiting && notice ? <p className="ar-notice">{notice}</p> : null}
       </div>

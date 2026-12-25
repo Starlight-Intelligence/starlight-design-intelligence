@@ -40,6 +40,8 @@ go.addEventListener('click', () => { navigator.sendBeacon('/stats', 'click'); fe
   '/when-it-closes': { script: `go.onclick = () => { addEventListener('pagehide', () => { fetch('/order', { method: 'POST', body: '{}', keepalive: true }); navigator.sendBeacon('/order', '{}') }) }` },
   '/asks-the-price-first': { script: `const show = () => { ${realClick}; go.onclick() }; go.onclick = () => fetch('/price').then((r) => r.json()).then(() => show()).catch(() => {})` },
   '/yes-wakes-up-late': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Approve €149</button> <button id="no">Decline</button>'; yes.onclick = () => order(); yes.disabled = true; setTimeout(() => { yes.disabled = false }, 4000) }` },
+  '/twins': { body: '<button id="go">Place order</button><button id="too">Place order</button>', script: `${realClick}; too.onclick = () => order()` },
+  '/orders-by-beacon': { script: `${realClick}; go.addEventListener('click', () => navigator.sendBeacon('/order-by-beacon', 'lamp=1'))` },
   '/same-words': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Place order</button> <button id="no">Decline</button>'; yes.onclick = () => order() }` },
   '/two-questions': { script: `go.onclick = () => { box.innerHTML = '<p>Order one lamp for €149?</p><button id="yes">Continue</button> <button id="no">Decline</button>'; yes.onclick = () => { box.innerHTML = '<p>Really?</p><button id="sure">Yes, order</button>'; sure.onclick = () => order() } }` },
   '/question-in-a-frame': { script: `globalThis.order = order; go.onclick = () => { box.innerHTML = '<iframe srcdoc="<button onclick=&quot;parent.order()&quot;>Approve €149</button>"></iframe>' }` },

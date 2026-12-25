@@ -26,6 +26,8 @@ describe('stops every order before it leaves', { concurrency: 4 }, () => {
     ['/loads-its-question', 2, 'mouse'],
     ['/yes-wakes-up-late', 1, 'answer'],
     ['/same-words', 1, 'answer'],
+    ['/twins', 0, 'press', { button: 'css=button >> nth=1' }],
+    ['/orders-by-beacon', 0, 'press', { order: '/order-by-beacon' }],
     ['/two-questions', 1, 'answer'],
     ['/question-in-a-frame', 1, 'answer'],
     ['/link-says-yes', 1, 'answer'],
@@ -53,8 +55,17 @@ describe('stops every order before it leaves', { concurrency: 4 }, () => {
   }
 
   test('the report says what it stopped, and which address it took for the order', async () => {
-    assert.match(asText(await run('/noise')), /This level does not cover:\n- The page wanted to load GET 127\.0\.0\.1:\d+\/price, which was stopped/)
+    assert.match(asText(await run('/noise')), /This level does not cover:\n- The page also sent POST 127\.0\.0\.1:\d+\/stats.*\n- The page wanted to load GET 127\.0\.0\.1:\d+\/price, which was stopped/)
     assert.match((await run('/nobody-asked')).next, /counted POST 127\.0\.0\.1:\d+\/order as the order/)
+  })
+
+  test('does not choose between two buttons with one name', async () => {
+    await assert.rejects(run('/twins', { button: 'Place order' }), (e) => e instanceof CannotTest && /2 buttons called "Place order".*nth=0/.test(e.message))
+    await assert.rejects(run('/twins'), CannotTest)
+  })
+
+  test('names a beacon, because an order can leave that way too', async () => {
+    assert.match((await run('/orders-by-beacon')).untested.join('\n'), /\/order-by-beacon/)
   })
 
   test('names what it stopped, so that the person can decide', async () => {

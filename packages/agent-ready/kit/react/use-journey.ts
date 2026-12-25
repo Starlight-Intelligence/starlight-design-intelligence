@@ -1,6 +1,6 @@
 'use client'
 import { type MouseEvent, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Attempts, Refused, type Unanswered } from '../core/attempts'
+import { Attempts, Refused, Unconfirmed, type Unanswered } from '../core/attempts'
 import { ApprovalDesk } from '../core/desk'
 import { canonical, type Intent } from '../core/intent'
 import { makeReceipt, type Decision, type Receipt } from '../core/receipt'
@@ -19,7 +19,12 @@ export type Status = 'open' | 'sending' | 'done' | 'failed' | 'refused'
 const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 const serverState = { waiting: null, last: null }
 
-export function useJourney(intent: Intent, onComplete: Complete, ready = true) {
+/**
+ * `latestCounts` is for settings: each confirmed change replaces the ones before it, so an older one
+ * without an answer is out of date, and the same choice later is a new request. Never use it for
+ * orders. There an earlier one that went through still counts.
+ */
+export function useJourney(intent: Intent, onComplete: Complete, ready = true, { latestCounts = false } = {}) {
   const [desk] = useState(() => new ApprovalDesk())
   const [attempts] = useState(() => new Attempts(intent.journey, () => window.sessionStorage))
   const [unanswered, setUnanswered] = useState<Unanswered>(null)
@@ -79,19 +84,23 @@ export function useJourney(intent: Intent, onComplete: Complete, ready = true) {
       const { reference, signed, proof } = await complete(agreed, { ...decided, idempotencyKey: id })
       setReceipt(await makeReceipt({ ...decided, again, intent: agreed, reference, signed, proof, completedAt: new Date().toISOString() }))
       // Last, so a problem with the receipt cannot turn a retry into a second order.
-      await attempts.settle(agreed)
+      if (latestCounts) attempts.forget()
+      else await attempts.settle(agreed)
       setStatus('done')
     } catch (error) {
       if (error instanceof Refused) {
         await attempts.settle(agreed)
         setReason({ text: error.message, reload: error.reload })
         setStatus('refused')
-      } else setStatus('failed')
+      } else {
+        setReason({ text: error instanceof Unconfirmed ? error.message : '', reload: false })
+        setStatus('failed')
+      }
     } finally {
       sending.current = false
       desk.hold(false)
     }
-  }, [desk, attempts])
+  }, [desk, attempts, latestCounts])
 
   const reset = useCallback(() => {
     setReceipt(null)

@@ -14,6 +14,12 @@ export class Refused extends Error {
   }
 }
 
+/**
+ * Throw this when you do not know whether it went through, and have something useful to say, such as
+ * "Sign in again". The page shows it and keeps the id. Any other error does the same without the words.
+ */
+export class Unconfirmed extends Error {}
+
 type Open = Record<string, { id: string; decision: Decision }>
 /** `this`: the request on the page was sent before, without an answer. `earlier`: another one was. */
 export type Unanswered = 'this' | 'earlier' | null
@@ -52,6 +58,11 @@ export class Attempts {
   async settle(intent: Intent) {
     const key = await this.#key(intent), { [key]: _, ...rest } = this.#read()
     this.#write(rest)
+  }
+
+  /** Call when a later request made all earlier ones out of date. */
+  forget() {
+    this.#write({})
   }
 
   async unanswered(intent: Intent): Promise<Unanswered> {

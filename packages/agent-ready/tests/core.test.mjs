@@ -132,3 +132,13 @@ test('a receipt shows when it was edited', async () => {
   assert.equal(await isUnaltered({ ...r, reference: 'S-2' }), false)
   assert.equal(await isUnaltered({ ...r, fingerprint: null }), false)
 })
+
+test('after a later change, the same choice gets a new id', async () => {
+  const a = new Attempts('account', tab())
+  const first = await a.begin(intent(3), decision)
+  await a.begin(intent(4), decision)
+  a.forget()
+  assert.equal(await a.unanswered(intent(3)), null)
+  const again = await a.begin(intent(3), decision)
+  assert.deepEqual([again.again, again.id === first.id], [false, false])
+})

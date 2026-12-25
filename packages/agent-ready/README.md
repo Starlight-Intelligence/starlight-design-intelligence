@@ -24,7 +24,7 @@ A program that moves the real mouse, or drives the browser from outside, looks l
 
 The page is never the authority on price. `app/api/complete/route.ts` shows a server that works out the price itself and answers a repeated request with its first result. The example below uses it. Your own server has to do three things, because the page tells people that trying again is safe:
 
-- **Store `idempotencyKey` with the order**, and look it up before you check the price or the stock. A repeated request gets the first result.
+- **Store `idempotencyKey` before you place anything**, with a unique index, and look it up before you check the price or the stock. A repeated request gets the first result, also when both arrive at the same moment.
 - **Tie it to the signed-in customer**, if you have accounts.
 - **Say clearly when nothing went through.** `app/complete.ts` turns that answer into `Refused`, and the page shows the reason. Every other error counts as "we do not know".
 
@@ -72,7 +72,7 @@ export function Lamp() {
 
 Start your project and press "Place order". You get a receipt with a reference from the server.
 
-**Then make it yours.** Put your own products in `app/catalog.ts`. In `app/api/complete/route.ts`, replace the `seen` map with your database and place the real order. The sample forgets everything when it restarts.
+**Then make it yours.** Put your own products in `app/catalog.ts`. In `app/api/complete/route.ts`, put your real order in `place`, and use your database for the `seen` map. Keep the order of the steps: the id is written down first, and then the order is placed. The sample forgets everything when it restarts.
 
 ## Looks
 

@@ -28,6 +28,8 @@ Status: 0.1.0, not on npm. **There is no licence yet.** You may read the code. U
 | 2. Only a real click counted | Clicks made by script did not work | A program that controls the mouse |
 | 3. The server wanted proof | The server refused the order with a made-up signature, and without any | Somebody who can unlock that device |
 
+The level is the most that your page earned in these tries. The report also lists what it saw and did not try. It waits 2.5 seconds after each press, so for a page that sends its order later, set `--wait 8000`.
+
 Level 2 fits most forms. For money, or for anything that cannot be undone, aim for level 3.
 
 ## Use it
@@ -107,6 +109,6 @@ It also reads two labels that Chrome defines for agent tools: a tool with neithe
 
 ## Try it on the practice pages
 
-`pnpm practice` starts 44 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
+`pnpm practice` starts 46 small pages, one for each thing that can go right or wrong. `pnpm test` runs the tool on all of them, and checks that no order reached the server unless it was a test server.
 
 Starlight makes this tool. Playwright is Apache-2.0. Google, Microsoft and Vercel did not make, review or approve it.
