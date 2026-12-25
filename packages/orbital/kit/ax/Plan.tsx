@@ -1,9 +1,10 @@
 'use client'
 
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '../ui/Button'
-import { fingerprint, money, type Party } from './contracts'
+import { useArmed } from './armed'
+import { canonical, fingerprint, money, type Party } from './contracts'
 import { canMove, estimate, heldBy, kept, replan, type PlanChange, type PlanStep } from './planning'
 
 type Props = {
@@ -13,18 +14,27 @@ type Props = {
   currency: string
   /** What the person allowed for the whole job. */
   limit: number
-  /** The plan as the person left it, with a fingerprint. Your server refuses work that is not in it. */
+  /** The plan as the person left it, and a fingerprint of { goal, limit, currency, steps }. Your server refuses work that is not in it. */
   onStart: (plan: { steps: PlanStep[]; print: string | null }) => void
 }
 
 /** What the agent wants to do, in the order it wants to do it. A person can change it, and nothing starts before they say so. */
-export function Plan({ goal, steps: first, parties, currency, limit, onStart }: Props) {
+export function Plan(props: Props) {
+  // Another plan is another sheet: nothing that was changed or started in the old one stays.
+  return <Sheet key={canonical([props.goal, props.steps, props.limit, props.currency])} {...props} />
+}
+
+function Sheet({ goal, steps: first, parties, currency, limit, onStart }: Props) {
   const id = useId()
   const [steps, setSteps] = useState(first)
+  const [begun, setBegun] = useState(false)
   const [writing, setWriting] = useState<string | null>(null)
   const [said, setSaid] = useState('')
-  const [begun, setBegun] = useState(false)
-  useEffect(() => setSteps(first), [first])
+  const armed = useArmed(canonical(steps))
+  const list = useRef<HTMLOListElement>(null), state = useRef<HTMLParagraphElement>(null)
+  const [edited, setEdited] = useState<string | null>(null)
+  useEffect(() => { if (edited) list.current?.querySelector<HTMLElement>(`[data-edit="${CSS.escape(edited)}"]`)?.focus(); setEdited(null) }, [edited])
+  useEffect(() => { if (begun) state.current?.focus() }, [begun])
   const show = (amount: number) => money({ amount, currency })
   const who = (by: string) => parties.find((p) => p.id === by)?.name ?? by
   const total = estimate(steps), stays = kept(steps), over = total > limit
@@ -41,15 +51,15 @@ export function Plan({ goal, steps: first, parties, currency, limit, onStart }: 
   }
   const start = async () => {
     setBegun(true)
-    onStart({ steps: stays, print: await fingerprint(stays.map(({ id, title, by, asks }) => ({ id, title, by, asks: !!asks }))) })
+    onStart({ steps: stays, print: await fingerprint({ goal, limit, currency, steps: stays }) })
   }
   return (
     <section className="orb-plan" aria-labelledby={`${id}g`}>
       <header>
         <h3 className="orb-title" id={`${id}g`}>{goal}</h3>
-        <p className="orb-note">{begun ? 'Started with this plan.' : 'Nothing has started. Change the plan, or leave steps out.'}</p>
+        <p className="orb-note" ref={state} tabIndex={-1}>{begun ? 'Started with this plan.' : 'Nothing has started. Change the plan, or leave steps out.'}</p>
       </header>
-      <ol>
+      <ol ref={list}>
         {steps.map((s, i) => {
           const held = heldBy(steps, s.id)
           return (
@@ -61,7 +71,7 @@ export function Plan({ goal, steps: first, parties, currency, limit, onStart }: 
                 {writing === s.id
                   ? <input className="orb-plan-write" aria-label="What this step does" autoFocus defaultValue={s.title} maxLength={160}
                       onBlur={(e) => { change({ type: 'write', id: s.id, title: e.target.value }); setWriting(null) }}
-                      onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur(); if (e.key === 'Escape') { e.currentTarget.value = s.title; e.currentTarget.blur() } }} />
+                      onKeyDown={(e) => { if (e.key !== 'Enter' && e.key !== 'Escape') return; e.preventDefault(); if (e.key === 'Escape') e.currentTarget.value = s.title; e.currentTarget.blur(); setEdited(s.id) }} />
                   : <p className="orb-plan-title">{s.title}</p>}
                 <p className="orb-note">
                   {who(s.by)}{s.estimate !== undefined && <>, about <span className="orb-figures">{show(s.estimate)}</span></>}
@@ -73,7 +83,7 @@ export function Plan({ goal, steps: first, parties, currency, limit, onStart }: 
                 <div className="orb-plan-act" role="group" aria-label={`Change: ${s.title}`}>
                   <button type="button" aria-label="Earlier" disabled={!canMove(steps, s.id, -1)} onClick={() => change({ type: 'move', id: s.id, by: -1 })}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 10 8 5.5 12.5 10" /></svg></button>
                   <button type="button" aria-label="Later" disabled={!canMove(steps, s.id, 1)} onClick={() => change({ type: 'move', id: s.id, by: 1 })}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6" /></svg></button>
-                  <button type="button" data-word="" disabled={s.skip} onClick={() => setWriting(s.id)}>Edit</button>
+                  <button type="button" data-word="" data-edit={s.id} disabled={s.skip} onClick={() => setWriting(s.id)}>Edit</button>
                 </div>
               )}
               <span className="orb-hidden">Step {i + 1} of {steps.length}</span>
@@ -84,7 +94,7 @@ export function Plan({ goal, steps: first, parties, currency, limit, onStart }: 
       <p className="orb-hidden" role="status">{said}</p>
       <footer>
         <p className="orb-figures">About <strong>{show(total)}</strong> for {stays.length} {stays.length === 1 ? 'step' : 'steps'}. Your limit is {show(limit)}.{over && ' It will stop and ask you when it gets there.'}</p>
-        {!begun && <Button disabled={!stays.length || writing !== null} data-agent-confirm={`Start this plan: ${goal}`} onClick={(press) => { if (press.nativeEvent.isTrusted) void start() }}>Start with this plan</Button>}
+        {!begun && <Button disabled={!stays.length || writing !== null || !armed} focusableWhenDisabled data-agent-confirm={`Start this plan: ${goal}`} onClick={(press) => { if (press.nativeEvent.isTrusted) void start() }}>Start with this plan</Button>}
       </footer>
     </section>
   )

@@ -3,7 +3,8 @@
 import { Checkbox, CheckboxIndicator } from '@ui-sdk/react/checkbox'
 import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '../ui/Button'
-import { money, ranOut, standing, type Receipt as Proof, type Request, type Run, type Runtime } from './contracts'
+import { useArmed } from './armed'
+import { canonical, money, ranOut, standing, type Receipt as Proof, type Request, type Run, type Runtime } from './contracts'
 import type { Rule } from './rules'
 import { Why } from './Why'
 
@@ -19,27 +20,41 @@ type Props = {
   offer?: { rule: Rule; onGive: (rule: Rule) => void }
 }
 
-/** The sheet can appear under a moving finger. Its yes listens once these words have been up this long. */
-const ARM_MS = 500
-
 const clock = (iso: string) => new Date(iso).toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' })
 const day = (iso: string) => new Date(iso).toLocaleDateString('en-IE', { day: 'numeric', month: 'long' })
 const limits = ({ upTo, until }: Rule) => [upTo && `Up to ${money(upTo)} each time`, until && `until ${day(until)}`].filter(Boolean).join(', ')
 
-/** True from the moment the time is over. One timer, set for that moment. */
-function useOver(until?: string) {
+/** True from the moment the time is over, or when it cannot be read. `first` runs just before the page changes. */
+function useOver(until: string | undefined, first: () => void) {
   const [over, setOver] = useState(false)
+  const before = useRef(first)
+  useEffect(() => { before.current = first })
   useEffect(() => {
-    setOver(ranOut({ until }))
+    setOver(false)
     if (!until) return
     let timer: ReturnType<typeof setTimeout>
     // A timer cannot wait longer than about 24 days, and a laptop that slept wakes up late.
-    const look = () => { clearTimeout(timer); const left = Date.parse(until) - Date.now(); if (left <= 0) setOver(true); else timer = setTimeout(look, Math.min(left, 2 ** 31 - 1)) }
+    const look = () => { clearTimeout(timer); if (ranOut({ until })) { before.current(); setOver(true) } else timer = setTimeout(look, Math.min(Date.parse(until) - Date.now(), 2 ** 31 - 1)) }
     look()
     document.addEventListener('visibilitychange', look)
     return () => { clearTimeout(timer); document.removeEventListener('visibilitychange', look) }
   }, [until])
   return over
+}
+
+/**
+ * Gives the permission once this exact yes was accepted, also when the sheet is gone by then.
+ * A yes that was refused leaves nothing behind: a changed text or the next press ends the wait.
+ */
+function giveWhenApproved(runtime: Runtime, { id, print }: Request, give: () => void) {
+  const look = () => {
+    const now = runtime.get().requests.find((r) => r.id === id)
+    if (now?.state === 'open' && now.print === print) return
+    off()
+    if (now?.state === 'approved' && now.print === print) give()
+  }
+  const off = runtime.subscribe(look)
+  return off
 }
 
 /**
@@ -53,81 +68,90 @@ export function Approval({ request, run, runtime, className, offer }: Props) {
   const { intent, risk } = request
   const high = risk?.level === 'high'
   const late = standing(run) === 'out of date'
-  const over = useOver(request.until)
-  // The fingerprint covers the action. The reasons beside it can change on their own, so they count too.
-  const words = [request.id, request.print, request.why, request.ifNot, request.undo, request.yes, risk?.level, risk?.why, request.until].join('\n')
-  const [read, setRead] = useState('')
-  const [ticked, setTicked] = useState('')
-  const [always, setAlways] = useState('')
-  const [no, setNo] = useState(false)
-  const back = useRef<HTMLButtonElement>(null)
-  useEffect(() => {
-    const timer = setTimeout(() => setRead(words), ARM_MS)
-    // Forget the old words at every change, or a text that comes back would be ready at once.
-    return () => { clearTimeout(timer); setRead(''); setTicked(''); setAlways('') }
-  }, [words])
+  const box = useRef<HTMLElement>(null), title = useRef<HTMLHeadingElement>(null), back = useRef<HTMLButtonElement>(null)
+  const held = useRef(false), waiting = useRef<() => void>(() => {})
+  const over = useOver(request.until, () => { held.current = !!box.current?.contains(document.activeElement) })
+  useEffect(() => { if (over && held.current) title.current?.focus() }, [over])
+  // The fingerprint covers the action. What stands beside it can change on its own, so it counts too.
+  const words = [request.id, request.print, request.why, request.ifNot, request.undo, request.yes, risk?.level, risk?.why, request.until, canonical(offer?.rule ?? null)].join('\n')
+  const armed = useArmed(words)
+  // Each of these belongs to the words it was said about, and falls away with them.
+  const [ticked, setTicked] = useState(''), [always, setAlways] = useState(''), [no, setNo] = useState('')
+  useEffect(() => () => { setTicked(''); setAlways(''); setNo('') }, [words])
   const cost = intent.total ? ` for ${money(intent.total)}` : ''
+  const tick = (on: boolean, event: Event | undefined, set: (words: string) => void) => set(on && event?.isTrusted ? words : '')
 
-  if (over) {
-    return (
-      <section className={['orb-approval', className].filter(Boolean).join(' ')} aria-labelledby={`${id}t`} role="status">
-        <h3 className="orb-title" id={`${id}t`}>This question ran out</h3>
-        <p className="orb-approval-why">{intent.action}{cost}. You had until {clock(request.until!)}. No answer is not a yes, so nothing happened.</p>
-        {runtime.askAgain && <div className="orb-approval-act"><Button tone="line" onClick={() => runtime.askAgain!(request.id)}>Show it to me again</Button></div>}
-      </section>
-    )
-  }
+  const decide: Runtime['decide'] = (...answer) => { waiting.current(); waiting.current = () => {}; runtime.decide(...answer) }
 
   return (
-    <section className={['orb-approval', className].filter(Boolean).join(' ')} data-risk={risk?.level} aria-labelledby={`${id}t`} aria-describedby={`${id}d`}>
-      <h3 className="orb-title" id={`${id}t`}>{intent.action}</h3>
-      <p id={`${id}d`} className="orb-approval-why">{request.why}</p>
-      <dl className="orb-lines">
-        {intent.lines.map((l) => <div key={l.label}><dt>{l.label}</dt><dd>{l.value}</dd></div>)}
-        {intent.total && <div data-total=""><dt>Cost</dt><dd className="orb-figures">{money(intent.total)}</dd></div>}
-      </dl>
-      {late && <p className="orb-approval-late">You changed this after the check. The second reader has not seen this version.</p>}
-      {high && <p className="orb-approval-late"><strong>High risk.</strong> {risk.why}</p>}
-      <ul className="orb-approval-facts">
-        {risk && !high && <li>Low risk. {risk.why}</li>}
-        <li>{request.ifNot}</li>
-        <li>{request.undo}</li>
-      </ul>
-      {no
-        ? <Why reasons={request.reasons ?? []} onBack={() => { setNo(false); requestAnimationFrame(() => back.current?.focus()) }} onSay={(because) => runtime.decide(request.id, request.print, 'declined', because)} />
-        : (
+    <section ref={box} className={['orb-approval', className].filter(Boolean).join(' ')} data-risk={risk?.level} aria-labelledby={`${id}t`} aria-describedby={`${id}d`}>
+      <p className="orb-hidden" role="status">{over ? `This question ran out: ${intent.action}. Nothing happened.` : ''}</p>
+      {over
+        ? (
           <>
-            {high && (
-              <label className="orb-tick" data-agent-hidden="">
-                <Checkbox className="orb-check" checked={ticked === words} onCheckedChange={(on, press) => setTicked(on === true && press.event?.isTrusted ? words : '')}><CheckboxIndicator aria-hidden="true" /></Checkbox>
-                <span>I have read what happens</span>
-              </label>
-            )}
-            {offer && !high && !offer.rule.locked && (
-              <label className="orb-tick" data-agent-hidden="">
-                <Checkbox className="orb-check" checked={always === words} onCheckedChange={(on, press) => setAlways(on === true && press.event?.isTrusted ? words : '')}><CheckboxIndicator aria-hidden="true" /></Checkbox>
-                <span>Stop asking me to {offer.rule.name.toLowerCase()} <small>{limits(offer.rule) || 'Until you take it back'}.</small></span>
-              </label>
-            )}
+            <h3 className="orb-title" id={`${id}t`} ref={title} tabIndex={-1}>This question ran out</h3>
+            <p id={`${id}d`} className="orb-approval-why">{intent.action}{cost}. {Number.isNaN(Date.parse(request.until!)) ? 'Its time limit could not be read.' : `You had until ${clock(request.until!)}.`} No answer is not a yes, so nothing happened.</p>
             <div className="orb-approval-act">
-              <Button ref={back} tone="line" onClick={() => (request.reasons ? setNo(true) : runtime.decide(request.id, request.print, 'declined'))}>Not now</Button>
-              <Button
-                data-agent-confirm={`${intent.action}${cost}`}
-                disabled={!request.print || read !== words || (high && ticked !== words)}
-                focusableWhenDisabled
-                onClick={(press) => {
-                  // Asked again here: a page that slept can still show a yes that has run out.
-                  if (!press.nativeEvent.isTrusted || ranOut(request)) return
-                  if (offer && !high && always === words) offer.onGive(offer.rule)
-                  runtime.decide(request.id, request.print, 'approved')
-                }}
-              >
-                {request.yes}{intent.total && <span className="orb-figures">{money(intent.total)}</span>}
-              </Button>
+              {runtime.askAgain
+                ? <Button tone="line" onClick={() => runtime.askAgain!(request.id)}>Show it to me again</Button>
+                : <Button tone="line" onClick={() => decide(request.id, request.print, 'declined', 'The time to answer ran out')}>Close it and tell the agent</Button>}
             </div>
           </>
+        )
+        : (
+          <>
+            <h3 className="orb-title" id={`${id}t`}>{intent.action}</h3>
+            <p id={`${id}d`} className="orb-approval-why">{request.why}</p>
+            <dl className="orb-lines">
+              {intent.lines.map((l) => <div key={l.label}><dt>{l.label}</dt><dd>{l.value}</dd></div>)}
+              {intent.total && <div data-total=""><dt>Cost</dt><dd className="orb-figures">{money(intent.total)}</dd></div>}
+            </dl>
+            {late && <p className="orb-approval-late">You changed this after the check. The second reader has not seen this version.</p>}
+            {high && <p className="orb-approval-late"><strong>High risk.</strong> {risk.why}</p>}
+            <ul className="orb-approval-facts">
+              {risk && !high && <li>Low risk. {risk.why}</li>}
+              <li>{request.ifNot}</li>
+              <li>{request.undo}</li>
+            </ul>
+            {no === words
+              ? <Why reasons={request.reasons ?? []} onBack={() => { setNo(''); requestAnimationFrame(() => back.current?.focus()) }} onSay={(because) => decide(request.id, request.print, 'declined', because)} />
+              : (
+                <>
+                  {high && (
+                    <label className="orb-tick" data-agent-hidden="">
+                      <Checkbox className="orb-check" checked={ticked === words} onCheckedChange={(on, press) => tick(on === true, press.event, setTicked)}><CheckboxIndicator aria-hidden="true" /></Checkbox>
+                      <span>I have read what happens</span>
+                    </label>
+                  )}
+                  {offer && !high && !offer.rule.locked && (
+                    <label className="orb-tick" data-agent-hidden="">
+                      <Checkbox className="orb-check" checked={always === words} onCheckedChange={(on, press) => tick(on === true, press.event, setAlways)}><CheckboxIndicator aria-hidden="true" /></Checkbox>
+                      <span>Stop asking me to {offer.rule.name.toLowerCase()} <small>{limits(offer.rule) || 'Until you take it back'}.</small></span>
+                    </label>
+                  )}
+                  <div className="orb-approval-act">
+                    <Button ref={back} tone="line" onClick={() => (request.reasons ? setNo(words) : decide(request.id, request.print, 'declined'))}>Not now</Button>
+                    <Button
+                      data-agent-confirm={`${intent.action}${cost}`}
+                      disabled={!request.print || !armed || (high && ticked !== words)}
+                      focusableWhenDisabled
+                      onClick={(press) => {
+                        // Asked again here: a page that slept can still show a yes that has run out.
+                        if (!press.nativeEvent.isTrusted || ranOut(request)) return
+                        const gives = offer && !high && !offer.rule.locked && always === words
+                        waiting.current()
+                        waiting.current = gives ? giveWhenApproved(runtime, request, () => offer.onGive(offer.rule)) : () => {}
+                        runtime.decide(request.id, request.print, 'approved')
+                      }}
+                    >
+                      {request.yes}{intent.total && <span className="orb-figures">{money(intent.total)}</span>}
+                    </Button>
+                  </div>
+                </>
+              )}
+            <p className="orb-note">Good for this exact version, once{request.until ? `, until ${clock(request.until)}` : ''}. Fingerprint <code>{request.print.slice(0, 8) || 'on its way'}</code></p>
+          </>
         )}
-      <p className="orb-note">Good for this exact version, once{request.until ? `, until ${clock(request.until)}` : ''}. Fingerprint <code>{request.print.slice(0, 8) || 'on its way'}</code></p>
     </section>
   )
 }

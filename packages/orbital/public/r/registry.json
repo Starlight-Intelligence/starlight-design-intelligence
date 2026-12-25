@@ -198,6 +198,11 @@
           "target": "~/components/orbital/ax/Plan.tsx"
         },
         {
+          "path": "kit/ax/armed.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/armed.ts"
+        },
+        {
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
@@ -262,6 +267,16 @@
           "path": "kit/ax/Question.tsx",
           "type": "registry:file",
           "target": "~/components/orbital/ax/Question.tsx"
+        },
+        {
+          "path": "kit/ax/armed.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/armed.ts"
+        },
+        {
+          "path": "kit/ax/contracts.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/contracts.ts"
         },
         {
           "path": "kit/ui/Button.tsx",
@@ -335,6 +350,11 @@
           "target": "~/components/orbital/ax/Why.tsx"
         },
         {
+          "path": "kit/ax/armed.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/armed.ts"
+        },
+        {
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
@@ -373,6 +393,11 @@
           "target": "~/components/orbital/ax/Why.tsx"
         },
         {
+          "path": "kit/ax/armed.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/armed.ts"
+        },
+        {
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
@@ -404,6 +429,11 @@
           "path": "kit/ax/Permissions.tsx",
           "type": "registry:file",
           "target": "~/components/orbital/ax/Permissions.tsx"
+        },
+        {
+          "path": "kit/ax/armed.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/armed.ts"
         },
         {
           "path": "kit/ax/contracts.ts",
@@ -533,6 +563,11 @@
           "target": "~/components/orbital/ax/Handoff.tsx"
         },
         {
+          "path": "kit/ax/armed.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/armed.ts"
+        },
+        {
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
@@ -589,6 +624,11 @@
           "path": "kit/ax/Why.tsx",
           "type": "registry:file",
           "target": "~/components/orbital/ax/Why.tsx"
+        },
+        {
+          "path": "kit/ax/armed.ts",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/armed.ts"
         },
         {
           "path": "kit/ax/contracts.ts",

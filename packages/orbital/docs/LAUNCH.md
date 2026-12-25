@@ -18,12 +18,12 @@ The form sends the same fields as the shared `demand-capture` form, so its `/api
 import { collect, join } from '@/components/orbital/launch/server'
 
 const origins = ['https://your-site.example']
-export const POST = (request: Request) => join(request, { origins, products: ['your-product'], store, joined: sendConfirmation })
+export const POST = (request: Request) => join(request, { origins, products: ['your-product'], store, joined: sendConfirmation, later: (work) => after(() => work) })
 ```
 
-`store` has three functions. `claim` must give one address one number, also when two requests arrive together, so write it as one database statement. Put your host's rate limit in front of both functions.
+`store` has one function, `update`. It must lock the address while it runs, for example with `select ... for update` in one transaction, or two requests at the same moment lose each other's answers. The first answer to the browser holds a key, and only that key can change answers later. Answers without it are kept under `others`, because anybody can type somebody else's address. Put your host's rate limit in front of both functions.
 
-Three things the kit cannot do for you: send the message that asks a person to confirm, take people off the list, and write your privacy page. Do them before you open the list.
+Three things the kit cannot do for you: send the message that asks a person to confirm, take people off the list, and write your privacy page. Do them before you open the list. Then pass `leave` to the form, so that it says how to get off the list again.
 
 ## What the counts can say
 

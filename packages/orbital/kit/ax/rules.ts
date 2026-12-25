@@ -37,11 +37,15 @@ export function may(rules: Rule[], asked: Asked, now: Date = new Date()): Answer
   if (rule.locked) return { level: 'ask', why: 'This always asks' }
   if (rule.level !== 'alone') return { level: 'ask', why: 'You want to be asked' }
   if (rule.until && !(now.getTime() < Date.parse(rule.until))) return { level: 'ask', why: 'The permission has run out' }
+  const { amount } = asked
+  if (amount && !(Number.isFinite(amount.amount) && amount.amount >= 0)) return { level: 'ask', why: 'The amount cannot be read' }
   if (rule.upTo) {
-    if (!asked.amount) return { level: 'ask', why: 'The amount is not known' }
-    if (asked.amount.currency !== rule.upTo.currency) return { level: 'ask', why: 'The amount is in another currency' }
-    if (!(asked.amount.amount <= rule.upTo.amount)) return { level: 'ask', why: 'It is above your limit' }
-  } else if (asked.amount && asked.amount.amount > 0) return { level: 'ask', why: 'It costs money, and no limit was set' }
+    if (!amount) return { level: 'ask', why: 'The amount is not known' }
+    if (amount.currency !== rule.upTo.currency) return { level: 'ask', why: 'The amount is in another currency' }
+    // Fifty once and fifty every month are not the same promise.
+    if (amount.per !== rule.upTo.per) return { level: 'ask', why: 'It is paid in another rhythm than your limit' }
+    if (!(amount.amount <= rule.upTo.amount)) return { level: 'ask', why: 'It is above your limit' }
+  } else if (amount && amount.amount > 0) return { level: 'ask', why: 'It costs money, and no limit was set' }
   return { level: 'alone', why: 'You allowed this' }
 }
 

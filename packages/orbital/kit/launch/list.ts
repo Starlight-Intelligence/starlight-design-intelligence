@@ -16,7 +16,7 @@ export const WHEN = [
 export type Price = (typeof PRICES)[number]['value']
 export type When = (typeof WHEN)[number]['value']
 export type Answers = { role?: string; priceBand?: Price; urgency?: When; pain?: string }
-export type Join = { productId: string; email: string; consent: true; source?: string } & Answers
+export type Join = { productId: string; email: string; consent: true; source?: string; /** What the server gave back at the first step. Without it, answers are kept apart. */ key?: string } & Answers
 
 const text = (value: unknown, most: number) => (typeof value === 'string' && value.trim() ? value.trim().slice(0, most) : undefined)
 const one = <T extends string>(value: unknown, list: readonly { value: T }[]) => list.find((x) => x.value === value)?.value
@@ -27,6 +27,6 @@ export function readJoin(body: unknown): Join | null {
   const b = body as Record<string, unknown>
   const email = text(b.email, 321)?.toLowerCase(), productId = text(b.productId, 80)
   if (!email || email.length > 320 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !productId || b.consent !== true) return null
-  const answers = { source: text(b.source, 160), role: text(b.role, 100), priceBand: one(b.priceBand, PRICES), urgency: one(b.urgency, WHEN), pain: text(b.pain, 400) }
+  const answers = { source: text(b.source, 160), key: text(b.key, 64), role: text(b.role, 100), priceBand: one(b.priceBand, PRICES), urgency: one(b.urgency, WHEN), pain: text(b.pain, 400) }
   return { productId, email, consent: true, ...Object.fromEntries(Object.entries(answers).filter(([, v]) => v !== undefined)) }
 }

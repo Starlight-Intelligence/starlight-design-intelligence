@@ -1,8 +1,9 @@
 'use client'
 
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Button } from '../ui/Button'
-import type { Party } from './contracts'
+import { useArmed } from './armed'
+import { canonical, type Party } from './contracts'
 
 export type Baton = {
   from: Party
@@ -32,10 +33,18 @@ const List = ({ title, items, none }: { title: string; items: string[]; none: st
 )
 
 /** Work changes hands. What is done, what is open and what nobody checked goes with it, so nothing has to be guessed. */
-export function Handoff({ baton, onTake, onReturn }: Props) {
+export function Handoff(props: Props) {
+  // Taking one thing over says nothing about the next.
+  return <Sheet key={canonical(props.baton)} {...props} />
+}
+
+function Sheet({ baton, onTake, onReturn }: Props) {
   const id = useId()
   const { from, to, because, done, open, unsure, gets } = baton
   const [state, setState] = useState<'offered' | 'asking' | 'taken' | 'returned'>('offered')
+  const armed = useArmed('')
+  const said = useRef<HTMLParagraphElement>(null)
+  useEffect(() => { if (state === 'taken' || state === 'returned') said.current?.focus() }, [state])
   const [missing, setMissing] = useState('')
   const mine = to.kind === 'person' && !!onTake
   return (
@@ -56,7 +65,7 @@ export function Handoff({ baton, onTake, onReturn }: Props) {
       {mine && state === 'offered' && (
         <div className="orb-approval-act">
           {onReturn && <Button tone="line" onClick={() => setState('asking')}>Something is missing</Button>}
-          <Button data-agent-confirm={`Take over from ${from.name}`} onClick={(press) => { if (press.nativeEvent.isTrusted) { setState('taken'); onTake() } }}>Take it over</Button>
+          <Button disabled={!armed} focusableWhenDisabled data-agent-confirm={`Take over from ${from.name}`} onClick={(press) => { if (press.nativeEvent.isTrusted) { setState('taken'); onTake() } }}>Take it over</Button>
         </div>
       )}
       {state === 'asking' && (
@@ -65,7 +74,7 @@ export function Handoff({ baton, onTake, onReturn }: Props) {
           <div className="orb-approval-act"><Button type="button" tone="line" onClick={() => setState('offered')}>Back</Button><Button type="submit" disabled={!missing.trim()}>Send it back</Button></div>
         </form>
       )}
-      <p className="orb-note" role="status">
+      <p className="orb-note" role="status" ref={said} tabIndex={-1}>
         {mine && state === 'taken' && `It is yours now. ${from.name} has stopped.`}
         {state === 'returned' && `Back with ${from.name}: ${missing.trim()}`}
         {!mine && `${from.name} has stopped. ${to.name} goes on.`}

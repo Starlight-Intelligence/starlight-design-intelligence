@@ -87,6 +87,28 @@ test('stop asking me is a choice, it is written down, and it can be taken back',
   await expect(page.getByText('Always asks')).toBeVisible()
 })
 
+test('an arrow key or a script cannot give a permission, and a second press can', async ({ page }, info) => {
+  await page.goto('/docs/permissions/')
+  const comments = page.getByRole('radiogroup', { name: 'Answer comments' })
+  const says = page.locator('.orb-permissions > [role=status]')
+  const before = await says.textContent()
+  await comments.getByRole('radio', { name: 'Ask me' }).focus()
+  await page.keyboard.press('ArrowRight')
+  await comments.getByRole('radio', { name: 'Go ahead' }).evaluate((b: HTMLElement) => b.click())
+  const sure = page.getByRole('group', { name: /^Answer comments without asking you/ })
+  await expect(sure).toBeVisible()
+  await expect(says).toHaveText(before!)
+  const yes = sure.getByRole('button', { name: 'Stop asking me' })
+  await expect(yes).toBeEnabled()
+  await yes.evaluate((b: HTMLElement) => b.click())
+  await expect(says).toHaveText(before!)
+  await clean(page, '.orb-demo')
+  await page.locator('.orb-demo').screenshot({ path: `e2e/.shots/permissions-sure-${info.project.name}.png` })
+  await yes.click()
+  await expect(says).toContainText('answer comments')
+  await expect(comments.getByRole('radio', { name: 'Go ahead' })).toBeFocused()
+})
+
 test('the agent waits for an answer, and nothing is chosen for you', async ({ page }) => {
   await page.goto('/docs/question/')
   await expect(page.getByRole('button', { name: 'Answer' })).toBeDisabled()
@@ -95,7 +117,7 @@ test('the agent waits for an answer, and nothing is chosen for you', async ({ pa
   await expect(page.getByRole('button', { name: 'Answer' })).toBeDisabled()
   await page.getByRole('textbox', { name: 'Your answer' }).fill('Only the styles')
   await page.getByRole('button', { name: 'Answer' }).click()
-  await expect(page.locator('.orb-question').getByRole('status')).toHaveText('Only the styles')
+  await expect(page.locator('.orb-question').getByText('Only the styles', { exact: true })).toBeFocused()
 })
 
 test('a person can take the work, or send it back with what is missing', async ({ page }, info) => {

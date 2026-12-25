@@ -31,6 +31,7 @@ export type Tool = {
   by?: string
   doing: (input: never) => string
   done?: (input: never, output: never) => string
+  /** Called again at every change. Take `until` from your server. If you count from now, the first answer is kept while the page is open. */
   ask?: (input: never) => Pick<Request, 'intent' | 'why' | 'ifNot' | 'undo' | 'yes' | 'risk' | 'until' | 'reasons'>
   /** The proof your server wrote. Without it the page shows a finished step and no receipt. */
   receipt?: (input: never, output: never) => Receipt | undefined
@@ -43,8 +44,9 @@ const STATE: Record<ToolPart['state'], Step['state']> = { 'input-streaming': 'ru
 /**
  * Pure, so a saved conversation always shows the same run. `prints` holds the fingerprints computed so far,
  * each under the exact content it belongs to. When the content changes, the old one no longer fits.
+ * `untils` holds the first time limit seen for each approval, so that it does not move when this runs again.
  */
-export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, options: Options, prints: Record<string, string> = {}): RunEvent[] {
+export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, options: Options, prints: Record<string, string> = {}, untils: Record<string, string> = {}): RunEvent[] {
   const out: RunEvent[] = []
   const live = status === 'submitted' || status === 'streaming'
   let open = false
@@ -90,7 +92,7 @@ export function events({ messages, status }: Pick<Chat, 'messages' | 'status'>, 
       const print = prints[canonical(intent)]
       if (!print) { soon ||= waits; continue }
       const state = said === undefined ? 'open' : said ? 'approved' : 'declined'
-      out.push({ type: 'ask', request: { id: part.approval.id, by: tool.by ?? 'agent', intent, print, state, ...rest, why: part.approval.requestReason ?? rest.why, ...(said === false && part.approval.reason ? { because: part.approval.reason } : {}) } })
+      out.push({ type: 'ask', request: { id: part.approval.id, by: tool.by ?? 'agent', intent, print, state, ...rest, why: part.approval.requestReason ?? rest.why, ...(untils[part.approval.id] ? { until: untils[part.approval.id] } : {}), ...(said === false && part.approval.reason ? { because: part.approval.reason } : {}) } })
       if (state === 'open') open = true
     }
   }

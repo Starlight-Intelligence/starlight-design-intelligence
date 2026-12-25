@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { setTimeout as sleep } from 'node:timers/promises'
 import './ts.mjs'
 
 const { counter, declined } = await import('../kit/launch/count.ts')
@@ -50,23 +51,57 @@ test('two versions that are the same rarely look different', () => {
 
 const post = (body, headers = { origin: 'https://kit.example' }) => new Request('https://kit.example/api', { method: 'POST', headers, body: typeof body === 'string' ? body : JSON.stringify(body) })
 const memory = () => {
-  const rows = new Map(), places = new Map()
-  return { rows, claim: async (p, e) => { if (!places.has(e)) places.set(e, places.size + 1); return places.get(e) }, find: async (p, e) => rows.get(e) ?? null, save: async (x) => void rows.set(x.email, x) }
+  const rows = new Map()
+  let lock = Promise.resolve()
+  return { rows, update: (p, e, change) => (lock = lock.then(async () => { const before = rows.get(e) ?? null; await sleep(1); rows.set(e, change(before, rows.size + 1)); return { created: !before } })) }
 }
 const person = { productId: 'orbital', email: ' Ada@Example.com ', consent: true, source: '/' }
 
-test('an address is stored once, answers are added later, and nobody learns who was there already', async () => {
+const open = (store, more = {}) => ({ products: ['orbital'], origins: ['https://kit.example'], store, ...more })
+
+test('an address is stored once, and the browser that joined can add answers', async () => {
   const store = memory(), written = []
-  const options = { products: ['orbital'], origins: ['https://kit.example'], store, joined: async (e) => void written.push(e.email) }
-  const first = await join(post(person), options)
-  const second = await join(post({ ...person, source: '/later', priceBand: '100-299', urgency: 'now' }), options)
-  const third = await join(post(person), options)
-  assert.deepEqual([first.status, second.status, third.status], [200, 200, 200])
-  assert.equal(await first.text(), await third.text())
-  assert.equal(store.rows.size, 1)
+  const options = open(store, { joined: async (e) => void written.push(e.email) })
+  const { key } = await (await join(post(person), options)).json()
+  await join(post({ ...person, source: '/later', key, priceBand: '100-299', urgency: 'now' }), options)
+  await join(post(person), options)
   const row = store.rows.get('ada@example.com')
-  assert.deepEqual([row.position, row.source, row.priceBand], [1, '/', '100-299'], 'the first source and the later answers are kept')
+  assert.equal(store.rows.size, 1)
+  assert.deepEqual([row.position, row.source, row.priceBand, row.urgency], [1, '/', '100-299', 'now'])
   assert.deepEqual(written, ['ada@example.com'], 'one message, for the first time only')
+})
+
+test('somebody who only knows the address cannot change its answers, and does not learn that it is there', async () => {
+  const store = memory(), options = open(store)
+  const { key } = await (await join(post(person), options)).json()
+  await join(post({ ...person, key, priceBand: '300-999' }), options)
+  const stranger = await join(post({ ...person, priceBand: 'free-only', pain: 'x' }), options)
+  const body = await stranger.json()
+  assert.equal(stranger.status, 200)
+  assert.deepEqual(Object.keys(body), ['ok', 'key'])
+  assert.notEqual(body.key, key)
+  await join(post({ ...person, key: body.key, priceBand: 'free-only' }), options)
+  const row = store.rows.get('ada@example.com')
+  assert.deepEqual([row.priceBand, row.pain, row.key], ['300-999', undefined, key])
+  assert.equal(row.others.length, 2)
+})
+
+test('two requests at the same moment lose nothing and send one message', async () => {
+  const store = memory(), written = []
+  const options = open(store, { joined: async () => void written.push(1) })
+  await Promise.all([join(post(person), options), join(post({ ...person, priceBand: '100-299' }), options)])
+  const row = store.rows.get('ada@example.com')
+  assert.equal(written.length, 1)
+  assert.equal(row.priceBand ?? row.others?.[0].priceBand, '100-299')
+})
+
+test('the answer does not wait for the message, so its speed tells nothing', async () => {
+  let work
+  const slow = open(memory(), { joined: () => sleep(400), later: (w) => { work = w } })
+  const start = performance.now()
+  await join(post(person), slow)
+  assert.ok(performance.now() - start < 200)
+  await work
 })
 
 test('without agreement, with a wrong address or from another site, nothing is stored', async () => {
@@ -83,7 +118,7 @@ test('without agreement, with a wrong address or from another site, nothing is s
 
 test('when the storage fails, the person is told and the address is not in the log', async (t) => {
   const log = t.mock.method(console, 'error', () => {})
-  const answer = await join(post(person), { products: ['orbital'], origins: ['https://kit.example'], store: { ...memory(), save: async () => { throw new Error('down ada@example.com') } } })
+  const answer = await join(post(person), { products: ['orbital'], origins: ['https://kit.example'], store: { update: async () => { throw new Error('down ada@example.com') } } })
   assert.equal(answer.status, 503)
   assert.doesNotMatch(JSON.stringify(log.mock.calls.map((c) => c.arguments)), /ada/i)
 })
@@ -100,4 +135,6 @@ test('counts cannot carry a name or an address', async () => {
   assert.equal((await collect(post({ v: 1, page: '/', said }), options)).status, 204)
   assert.equal((await collect(post({ v: 1, page: '/?email=ada@example.com', said }), options)).status, 400)
   assert.equal(kept.length, 1)
+  assert.equal(readBatch({ v: 1, page: '/caf%C3%A9/~ada/', said }).page, '/caf%C3%A9/~ada/', 'letters a browser writes in its own way')
+  for (const page of ['/ada%40example.com', 'ada', '/a b', '/?x']) assert.equal(readBatch({ v: 1, page, said }), null, page)
 })

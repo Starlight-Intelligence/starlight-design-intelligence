@@ -18,6 +18,8 @@ type Props = {
   promise?: string
   /** Where people can read what you do with their address. */
   privacy?: { href: string; label: string }
+  /** How people get off the list again, for example "Every email has a link to leave." Say it only when it is true. */
+  leave?: string
   /** For a sample page: nothing is sent, and the page says so. */
   sample?: boolean
 }
@@ -28,13 +30,14 @@ type Stage = 'email' | 'answers' | 'done'
  * One field first. The address is stored before anything else is asked, so a person who stops there
  * has still joined. The price question comes second, because it is the one you will want to know.
  */
-export function Waitlist({ productId, product, endpoint, promise = `One email when ${product} opens.`, privacy, sample }: Props) {
+export function Waitlist({ productId, product, endpoint, promise = `One email when ${product} opens.`, privacy, leave, sample }: Props) {
   const [stage, setStage] = useState<Stage>('email')
   const [email, setEmail] = useState('')
   const [agreed, setAgreed] = useState(false)
   const [answers, setAnswers] = useState<Answers>({})
   const [busy, setBusy] = useState(false)
   const [wrong, setWrong] = useState('')
+  const key = useRef<string | undefined>(undefined)
   const next = useRef<HTMLHeadingElement>(null)
   useEffect(() => { if (stage !== 'email') next.current?.focus() }, [stage])
 
@@ -44,11 +47,14 @@ export function Waitlist({ productId, product, endpoint, promise = `One email wh
     setBusy(true); setWrong('')
     try {
       if (!sample) {
-        const answer = await fetch(endpoint!, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ productId, email, consent: true, source: location.pathname, ...more }) })
-        if (!answer.ok) throw new Error(((await answer.json().catch(() => null)) as { error?: string } | null)?.error)
+        const answer = await fetch(endpoint!, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ productId, email, consent: true, source: location.pathname, key: key.current, ...more }) })
+        const said = (await answer.json().catch(() => null)) as { error?: string; key?: string } | null
+        if (!answer.ok) throw new Error(said?.error)
+        key.current ??= said?.key
       }
       return true
     } catch (e) {
+      if (stage === 'answers') { setWrong('You are still on the list. Your answers did not arrive, so send them again, or skip them.'); return false }
       setWrong((e instanceof Error && !(e instanceof TypeError) && e.message) || 'That did not work, and nothing was stored. Please try again.')
       return false
     } finally { setBusy(false) }
@@ -107,7 +113,7 @@ export function Waitlist({ productId, product, endpoint, promise = `One email wh
       </Field>
       <label className="orb-tick">
         <Checkbox className="orb-check" checked={agreed} onCheckedChange={(on) => { setAgreed(on === true); setWrong('') }}><CheckboxIndicator aria-hidden="true" /></Checkbox>
-        <span>You may write to me about {product}. <small>{promise} You can leave with one press.{privacy && <> <a href={privacy.href}>{privacy.label}</a></>}</small></span>
+        <span>You may write to me about {product}. <small>{promise}{leave && ` ${leave}`}{privacy && <> <a href={privacy.href}>{privacy.label}</a></>}</small></span>
       </label>
       {trouble}
       <Button type="submit" disabled={busy} data-agent-confirm={`Join the list for ${product}`}>{busy ? 'Sending' : 'Join the list'}</Button>

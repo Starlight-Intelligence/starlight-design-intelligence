@@ -227,8 +227,8 @@ export function money({ amount, currency, per }: Money, locale = 'en-IE'): strin
   return per ? `${text} a ${per}` : text
 }
 
-/** True once the time for a yes has passed. The page and the server both have to ask. */
-export const ranOut = (request: Pick<Request, 'until'>, now: Date = new Date()) => !!request.until && now.getTime() >= Date.parse(request.until)
+/** True once the time for a yes has passed, and also when the time cannot be read. The page and the server both have to ask. */
+export const ranOut = (request: Pick<Request, 'until'>, now: Date = new Date()) => !!request.until && !(now.getTime() < Date.parse(request.until))
 export const openRequest = (run: Run) => run.requests.findLast((r) => r.state === 'open')
 export const latest = (run: Run) => run.draft?.versions.at(-1)
 

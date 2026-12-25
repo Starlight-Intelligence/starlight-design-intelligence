@@ -3,5 +3,5 @@
 import { Waitlist } from '../../../kit/launch/Waitlist'
 
 export default function Demo() {
-  return <Waitlist productId="sample" product="this sample" sample />
+  return <Waitlist leave="Every email has a link to leave." productId="sample" product="this sample" sample />
 }
