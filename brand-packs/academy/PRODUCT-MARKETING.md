@@ -36,7 +36,7 @@ One clear entry action: open a free production drill and run it in your own codi
 ## 6. Three category leaders to beat
 
 1. **`https://codecrafters.io`:** Real engineering challenges, immediate test feedback, peer respect. Beat it with BYOK coding-agent workflows and second-vendor verification.
-2. **`https://anthropic.com/academy`:** Clear technical progression and exact terminology. Beat it with vendor-neutral drills covering Claude, Codex, Cursor, and Gemini together.
+2. **`https://anthropic.com/academy`:** Clear technical progression and exact terminology. Beat it with vendor-neutral drills covering Claude Code, Codex, Cursor, Gemini CLI, Antigravity, OpenCode, Hermes, and Grok together.
 3. **`https://exercism.org`:** Focused practice loop and community mentoring. Beat it with browser quote-checking, fault-injection arenas, and direct transition to production multi-agent systems.
 
 ## 7. Required vocabulary

@@ -27,7 +27,7 @@
 
 ## 5. Required Language & Positioning
 
-- Unit economics, fee transparency, private digital delivery, maintenance floor, honest scarcity, verified receipts, BYOK zero-marginal-cost architecture, multi-marketplace rails.
+- Explicit AI commercial language (`AI digital products`, `AI workflow kits`, `BYOK agent product economics`) paired with unit economics, fee transparency, private digital delivery, maintenance floor, honest scarcity, verified receipts, and multi-marketplace rails.
 - Material direction (`agenticpassiveincome.com`, `2026-11-29`): black grainy texture, liquid/orbital glass depth, refined jewels/restraint — honourable and elegant, never loud bling.
 
 ## 6. Hard Bans (From `TASTE_FEEDBACK_LEDGER.jsonl`)

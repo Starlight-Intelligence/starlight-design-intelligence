@@ -15,6 +15,10 @@ Decide the level before drafting.
 
 A home or product page opens at Offer or Category. Belief comes underneath, or leads on the surfaces listed for it. Within the same section, follow a belief with something the reader can check: a named product, a method, a person or a finished piece of work.
 
+## Explicit AI discovery vs. deeper intelligence
+
+Use explicit AI search terms at the **Offer** and **Category** levels (`AI agent team`, `multi-agent code review`, `AI engineering drills`, `AI worldbuilding studio`, `AI media workflows`, `AI digital products`). Reserve deeper **Intelligence** vocabulary (state regulation, epistemic judgment, human capability, verification receipts) for **Mechanism** and **Belief** layers so strangers searching for AI tools immediately recognize what is offered.
+
 ## Words and what they need beside them
 
 Each word earns its place when the detail in the right column is on the page.
@@ -33,6 +37,7 @@ Each word earns its place when the detail in the right column is on the page.
 | Frontier | A dated model, paper or result |
 | Emergence | A measured behaviour nobody programmed |
 | Sovereignty | A legal or technical ownership fact |
+| Visionaries | A specific human capability, built artifact, or civic/scientific problem being worked on; never a substitute for buyer segmentation or a flattering noun on pricing/checkout copy |
 
 ## Describing people and AI working together
 

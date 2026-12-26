@@ -6,7 +6,7 @@ Supersedes earlier notes that instructed defensive framing, consulting-style cau
 
 ## 1. Exact buyer
 
-- **Developers and small engineering teams** running two or more coding agents (Claude Code, Codex, Cursor, Gemini CLI, Antigravity) who need durable multi-agent workflows, replayable failure cases, and cross-vendor review gates instead of another review-bot subscription.
+- **Developers and small engineering teams** running two or more coding agents (Claude Code, Codex, Cursor, Gemini CLI, Antigravity, OpenCode, Hermes, Grok) who need durable multi-agent workflows, replayable failure cases, and cross-vendor review gates instead of another review-bot subscription.
 - **Founders and operators** who want a managed agent team running in an isolated tenant on Cloudflare with hard spend caps and outcome receipts, without assembling and babysitting the stack themselves.
 
 ## 2. Four-rung product ladder (`TRUTH.md` §2, §6.15)
@@ -18,7 +18,9 @@ Every product page places itself cleanly on one ladder and uses honest stage lab
 3. **Done for you: Managed agent teams on Cloudflare.** Isolated customer tenants built on Workers for Platforms with hard spend caps and a Kernel receipt on every outcome. Fixed scope with setup fee plus monthly fee set by Frank (including the €4,500 ex VAT 10-day Foundry ramp approved 2026-12-22 in `SI#547`, with open reconciliation against `TRUTH.md` §6.15, the `#556` invented-scenario ban, and the `ACAD#142` Founder's Circle band; no checkout live yet and nothing billed hourly).
 4. **Founder collaborators: application-only circle.** At most **3** founder-led companies at a time (ruled 2026-11-29). Default economics are a Frank-set fee plus small upside (equity or success share). Agents deliver on the tenant platform; Frank appears at a fixed monthly decision block plus a quarterly deep session. Every collaboration emits reusable product artifacts.
 
-**Host compatibility note:** BYOK coding agents include Claude Code, Codex, Cursor, Gemini CLI, and Antigravity. Foundry compiles **5** package targets (`claude`, `codex`, `chatgpt`, `grok`, `antigravity`; not Cursor), and only Claude Code receives native agent files.
+**Host compatibility note:** BYOK coding agents covered in positioning include Claude Code, Codex, Cursor, Gemini CLI, Antigravity, OpenCode, Hermes, and Grok. Foundry compiles **5** package targets (`claude`, `codex`, `chatgpt`, `grok`, `antigravity`; not Cursor), and only Claude Code receives native agent files.
+
+**Explicit AI discovery note:** Lead Offer and Category headlines with explicit AI search terms (`multi-agent orchestration`, `AI coding agents`, `cross-vendor AI verification`). Keep deeper Intelligence philosophy and any institutional cultural identity (`Visionaries`) strictly on About, manifesto, and community-ethos surfaces, never as a buyer ICP.
 
 Three-host web architecture:
 - **`starlightintelligence.ai`:** Product, commercial front door, and demand capture.

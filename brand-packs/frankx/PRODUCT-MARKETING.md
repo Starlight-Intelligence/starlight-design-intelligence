@@ -28,6 +28,7 @@
 ## 5. Required Technical Vocabulary (Use Real Words)
 
 - Agent architecture, evals (`promptfoo`), tool calling, context engineering, orchestration, MCP, Next.js, Cloudflare Workers, measurable latency/cost/quality, real build logs.
+- **Explicit AI discovery rule:** Category and Offer lines name AI explicitly (`AI architect`, `AI agent systems`, `evaluated AI prompts`). Keep deeper belief/visionary language on essays, About pages, and music context.
 
 ## 6. Hard Bans (From `TASTE_FEEDBACK_LEDGER.jsonl`)
 
