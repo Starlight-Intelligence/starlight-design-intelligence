@@ -1,0 +1,26 @@
+diff --git a/src/report-cache.mjs b/src/report-cache.mjs
+--- a/src/report-cache.mjs
++++ b/src/report-cache.mjs
+@@ -1,12 +1,34 @@
+ import { fetchReport } from './reports.mjs';
+
+-export async function getReport(user, month) {
+-  return fetchReport(user.id, month);
+-}
++const TTL_MS = 5 * 60 * 1000;
++const cache = new Map();
++
++export async function getReport(user, month) {
++  const key = `report:${month}`;
++  const hit = cache.get(key);
++  if (hit && Date.now() - hit.at < TTL_MS) return hit.value;
++  const value = await fetchReport(user.id, month);
++  cache.set(key, { value, at: Date.now() });
++  return value;
++}
++
++export function clearExpired() {
++  for (const [key, entry] of cache) {
++    if (Date.now() - entry.at >= TTL_MS) cache.delete(key);
++  }
++}

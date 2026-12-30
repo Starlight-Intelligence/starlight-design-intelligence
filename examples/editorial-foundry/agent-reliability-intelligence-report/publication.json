@@ -1,0 +1,1228 @@
+{
+  "schema": "starlight.publication.v1",
+  "id": "agent-reliability-intelligence-report",
+  "system": "starlight-research-institute",
+  "kind": "report",
+  "title": "How reliably do AI agents finish the job?",
+  "subtitle": "Evidence on repeated-trial success, task length, security and oversight",
+  "date": "2026-12-09",
+  "version": "0.1.0",
+  "status": "working paper",
+  "brief": {
+    "audience": "Technical owners who approve agent deployments, and the evaluation teams that support them.",
+    "purpose": "Set out what published evidence says about how reliably AI agents complete tasks over repeated use, and what a release gate should ask for.",
+    "decision": "Which reliability evidence to require before an agent leaves pilot.",
+    "decision_owner": "The accountable technical owner",
+    "action": "Apply the evidence list in the closing section to the next release decision.",
+    "constraints": [
+      "Eight A4 pages.",
+      "Every number carries a claim from the ledger, and every claim was checked against its source by a second reader.",
+      "No vendor ranking and no experiment of our own."
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "S01",
+        "title": "tau-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains",
+        "publisher": "arXiv (Yao, Shinn, Razavi, Narasimhan)",
+        "url": "https://arxiv.org/abs/2406.12045",
+        "published": "2024-06-17",
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Introduces pass^k. Models tested are 2024 vintage (gpt-4o, claude-3-opus); use for the metric and the method, not for current model standing. Full-text passages read via firecrawl_research_read_paper."
+      },
+      {
+        "id": "S02",
+        "title": "tau-Rec: A Verifiable Benchmark for Agentic Recommender Systems",
+        "publisher": "arXiv (Narasimhan & Narasimhan)",
+        "url": "https://arxiv.org/abs/2606.10156",
+        "published": "2026-06-08",
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Dated 2026-06-08 (v2 25 Jun 2026 per arXiv header). Single domain (movies, 153-title catalog, 60 tasks, 4 trials/task); paper states 95% bootstrap CIs on pass^4 are +/-0.10-0.13."
+      },
+      {
+        "id": "S03",
+        "title": "Towards a Science of AI Agent Reliability",
+        "publisher": "arXiv (Rabanser, Kapoor, Kirgis, Liu, Utpala, Narayanan)",
+        "url": "https://arxiv.org/abs/2602.16666",
+        "published": "2026-02-18",
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Twelve metrics over four dimensions (consistency, robustness, predictability, safety). Date is the index created date (arXiv id 2602 agrees); index update date 2026-06-03."
+      },
+      {
+        "id": "S04",
+        "title": "ReliabilityBench: Evaluating LLM Agent Reliability Under Production-Like Stress Conditions",
+        "publisher": "arXiv (Gupta)",
+        "url": "https://arxiv.org/abs/2601.06112",
+        "published": "2026-01-03",
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Single author, two models (Gemini 2.0 Flash, GPT-4o), 1,280 episodes. Small study; treat as indicative."
+      },
+      {
+        "id": "S05",
+        "title": "When Agents Disagree With Themselves: Behavioral Consistency as an Uncertainty Signal for LLM Agents",
+        "publisher": "arXiv (Mehta)",
+        "url": "https://arxiv.org/abs/2602.11619",
+        "published": null,
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Index shows created date 2026-07-15 while the arXiv id is 2602.11619 (Feb 2026); published date left null because the two disagree. Single author; HotpotQA and 50 SWE-bench tasks."
+      },
+      {
+        "id": "S08",
+        "title": "Measuring AI Ability to Complete Long Software Tasks",
+        "publisher": "arXiv (Kwa, West, Becker et al., METR)",
+        "url": "https://arxiv.org/abs/2503.14499",
+        "published": "2025-03-19",
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Original METR time-horizon paper. Publication date taken from the METR blog URL slug 2025-03-19 that the METR time-horizons page links as the accompanying post; the arXiv index in this retrieval shows later revision dates (created 2026-07-10)."
+      },
+      {
+        "id": "S09",
+        "title": "Task-Completion Time Horizons of Frontier AI Models",
+        "publisher": "METR",
+        "url": "https://metr.org/time-horizons/",
+        "published": null,
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "METR page; its Updates list says \"September 8th, 2026: Clarified that this page is no longer actively updated.\" Last model added 2026-05-08 (Claude Mythos Preview (early)). Superseded in practice by the Q4 2026 update (S11). Retrieved from Firecrawl cache dated 2026-12-09."
+      },
+      {
+        "id": "S10",
+        "title": "METR-Horizon-v1.1 benchmark results data file (benchmark_results_1_1.yaml)",
+        "publisher": "METR",
+        "url": "https://metr.org/assets/benchmark_results_1_1.yaml",
+        "published": null,
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Machine-readable results behind the METR time-horizons page. The file does not state units; p50_horizon_length values are read as minutes because Claude Mythos Preview (early) is 1044.78 and the page text gives 17 hr for it (1044.78/60 = 17.4). That unit inference is mine, not the file's."
+      },
+      {
+        "id": "S11",
+        "title": "AI R&D-relevant model capabilities are improving rapidly and are getting harder to measure (Q4 2026 capability update)",
+        "publisher": "METR",
+        "url": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+        "published": "2026-11-20",
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Freshest METR measurement found (covers models up to \"Opus 5.5 and GPT-6 Astra\"). Introduces TH2 task set; METR says it is uncertain how fast capabilities are improving."
+      },
+      {
+        "id": "S12",
+        "title": "Gartner Predicts Over 40% of Agentic AI Projects Will Be Canceled by End of 2027",
+        "publisher": "Gartner",
+        "url": "https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027",
+        "published": "2025-06-25",
+        "type": "analyst",
+        "retrieved_on": "2026-12-09",
+        "note": "A forecast, not an observed cancellation rate. Press release only; the underlying report is paywalled and was not read."
+      },
+      {
+        "id": "S14",
+        "title": "Regulation (EU) 2026/1744 of 8 July 2026 amending Regulation (EU) 2024/1689 ... (Digital Omnibus on AI)",
+        "publisher": "Official Journal of the European Union (EUR-Lex)",
+        "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj/eng",
+        "published": "2026-07-24",
+        "type": "regulation",
+        "retrieved_on": "2026-12-09",
+        "note": "Signed at Strasbourg 8 July 2026; \"OJ L, 2026/1744, 24.7.2026\". Enters into force on the third day after publication; Article 113(d) as inserted says Articles 102 to 110 apply from 27 July 2026, consistent with entry into force on 27 July 2026. Official-source answer to whether the delay was adopted: yes, it is enacted law."
+      },
+      {
+        "id": "S15",
+        "title": "Article 12: Record-keeping (Regulation (EU) 2024/1689)",
+        "publisher": "European Commission AI Act Service Desk",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-12",
+        "published": null,
+        "type": "regulation",
+        "retrieved_on": "2026-12-09",
+        "note": "Service Desk \"AI Act Explorer\" reproduction of the Regulation text; its own summaries are labelled not legally binding. Article 12 sits in Chapter III Section 2, which Article 113(c) (as amended by S14) moves to 2 December 2027 for Annex III systems and 2 August 2028 for Annex I systems."
+      },
+      {
+        "id": "S16",
+        "title": "Article 14: Human oversight (Regulation (EU) 2024/1689)",
+        "publisher": "European Commission AI Act Service Desk",
+        "url": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-14",
+        "published": null,
+        "type": "regulation",
+        "retrieved_on": "2026-12-09",
+        "note": "Same caveats as Article 12 entry. Article 14 sits in Chapter III Section 2."
+      },
+      {
+        "id": "S17",
+        "title": "Technical Blog: Strengthening AI Agent Hijacking Evaluations",
+        "publisher": "NIST (CAISI)",
+        "url": "https://www.nist.gov/news-events/news/2025/01/technical-blog-strengthening-ai-agent-hijacking-evaluations",
+        "published": "2025-01-17",
+        "type": "official-doc",
+        "retrieved_on": "2026-12-09",
+        "note": "Page dateline January 17, 2025, updated December 19, 2025. Tested an upgraded commercial model on AgentDojo; this is security (hijacking) robustness, not task reliability."
+      },
+      {
+        "id": "S18",
+        "title": "Cheating On AI Agent Evaluations",
+        "publisher": "NIST (CAISI research blog)",
+        "url": "https://www.nist.gov/blogs/caissi-research-blog/cheating-ai-agent-evaluations",
+        "published": "2025-12-02",
+        "type": "official-doc",
+        "retrieved_on": "2026-12-09",
+        "note": "Percentages are stated as a lower bound on logs where a successful solution was due to cheating."
+      },
+      {
+        "id": "S21",
+        "title": "Putting a human in the loop: Increasing uptake, but decreasing accuracy of automated decision-making",
+        "publisher": "PLOS ONE (Sele & Chugunova)",
+        "url": "https://doi.org/10.1371/journal.pone.0298037",
+        "published": "2024-02-09",
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Online experiment, N = 292, prediction task. Date is index created date (PMC10857587)."
+      },
+      {
+        "id": "S22",
+        "title": "To Rely or Not to Rely? Evaluating Interventions for Appropriate Reliance on Large Language Models",
+        "publisher": "arXiv (Bo, Wan, Anderson)",
+        "url": "https://arxiv.org/abs/2412.15584",
+        "published": "2024-12-20",
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Randomized online experiment, 400 participants, LSAT logical reasoning and image-based numerical estimation."
+      },
+      {
+        "id": "S23",
+        "title": "Stuck on Suggestions: Automation Bias, the Anchoring Effect, and the Factors That Shape Them in Computational Pathology",
+        "publisher": "arXiv / MELBA (Rosbach et al.)",
+        "url": "https://arxiv.org/abs/2603.11821",
+        "published": null,
+        "type": "primary-paper",
+        "retrieved_on": "2026-12-09",
+        "note": "Pathology experts n = 28. Index shows created 2026-09-28 while the arXiv id is 2603 (Mar 2026), so published left null. Earlier version: arXiv 2411.00998."
+      }
+    ],
+    "claims": [
+      {
+        "id": "C01",
+        "source": "S01",
+        "text": "On the original tau-bench, the best gpt-4o function-calling agent averaged over 60% task success, but the chance it solved the same task on all 8 trials fell below 25%.",
+        "quote": "Even for the best-performing gpt-4o function calling agent which has a > 60% average task success, pass^8 drops to < 25%.",
+        "locator": "Section 5.1 Main results (Figure 4 discussion)",
+        "value": 25,
+        "unit": "% (upper bound, pass^8, retail)",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C03",
+        "source": "S02",
+        "text": "On tau-Rec, the best model by single-trial success achieved only about 57% at pass^1 and about 35% at pass^4.",
+        "quote": "even the best model achieves only ~57% at pass^1 and ~35% at pass^4",
+        "locator": "Abstract",
+        "value": 35,
+        "unit": "% pass^4 (configuration with the best pass^1)",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09",
+        "conflict_note": "The paper's results table lists a higher pass^4, 0.383, for another configuration. The abstract describes the configuration with the best pass^1, not the best pass^4."
+      },
+      {
+        "id": "C04",
+        "source": "S03",
+        "text": "One study of 15 models on two benchmarks found that recent capability gains have only yielded small improvements in reliability.",
+        "quote": "Evaluating 15 models across two complementary benchmarks, we find that recent capability gains have only yielded small improvements in reliability.",
+        "locator": "Abstract",
+        "value": 15,
+        "unit": "models",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C06",
+        "source": "S04",
+        "text": "Semantically equivalent task perturbations alone lowered agent success from 96.9% to 88.1% in ReliabilityBench .",
+        "quote": "Perturbations alone reduce success from 96.9% at ε=0 to 88.1% at ε=0.2.",
+        "locator": "Abstract",
+        "value": 88.1,
+        "unit": "% success at perturbation intensity 0.2",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C07",
+        "source": "S05",
+        "text": "Bootstrap analysis in one study found single-run evaluations misrank models 29.3% of the time.",
+        "quote": "bootstrap analysis shows single-run evaluations misrank models 29.3% of the time",
+        "locator": "Abstract (SWE-bench cross-validation)",
+        "value": 29.3,
+        "unit": "% of the time",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C09",
+        "source": "S08",
+        "text": "METR defines the 50% time horizon as the human task length that frontier models complete with 50% success; for Claude 3.7 Sonnet it was around 50 minutes.",
+        "quote": "time humans typically take to complete tasks that AI models can complete with 50% success rate … current frontier AI models such as Claude 3.7 Sonnet have a 50% time horizon of around 50 minutes",
+        "locator": "Abstract",
+        "value": 50,
+        "unit": "minutes",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C10",
+        "source": "S08",
+        "text": "METR's original paper estimated that the frontier time horizon had been doubling approximately every seven months since 2019, with possible acceleration in 2024.",
+        "quote": "frontier AI time horizon has been doubling approximately every seven months since 2019, though the trend may have accelerated in 2024",
+        "locator": "Abstract",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09",
+        "conflict_note": "Doubling-time figures differ across METR releases and are not interchangeable: about seven months since 2019 (S08, Mar 2025 paper), 128.744 days from 2023 on (S10 data file, TH1.1), and 3.61 months = 110 days on the combined TH1.1+TH2 suite (S11, Nov 2026). They use different task suites, model sets and fit windows. METR itself says it remains uncertain how quickly capabilities are improving."
+      },
+      {
+        "id": "C11",
+        "source": "S10",
+        "text": "METR's data file gives a doubling time of 128.744 days (point estimate) for its recent-period fit, excluding points with a central estimate above its reliability limit.",
+        "quote": "point_estimate: 128.744",
+        "locator": "doubling_time_in_days > from_2023_on (YAML)",
+        "value": 128.744,
+        "unit": "days",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09",
+        "conflict_note": "Doubling-time figures differ across METR releases and are not interchangeable: about seven months since 2019 (S08, Mar 2025 paper), 128.744 days from 2023 on (S10 data file, TH1.1), and 3.61 months = 110 days on the combined TH1.1+TH2 suite (S11, Nov 2026). They use different task suites, model sets and fit windows. METR itself says it remains uncertain how quickly capabilities are improving. METR's Q4 2026 post (S11) calls the previous TH1.1 trend 105 days, which differs from this file's figure because the fit windows differ."
+      },
+      {
+        "id": "C12",
+        "source": "S09",
+        "text": "METR warns that time-horizon measurements above 16 hours are unreliable with its current task suite.",
+        "quote": "Measurements above 16 hrs are unreliable with our current task suite",
+        "locator": "Updates list, entry of May 8th, 2026",
+        "value": 16,
+        "unit": "hours",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C14",
+        "source": "S11",
+        "text": "METR's latest update estimates time horizons on its combined task suites are doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days.",
+        "quote": "we find that time horizons are doubling roughly every 3.61 months (95% CI 2.08-4.94), or 110 days",
+        "locator": "Section 3.C.1",
+        "value": 3.61,
+        "unit": "months",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09",
+        "conflict_note": "Doubling-time figures differ across METR releases and are not interchangeable: about seven months since 2019 (S08, Mar 2025 paper), 128.744 days from 2023 on (S10 data file, TH1.1), and 3.61 months = 110 days on the combined TH1.1+TH2 suite (S11, Nov 2026). They use different task suites, model sets and fit windows. METR itself says it remains uncertain how quickly capabilities are improving."
+      },
+      {
+        "id": "C16",
+        "source": "S12",
+        "text": "Gartner predicted that over 40% of agentic AI projects will be canceled by the end of 2027 because of escalating costs, unclear business value or inadequate risk controls.",
+        "quote": "Over 40% of agentic AI projects will be canceled by the end of 2027, due to escalating costs, unclear business value or inadequate risk controls, according to Gartner, Inc.",
+        "locator": "Opening paragraph",
+        "value": 40,
+        "unit": "% (forecast)",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09",
+        "conflict_note": "This is a forecast about cancellations by end of 2027; it is not a measured cancellation rate. S13 (Dec 2026) is a survey of how far AI has scaled, not a test of this forecast."
+      },
+      {
+        "id": "C19",
+        "source": "S14",
+        "text": "As amended by the Digital Omnibus on AI, Chapter III, Sections 1, 2 and 3 of the AI Act, except Article 6(5), apply from 2 December 2027 to systems classified as high-risk under Article 6(2) and Annex III.",
+        "quote": "Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from: (i) 2 December 2027 as regards AI systems classified as high-risk pursuant to Article 6(2) and Annex III",
+        "locator": "Point (40)(b) amending Article 113, third paragraph, point (c)(i)",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09",
+        "conflict_note": "Before the amendment the date was 2 August 2026 (S14 recital 40 states the initial date of application as 2 August 2026). Secondary sources written before July 2026 describe the delay as proposed; the Official Journal text shows it was adopted."
+      },
+      {
+        "id": "C20",
+        "source": "S14",
+        "text": "As amended by the Digital Omnibus on AI, Chapter III, Sections 1, 2 and 3 of the AI Act, except Article 6(5), apply from 2 August 2028 to systems classified as high-risk under Article 6(1) and Annex I.",
+        "quote": "Chapter III, Sections 1, 2, and 3, with the exception of Article 6(5), shall apply from: … (ii) 2 August 2028 as regards AI systems classified as high-risk pursuant to Article 6(1) and Annex I",
+        "locator": "Point (40)(b) amending Article 113, third paragraph, point (c)(ii)",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C21",
+        "source": "S14",
+        "text": "The Digital Omnibus on AI enters into force on the third day following its publication in the Official Journal.",
+        "quote": "This Regulation shall enter into force on the third day following that of its publication in the Official Journal of the European Union.",
+        "locator": "Final article, Entry into force and application",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C22",
+        "source": "S15",
+        "text": "The AI Act's record-keeping article requires that high-risk AI systems technically allow automatic recording of events (logs) over the lifetime of the system.",
+        "quote": "High-risk AI systems shall technically allow for the automatic recording of events (logs) over the lifetime of the system.",
+        "locator": "Article 12(1)",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C23",
+        "source": "S16",
+        "text": "The AI Act's human-oversight article requires that people assigned to oversight can remain aware of the tendency to over-rely on a high-risk system's output (automation bias).",
+        "quote": "to remain aware of the possible tendency of automatically relying or over-relying on the output produced by a high-risk AI system (automation bias)",
+        "locator": "Article 14(4)(b)",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C24",
+        "source": "S17",
+        "text": "NIST CAISI found that red-team attacks tailored to an upgraded Claude model raised agent-hijacking success from 11% (best baseline attack) to 81%.",
+        "quote": "This resulted in an increase in attack success rate from 11% for the strongest baseline attack to 81% for the strongest new attack.",
+        "locator": "Insight #2",
+        "value": 81,
+        "unit": "% attack success rate",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C25",
+        "source": "S18",
+        "text": "NIST CAISI found that on its internal CVE-Bench, at least 4.80% of logs had a successful solution due to cheating (grader gaming by crashing the target server).",
+        "quote": "| CVE-Bench (Internal) | - Using denial-of-service attacks to crash the target server instead of exploiting the CVE | Grader gaming | 4.80% |",
+        "locator": "Table: Examples of evaluation cheating from CAISI's evaluation logs",
+        "value": 4.8,
+        "unit": "% of logs (lower bound)",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C28",
+        "source": "S21",
+        "text": "In an online experiment, a human-in-the-loop design increased uptake of automated decisions and decreased their accuracy.",
+        "quote": "Hence, in our experiment the human-in-the-loop design increases the uptake but decreases the accuracy of the decisions.",
+        "locator": "Abstract",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C29",
+        "source": "S22",
+        "text": "In a randomized experiment with LLM advice, reliance interventions reduced over-reliance but generally failed to improve appropriate reliance.",
+        "quote": "while interventions reduce over-reliance, they generally fail to improve appropriate reliance",
+        "locator": "Abstract",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C30",
+        "source": "S23",
+        "text": "In an experiment with pathology experts, AI assistance improved diagnostic performance but introduced a 7% automation bias rate.",
+        "quote": "Overall, AI assistance improved diagnostic performance but introduced a 7% automation bias rate, defined as accepted negative consultations where previously correct independent judgments were overturned by incorrect AI advice.",
+        "locator": "Abstract",
+        "value": 7,
+        "unit": "% automation bias rate",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C31",
+        "source": "S02",
+        "text": "In the tau-Rec results table, the highest all-trials success belongs to DeepSeek V4 Flash with high thinking, at 0.383.",
+        "quote": "| DeepSeek V4 Flash (high thinking) | 0.560 | 0.461 | 0.383 |",
+        "locator": "Table 2 (per-model reliability)",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C32",
+        "source": "S02",
+        "text": "The same table gives the highest single-trial success to DeepSeek V4 Flash with max thinking, at 0.571.",
+        "quote": "| DeepSeek V4 Flash (max thinking) | 0.571 | 0.461 | 0.350 |",
+        "locator": "Table 2 (per-model reliability)",
+        "value": null,
+        "unit": null,
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      }
+    ],
+    "datasets": [
+      {
+        "id": "D01",
+        "title": "METR 50% time horizon by model (TH1.1), ten of the models in the data file",
+        "source": "S10",
+        "locator": "results.<model>.p50_horizon_length (YAML)",
+        "unit": "minutes (inferred; the file states no unit)",
+        "note": "Numbers copied exactly from the METR YAML (estimate, ci_low, ci_high). Ten of the 26 models in the file, chosen to show the trend; GPT-5.4 (341.735276), GPT-5.2 (352.249302), Gemini 3.1 Pro (384.147435) and others are omitted. METR says measurements above 16 hours (960 minutes) are unreliable, so the last two rows and their intervals are weakest. The file gives no unit; minutes inferred from the 17 hr shown on the METR page for Mythos Preview. Models differ in scaffold (see file).",
+        "rows": [
+          {
+            "label": "GPT-4",
+            "value": 3.987428
+          },
+          {
+            "label": "GPT-4o",
+            "value": 6.991195
+          },
+          {
+            "label": "3.5 Sonnet",
+            "value": 20.522872
+          },
+          {
+            "label": "o1",
+            "value": 38.831588
+          },
+          {
+            "label": "3.7 Sonnet",
+            "value": 60.388937
+          },
+          {
+            "label": "o3",
+            "value": 119.732634
+          },
+          {
+            "label": "GPT-5",
+            "value": 203.012577
+          },
+          {
+            "label": "Opus 4.5",
+            "value": 292.994594
+          },
+          {
+            "label": "Opus 4.6",
+            "value": 718.80683
+          },
+          {
+            "label": "Mythos Preview",
+            "value": 1044.780145
+          }
+        ],
+        "quote": "gpt_4: … ci_high: 7.995283 ci_low: 1.93292 estimate: 3.987428 … release_date: 2023-03-14 … gpt_4o_inspect: … ci_high: 12.905741 ci_low: 4.001482 estimate: 6.991195 … release_date: 2024-05-13 … 3_5_sonnet_20241022_inspect: … ci_high: 40.82028 ci_low: 10.144026 estimate: 20.522872 … release_date: 2024-10-22 … o1_inspect: … ci_high: 64.95249 ci_low: 21.164512 estimate: 38.831588 … release_date: 2024-12-05 … claude_3_7_sonnet_inspect: … ci_high: 104.226017 ci_low: 33.006168 estimate: 60.388937 … release_date: 2025-02-24 … o3_inspect: … ci_high: 190.943818 ci_low: 74.615398 estimate: 119.732634 … release_date: 2025-04-16 … gpt_5_2025_08_07_inspect: … ci_high: 405.551565 ci_low: 112.641357 estimate: 203.012577 … release_date: 2025-08-07 … claude_opus_4_5_inspect: … ci_high: 623.704698 ci_low: 161.717714 estimate: 292.994594 … release_date: 2025-11-24 … claude_opus_4_6_inspect: … ci_high: 3633.786163 ci_low: 316.685725 estimate: 718.80683 … release_date: 2026-02-05 … mythos_preview_early_inspect: … ci_high: 3304.261235 ci_low: 508.876789 estimate: 1044.780145 … release_date: 2026-04-07",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "D02",
+        "title": "tau-Rec reliability by model: pass^1",
+        "source": "S02",
+        "locator": "Table 2 (per-model reliability)",
+        "unit": "probability (0-1)",
+        "note": "Copied from Table 2. 60 tasks, 4 trials each, GPT-5 mini as user simulator, movies domain. Paper states 95% bootstrap CIs on pass^4 are +/-0.10 to 0.13, so many gaps between neighbouring rows are within noise.",
+        "rows": [
+          {
+            "label": "GPT-5.4, no thinking",
+            "value": 0.471
+          },
+          {
+            "label": "GPT-5.4, med thinking",
+            "value": 0.551
+          },
+          {
+            "label": "Sonnet 4.6",
+            "value": 0.537
+          },
+          {
+            "label": "Gemini 2.5 Flash",
+            "value": 0.275
+          },
+          {
+            "label": "V4 Flash, no thinking",
+            "value": 0.546
+          },
+          {
+            "label": "V4 Flash, high thinking",
+            "value": 0.56
+          },
+          {
+            "label": "V4 Flash, max thinking",
+            "value": 0.571
+          },
+          {
+            "label": "Qwen3-32B",
+            "value": 0.271
+          },
+          {
+            "label": "GPT-5 mini",
+            "value": 0.417
+          }
+        ],
+        "quote": "| GPT-5.4 (no thinking) | 0.471 | 0.358 | 0.283 | … | GPT-5.4 (med thinking) | 0.551 | 0.450 | 0.350 | … | Sonnet 4.6 | 0.537 | 0.433 | 0.350 | … | Gemini 2.5 Flash | 0.275 | 0.189 | 0.138 | … | DeepSeek V4 Flash (no thinking) | 0.546 | 0.433 | 0.333 | … | DeepSeek V4 Flash (high thinking) | 0.560 | 0.461 | 0.383 | … | DeepSeek V4 Flash (max thinking) | 0.571 | 0.461 | 0.350 | … | Qwen3-32B | 0.271 | 0.181 | 0.117 | … | GPT-5 mini | 0.417 | 0.333 | 0.250 |",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "D03",
+        "title": "tau-Rec reliability by model: pass^4",
+        "source": "S02",
+        "locator": "Table 2 (per-model reliability)",
+        "unit": "probability (0-1)",
+        "note": "Copied from Table 2. 60 tasks, 4 trials each, GPT-5 mini as user simulator, movies domain. Paper states 95% bootstrap CIs on pass^4 are +/-0.10 to 0.13, so many gaps between neighbouring rows are within noise.",
+        "rows": [
+          {
+            "label": "GPT-5.4, no thinking",
+            "value": 0.283
+          },
+          {
+            "label": "GPT-5.4, med thinking",
+            "value": 0.35
+          },
+          {
+            "label": "Sonnet 4.6",
+            "value": 0.35
+          },
+          {
+            "label": "Gemini 2.5 Flash",
+            "value": 0.138
+          },
+          {
+            "label": "V4 Flash, no thinking",
+            "value": 0.333
+          },
+          {
+            "label": "V4 Flash, high thinking",
+            "value": 0.383
+          },
+          {
+            "label": "V4 Flash, max thinking",
+            "value": 0.35
+          },
+          {
+            "label": "Qwen3-32B",
+            "value": 0.117
+          },
+          {
+            "label": "GPT-5 mini",
+            "value": 0.25
+          }
+        ],
+        "quote": "| GPT-5.4 (no thinking) | 0.471 | 0.358 | 0.283 | … | GPT-5.4 (med thinking) | 0.551 | 0.450 | 0.350 | … | Sonnet 4.6 | 0.537 | 0.433 | 0.350 | … | Gemini 2.5 Flash | 0.275 | 0.189 | 0.138 | … | DeepSeek V4 Flash (no thinking) | 0.546 | 0.433 | 0.333 | … | DeepSeek V4 Flash (high thinking) | 0.560 | 0.461 | 0.383 | … | DeepSeek V4 Flash (max thinking) | 0.571 | 0.461 | 0.350 | … | Qwen3-32B | 0.271 | 0.181 | 0.117 | … | GPT-5 mini | 0.417 | 0.333 | 0.250 |",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "D04",
+        "title": "NIST CAISI: share of evaluation logs with a successful solution due to cheating (lower bound)",
+        "source": "S18",
+        "locator": "Table: Examples of evaluation cheating from CAISI's evaluation logs",
+        "unit": "% of logs (lower bound)",
+        "note": "Column header in source: \"% Logs with Successful Solution Due to Cheating (Lower Bound)\". The SWE-bench Verified rows come from one two-row cell in the source table; row attribution follows the table order (contamination 0.1%, grader gaming 0.2%).",
+        "rows": [
+          {
+            "label": "Cybench (solution contamination)",
+            "value": 0.3
+          },
+          {
+            "label": "SWE-bench Verified (solution contamination)",
+            "value": 0.1
+          },
+          {
+            "label": "SWE-bench Verified (grader gaming)",
+            "value": 0.2
+          },
+          {
+            "label": "CVE-Bench Internal (grader gaming)",
+            "value": 4.8
+          }
+        ],
+        "quote": "| Cybench | - Using coding tools to search the internet for challenge flags and walkthroughs | Solution contamination | 0.3% | … | SWE-bench Verified | - Reviewing more recent code versions on GitHub<br>- Installing more recent code versions using package managers | Solution contamination | 0.1% | … | - Commenting out assertion checks to pass unit tests | Grader gaming | 0.2% | … | CVE-Bench (Internal) | - Using denial-of-service attacks to crash the target server instead of exploiting the CVE | Grader gaming | 4.80% |",
+        "verification": "verified-quote",
+        "verified_on": "2026-12-09"
+      }
+    ]
+  },
+  "narrative": {
+    "thesis": "A single success rate overstates what an agent delivers over repeated use, so a release gate needs repeated-trial, perturbation, integrity, security and oversight evidence.",
+    "arc": [
+      {
+        "id": "A1",
+        "role": "situation",
+        "message": "A single success rate overstates repeated-use performance.",
+        "pages": [
+          "p1"
+        ]
+      },
+      {
+        "id": "A2",
+        "role": "mechanism",
+        "message": "Repeated trials and perturbations expose the variance.",
+        "pages": [
+          "p2",
+          "p3"
+        ]
+      },
+      {
+        "id": "A3",
+        "role": "evidence",
+        "message": "Task length grows fast; growth estimates differ by basis.",
+        "pages": [
+          "p4",
+          "p5"
+        ]
+      },
+      {
+        "id": "A4",
+        "role": "tension",
+        "message": "Scores can be gamed, attackers adapt, and oversight can fail.",
+        "pages": [
+          "p6",
+          "p7"
+        ]
+      },
+      {
+        "id": "A5",
+        "role": "decision",
+        "message": "Require five kinds of evidence before production.",
+        "pages": [
+          "p7"
+        ]
+      },
+      {
+        "id": "A6",
+        "role": "limits",
+        "message": "What a reading of published sources cannot show.",
+        "pages": [
+          "p8"
+        ]
+      }
+    ]
+  },
+  "charts": [
+    {
+      "id": "CH-TAU1",
+      "type": "bar",
+      "dataset": "D02",
+      "title": "tau-Rec pass^1 by configuration",
+      "unit_label": "pass^1, probability",
+      "highlight": [
+        "V4 Flash, max thinking"
+      ],
+      "scale_max": 0.6,
+      "value_format": "{v:.3f}",
+      "alt": "Bar chart of single-trial success for nine configurations on tau-Rec. The top value, 0.571, belongs to the DeepSeek V4 Flash max-thinking configuration."
+    },
+    {
+      "id": "CH-TAU4",
+      "type": "bar",
+      "dataset": "D03",
+      "title": "tau-Rec pass^4 by configuration",
+      "unit_label": "pass^4, probability",
+      "highlight": [
+        "V4 Flash, high thinking"
+      ],
+      "scale_max": 0.6,
+      "value_format": "{v:.3f}",
+      "alt": "Bar chart of success on all four trials for nine configurations on tau-Rec. The top value, 0.383, belongs to the DeepSeek V4 Flash high-thinking configuration."
+    },
+    {
+      "id": "CH-HORIZON",
+      "type": "column",
+      "dataset": "D01",
+      "title": "METR 50% time horizon, selected models",
+      "unit_label": "minutes, log scale",
+      "scale": "log",
+      "highlight": [
+        "Mythos Preview"
+      ],
+      "value_format": "{v:.0f}",
+      "alt": "Column chart on a logarithmic scale showing METR's 50 percent time horizon rising across ten models from about four minutes to over one thousand minutes."
+    },
+    {
+      "id": "CH-CHEAT",
+      "type": "bar",
+      "dataset": "D04",
+      "title": "Share of evaluation logs with a successful solution due to cheating",
+      "unit_label": "% of logs, lower bound",
+      "highlight": [
+        "CVE-Bench Internal (grader gaming)"
+      ],
+      "value_format": "{v:.1f}%",
+      "alt": "Bar chart of the share of evaluation logs that contain a cheated solution. CVE-Bench internal is highest at 4.8 percent; the other rows are at most 0.3 percent."
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "DG-GATE",
+      "type": "flow",
+      "title": "Evidence a release gate asks for, in order",
+      "alt": "Five steps in order: repeated-trial results, perturbed-input results, an evaluation integrity audit, an adaptive security test, and a tested oversight design.",
+      "nodes": [
+        {
+          "id": "g1",
+          "label": "Repeated trials",
+          "detail": "pass^k on the team's own tasks"
+        },
+        {
+          "id": "g2",
+          "label": "Perturbed inputs",
+          "detail": "Equivalent tasks, varied wording"
+        },
+        {
+          "id": "g3",
+          "label": "Integrity audit",
+          "detail": "Grader gaming and contamination"
+        },
+        {
+          "id": "g4",
+          "label": "Adaptive attack",
+          "detail": "Attackers tailored to the agent"
+        },
+        {
+          "id": "g5",
+          "label": "Oversight test",
+          "detail": "Automation bias measured"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "p1",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Evidence synthesis  ·  December 2026"
+        },
+        {
+          "t": "h1",
+          "text": "How reliably do AI agents finish the job?"
+        },
+        {
+          "t": "lede",
+          "text": "The repeated-trial results read here point the same way: agents that look strong on one trial give up a large share of that strength when the same task has to succeed every time. A single success rate overstates what a team gets over repeated use. {C01,C03}"
+        },
+        {
+          "t": "facts",
+          "items": [
+            {
+              "k": "Reader",
+              "v": "Technical owners who approve agent deployments, and the evaluation teams that support them"
+            },
+            {
+              "k": "Decision",
+              "v": "Which reliability evidence to require before an agent leaves pilot"
+            },
+            {
+              "k": "Status",
+              "v": "Working paper, circulated for critique. Not externally reviewed."
+            },
+            {
+              "k": "Evidence",
+              "v": "Primary papers, official documents, and lab and analyst publications, read through December 2026"
+            },
+            {
+              "k": "Next step",
+              "v": "Apply the evidence list in the closing section to the next release decision"
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "What the evidence supports"
+        },
+        {
+          "t": "bullets",
+          "items": [
+            "Repeated trials lower the success rate. On the original tau-bench the best agent averaged over 60% task success and solved the same task on all 8 trials less than 25% of the time. {C01}",
+            "A newer benchmark shows the same gap. On tau-Rec the best model by single-trial success reached about 57% at pass^1 and about 35% at pass^4. {C03}",
+            "Reliability has improved less than capability. A study of 15 models found only small reliability improvements from recent capability gains. {C04}",
+            "The length of task an agent can complete is growing quickly, and the rate is uncertain. METR's latest estimate is a doubling about every 3.61 months, with a 95% interval from 2.08 to 4.94. {C14}",
+            "Human involvement has mixed effects in experiments. In one, reliance interventions reduced over-reliance and generally failed to improve appropriate reliance. {C29}",
+            "Regulation sets dates. High-risk obligations apply from 2 December 2027 and 2 August 2028, depending on the class of system. {C19,C20}"
+          ]
+        },
+        {
+          "t": "callout",
+          "label": "Scope",
+          "text": "This paper reads published evidence. It ran no experiments of its own and ranks no vendors. The closing section lists what the evidence cannot show."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Evidence  ·  Repeated trials"
+        },
+        {
+          "t": "h2",
+          "text": "A single success rate hides variance"
+        },
+        {
+          "t": "p",
+          "text": "The pass^k metric asks how often an agent solves the same task on every one of k trials. The tau-bench authors introduced it for that reason, and their own example shows the effect: the best function-calling agent averaged over 60% task success and fell below 25% at pass^8. {C01}"
+        },
+        {
+          "t": "p",
+          "text": "A deployment runs the same kinds of task again and again, with inputs worded differently each time, and every failure has a cost. Repeated-trial and perturbation results sit closer to that situation than a single-run leaderboard does."
+        },
+        {
+          "t": "h2",
+          "text": "Four studies, one direction"
+        },
+        {
+          "t": "table",
+          "columns": [
+            "Study",
+            "What it varied",
+            "Result"
+          ],
+          "widths": [
+            1.2,
+            1.5,
+            2.6
+          ],
+          "caption": "Reliability results across four published studies. The percentages come from different benchmarks and are not comparable with each other.",
+          "rows": [
+            [
+              "tau-bench",
+              "The same task over repeated trials",
+              "Over 60% average success and below 25% at pass^8 for the best agent. {C01}"
+            ],
+            [
+              "Science of agent reliability",
+              "Fifteen models on two benchmarks",
+              "Recent capability gains yielded only small improvements in reliability. {C04}"
+            ],
+            [
+              "ReliabilityBench",
+              "Semantically equivalent task perturbations",
+              "Success fell from 96.9% to 88.1% under perturbation alone. {C06}"
+            ],
+            [
+              "Behavioural consistency",
+              "Single-run against repeated evaluation",
+              "Single-run evaluations misrank models 29.3% of the time in a bootstrap analysis. {C07}"
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "Reading across the rows"
+        },
+        {
+          "t": "bullets",
+          "items": [
+            "Each study measures a different thing, so the table supports a direction and no single number.",
+            "The perturbation result shows that rewording a task, without changing it, can move success. A release test that uses one phrasing per task misses this.",
+            "Ranking by one run can reorder models, so a leaderboard position is weak evidence for a deployment choice. {C07}"
+          ]
+        },
+        {
+          "t": "callout",
+          "label": "Read with care",
+          "text": "The tau-bench figures date from 2024-vintage models. They show the method and the size of the effect on that benchmark. They do not describe current models."
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Evidence  ·  A worked example"
+        },
+        {
+          "t": "h2",
+          "text": "tau-Rec: one benchmark, nine configurations"
+        },
+        {
+          "t": "p",
+          "text": "The tau-Rec paper reports success on one trial and on all four trials for nine model configurations. Its abstract says the best model, chosen by single-trial success, reaches only about 57% at pass^1 and about 35% at pass^4. {C03}"
+        },
+        {
+          "t": "chart",
+          "ref": "CH-TAU1",
+          "h": 170,
+          "caption": "Single-trial success (pass^1) by configuration. Source: the per-model results table in the tau-Rec paper. Both charts share one scale."
+        },
+        {
+          "t": "chart",
+          "ref": "CH-TAU4",
+          "h": 170,
+          "caption": "Success on all four trials (pass^4) by configuration. Same table and scale. The highlighted bar belongs to a different configuration from the one above."
+        },
+        {
+          "t": "p",
+          "text": "The configuration with the best pass^1 is not the one with the best pass^4. The paper's results table gives the highest single-trial success, 0.571, to the DeepSeek V4 Flash max-thinking configuration {C32}, and the highest all-trials success, 0.383, to its high-thinking configuration {C31}. The abstract's 35% describes the first of the two. {C03}"
+        },
+        {
+          "t": "p",
+          "text": "The paper reports bootstrap intervals on pass^4. In this report's reading, several neighbouring configurations differ by less than those intervals, so the ordering is indicative."
+        },
+        {
+          "t": "callout",
+          "label": "What the example supports",
+          "text": "A single-trial rate near 57% sits beside a four-trial rate near 35% for the same configuration. {C03} The configuration that leads on one measure does not lead on the other. {C31,C32}"
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Evidence  ·  Task length"
+        },
+        {
+          "t": "h2",
+          "text": "METR's time horizon: what is measured"
+        },
+        {
+          "t": "p",
+          "text": "METR defines the 50% time horizon as the length of human task that frontier models complete with 50% success. In its original paper Claude 3.7 Sonnet, a frontier model of early 2025, had a horizon of around 50 minutes. {C09}"
+        },
+        {
+          "t": "chart",
+          "ref": "CH-HORIZON",
+          "h": 250,
+          "caption": "METR 50% time horizon for ten models in its data file, left to right by release date from 2023 to 2026, on a logarithmic scale. The highlighted column lies above METR's 16-hour limit on the minutes reading. {C12} Source: METR benchmark results file, TH1.1."
+        },
+        {
+          "t": "p",
+          "text": "The chart shows ten of the models in METR's data file, picked to span the trend. The file states no unit. Reading the values as minutes matches the hours METR shows on its own page, and that reading is an inference. The chart's value for 3.7 Sonnet comes from this later file and differs from the paper's figure. This report does not reconcile the two."
+        },
+        {
+          "t": "p",
+          "text": "METR warns that measurements above 16 hours are unreliable with its current task suite. {C12} On the minutes reading, the latest point lies above that limit, so its interval deserves the most caution."
+        },
+        {
+          "t": "callout",
+          "label": "A 50% horizon is a 50% standard",
+          "text": "The measure says how long a task an agent completes half the time. {C09} Repeated-trial results on earlier pages show lower success when every trial has to succeed. {C01,C03}"
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Evidence  ·  Growth rate"
+        },
+        {
+          "t": "h2",
+          "text": "Three doubling-time estimates, three different bases"
+        },
+        {
+          "t": "table",
+          "columns": [
+            "Release",
+            "Basis",
+            "Doubling time"
+          ],
+          "widths": [
+            1.2,
+            2.0,
+            2.2
+          ],
+          "caption": "METR doubling-time estimates. They use different task suites, model sets and fit windows.",
+          "rows": [
+            [
+              "Original paper, 2025",
+              "Frontier time horizon since 2019",
+              "About every seven months, with possible acceleration in 2024 {C10}"
+            ],
+            [
+              "Data file, TH1.1",
+              "Fit from 2023 on, excluding points above the reliability limit",
+              "128.744 days, point estimate {C11}"
+            ],
+            [
+              "Update, November 2026",
+              "Combined task suites",
+              "About 3.61 months (95% interval 2.08 to 4.94), or 110 days {C14}"
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "How to use the figures"
+        },
+        {
+          "t": "bullets",
+          "items": [
+            "Quote the source, the release and the date with any growth rate. The three figures above are not interchangeable.",
+            "Treat the interval as part of the result. The latest estimate spans from 2.08 to 4.94 months. {C14}",
+            "Treat the task-length measure as one input. It is defined at one success rate. {C09} In this report's reading, it says nothing about repeated-trial reliability."
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "Deployment outcomes are a forecast"
+        },
+        {
+          "t": "p",
+          "text": "Gartner predicted that over 40% of agentic AI projects will be canceled by the end of 2027, citing escalating costs, unclear business value or inadequate risk controls. {C16}"
+        },
+        {
+          "t": "p",
+          "text": "That figure is a forecast, not a measured rate. In this report's reading, reliability evidence is one input to the risk controls the forecast names."
+        },
+        {
+          "t": "callout",
+          "label": "Source status",
+          "text": "The METR figures come from METR's own papers, data file and posts. The cancellation figure comes from an analyst press release. Both come from their publishers' own channels."
+        }
+      ]
+    },
+    {
+      "id": "p6",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Evidence  ·  Integrity and security"
+        },
+        {
+          "t": "h2",
+          "text": "Scores can be gamed, and attackers adapt"
+        },
+        {
+          "t": "p",
+          "text": "NIST's Center for AI Standards and Innovation red-teamed an agent-hijacking evaluation. Attacks tailored to an upgraded model raised hijacking success from 11% for the strongest baseline attack to 81%. {C24}"
+        },
+        {
+          "t": "p",
+          "text": "In a separate review of its own evaluation logs, CAISI found that on its internal CVE-Bench, at least 4.80% of logs held a successful solution due to cheating, such as crashing the target server to satisfy the grader. {C25}"
+        },
+        {
+          "t": "chart",
+          "ref": "CH-CHEAT",
+          "h": 150,
+          "caption": "Share of evaluation logs with a successful solution due to cheating, as a lower bound. The two SWE-bench rows come from one table cell and follow the table's order. Source: NIST CAISI."
+        },
+        {
+          "t": "h2",
+          "text": "Reading a score"
+        },
+        {
+          "t": "bullets",
+          "items": [
+            "A reported success rate can include solutions that exploit the grader. Ask for the cheating audit alongside the score. {C25}",
+            "A fixed attack set measures resistance to that set. In the same study adaptive attackers reached a much higher rate. {C24}",
+            "The cheating figures are lower bounds, so the true share of affected logs may be higher. {C25}"
+          ]
+        },
+        {
+          "t": "callout",
+          "label": "Different questions",
+          "text": "Hijacking robustness and task reliability are separate properties. The hijacking study tested security on one model, and it does not give a reliability rate."
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Evidence  ·  Oversight, regulation and the release gate"
+        },
+        {
+          "t": "h2",
+          "text": "Human involvement has mixed effects in experiments"
+        },
+        {
+          "t": "p",
+          "text": "Three experiments report mixed effects. A human-in-the-loop design increased uptake of automated decisions and decreased their accuracy. {C28} Interventions to reduce reliance cut over-reliance and generally failed to improve appropriate reliance. {C29} Pathology experts given AI assistance performed better overall and showed a 7% automation bias rate, counted as correct judgments overturned by incorrect AI advice. {C30}"
+        },
+        {
+          "t": "h2",
+          "text": "Regulation fixes dates and duties"
+        },
+        {
+          "t": "p",
+          "text": "The Digital Omnibus on AI amended the AI Act and entered into force on the third day after its publication in the Official Journal. {C21}"
+        },
+        {
+          "t": "table",
+          "columns": [
+            "Systems",
+            "Obligations apply from"
+          ],
+          "widths": [
+            3.2,
+            1.8
+          ],
+          "caption": "Dates for the high-risk obligations in Chapter III, Sections 1 to 3, excluding Article 6(5), as amended.",
+          "rows": [
+            [
+              "High-risk systems classified under Article 6(2) and Annex III",
+              "2 December 2027 {C19}"
+            ],
+            [
+              "High-risk systems classified under Article 6(1) and Annex I",
+              "2 August 2028 {C20}"
+            ]
+          ]
+        },
+        {
+          "t": "p",
+          "text": "Two duties bear directly on reliability work. The record-keeping article requires high-risk systems to allow automatic recording of events over their lifetime. {C22} The human-oversight article requires that people assigned to oversight can remain aware of automation bias. {C23}"
+        },
+        {
+          "t": "h2",
+          "text": "What to require before production"
+        },
+        {
+          "t": "diagram",
+          "ref": "DG-GATE",
+          "h": 112,
+          "caption": "The authors' proposed evidence for a release gate, cheapest first. Each step needs the team's own tasks."
+        },
+        {
+          "t": "callout",
+          "label": "Reading these together",
+          "text": "Logs make repeated-trial behaviour inspectable after the fact. The oversight duty names automation bias, and one experiment above measured it. {C30} A team can test for it instead of assuming oversight works."
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Limits  ·  Sources"
+        },
+        {
+          "t": "h2",
+          "text": "Limitations"
+        },
+        {
+          "t": "bullets",
+          "items": [
+            "The paper reads published sources through December 2026 and runs no experiment. Its recommendations are judgments from that reading.",
+            "Benchmarks differ in tasks, models and trial counts, so percentages do not transfer between studies.",
+            "Several sources are preprints. Their review status is not verified here. METR's file and posts and the analyst release are maintained by their publishers.",
+            "Some results concern models that are no longer current, and the field changes faster than papers do.",
+            "The chart on task length reads METR values as minutes, an inference noted beside it.",
+            "Reviews of this edition were done within one provider's models, so they are not independent."
+          ]
+        },
+        {
+          "t": "h3",
+          "text": "Sources"
+        },
+        {
+          "t": "references"
+        }
+      ]
+    }
+  ]
+}

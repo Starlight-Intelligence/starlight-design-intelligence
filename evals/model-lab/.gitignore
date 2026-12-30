@@ -1,0 +1,3 @@
+runs/*/*/*/*.prompt.md
+runs/*/*/*/*.out.md
+*.log

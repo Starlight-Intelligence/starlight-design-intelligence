@@ -1,0 +1,159 @@
+{
+  "schema": "starlight.foundry_receipt.v1",
+  "publication": {
+    "id": "private-office-executive-brief",
+    "system": "starlight-private-office",
+    "kind": "brief",
+    "version": "0.1.0",
+    "date": "2026-12-09",
+    "pages": 2
+  },
+  "inputs": {
+    "spec": "publication.json",
+    "spec_sha256": "bb4d4e43bca06132830098e87743ee5920958b7f2f306fcc8f16f2bdf2b15e5a",
+    "systems_sha256": "d4fef71c68fd6eb7cfd1c36b33689411aff3d27e7e2ef3419733c10e02721979",
+    "schema": "starlight.publication.v1"
+  },
+  "outputs": [
+    {
+      "path": "private-office-executive-brief.pdf",
+      "bytes": 42578,
+      "sha256": "e6332a7b55d0b8d3cece88cc3182380862f4ca541e16651a3acc192b125c54e3"
+    },
+    {
+      "path": "edition.html",
+      "bytes": 13883,
+      "sha256": "825bd42005c15af1ebac160eb1dd9ee22246f0ac618765b0b96525d5e774933b"
+    },
+    {
+      "path": "private-office-executive-brief.docx",
+      "bytes": 100987,
+      "sha256": "95e272cf433eef4ceda19e75a067932d604e6213cf22c83095ca2c4616970b75"
+    }
+  ],
+  "gates": {
+    "errors": 0,
+    "warnings": 0,
+    "findings": []
+  },
+  "contrast": [
+    {
+      "pair": "text on bg",
+      "fg": "#070a10",
+      "bg": "#efede7",
+      "ratio": 16.92,
+      "need": 7.0,
+      "pass": true
+    },
+    {
+      "pair": "muted on bg",
+      "fg": "#5b5c5d",
+      "bg": "#efede7",
+      "ratio": 5.72,
+      "need": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "accent_text on bg",
+      "fg": "#7f683f",
+      "bg": "#efede7",
+      "ratio": 4.54,
+      "need": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "text on raised",
+      "fg": "#070a10",
+      "bg": "#e6e4de",
+      "ratio": 15.58,
+      "need": 7.0,
+      "pass": true
+    },
+    {
+      "pair": "on_accent on accent",
+      "fg": "#070a10",
+      "bg": "#c9a15c",
+      "ratio": 8.24,
+      "need": 4.5,
+      "pass": true
+    }
+  ],
+  "post": {
+    "pdf": {
+      "pages": 2,
+      "fonts": [
+        {
+          "name": "IBMPlexMono-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSerif-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSans-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSans-Bold",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSans-Italic",
+          "embedded": true
+        }
+      ],
+      "unexpected_fonts": []
+    },
+    "docx_render": {
+      "pages": 2
+    }
+  },
+  "evidence": {
+    "sources": 1,
+    "claims": 10,
+    "claims_used": 10,
+    "verification": {
+      "verified-quote": 0,
+      "repo-fact": 0,
+      "derived": 0,
+      "owner-statement": 10,
+      "judgment": 0
+    }
+  },
+  "timings_s": {
+    "gates": 0.0,
+    "fonts": 0.0,
+    "html": 0.0,
+    "chromium": 0.87,
+    "pdf_checks": 0.18,
+    "docx": 0.1,
+    "docx_render": 0.53,
+    "total": 1.69
+  },
+  "tools": {
+    "python": "3.13.18",
+    "engine": "0.1.0",
+    "python-pptx": "1.0.2",
+    "python-docx": "1.2.0",
+    "jsonschema": "4.26.0",
+    "Pillow": "13.0.0",
+    "node": "v22.23.5",
+    "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
+    "pdftoppm": "pdftoppm version 24.02.0"
+  },
+  "maker": {
+    "provider": "anthropic",
+    "harness": "claude-code",
+    "role": "maker"
+  },
+  "independent_review": {
+    "provider": "anthropic",
+    "harness": "claude-code",
+    "rounds": 2,
+    "verdict": "Two review rounds on every page. All blockers from round one fixed. Round two re-checked 24 earlier findings: 18 fixed, 6 partly, 0 open. Remaining findings are listed in examples/editorial-foundry/BENCHMARK.md.",
+    "different_provider_from_maker": false,
+    "gap": "Reviewer shares the maker's provider. Not counted as independent sign-off.",
+    "note": "Pages read as rendered PNGs. Deck claim quotes were string-matched against the source repository at the pinned revision."
+  }
+}

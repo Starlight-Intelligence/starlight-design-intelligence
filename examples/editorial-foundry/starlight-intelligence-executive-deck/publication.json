@@ -1,0 +1,786 @@
+{
+  "schema": "starlight.publication.v1",
+  "id": "starlight-intelligence-executive-deck",
+  "system": "starlight-intelligence-systems",
+  "kind": "deck",
+  "title": "Starlight Intelligence Systems",
+  "subtitle": "A protocol for composing intelligence across sovereign parties, and the reference build that runs it.",
+  "date": "2026-12-09",
+  "version": "0.1.0",
+  "status": "reference draft",
+  "brief": {
+    "audience": "Technical founders, AI architects and institutions deciding how to adopt shared intelligence infrastructure.",
+    "purpose": "Explain what the Starlight Intelligence Protocol and its reference build are, with every count dated and sourced to the repository.",
+    "decision": "Which engagement route to start with.",
+    "decision_owner": "The reading founder or architect",
+    "action": "Run /sip-attest on one artifact you already need to ship.",
+    "constraints": [
+      "Counts come from the metrics ledger with a verification date.",
+      "No customer outcome is claimed."
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "S01",
+        "title": "SIP: Starlight Intelligence Protocol",
+        "publisher": "Starlight Intelligence System repository",
+        "type": "repo-file",
+        "path": "SIP.md",
+        "revision": "51d3c26c276a7c884b092946ec92bd030ea636b0",
+        "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/51d3c26c276a7c884b092946ec92bd030ea636b0/SIP.md",
+        "published": "2026-12-07",
+        "retrieved_on": "2026-12-09"
+      },
+      {
+        "id": "S02",
+        "title": "Metrics ledger",
+        "publisher": "Starlight Intelligence System repository",
+        "type": "repo-file",
+        "path": "metrics/current.json",
+        "revision": "51d3c26c276a7c884b092946ec92bd030ea636b0",
+        "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/51d3c26c276a7c884b092946ec92bd030ea636b0/metrics/current.json",
+        "published": "2026-11-16",
+        "retrieved_on": "2026-12-09"
+      },
+      {
+        "id": "S03",
+        "title": "STACK: the recommended sovereign stack",
+        "publisher": "Starlight Intelligence System repository",
+        "type": "repo-file",
+        "path": "STACK.md",
+        "revision": "51d3c26c276a7c884b092946ec92bd030ea636b0",
+        "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/51d3c26c276a7c884b092946ec92bd030ea636b0/STACK.md",
+        "published": "2026-12-07",
+        "retrieved_on": "2026-12-09"
+      },
+      {
+        "id": "S04",
+        "title": "DELIVERY: what the protocol ships",
+        "publisher": "Starlight Intelligence System repository",
+        "type": "repo-file",
+        "path": "DELIVERY.md",
+        "revision": "51d3c26c276a7c884b092946ec92bd030ea636b0",
+        "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/51d3c26c276a7c884b092946ec92bd030ea636b0/DELIVERY.md",
+        "published": "2026-12-07",
+        "retrieved_on": "2026-12-09"
+      },
+      {
+        "id": "S05",
+        "title": "CLAUDE.md system overview",
+        "publisher": "Starlight Intelligence System repository",
+        "type": "repo-file",
+        "path": "CLAUDE.md",
+        "revision": "51d3c26c276a7c884b092946ec92bd030ea636b0",
+        "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/51d3c26c276a7c884b092946ec92bd030ea636b0/CLAUDE.md",
+        "published": "2026-12-07",
+        "retrieved_on": "2026-12-09"
+      },
+      {
+        "id": "S06",
+        "title": "Skill activation rules",
+        "publisher": "Starlight Intelligence System repository",
+        "type": "repo-file",
+        "path": "skills/skill-rules.json",
+        "revision": "51d3c26c276a7c884b092946ec92bd030ea636b0",
+        "url": "https://github.com/Starlight-Intelligence/Starlight-Intelligence-System/blob/51d3c26c276a7c884b092946ec92bd030ea636b0/skills/skill-rules.json",
+        "retrieved_on": "2026-12-09"
+      }
+    ],
+    "claims": [
+      {
+        "id": "C01",
+        "source": "S01",
+        "text": "SIP defines how intelligence systems are built, attested and composed across sovereign parties, leaves what is built to each party, and describes itself as the minimum viable shared contract.",
+        "locator": "Scope",
+        "quote": "SIP defines *how* intelligence systems are built, attested, and composed across sovereign parties. It does not define *what* is built. It is the minimum viable shared contract.",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C02",
+        "source": "S01",
+        "text": "SIP is at version v1.1.1, and its source of truth is the Starlight Intelligence System repository.",
+        "locator": "Header",
+        "quote": "Source of truth: `frankxai/Starlight-Intelligence-System` (this repo), file `SIP.md`.\nVersion: `v1.1.1`",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C03",
+        "source": "S01",
+        "text": "SIP has six layers: file contract, attestation protocol, MCP registry standard, command taxonomy, sovereignty and attribution clause, and an optional archetype extension.",
+        "locator": "Layer 1 to Layer 6 headings",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C04",
+        "source": "S01",
+        "text": "An artifact that composes at least one SIP element carries a Built on SIP block, and the attestation command refuses to emit one without real contribution.",
+        "locator": "Layer 2",
+        "quote": "Every artifact that composes ≥1 SIP element carries a \"Built on SIP\" block. The block is emitted via `/sip-attest`, which refuses to emit without real contribution.",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C05",
+        "source": "S01",
+        "text": "The substrate is pinned by SemVer, vertical contributions by commit SHA where available and canon by canon version tag; unpinnable contributions are marked @unpinned, never fabricated.",
+        "locator": "Layer 2, pinning rules",
+        "quote": "- Substrate is pinned by SemVer.\n- Vertical contributions are pinned by commit SHA where available.\n- Canon is pinned by canon version tag (Arcanea canon is versioned separately in `arcanea-ecosystem`).\n- Unpinnable contributions are marked `@unpinned`, never fabricated.",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C06",
+        "source": "S02",
+        "text": "The metrics ledger records 154 registered agents, last verified on 2026-11-16.",
+        "locator": "metrics.registered_agents",
+        "value": 154,
+        "unit": "agents",
+        "quote": "\"value\": 154, \"last_verified\": \"2026-11-16\"",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C07",
+        "source": "S06",
+        "text": "skills/skill-rules.json holds 91 activation rules; the ledger recorded 91 on 2026-11-16 and a recount on 2026-12-09 gave 91.",
+        "locator": "rules array length",
+        "value": 91,
+        "unit": "rules",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C08",
+        "source": "S03",
+        "text": "STACK.md names 10 universal intelligence systems, with the Starlight Orchestrator as the master routing layer; the list was accepted on 2026-04-25.",
+        "locator": "The 10 Intelligence Systems, heading and first paragraph",
+        "value": 10,
+        "unit": "systems",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09",
+        "quote": "## The 10 Intelligence Systems (per MASSIVE_ACTION_PLAN.md, accepted 2026-04-25)\n\nThe substrate ships **10 universal Intelligence Systems** that compose for every sovereign person. Two additions promoted from sub-domain to top-level (Code IS, Voice & Video IS); Substrate renamed to **Starlight Orchestrator** at the top because it routes the other nine."
+      },
+      {
+        "id": "C09",
+        "source": "S04",
+        "text": "DELIVERY.md lists 7 numbered routes, from a single stamped artifact to a full estate commission; its introduction says there are six.",
+        "locator": "Numbered headings 1 to 7 and the introduction",
+        "value": 7,
+        "unit": "routes",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C10",
+        "source": "S04",
+        "text": "A stamped artifact takes about 30 minutes on the builder track and up to 2 hours with concierge assistance.",
+        "locator": "Route 1, typical timeline",
+        "value": 30,
+        "unit": "minutes",
+        "quote": "Typical timeline: 30 minutes (builder track) to 2 hours (concierge-assisted, larger artifact).",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C11",
+        "source": "S01",
+        "text": "Each party retains full decision rights inside its declared domain, and advice never overrides a decision.",
+        "locator": "Layer 5, item 1",
+        "quote": "Sovereignty. Each party retains full decision rights inside its declared domain. Advice ≠ override.",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C12",
+        "source": "S01",
+        "text": "Any party can leave the composition, and attribution history remains immutable.",
+        "locator": "Layer 5, item 6",
+        "quote": "Exit. Any party can leave the composition. Attribution history remains immutable.",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C13",
+        "source": "S05",
+        "text": "Memory is kept in six vaults: strategic, technical, creative, operational, wisdom and horizon.",
+        "locator": "Memory Protocol",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C14",
+        "source": "S05",
+        "text": "The Agent Hierarchy names seven agents: Orchestrator, Prime, Architect, Navigator, Sentinel, Weaver and Sage.",
+        "locator": "Agent Hierarchy",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C15",
+        "source": "S04",
+        "text": "A stamped-artifact round covers voice assignment, canon check and attestation emission, and is not open-ended editing.",
+        "locator": "Route 1, scope",
+        "quote": "One artifact. One round of composition. Voice assignment, canon check, attestation emission. Not open-ended editing.",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C16",
+        "source": "S05",
+        "text": "The system runs on six platforms: Claude Code, Cursor, Cline, Codex, Gemini CLI and Antigravity.",
+        "locator": "System Overview",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C17",
+        "source": "S01",
+        "text": "Every shared artifact carries the Built on SIP block, and silent composition is a breach.",
+        "locator": "Layer 5, item 2",
+        "quote": "Every shared artifact carries the \"Built on SIP\" block. Silent composition is a breach.",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C18",
+        "source": "S03",
+        "text": "STACK.md gives each of the ten systems a premium label, from Founder Performance Intelligence for Self IS to Private Intelligence Office for the Starlight Orchestrator.",
+        "quote": "| 1 | Self IS | Founder Performance Intelligence |\n| 10 | **Starlight Orchestrator** | Private Intelligence Office |",
+        "locator": "The 10 Intelligence Systems table, premium label column",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C19",
+        "source": "S01",
+        "text": "SIP calls its sovereignty and attribution clause a non-negotiable social contract that every adopting party accepts.",
+        "quote": "Non-negotiable social contract. Every party that adopts SIP accepts:",
+        "locator": "Layer 5",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C20",
+        "source": "S04",
+        "text": "Route two is a complete fork of the reference build, rewired to the adopter's entity and released under MIT.",
+        "quote": "Complete fork, rewired to your entity. Your registry. Your MCP server. Your agent names. Your vaults. All under MIT.",
+        "locator": "Route 2, scope",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C21",
+        "source": "S04",
+        "text": "Route three is one sovereign entity with one declared domain and one scaffolded repository built on SIP.",
+        "quote": "One sovereign entity, one declared domain, one scaffolded repo built on SIP",
+        "locator": "Route 3, what it is",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C22",
+        "source": "S04",
+        "text": "Route four composes two to five sovereign nodes under SIP, with every cross-node artifact attested.",
+        "quote": "Two to five sovereign nodes compose under SIP. Gets an alliance repo, per-node declarations (YAML schema per `ALLIANCE.md`), a cycle cadence, `/alliance-reflect` and `/alliance-decide` commands, every cross-node artifact attested.",
+        "locator": "Route 4, what it is",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C23",
+        "source": "S04",
+        "text": "Route five is a structured pressure-test of a decision through archetype voices plus an overseer, before something irreversible ships.",
+        "quote": "A structured pressure-test of a decision through the five canonical archetype voices (architect / sovereign-creator / protocol-defender / implementer) plus the overseer, before you ship something irreversible.",
+        "locator": "Route 5, what it is",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C24",
+        "source": "S04",
+        "text": "Route six is bespoke composition work, such as substrate integration for an existing company or a custom alliance architecture.",
+        "quote": "Bespoke composition work — substrate integration for an existing company, a custom alliance architecture, a vertical that needs non-standard scaffolding, direct collaboration with Frank on a thesis or system design.",
+        "locator": "Route 6, what it is",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C25",
+        "source": "S04",
+        "text": "Route seven is the complete commissioning of a sovereign intelligence estate: a mind, a production agent mesh and a steward.",
+        "quote": "Complete commissioning of a sovereign intelligence estate (Mind + production Mesh/agent army + Steward)",
+        "locator": "Route 7, what it is",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C26",
+        "source": "S04",
+        "text": "DELIVERY.md labels route seven a premium commercial path.",
+        "quote": "premium commercial path",
+        "locator": "Route 7 heading",
+        "verification": "repo-fact",
+        "verified_on": "2026-12-09"
+      }
+    ]
+  },
+  "narrative": {
+    "thesis": "SIP is a short contract that keeps each party sovereign, and the reference build shows what it takes to run it.",
+    "arc": [
+      {
+        "id": "A1",
+        "role": "situation",
+        "message": "A minimum shared contract between sovereign parties",
+        "pages": [
+          "s2"
+        ]
+      },
+      {
+        "id": "A2",
+        "role": "mechanism",
+        "message": "Six layers and earned attestation",
+        "pages": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "id": "A3",
+        "role": "evidence",
+        "message": "The build, counted from its repository",
+        "pages": [
+          "s5",
+          "s6",
+          "s7"
+        ]
+      },
+      {
+        "id": "A4",
+        "role": "decision",
+        "message": "Seven routes and one clause",
+        "pages": [
+          "s8",
+          "s9",
+          "s10"
+        ]
+      },
+      {
+        "id": "A5",
+        "role": "limits",
+        "message": "What this deck does not claim",
+        "pages": [
+          "s11"
+        ]
+      },
+      {
+        "id": "A6",
+        "role": "next",
+        "message": "Stamp one artifact",
+        "pages": [
+          "s12"
+        ]
+      }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "DG-LAYERS",
+      "type": "layers",
+      "title": "The six SIP layers",
+      "alt": "Stack of six SIP layers from file contract at the top to the optional archetype extension at the bottom, with the sovereignty clause highlighted.",
+      "nodes": [
+        {
+          "id": "l1",
+          "label": "1  File contract",
+          "detail": "SKILL, AGENTS, MEMORY"
+        },
+        {
+          "id": "l2",
+          "label": "2  Attestation",
+          "detail": "Built on SIP block"
+        },
+        {
+          "id": "l3",
+          "label": "3  MCP registry",
+          "detail": "mcp.json declarations"
+        },
+        {
+          "id": "l4",
+          "label": "4  Command tiers",
+          "detail": "Protocol to sovereign"
+        },
+        {
+          "id": "l5",
+          "label": "5  Sovereignty",
+          "detail": "Decision rights stay local",
+          "emphasis": true
+        },
+        {
+          "id": "l6",
+          "label": "6  Archetypes",
+          "detail": "Optional extension"
+        }
+      ]
+    },
+    {
+      "id": "DG-BUILD",
+      "type": "layers",
+      "title": "The reference build",
+      "alt": "Five stacked parts of the reference build: orchestrator, seven named agents, skill rules, six memory vaults and platform adapters.",
+      "nodes": [
+        {
+          "id": "b1",
+          "label": "Starlight Orchestrator",
+          "detail": "Routes the other nine systems",
+          "emphasis": true
+        },
+        {
+          "id": "b2",
+          "label": "Seven named agents",
+          "detail": "An Orchestrator agent, Prime, Architect, Navigator, Sentinel, Weaver, Sage"
+        },
+        {
+          "id": "b3",
+          "label": "Skill rules",
+          "detail": "91 activation rules fire on context"
+        },
+        {
+          "id": "b4",
+          "label": "Six memory vaults",
+          "detail": "Strategic, technical, creative, operational, wisdom, horizon"
+        },
+        {
+          "id": "b5",
+          "label": "Platform adapters",
+          "detail": "Claude Code, Cursor, Cline, Codex, Gemini CLI, Antigravity"
+        }
+      ]
+    },
+    {
+      "id": "DG-FLOW",
+      "type": "flow",
+      "title": "A stamped artifact",
+      "alt": "Five steps from intent through voice and canon check, composition and attestation to a shipped artifact that carries the block.",
+      "nodes": [
+        {
+          "id": "f1",
+          "label": "Intent",
+          "detail": "A draft or a clear intent"
+        },
+        {
+          "id": "f2",
+          "label": "Voice and canon",
+          "detail": "Voice assignment and canon check"
+        },
+        {
+          "id": "f3",
+          "label": "Composition",
+          "detail": "One round of composition"
+        },
+        {
+          "id": "f4",
+          "label": "Attestation",
+          "detail": "Block with pinned versions",
+          "emphasis": true
+        },
+        {
+          "id": "f5",
+          "label": "Shipped",
+          "detail": "The artifact carries the block"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "s1",
+      "layout": "cover",
+      "notes": "Open with the contract, not the count. The numbers arrive on slide five with their dates."
+    },
+    {
+      "id": "s2",
+      "layout": "statement",
+      "kicker": "The protocol",
+      "title": "SIP is the minimum shared contract between parties who keep their own decision rights",
+      "items": [
+        "SIP defines how intelligence systems are built, attested and composed across sovereign parties. What gets built stays with each party. {C01}",
+        "SIP is at version v1.1.1. Its source of truth is the reference repository. {C02}",
+        "Advice never overrides a decision inside a party's own domain. {C11}"
+      ],
+      "notes": "Sovereignty is the load-bearing idea. Everything later in the deck follows from it."
+    },
+    {
+      "id": "s3",
+      "layout": "two-col",
+      "kicker": "Six layers",
+      "title": "Six layers carry the contract from files to sovereignty",
+      "left": {
+        "heading": "What each layer fixes",
+        "items": [
+          "SIP stacks six layers, from the file contract to an optional archetype extension. {C03}",
+          "Pinning rules fix what a shared artifact was composed from. {C05}",
+          "Layer five holds the sovereignty and attribution clause. {C19}"
+        ]
+      },
+      "right": {
+        "diagram": "DG-LAYERS"
+      },
+      "allow_numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "id": "s4",
+      "layout": "process",
+      "kicker": "Attestation",
+      "title": "Attestation is earned per artifact",
+      "steps": [
+        {
+          "label": "Compose",
+          "detail": "The artifact uses at least one SIP element. {C04}"
+        },
+        {
+          "label": "Pin",
+          "detail": "Substrate by SemVer, verticals by commit where available, canon by version tag. Anything unpinnable says @unpinned. {C05}"
+        },
+        {
+          "label": "Stamp",
+          "detail": "A Built on SIP block ships with the artifact. The command refuses to emit it without real contribution. {C04}"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "layout": "metrics",
+      "kicker": "The build",
+      "title": "The reference build, counted from its own repository",
+      "items": [
+        {
+          "value": "154",
+          "label": "registered agents",
+          "detail": "Metrics ledger value, last verified 2026-11-16. {C06}"
+        },
+        {
+          "value": "91",
+          "label": "skill activation rules",
+          "detail": "Counted in skills/skill-rules.json on 2026-12-09. {C07}"
+        },
+        {
+          "value": "10",
+          "label": "universal intelligence systems",
+          "detail": "Named in STACK.md, accepted 2026-04-25. One of them routes the other nine. {C08}"
+        }
+      ],
+      "allow_numbers": []
+    },
+    {
+      "id": "s6",
+      "layout": "table",
+      "kicker": "The systems",
+      "title": "Ten universal intelligence systems, one of them the orchestrator",
+      "columns": [
+        "#",
+        "System",
+        "Premium label"
+      ],
+      "widths": [
+        0.6,
+        3,
+        5.4
+      ],
+      "rows": [
+        [
+          "1",
+          "Self IS",
+          "Founder performance intelligence {C18}"
+        ],
+        [
+          "2",
+          "Wealth IS",
+          "Capital and deal intelligence {C18}"
+        ],
+        [
+          "3",
+          "Family IS",
+          "Family office intelligence {C18}"
+        ],
+        [
+          "4",
+          "Business IS",
+          "Executive operating intelligence {C18}"
+        ],
+        [
+          "5",
+          "Creator IS",
+          "Media and influence intelligence {C18}"
+        ],
+        [
+          "6",
+          "Second Brain IS",
+          "Private knowledge intelligence {C18}"
+        ],
+        [
+          "7",
+          "Code IS",
+          "Product and automation intelligence {C18}"
+        ],
+        [
+          "8",
+          "Voice and Video IS",
+          "Narrative media intelligence {C18}"
+        ],
+        [
+          "9",
+          "Brand IS",
+          "Reputation and positioning intelligence {C18}"
+        ],
+        [
+          "10",
+          "Starlight Orchestrator",
+          "Private intelligence office {C18}"
+        ]
+      ],
+      "allow_numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "id": "s7",
+      "layout": "diagram",
+      "kicker": "Architecture",
+      "title": "Agents, skills and memory make up the reference build",
+      "diagram": "DG-BUILD",
+      "caption": "Orchestrator routing is from STACK.md; agents, vaults and platforms are listed in CLAUDE.md; the rule count comes from skill-rules.json. {C08,C14,C13,C16,C07}"
+    },
+    {
+      "id": "s8",
+      "layout": "table",
+      "kicker": "Routes",
+      "title": "Seven routes, from one artifact to a full estate",
+      "columns": [
+        "#",
+        "Route",
+        "What it is"
+      ],
+      "widths": [
+        0.6,
+        2.4,
+        6
+      ],
+      "rows": [
+        [
+          "1",
+          "Stamped artifact",
+          "One artifact, one round of composition. {C15}"
+        ],
+        [
+          "2",
+          "SIS fork",
+          "The reference build rewired to your entity. {C20}"
+        ],
+        [
+          "3",
+          "Vertical scaffold",
+          "One domain, one scaffolded repository. {C21}"
+        ],
+        [
+          "4",
+          "Alliance forge",
+          "Two to five nodes; every cross-node artifact attested. {C22}"
+        ],
+        [
+          "5",
+          "Board session",
+          "A pressure-test of one decision. {C23}"
+        ],
+        [
+          "6",
+          "Custom layer",
+          "Bespoke composition for an existing company. {C24}"
+        ],
+        [
+          "7",
+          "Sovereign estate",
+          "A premium path: mind, agent mesh, steward. {C25,C26,C09}"
+        ]
+      ],
+      "allow_numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "s9",
+      "layout": "statement",
+      "kicker": "The clause",
+      "title": "SIP calls its sovereignty clause a non-negotiable social contract {C19}",
+      "items": [
+        "Each party keeps full decision rights in its declared domain. {C11}",
+        "Every shared artifact carries the attestation block. Silent composition is a breach. {C17}",
+        "Any party can leave. Attribution history stays immutable. {C12}"
+      ]
+    },
+    {
+      "id": "s10",
+      "layout": "diagram",
+      "kicker": "Stamped artifact",
+      "title": "A stamped artifact moves through voice, canon and attestation",
+      "diagram": "DG-FLOW",
+      "caption": "One round of composition. It is not open-ended editing. {C15}"
+    },
+    {
+      "id": "s11",
+      "layout": "statement",
+      "kicker": "Limits",
+      "title": "What this deck does not claim",
+      "items": [
+        "Counts are repository values with dates. They describe the repository, not usage or customers.",
+        "DELIVERY.md introduces six deliverables and numbers seven routes. No customer outcome is shown here. {C09}",
+        "Every capability on these slides is a repository description. Whether any is live, in preview or a proposal is not established here."
+      ]
+    },
+    {
+      "id": "s12",
+      "layout": "closing",
+      "kicker": "Next step",
+      "title": "Start with one stamped artifact",
+      "actions": [
+        "Pick an artifact you already need to ship, such as a brief, a deck or a repository scaffold.",
+        "Run /sip-attest on it and keep the block it emits.",
+        "Decide from that result whether it earns a vertical, an alliance or a fork."
+      ],
+      "note": "Source: Starlight Intelligence System repository at revision 51d3c26, read on 2026-12-09.",
+      "allow_numbers": [
+        "1",
+        "2",
+        "3",
+        "51",
+        "12",
+        "9"
+      ]
+    }
+  ]
+}

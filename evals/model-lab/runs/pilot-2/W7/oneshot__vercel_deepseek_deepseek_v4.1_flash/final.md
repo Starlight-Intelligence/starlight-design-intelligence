@@ -1,0 +1,7 @@
+- **Headline:** I test AI models on real design work.
+- **Sub line:** Every test starts from a live brief: layout, type, screens. You see the prompt, the output, and where the model falls short.
+- **Primary button:** Read the tests
+- **Secondary button:** Send me a brief
+- **Proof point 1:** Each run uses the same brief across models, so the comparison stays like for like.
+- **Proof point 2:** I publish the prompt and the raw output, including the runs that fail.
+- **Proof point 3:** Design judgement stays with a person: what holds up, what gets shipped, and what gets sent back.

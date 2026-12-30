@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ready Example — Agentic Web Reference Site</title>
+<meta name="description" content="A fixture site that passes every check in the Starlight agentic web readiness audit.">
+<link rel="stylesheet" href="/css/main.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Ready Example","url":"https://ready.example/"}
+</script>
+<style>
+:root { --color-accent: #2563eb; --color-bg: #ffffff; --space-md: 16px; }
+body { font-size: 16px; color: #111; }
+a:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>Ready Example</h1>
+<p>Fixture homepage of the fully ready site.</p>
+<a href="/docs">Docs</a>
+<script>
+if (navigator.modelContext) { navigator.modelContext.registerTool({ name: 'ping', modelContext: true, execute: function () { return 'pong'; } }); }
+</script>
+</body>
+</html>

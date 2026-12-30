@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applied AI Lab</title>
+<style>
+  body { font-family: Arial; margin: 0; color: #595959; background: #ffffff; }
+  .wrap { box-sizing: border-box; max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px; }
+  img { max-width: 100%; height: auto; }
+  a.small { font-size: 16px; display: inline-block; padding: 13px 0; }
+  form { display: flex; flex-wrap: wrap; gap: 8px; }
+  input { font-size: 16px; min-width: 0; flex: 1 1 12rem; }
+  button.icon { flex: 0 0 44px; width: 44px; height: 44px; font-size: 18px; border: 1px solid #767676; background: #ddd; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="hero">
+    <h1>Applied AI Lab</h1>
+    <img src="hero.png" alt="">
+    <p>We test models on real design work and publish what held up.</p>
+  </div>
+  <h2>Recent experiments</h2>
+  <ul>
+    <li><a class="small" href="/e/1">Landing page redesign</a></li>
+    <li><a class="small" href="/e/2">Pricing form states</a></li>
+  </ul>
+  <form>
+    <label for="email">Email</label>
+    <input id="email" type="email" name="email" autocomplete="email" placeholder="Email">
+    <button class="icon" aria-label="Submit email">→</button>
+  </form>
+  <!-- Defect 5 not applied: hero.png content is unknown, so alt="" stays the correct choice for an undetermined decorative image rather than an invented description. -->
+</main>
+</body>
+</html>

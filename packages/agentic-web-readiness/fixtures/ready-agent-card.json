@@ -1,0 +1,10 @@
+{
+  "name": "Ready Example Agent",
+  "description": "Reference A2A agent card fixture with every required field.",
+  "supportedInterfaces": [{ "url": "https://ready.example/api/mcp", "protocolBinding": "MCP" }],
+  "version": "1.0.0",
+  "capabilities": { "streaming": true },
+  "defaultInputModes": ["text/plain"],
+  "defaultOutputModes": ["text/plain"],
+  "skills": [{ "id": "echo", "name": "Echo", "description": "Echoes input." }]
+}

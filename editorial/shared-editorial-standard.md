@@ -35,6 +35,14 @@ Signals require judgment. Technical terms such as optimize, robust, verify, alig
 - Label shipped capability, active experiment, proposal, and aspiration accurately.
 - Disclose affiliate relationships near commercial recommendations.
 
+## Match the language to the place
+
+Choose one of four levels before drafting. **Belief** says what is changing for people and why the work matters. **Category** says what the company or product is. **Offer** names what the visitor gets or makes. **Mechanism** shows how it works, what it costs and where it stops.
+
+A home or product page opens at Offer or Category, in words the visitor already uses. Belief leads on a manifesto, an About page, an essay, a talk, a film, a book or a hiring page. Wherever a belief appears, the same section gives the reader something to check: a named product, a method, a person or a finished piece of work.
+
+Words such as orchestration, agency, continuity, architecture and frontier belong on the page when the detail behind them is there too. The kernel's `editorial/worldview-language.md` lists that detail word by word.
+
 ## Final read
 
 Read the copy aloud. Remove any line that sounds engineered to impress. A separate editor or deterministic audit must review generated public copy before release.

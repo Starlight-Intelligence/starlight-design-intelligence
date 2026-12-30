@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>FrankX Labs</title>
+<meta name="description" content="Live build sessions, ritual labs, and agent field labs for AI builders who ship.">
+<style>
+  /* ---------- tokens ---------- */
+  :root{
+    --paper:#fbfaf7;
+    --paper-2:#f5f2ec;
+    --ink:#17161a;
+    --muted:#57545c;
+    --rule:#e4e0d6;
+    --rule-2:#cdc7b8;
+    --accent:#6b3fa0;
+    --serif:"Iowan Old Style","Sitka Text",Georgia,"Times New Roman",serif;
+    --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --gutter:clamp(20px,5vw,56px);
+    --maxw:1120px;
+  }
+
+  /* ---------- base ---------- */
+  *,*::before,*::after{box-sizing:border-box}
+  html{color-scheme:light}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:1.0625rem;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-wrap:break-word;
+  }
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0}
+  h1{font-size:clamp(2.6rem,7.6vw,5.25rem);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+  h2{font-size:clamp(1.75rem,3.6vw,2.55rem);line-height:1.08;letter-spacing:-.015em;text-wrap:balance}
+  h3{font-size:clamp(1.15rem,2vw,1.35rem);line-height:1.25;letter-spacing:-.005em}
+  p{text-wrap:pretty}
+  ::selection{background:#e6dcf3;color:var(--ink)}
+
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:1px}
+  .btn--primary:focus-visible{outline-color:var(--ink)}
+
+  .skip{
+    position:absolute;left:16px;top:-60px;z-index:10;
+    background:var(--ink);color:var(--paper);
+    padding:12px 16px;border-radius:2px;text-decoration:none;font-size:.9rem;
+  }
+  .skip:focus{top:12px}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin-inline:auto;
+    padding-inline:var(--gutter);
+  }
+
+  .label{
+    margin:0 0 14px;
+    font-size:.7rem;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+
+  /* ---------- header ---------- */
+  .site-head{border-bottom:1px solid var(--rule)}
+  .head-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:10px 24px;
+    min-height:64px;
+    padding-block:14px;
+  }
+  .brand{
+    display:inline-flex;
+    align-items:baseline;
+    gap:.35em;
+    font-family:var(--serif);
+    font-size:1.15rem;
+    letter-spacing:-.01em;
+    text-decoration:none;
+  }
+  .brand span{font-style:italic;color:var(--accent)}
+  .site-nav{display:flex;gap:clamp(16px,2.5vw,28px);font-size:.9rem}
+  .site-nav a{
+    padding-block:6px;
+    color:var(--muted);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:color .15s ease,border-color .15s ease;
+  }
+  .site-nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:clamp(36px,7vw,104px) clamp(40px,6vw,80px)}
+  .hero-grid{display:grid;gap:clamp(26px,4vw,56px)}
+  .rule-accent{width:52px;height:3px;background:var(--accent);margin-bottom:clamp(16px,2vw,24px)}
+  h1 em{font-style:italic;color:var(--accent)}
+  .hero-lede{
+    margin:0;
+    max-width:36ch;
+    font-size:clamp(1.05rem,1.7vw,1.35rem);
+    line-height:1.5;
+    color:var(--muted);
+  }
+  .offer{border-top:1px solid var(--rule-2);padding-top:18px}
+  .offer .label{margin-bottom:10px}
+  .offer-text{margin:0 0 20px;font-size:.98rem;line-height:1.55}
+
+  .actions{display:flex;flex-wrap:wrap;gap:12px}
+
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:.5em;
+    min-height:48px;
+    padding:0 22px;
+    border:1px solid transparent;
+    border-radius:2px;
+    font-family:var(--sans);
+    font-size:.95rem;
+    font-weight:600;
+    line-height:1;
+    text-decoration:none;
+    cursor:pointer;
+    transition:background-color .18s ease,color .18s ease,border-color .18s ease;
+  }
+  .btn--primary{background:var(--ink);color:var(--paper)}
+  .btn--primary:hover{background:var(--accent);color:#fff}
+  .btn--ghost{border-color:var(--rule-2);color:var(--ink);background:transparent}
+  .btn--ghost:hover{border-color:var(--ink);background:#fff}
+  .arrow{font-size:1.05em;line-height:1}
+
+  /* ---------- section frame ---------- */
+  .section{padding-block:clamp(44px,7vw,88px)}
+  .section--next{background:var(--paper-2);border-block:1px solid var(--rule)}
+  .section-grid{display:grid;gap:10px}
+  .section-grid > .label{padding-top:4px;margin-bottom:0}
+  .section-lede{
+    margin:0;
+    max-width:54ch;
+    color:var(--muted);
+    font-size:clamp(1rem,1.5vw,1.1rem);
+    line-height:1.55;
+  }
+  .section-body > h2{margin-bottom:14px}
+
+  /* ---------- formats ---------- */
+  .formats,.flow{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0;display:grid;row-gap:32px}
+  .formats li,.flow li{border-top:1px solid var(--rule-2);padding:20px 0 0}
+  .idx{
+    margin:0 0 10px;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.12em;
+    color:var(--muted);
+    font-variant-numeric:tabular-nums;
+  }
+  .formats h3,.flow h3{margin-bottom:8px}
+  .formats li > p:last-child,.flow li > p:last-child{
+    margin:0;
+    max-width:38ch;
+    font-size:.98rem;
+    line-height:1.6;
+    color:var(--muted);
+  }
+
+  /* ---------- flow ---------- */
+  .flow li{position:relative}
+  .flow li::before{
+    content:"";
+    position:absolute;
+    top:-4px;
+    left:0;
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .phase{
+    font-size:.68rem;
+    font-weight:600;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .flow .phase{display:block;margin:0 0 8px}
+
+  /* ---------- next lab ---------- */
+  .next-grid .actions{margin-top:26px}
+  .agenda{margin-top:32px}
+  .agenda .label{color:var(--muted);margin-bottom:14px}
+  .agenda ol{list-style:none;margin:0;padding:0}
+  .agenda li{
+    display:grid;
+    grid-template-columns:76px minmax(0,1fr);
+    gap:14px;
+    align-items:baseline;
+    padding:14px 0;
+    border-top:1px solid var(--rule-2);
+  }
+  .agenda li:last-child{border-bottom:1px solid var(--rule-2)}
+  .agenda .t{font-family:var(--serif);font-size:1.1rem;line-height:1.3}
+
+  /* ---------- access ---------- */
+  .access-grid{display:grid;gap:clamp(24px,4vw,48px)}
+  .signup{max-width:480px}
+  .signup label{
+    display:block;
+    margin-bottom:8px;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .field{display:flex;flex-wrap:wrap;gap:10px}
+  .field input{
+    flex:1 1 220px;
+    min-width:0;
+    min-height:48px;
+    padding:0 14px;
+    border:1px solid var(--rule-2);
+    border-radius:2px;
+    background:#fff;
+    color:var(--ink);
+    font:inherit;
+    font-size:.95rem;
+  }
+  .field input::placeholder{color:#77736c}
+  .field input:focus-visible{border-color:var(--accent)}
+  .fine{margin:14px 0 0;max-width:44ch;font-size:.8rem;line-height:1.55;color:var(--muted)}
+
+  /* ---------- footer ---------- */
+  .site-foot{border-top:1px solid var(--rule);padding-block:28px}
+  .foot-row{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:12px 24px;
+    font-size:.85rem;
+    color:var(--muted);
+  }
+  .foot-row p{margin:0;font-family:var(--serif);font-size:1rem;color:var(--ink)}
+  .foot-row nav{display:flex;flex-wrap:wrap;gap:20px}
+  .foot-row a{
+    color:var(--muted);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:color .15s ease,border-color .15s ease;
+  }
+  .foot-row a:hover{color:var(--ink);border-bottom-color:var(--rule-2)}
+
+  /* ---------- responsive ---------- */
+  @media (min-width:700px){
+    .formats,.flow{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,48px);row-gap:0}
+  }
+  @media (min-width:800px){
+    .access-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+  }
+  @media (min-width:860px){
+    .next-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,64px);align-items:start}
+    .agenda{margin-top:4px;border-left:1px solid var(--rule-2);padding-left:clamp(24px,3vw,40px)}
+  }
+  @media (min-width:900px){
+    .hero-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.85fr);column-gap:56px;align-items:end}
+  }
+  @media (min-width:960px){
+    .section-grid{grid-template-columns:170px minmax(0,1fr);column-gap:clamp(28px,4vw,56px);align-items:start}
+    .section-grid > .label{padding-top:.55rem}
+  }
+  @media (max-width:480px){
+    .field .btn{flex:1 1 100%}
+  }
+
+  /* ---------- motion ---------- */
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+      scroll-behavior:auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/">FrankX<span>Labs</span></a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="/inner-circle">Inner Circle</a>
+      <a href="/vault">Vault</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="rule-accent" aria-hidden="true"></div>
+        <h1>FrankX <em>Labs</em></h1>
+        <p class="hero-lede">Live build sessions, ritual labs, and agent field labs for AI builders who ship.</p>
+      </div>
+
+      <div class="offer">
+        <p class="label">Inner Circle</p>
+        <p class="offer-text">Inner Circle members get early access to lab registrations, pre-lab briefs, and replay archives.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="/inner-circle">Join Inner Circle <span class="arrow" aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn--ghost" href="/vault">Visit the Vault</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="formats-title">
+    <div class="wrap section-grid">
+      <p class="label">Formats</p>
+      <div class="section-body">
+        <h2 id="formats-title">Choose your build style</h2>
+        <p class="section-lede">Three formats designed for different energy levels and goals.</p>
+
+        <ul class="formats">
+          <li>
+            <p class="idx">01</p>
+            <h3>Live Build Labs</h3>
+            <p>Co-working sessions where we design systems, ship assets, and solve real blockers together in real-time.</p>
+          </li>
+          <li>
+            <p class="idx">02</p>
+            <h3>Ritual Labs</h3>
+            <p>Monthly momentum sessions to reset focus, build your next drop, and align the week ahead.</p>
+          </li>
+          <li>
+            <p class="idx">03</p>
+            <h3>Agent Field Labs</h3>
+            <p>Focused builds on Claude, Gemini, and multi-agent workflows with templates and live testing.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="process-title">
+    <div class="wrap section-grid">
+      <p class="label">Process</p>
+      <div class="section-body">
+        <h2 id="process-title">How labs work</h2>
+        <p class="section-lede">A clear three-phase structure so you always know what to expect.</p>
+
+        <ol class="flow">
+          <li>
+            <p class="phase">Before</p>
+            <h3>Pre-Lab Brief</h3>
+            <p>You get the agenda, assets, and prep prompts 48 hours before we meet.</p>
+          </li>
+          <li>
+            <p class="phase">During</p>
+            <h3>Live Build</h3>
+            <p>We work in real time, ship something real, and capture the workflow.</p>
+          </li>
+          <li>
+            <p class="phase">After</p>
+            <h3>Replay + Checklist</h3>
+            <p>Every lab drops into the Vault with a recap, templates, and implementation checklist.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--next" aria-labelledby="next-title">
+    <div class="wrap section-grid">
+      <p class="label">Next Lab</p>
+      <div class="section-body next-grid">
+        <div>
+          <h2 id="next-title">Lab schedule published inside the Vault</h2>
+          <p class="section-lede">Inner Circle members get early access to lab registrations, pre-lab briefs, and replay archives. Every lab becomes a permanent resource in the Vault.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="/inner-circle">Join Inner Circle <span class="arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn--ghost" href="/drops">Browse Weekly Drops</a>
+          </div>
+        </div>
+
+        <div class="agenda">
+          <p class="label">How labs work</p>
+          <ol>
+            <li>
+              <span class="phase">Before</span>
+              <span class="t">Pre-Lab Brief</span>
+            </li>
+            <li>
+              <span class="phase">During</span>
+              <span class="t">Live Build</span>
+            </li>
+            <li>
+              <span class="phase">After</span>
+              <span class="t">Replay + Checklist</span>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="access-title">
+    <div class="wrap section-grid">
+      <p class="label">Access</p>
+      <div class="section-body access-grid">
+        <div>
+          <h2 id="access-title">Get lab access</h2>
+          <p class="section-lede">Join the waitlist for early access to upcoming labs, replay archives, and the FrankX builder community.</p>
+        </div>
+
+        <form class="signup" action="/thank-you" method="post">
+          <label for="email">Email address</label>
+          <div class="field">
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="Enter your email" required>
+            <button class="btn btn--primary" type="submit">Join the waitlist</button>
+          </div>
+          <p class="fine">No spam. Unsubscribe anytime. Premium content for serious builders.</p>
+          <input type="hidden" name="list" value="inner-circle">
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p>FrankX Labs</p>
+    <nav aria-label="Footer">
+      <a href="/inner-circle">Inner Circle</a>
+      <a href="/vault">Vault</a>
+      <a href="/drops">Weekly Drops</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>

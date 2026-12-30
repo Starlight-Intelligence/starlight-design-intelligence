@@ -1,0 +1,335 @@
+{
+  "schema": "starlight.publication.v1",
+  "id": "private-office-executive-brief",
+  "system": "starlight-private-office",
+  "kind": "brief",
+  "title": "Starlight Private Office",
+  "subtitle": "Executive brief",
+  "date": "2026-12-09",
+  "version": "0.1.0",
+  "status": "reference draft",
+  "confidentiality": "Private brief. Not for onward distribution.",
+  "brief": {
+    "audience": "Principals and single- or multi-family offices, with their chiefs of staff.",
+    "purpose": "State what a Private Office commission installs, what the principal sees each day, and what is handed over.",
+    "decision": "Whether to commission a Private Office installation.",
+    "decision_owner": "The principal",
+    "action": "Book a 30-minute confidential alignment call.",
+    "constraints": [
+      "Two pages.",
+      "No pricing, capacity or customer outcome.",
+      "Scope statements are labelled as owner statements."
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "id": "S01",
+        "title": "Founder-held Private Office offer notes",
+        "publisher": "Starlight Intelligence Systems (private)",
+        "type": "owner-document",
+        "access": "private-owner",
+        "retrieved_on": "2026-12-09",
+        "note": "Private working notes held by the founder. Not published; available from the founder on request."
+      }
+    ],
+    "claims": [
+      {
+        "id": "C01",
+        "source": "S01",
+        "text": "The commission installs in 14 days with three live sessions: a day 1 intake, a day 10 preview and a day 14 handover, with the build running on days 2 to 13, and it asks for under 3 hours of the principal's time.",
+        "locator": "Delivery protocol",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C02",
+        "source": "S01",
+        "text": "Off-the-shelf AI services can send sensitive estate and deal context to third-party clouds.",
+        "locator": "Problem statement",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C03",
+        "source": "S01",
+        "text": "The principal's existing tools stay in place and a private intelligence layer sits above them.",
+        "locator": "Approach",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C04",
+        "source": "S01",
+        "text": "Sensitive family and deal documents stay inside a local node on hardware the principal owns, while routine synthesis of public material can use hosted frontier models.",
+        "locator": "Architecture",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C05",
+        "source": "S01",
+        "text": "Personal data is tokenized before documents are embedded, and access runs over a private mesh network.",
+        "locator": "Security controls",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C06",
+        "source": "S01",
+        "text": "A morning brief combines a voice summary and a one-page dossier across calendar, deals and estate priorities in about 3 minutes.",
+        "locator": "Daily experience",
+        "value": 3,
+        "unit": "minutes",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C07",
+        "source": "S01",
+        "text": "A long information memorandum dropped into the deal room returns cited term extraction, risk flags and a comparison with the family's earlier theses within about 60 seconds.",
+        "locator": "Daily experience",
+        "value": 60,
+        "unit": "seconds",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C08",
+        "source": "S01",
+        "text": "The handover has five artifacts: a 10 to 15 page architecture blueprint, a version-controlled configuration repository, an executive command surface, a data-governance pack and an operations runbook with short walkthroughs.",
+        "locator": "Deliverables",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C09",
+        "source": "S01",
+        "text": "The principal's chief of staff can run, extend and swap models without depending on the builder.",
+        "locator": "Deliverables",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      },
+      {
+        "id": "C10",
+        "source": "S01",
+        "text": "Engagement starts with a 30-minute confidential alignment call.",
+        "locator": "Conversion step",
+        "value": 30,
+        "unit": "minutes",
+        "verification": "owner-statement",
+        "verified_on": "2026-12-09"
+      }
+    ]
+  },
+  "narrative": {
+    "thesis": "A principal can keep sensitive material private and still get a daily working intelligence layer, installed in two weeks.",
+    "arc": [
+      {
+        "id": "A1",
+        "role": "situation",
+        "message": "Attention does not scale with deal flow, and public AI services leak context.",
+        "pages": [
+          "p1"
+        ]
+      },
+      {
+        "id": "A2",
+        "role": "mechanism",
+        "message": "A private layer above existing tools, with sensitive material kept local.",
+        "pages": [
+          "p1"
+        ]
+      },
+      {
+        "id": "A3",
+        "role": "evidence",
+        "message": "What the principal sees each day and what is handed over.",
+        "pages": [
+          "p2"
+        ]
+      },
+      {
+        "id": "A4",
+        "role": "next",
+        "message": "Book a confidential alignment call.",
+        "pages": [
+          "p2"
+        ]
+      }
+    ]
+  },
+  "diagrams": [
+    {
+      "id": "DG-DELIVERY",
+      "type": "flow",
+      "title": "The 14-day installation",
+      "alt": "Three steps: a day 1 intake session, a build on days 2 to 13 that includes a day 10 preview session, and a day 14 handover session.",
+      "nodes": [
+        {
+          "id": "d1",
+          "label": "Intake",
+          "detail": "Day 1. Live session."
+        },
+        {
+          "id": "d2",
+          "label": "Build",
+          "detail": "Days 2 to 13, with the live preview on day 10."
+        },
+        {
+          "id": "d4",
+          "label": "Handover",
+          "detail": "Day 14. Live session.",
+          "emphasis": true
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "id": "p1",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Starlight Private Office  ·  Executive brief"
+        },
+        {
+          "t": "h1",
+          "text": "A private intelligence layer for principals and their chiefs of staff"
+        },
+        {
+          "t": "lede",
+          "text": "The commission installs a private intelligence layer above the tools a principal already uses {C03}, keeps sensitive family and deal material on hardware the principal owns {C04}, and leaves the chief of staff able to run the system without the builder {C09}. The offer notes specify an installation of 14 days. {C01}"
+        },
+        {
+          "t": "facts",
+          "items": [
+            {
+              "k": "Reader",
+              "v": "Principals and family offices, with their chiefs of staff"
+            },
+            {
+              "k": "Decision",
+              "v": "Whether to commission a Private Office installation"
+            },
+            {
+              "k": "Decision owner",
+              "v": "The principal"
+            },
+            {
+              "k": "Next step",
+              "v": "A 30-minute confidential alignment call {C10}"
+            },
+            {
+              "k": "Status",
+              "v": "Reference draft. Commercial terms removed. Capability readiness is not asserted."
+            }
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "The problem"
+        },
+        {
+          "t": "p",
+          "text": "Off-the-shelf AI services can send sensitive estate and deal context to third-party clouds. {C02} The offer answers that exposure with a private layer that keeps such context on the principal's own hardware. {C04}"
+        },
+        {
+          "t": "h2",
+          "text": "How the commission works"
+        },
+        {
+          "t": "bullets",
+          "items": [
+            "The principal's existing tools stay in place. A private intelligence layer sits above them. {C03}",
+            "Sensitive family and deal documents stay inside a local node on hardware the principal owns. Routine synthesis of public material can use hosted frontier models. {C04}",
+            "Personal data is tokenized before documents are embedded, and access runs over a private mesh network. {C05}"
+          ]
+        },
+        {
+          "t": "callout",
+          "label": "Evidence state",
+          "text": "Scope statements come from the founder's offer notes and are not independently verified. This brief asserts no pricing, capacity or customer outcome."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "blocks": [
+        {
+          "t": "kicker",
+          "text": "Daily use and delivery"
+        },
+        {
+          "t": "h2",
+          "text": "What the principal sees each day"
+        },
+        {
+          "t": "cols",
+          "ratio": [
+            1,
+            1
+          ],
+          "cols": [
+            [
+              {
+                "t": "h3",
+                "text": "Morning brief"
+              },
+              {
+                "t": "p",
+                "text": "The offer notes specify a voice summary and a one-page dossier across calendar, deals and estate priorities, in about 3 minutes. {C06}"
+              }
+            ],
+            [
+              {
+                "t": "h3",
+                "text": "Deal-room triage"
+              },
+              {
+                "t": "p",
+                "text": "The offer notes specify cited term extraction, risk flags and a comparison with the family's earlier theses within about 60 seconds of a long information memorandum arriving in the deal room. {C07}"
+              }
+            ]
+          ]
+        },
+        {
+          "t": "h2",
+          "text": "Fourteen days, three live sessions"
+        },
+        {
+          "t": "diagram",
+          "ref": "DG-DELIVERY",
+          "h": 112,
+          "caption": "Three live sessions, and under 3 hours of the principal's time in total. {C01}"
+        },
+        {
+          "t": "h2",
+          "text": "What is handed over"
+        },
+        {
+          "t": "bullets",
+          "items": [
+            "A 10 to 15 page architecture blueprint. {C08}",
+            "A version-controlled configuration repository. {C08}",
+            "An executive command surface. {C08}",
+            "A data-governance pack. {C08}",
+            "An operations runbook with short walkthroughs, so the chief of staff can run, extend and swap models without depending on the builder. {C08,C09}"
+          ]
+        },
+        {
+          "t": "callout",
+          "label": "Next step",
+          "text": "Book a 30-minute confidential alignment call. {C10} This brief does not state fees, capacity or hardware options."
+        },
+        {
+          "t": "h3",
+          "text": "Sources"
+        },
+        {
+          "t": "references"
+        }
+      ]
+    }
+  ]
+}

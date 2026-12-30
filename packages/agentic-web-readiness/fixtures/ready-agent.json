@@ -1,0 +1,5 @@
+{
+  "name": "ready-example",
+  "mcp": { "endpoint": "/api/mcp" },
+  "webMcp": { "enabled": true }
+}

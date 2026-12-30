@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Join the waitlist</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    :root {
+      --ink: #14161a;
+      --muted: #565b64;
+      --line: #767d87;
+      --err: #9b1c1c;
+      --err-bg: #fdf1f0;
+      --err-line: #cf8f89;
+      --ok-ink: #0f5132;
+      --ok-bg: #f1faf4;
+      --ok-line: #b7dcc6;
+      --focus: #1a44d6;
+      --radius: 10px;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+      margin: 0;
+      padding: 32px 20px 64px;
+      background: #fff;
+      color: var(--ink);
+      font: 400 16px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    .wrap { max-width: 480px; margin: 0 auto; }
+
+    .eyebrow {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(24px, 7vw, 30px);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+    }
+
+    .lede { margin: 0 0 28px; color: var(--muted); }
+
+    .field { margin-bottom: 20px; }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .optional { font-weight: 400; font-size: 13px; color: var(--muted); }
+
+    input, select, textarea {
+      display: block;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    textarea { min-height: 112px; resize: vertical; line-height: 1.45; }
+
+    :where(input, select, textarea, button):focus {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    input[aria-invalid="true"],
+    select[aria-invalid="true"] {
+      border-color: var(--err);
+      background: #fffafa;
+    }
+
+    .error { margin: 6px 0 0; font-size: 14px; color: var(--err); }
+    .error:empty { margin: 0; }
+
+    .hint { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+    .actions { margin-top: 4px; }
+
+    button[type="submit"] {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 20px;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: var(--ink);
+      border: 1px solid var(--ink);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+
+    button[type="submit"]:disabled {
+      background: #5c6169;
+      border-color: #5c6169;
+      cursor: progress;
+    }
+
+    @media (hover: hover) {
+      button[type="submit"]:not(:disabled):hover { background: #000; }
+    }
+
+    .form-error {
+      margin: 20px 0 0;
+      padding: 14px 16px;
+      border: 1px solid var(--err-line);
+      border-radius: 12px;
+      background: var(--err-bg);
+      color: #631614;
+      font-size: 15px;
+    }
+
+    .form-error p { margin: 0; }
+
+    .retry {
+      margin-top: 10px;
+      min-height: 44px;
+      padding: 10px 16px;
+      font: inherit;
+      font-weight: 600;
+      color: #6e1712;
+      background: #fff;
+      border: 1px solid #b9817c;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .success {
+      margin-top: 4px;
+      padding: 20px;
+      border: 1px solid var(--ok-line);
+      border-radius: 12px;
+      background: var(--ok-bg);
+    }
+
+    .success h2 { margin: 0 0 8px; font-size: 20px; line-height: 1.3; color: var(--ok-ink); }
+    .success p { margin: 0; color: #1d3b2b; }
+
+    [hidden] { display: none !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      margin: -1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 24px 16px 48px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <p class="eyebrow">Waitlist</p>
+      <h1>A lab for testing AI design tools on real work</h1>
+      <p class="lede">We are setting up a small lab that puts AI design tools against actual projects rather than polished demos. Leave your email and we will write once, when the first test opens.</p>
+    </header>
+
+    <form id="waitlist" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" required aria-describedby="email-error">
+        <p class="error" id="email-error" aria-live="polite" aria-atomic="true"></p>
+      </div>
+
+      <div class="field">
+        <label for="role">Role</label>
+        <select id="role" name="role" required aria-describedby="role-error">
+          <option value="">Choose one</option>
+          <option value="founder">Founder</option>
+          <option value="designer">Designer</option>
+          <option value="engineer">Engineer</option>
+          <option value="other">Other</option>
+        </select>
+        <p class="error" id="role-error" aria-live="polite" aria-atomic="true"></p>
+      </div>
+
+      <div class="field">
+        <label for="prompt">What would you want an AI design lab to test first? <span class="optional">Optional</span></label>
+        <textarea id="prompt" name="prompt" rows="4" aria-describedby="prompt-hint"></textarea>
+        <p class="hint" id="prompt-hint">A line or two is enough.</p>
+      </div>
+
+      <noscript>
+        <p class="hint">This form needs JavaScript to send. If it is off, turn it on and reload.</p>
+      </noscript>
+
+      <div class="actions">
+        <button type="submit" id="submit">Join the waitlist</button>
+      </div>
+
+      <div class="form-error" id="form-error" hidden>
+        <p id="form-error-text" role="alert"></p>
+        <button type="button" class="retry" id="retry">Try again</button>
+      </div>
+    </form>
+
+    <p class="sr-only" id="status" role="status" aria-live="polite"></p>
+
+    <section class="success" id="success" tabindex="-1" hidden>
+      <h2>You are on the list</h2>
+      <p>We will email you when the first test opens. That is the only message this list gets.</p>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var form = document.getElementById("waitlist");
+      var email = document.getElementById("email");
+      var role = document.getElementById("role");
+      var note = document.getElementById("prompt");
+      var submit = document.getElementById("submit");
+      var formError = document.getElementById("form-error");
+      var formErrorText = document.getElementById("form-error-text");
+      var retry = document.getElementById("retry");
+      var success = document.getElementById("success");
+      var status = document.getElementById("status");
+      var emailError = document.getElementById("email-error");
+      var roleError = document.getElementById("role-error");
+
+      var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+      var SERVER_ERROR = "The form did not go through and nothing was saved. Your details are still in the fields.";
+      var DELAY = 1200;
+
+      function setFieldError(field, message) {
+        var input = field === "email" ? email : role;
+        var node = field === "email" ? emailError : roleError;
+        node.textContent = message;
+        if (message) {
+          input.setAttribute("aria-invalid", "true");
+        } else {
+          input.removeAttribute("aria-invalid");
+        }
+      }
+
+      function validate() {
+        var firstInvalid = null;
+        var value = email.value.trim();
+
+        if (value === "") {
+          setFieldError("email", "Enter your email address.");
+          firstInvalid = firstInvalid || email;
+        } else if (!EMAIL_PATTERN.test(value)) {
+          setFieldError("email", "That email is missing an @ or a domain. Check it and try again.");
+          firstInvalid = firstInvalid || email;
+        } else {
+          setFieldError("email", "");
+        }
+
+        if (role.value === "") {
+          setFieldError("role", "Choose a role, or pick Other.");
+          firstInvalid = firstInvalid || role;
+        } else {
+          setFieldError("role", "");
+        }
+
+        return firstInvalid;
+      }
+
+      function resetButton() {
+        submit.disabled = false;
+        submit.textContent = "Join the waitlist";
+        form.removeAttribute("aria-busy");
+      }
+
+      function fakeServer(payload) {
+        // No network call. Any address containing "fail" comes back as a
+        // server error so the retry path can be exercised by hand.
+        return new Promise(function (resolve, reject) {
+          window.setTimeout(function () {
+            if (/fail/i.test(payload.email)) {
+              reject(new Error("server"));
+            } else {
+              resolve();
+            }
+          }, DELAY);
+        });
+      }
+
+      function handleSubmit() {
+        if (submit.disabled) {
+          return;
+        }
+
+        formError.hidden = true;
+        formErrorText.textContent = "";
+
+        var firstInvalid = validate();
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+
+        submit.disabled = true;
+        submit.textContent = "Sending...";
+        form.setAttribute("aria-busy", "true");
+        status.textContent = "Sending your details.";
+
+        fakeServer({
+          email: email.value.trim(),
+          role: role.value,
+          note: note.value.trim()
+        }).then(function () {
+          form.removeAttribute("aria-busy");
+          status.textContent = "";
+          form.hidden = true;
+          success.hidden = false;
+          success.focus();
+        }).catch(function () {
+          resetButton();
+          status.textContent = "";
+          formError.hidden = false;
+          formErrorText.textContent = SERVER_ERROR;
+          retry.focus();
+        });
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        handleSubmit();
+      });
+
+      retry.addEventListener("click", function () {
+        formError.hidden = true;
+        formErrorText.textContent = "";
+        if (typeof form.requestSubmit === "function") {
+          form.requestSubmit();
+        } else {
+          handleSubmit();
+        }
+      });
+
+      email.addEventListener("input", function () {
+        if (emailError.textContent && EMAIL_PATTERN.test(email.value.trim())) {
+          setFieldError("email", "");
+        }
+      });
+
+      role.addEventListener("change", function () {
+        if (roleError.textContent && role.value !== "") {
+          setFieldError("role", "");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

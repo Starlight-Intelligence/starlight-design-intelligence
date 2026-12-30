@@ -1,0 +1,6 @@
+{
+  "endpoint": "https://ready.example/api/mcp",
+  "transport": "streamable-http",
+  "protocol": "mcp/2025-06-18",
+  "tools": [{ "name": "echo", "description": "Echoes the input." }]
+}

@@ -1,5 +1,7 @@
 # Mini Frank · adoption checklist
 
+Require host.frank V5 and the companion sheet. Run `node scripts/verify-mini-frank.mjs <private-assets-directory>`. A preview-only check or successful historical verification cannot satisfy this gate.
+
 Use this checklist in each owning repo before claiming it uses the original cast correctly.
 
 - [ ] Repo-level `AGENTS.md` or `CLAUDE.md` links to the character retrieval contract.

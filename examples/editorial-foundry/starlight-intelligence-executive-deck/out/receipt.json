@@ -1,0 +1,169 @@
+{
+  "schema": "starlight.foundry_receipt.v1",
+  "publication": {
+    "id": "starlight-intelligence-executive-deck",
+    "system": "starlight-intelligence-systems",
+    "kind": "deck",
+    "version": "0.1.0",
+    "date": "2026-12-09",
+    "pages": 12
+  },
+  "inputs": {
+    "spec": "publication.json",
+    "spec_sha256": "ad52574c735e3a85be56a015e72780046394b045d9b192aa3d5e1b9cfec8caa6",
+    "systems_sha256": "d4fef71c68fd6eb7cfd1c36b33689411aff3d27e7e2ef3419733c10e02721979",
+    "schema": "starlight.publication.v1"
+  },
+  "outputs": [
+    {
+      "path": "starlight-intelligence-executive-deck.pdf",
+      "bytes": 68337,
+      "sha256": "62128ff8314fe85e5d7c1c1b1e62d6015ecb325daad5634fccdb8344d690e071"
+    },
+    {
+      "path": "edition.html",
+      "bytes": 81500,
+      "sha256": "207653f0aa7e499c5ef266cc3ef1f2d56ed568d6529976123abc12932d1083e2"
+    },
+    {
+      "path": "starlight-intelligence-executive-deck.pptx",
+      "bytes": 68564,
+      "sha256": "a00a0623a5a7f8c6a5116e62dd191d83069a5a11f8484e35bbbf5422a3c25ba3"
+    }
+  ],
+  "gates": {
+    "errors": 0,
+    "warnings": 2,
+    "findings": [
+      {
+        "gate": "density",
+        "severity": "warn",
+        "where": "s6",
+        "message": "92 words on one slide"
+      },
+      {
+        "gate": "density",
+        "severity": "warn",
+        "where": "s8",
+        "message": "87 words on one slide"
+      }
+    ]
+  },
+  "contrast": [
+    {
+      "pair": "text on bg",
+      "fg": "#ede6d8",
+      "bg": "#070a10",
+      "ratio": 15.95,
+      "need": 7.0,
+      "pass": true
+    },
+    {
+      "pair": "muted on bg",
+      "fg": "#a3a098",
+      "bg": "#070a10",
+      "ratio": 7.58,
+      "need": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "accent_text on bg",
+      "fg": "#c9a15c",
+      "bg": "#070a10",
+      "ratio": 8.24,
+      "need": 4.5,
+      "pass": true
+    },
+    {
+      "pair": "text on raised",
+      "fg": "#ede6d8",
+      "bg": "#0d1118",
+      "ratio": 15.23,
+      "need": 7.0,
+      "pass": true
+    },
+    {
+      "pair": "on_accent on accent",
+      "fg": "#070a10",
+      "bg": "#c9a15c",
+      "ratio": 8.24,
+      "need": 4.5,
+      "pass": true
+    }
+  ],
+  "post": {
+    "pdf": {
+      "pages": 12,
+      "fonts": [
+        {
+          "name": "IBMPlexMono-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSerif-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSans-Regular",
+          "embedded": true
+        },
+        {
+          "name": "InstrumentSans-Bold",
+          "embedded": true
+        }
+      ],
+      "unexpected_fonts": []
+    },
+    "pptx_render": {
+      "pages": 12,
+      "fonts": []
+    }
+  },
+  "evidence": {
+    "sources": 6,
+    "claims": 26,
+    "claims_used": 25,
+    "verification": {
+      "verified-quote": 0,
+      "repo-fact": 26,
+      "derived": 0,
+      "owner-statement": 0,
+      "judgment": 0
+    }
+  },
+  "timings_s": {
+    "gates": 0.01,
+    "fonts": 0.0,
+    "html": 0.1,
+    "chromium": 1.58,
+    "pdf_checks": 1.09,
+    "pptx": 0.28,
+    "pptx_render": 2.76,
+    "total": 5.81
+  },
+  "tools": {
+    "python": "3.13.18",
+    "engine": "0.1.0",
+    "python-pptx": "1.0.2",
+    "python-docx": "1.2.0",
+    "jsonschema": "4.26.0",
+    "Pillow": "13.0.0",
+    "node": "v22.23.5",
+    "libreoffice": "LibreOffice 24.2.7.2 420(Build:2)",
+    "pdftoppm": "pdftoppm version 24.02.0"
+  },
+  "maker": {
+    "provider": "anthropic",
+    "harness": "claude-code",
+    "role": "maker"
+  },
+  "independent_review": {
+    "provider": "anthropic",
+    "harness": "claude-code",
+    "rounds": 2,
+    "verdict": "Two review rounds on every page. All blockers from round one fixed. Round two re-checked 24 earlier findings: 18 fixed, 6 partly, 0 open. Remaining findings are listed in examples/editorial-foundry/BENCHMARK.md.",
+    "different_provider_from_maker": false,
+    "gap": "Reviewer shares the maker's provider. Not counted as independent sign-off.",
+    "note": "Pages read as rendered PNGs. Deck claim quotes were string-matched against the source repository at the pinned revision."
+  }
+}
