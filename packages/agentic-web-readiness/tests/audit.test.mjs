@@ -25,6 +25,7 @@ import {
   statusMap,
   checkById,
   normalizeTimestamps,
+  PUBLIC_RESOLVE,
 } from './helpers.mjs';
 
 assert.ok(REAL_FETCH, 'real fetch reference captured before stubbing');
@@ -33,9 +34,9 @@ const ALL_PASS = Object.fromEntries(
   ['H1', 'H2', 'H3', 'H4', 'H5', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9', 'A10'].map((id) => [id, 'pass']),
 );
 
-function fetcherFor(routes, { retries = 2 } = {}) {
+function fetcherFor(routes, { retries = 2, resolveHost = PUBLIC_RESOLVE } = {}) {
   const fetchImpl = mockFetch(routes);
-  return { fetcher: createFetcher({ fetchImpl, timeoutMs: 5000, retries }), fetchImpl };
+  return { fetcher: createFetcher({ fetchImpl, timeoutMs: 5000, retries, resolveHost }), fetchImpl };
 }
 
 // -- offline proof ----------------------------------------------------------
@@ -476,7 +477,7 @@ test('retries: a transient network error on the homepage is retried; HTTP 500 is
     return base(url, opts);
   };
   const report = await runAudit('https://ready.example', {
-    fetcher: createFetcher({ fetchImpl, timeoutMs: 5000, retries: 1 }),
+    fetcher: createFetcher({ fetchImpl, timeoutMs: 5000, retries: 1, resolveHost: PUBLIC_RESOLVE }),
   });
   assert.equal(report.overallLevel, 'ready');
   assert.equal(homepageAttempts, 2);
@@ -494,7 +495,7 @@ test('retries: a transient network error on the homepage is retried; HTTP 500 is
     return base500(url, opts);
   };
   await runAudit('https://mini.example', {
-    fetcher: createFetcher({ fetchImpl: fetchImpl500, timeoutMs: 5000, retries: 2 }),
+    fetcher: createFetcher({ fetchImpl: fetchImpl500, timeoutMs: 5000, retries: 2, resolveHost: PUBLIC_RESOLVE }),
   });
   assert.equal(attempts500, 1);
 });
@@ -905,6 +906,129 @@ test('A3 accepts sitemaps with processing instructions after the XML declaration
   );
   const report = await runAudit('https://ready.example', { fetcher: fetcherFor(routes).fetcher });
   assert.equal(checkById(report, 'A3').status, 'pass');
+});
+
+test('primary target URLs are guarded before any fetch (SSRF)', async () => {
+  const targets = ['http://127.0.0.1:9000/', 'http://169.254.169.254/latest/meta-data/', 'http://localhost:3000/'];
+  for (const href of targets) {
+    const routes = new Map();
+    routes.set(href, res({ status: 200, headers: { 'content-type': 'text/html' }, body: miniHtml('') }));
+    const { fetcher, fetchImpl } = fetcherFor(routes);
+    const report = await runAudit(href, { fetcher });
+    assert.equal(report.overallLevel, 'unreachable', href);
+    assert.match(checkById(report, 'H1').evidence, /rejected by SSRF guard/, href);
+    assert.equal(fetchImpl.calls.length, 0, `no fetch expected for ${href}`);
+  }
+});
+
+test('hostnames resolving to private addresses are blocked before any request', async () => {
+  const routes = new Map();
+  routes.set(
+    'https://rebind.example/',
+    res({ status: 200, headers: { 'content-type': 'text/html' }, body: miniHtml('') }),
+  );
+  const { fetcher, fetchImpl } = fetcherFor(routes, { resolveHost: async () => ['169.254.169.254'] });
+  const report = await runAudit('https://rebind.example', { fetcher });
+  assert.equal(report.overallLevel, 'unreachable');
+  assert.match(checkById(report, 'H1').evidence, /BlockedHost/);
+  assert.match(checkById(report, 'H1').evidence, /169\.254\.169\.254/);
+  assert.equal(fetchImpl.calls.length, 0);
+});
+
+test('DNS resolution failure fails closed (no request is made)', async () => {
+  const routes = new Map();
+  routes.set(
+    'https://nodns.example/',
+    res({ status: 200, headers: { 'content-type': 'text/html' }, body: miniHtml('') }),
+  );
+  const { fetcher, fetchImpl } = fetcherFor(routes, {
+    resolveHost: async () => {
+      throw Object.assign(new Error('ENOTFOUND'), { code: 'ENOTFOUND' });
+    },
+  });
+  const report = await runAudit('https://nodns.example', { fetcher });
+  assert.equal(report.overallLevel, 'unreachable');
+  assert.match(checkById(report, 'H1').evidence, /BlockedHost/);
+  assert.match(checkById(report, 'H1').evidence, /DNS resolution failed/);
+  assert.equal(fetchImpl.calls.length, 0);
+});
+
+test('fetcher without an explicit redirectGuard still guards redirect hops and resolves hosts', async () => {
+  const routes = new Map();
+  routes.set(
+    'https://mini.example/',
+    res({ status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' }, body: '' }),
+  );
+  const fetchImpl = mockFetch(routes);
+  const fetcher = createFetcher({ fetchImpl, timeoutMs: 5000, retries: 0, resolveHost: PUBLIC_RESOLVE });
+  const blocked = await fetcher.fetch('https://mini.example/', {});
+  assert.equal(blocked.status, 0);
+  assert.match(blocked.error, /BlockedRedirect/);
+  assert.equal(fetchImpl.calls.some((u) => u.includes('169.254.169.254')), false);
+
+  const okRoutes = new Map();
+  okRoutes.set('https://mini.example/', res({ status: 302, headers: { location: 'https://www.mini.example/' }, body: '' }));
+  okRoutes.set(
+    'https://www.mini.example/',
+    res({ status: 200, headers: { 'content-type': 'text/html' }, body: 'ok' }),
+  );
+  const okFetch = mockFetch(okRoutes);
+  const okFetcher = createFetcher({ fetchImpl: okFetch, timeoutMs: 5000, retries: 0, resolveHost: PUBLIC_RESOLVE });
+  const followed = await okFetcher.fetch('https://mini.example/', {});
+  assert.equal(followed.status, 200);
+  assert.equal(followed.effectiveUrl, 'https://www.mini.example/');
+});
+
+test('A9 requires resource to be an absolute URL on the audited origin', async () => {
+  const cases = [
+    { resource: 'https://other.example/', expect: /does not match the audited origin/ },
+    { resource: 'not-a-url', expect: /not an absolute URL/ },
+    { resource: 'ftp://mini.example/', expect: /unsupported scheme/ },
+    { resource: 'https://user:pw@mini.example/', expect: /credentials/ },
+  ];
+  for (const c of cases) {
+    const routes = miniRoutes(miniHtml(''));
+    routes.set(
+      'https://mini.example/.well-known/oauth-protected-resource',
+      res({
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ resource: c.resource }),
+      }),
+    );
+    const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+    assert.equal(checkById(report, 'A9').status, 'warn', c.resource);
+    assert.match(checkById(report, 'A9').evidence, c.expect, c.resource);
+  }
+  const ok = miniRoutes(miniHtml(''));
+  ok.set(
+    'https://mini.example/.well-known/oauth-protected-resource',
+    res({
+      status: 200,
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        resource: 'https://mini.example/api/mcp',
+        authorization_servers: ['https://auth.mini.example'],
+      }),
+    }),
+  );
+  const passReport = await runAudit('https://mini.example', { fetcher: fetcherFor(ok).fetcher });
+  assert.equal(checkById(passReport, 'A9').status, 'pass');
+});
+
+test('H3 does not report relative font sizes as the UA default', async () => {
+  const relativeOnly = miniRoutes(miniHtml('', '<title>t</title><style>body { font-size: 1rem; }</style>'));
+  const a = await runAudit('https://mini.example', { fetcher: fetcherFor(relativeOnly).fetcher });
+  assert.equal(checkById(a, 'H3').status, 'warn');
+  assert.match(checkById(a, 'H3').evidence, /not fully verifiable/);
+  assert.doesNotMatch(checkById(a, 'H3').evidence, /UA default \(16px\) applies/);
+
+  const mixed = miniRoutes(
+    miniHtml('', '<title>t</title><style>html { font-size: 0.9rem; } .tiny { font-size: 9px; }</style>'),
+  );
+  const b = await runAudit('https://mini.example', { fetcher: fetcherFor(mixed).fetcher });
+  assert.equal(checkById(b, 'H3').status, 'warn');
+  assert.match(checkById(b, 'H3').evidence, /base \(html\) font-size: 0\.9rem \(relative/);
 });
 
 // -- level thresholds (unit) -------------------------------------------------

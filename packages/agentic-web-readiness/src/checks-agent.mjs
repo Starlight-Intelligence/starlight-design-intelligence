@@ -616,6 +616,36 @@ function parseSecurityTxt(body) {
 const A9_REMEDIATION =
   'Publish /.well-known/oauth-protected-resource (RFC 9728): JSON with a non-empty "resource" field identifying this origin, plus authorization_servers for the issuer(s).';
 
+/**
+ * RFC 9728 requires `resource` to be an absolute http(s) URI identifying the
+ * protected resource; a value that does not belong to the audited origin (or
+ * is not a URL at all) cannot describe this site, so it never passes A9.
+ */
+function validateProtectedResource(resource, origin) {
+  if (typeof resource !== 'string' || resource.trim() === '') {
+    return { ok: false, reason: '"resource" is missing or empty' };
+  }
+  let url;
+  try {
+    url = new URL(resource.trim());
+  } catch {
+    return { ok: false, reason: `"resource" value "${clip(resource, 60)}" is not an absolute URL` };
+  }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') {
+    return { ok: false, reason: `"resource" uses unsupported scheme ${url.protocol}` };
+  }
+  if (url.username || url.password) {
+    return { ok: false, reason: '"resource" URL carries credentials' };
+  }
+  if (url.origin !== origin) {
+    return {
+      ok: false,
+      reason: `"resource" origin ${url.origin} does not match the audited origin ${origin}`,
+    };
+  }
+  return { ok: true, url: url.href };
+}
+
 export function a9(ctx) {
   const r = ctx.res.oauth;
   const url = `${ctx.origin}/.well-known/oauth-protected-resource`;
@@ -632,18 +662,19 @@ export function a9(ctx) {
       };
     }
     const resource = value && typeof value === 'object' && !Array.isArray(value) ? value['resource'] : undefined;
-    if (typeof resource === 'string' && resource.trim() !== '') {
+    const resourceCheck = validateProtectedResource(resource, ctx.origin);
+    if (resourceCheck.ok) {
       const servers = value.authorization_servers;
       return {
         status: 'pass',
-        evidence: `GET ${url} → HTTP 200; protected resource metadata valid: resource "${clip(resource, 80)}"${Array.isArray(servers) ? `, authorization_servers ×${servers.length}` : ''}.`,
+        evidence: `GET ${url} → HTTP 200; protected resource metadata valid: resource "${clip(resource, 80)}" identifies this origin${Array.isArray(servers) ? `, authorization_servers ×${servers.length}` : ''}.`,
         remediation: 'Keep protected resource metadata current (RFC 9728).',
         evidenceUrl: url,
       };
     }
     return {
       status: 'warn',
-      evidence: `GET ${url} → HTTP 200 but "resource" is missing/empty (required by RFC 9728).`,
+      evidence: `GET ${url} → HTTP 200 but "resource" is invalid (RFC 9728): ${resourceCheck.reason}.`,
       remediation: A9_REMEDIATION,
       evidenceUrl: url,
     };

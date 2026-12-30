@@ -156,7 +156,7 @@ export function h3(ctx) {
   }
   const analysis = analyzeCss(ctx.css.items);
   const notes = ctx.css.notes.length ? ` (${ctx.css.notes.join('; ')})` : '';
-  if (analysis.fontDecls.length === 0) {
+  if (analysis.fontDecls.length === 0 && analysis.unresolvedFontDecls.length === 0) {
     return {
       status: 'pass',
       evidence: `no explicit font-size declarations in fetched CSS; UA default (16px) applies (static signal).${notes}`,
@@ -164,15 +164,30 @@ export function h3(ctx) {
       evidenceUrl: ctx.targetHref,
     };
   }
+  const lastUnresolvedBase = analysis.unresolvedBaseDecls[analysis.unresolvedBaseDecls.length - 1];
   const basePart = analysis.baseEffective
     ? `base (${analysis.baseEffective.selector}) font-size: ${analysis.baseEffective.value}${analysis.baseViolation ? ' — below 16px' : ''}`
-    : 'no explicit base (html/body/:root) font-size — UA default applies';
+    : lastUnresolvedBase
+      ? `base (${lastUnresolvedBase.selector}) font-size: ${lastUnresolvedBase.value} (relative — not resolved statically; UA default cannot be assumed)`
+      : 'no explicit base (html/body/:root) font-size — UA default applies';
   const smallPart = analysis.smallDecls.length
     ? `small-text declarations <12px: ${analysis.smallDecls.slice(0, 5).map((d) => `${d.selector} { font-size: ${d.value} }`).join('; ')}${analysis.smallDecls.length > 5 ? '; …' : ''}`
     : 'no text-selector declarations below 12px';
   const violations = (analysis.baseViolation ? 1 : 0) + analysis.smallDecls.length;
   const relativeNote =
     ' relative units (em/rem/%/calc) are not resolved statically and were skipped.';
+  const unresolvedNote = analysis.unresolvedFontDecls.length
+    ? ` relative or unresolvable font-size declarations found: ${analysis.unresolvedFontDecls.slice(0, 3).map((d) => `${d.selector} { font-size: ${d.value} }`).join('; ')}${analysis.unresolvedFontDecls.length > 3 ? '; …' : ''} (not resolved statically; the UA default does not apply to them).`
+    : '';
+  if (violations === 0 && analysis.unresolvedFontDecls.length > 0) {
+    return {
+      status: 'warn',
+      evidence: `font sizes not fully verifiable (static signal): ${basePart}; ${smallPart}.${unresolvedNote}${notes}`,
+      remediation:
+        'Declare an explicit px base (body { font-size: 16px; }) and px text-selector sizes so the floor can be verified statically, or confirm computed sizes in a browser audit.',
+      evidenceUrl: ctx.targetHref,
+    };
+  }
   if (violations === 0) {
     return {
       status: 'pass',
@@ -184,14 +199,14 @@ export function h3(ctx) {
   if (violations === 1) {
     return {
       status: 'warn',
-      evidence: `one font-size violation class (static signal): ${basePart}; ${smallPart}.${relativeNote}${notes}`,
+      evidence: `one font-size violation class (static signal): ${basePart}; ${smallPart}.${relativeNote}${unresolvedNote}${notes}`,
       remediation: H3_REMEDIATION,
       evidenceUrl: ctx.targetHref,
     };
   }
   return {
     status: 'fail',
-    evidence: `systematic small text (static signal): ${violations} violation classes — ${basePart}; ${smallPart}.${relativeNote}${notes}`,
+    evidence: `systematic small text (static signal): ${violations} violation classes — ${basePart}; ${smallPart}.${relativeNote}${unresolvedNote}${notes}`,
     remediation: H3_REMEDIATION,
     evidenceUrl: ctx.targetHref,
   };

@@ -167,6 +167,7 @@ export async function runCli(argv, inject = {}) {
     fetchImpl: inject.fetchImpl,
     timeoutMs: parsed.timeoutMs,
     retries: inject.retries ?? 2,
+    resolveHost: inject.resolveHost,
   });
 
   const targets = [];

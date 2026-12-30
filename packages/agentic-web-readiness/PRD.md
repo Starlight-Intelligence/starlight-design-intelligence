@@ -57,7 +57,7 @@ tests + report renderer, everything below.
 | A6 | Agent | MCP discovery surface: `GET /api/mcp` or declared endpoint (mcp.json), responds MCP-valid (405 acceptable for GET-only tools) | https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle + /server/tools; SEP-2127 cards https://modelcontextprotocol.io/seps/2127-mcp-server-cards.md | endpoint responds (200/405 POST-only) with recognizable MCP signal | endpoint exists, unrecognizable response | declared but dead | no endpoint declared |
 | A7 | Agent | MCP auth declaration: OAuth protected resource metadata or auth info in MCP surface | RFC 9728 + MCP authorization spec (authorization is optional → absence is N/A, never fail) | metadata present/valid | declaration ambiguous | present-and-invalid | auth optional, not declared |
 | A8 | Agent | `/.well-known/security.txt` valid (Contact, Expires required) | RFC 9116 | valid | present, missing required field | 404 | — |
-| A9 | Agent | `/.well-known/oauth-protected-resource` presence/validity | RFC 9728 | valid JSON with `resource` | present, invalid | absent → N/A unless A7 declares auth | — |
+| A9 | Agent | `/.well-known/oauth-protected-resource` presence/validity | RFC 9728 | valid JSON whose `resource` is an absolute http(s) URL on the audited origin | present, invalid or foreign `resource` | absent → N/A unless A7 declares auth | — |
 | A10 | Agent | WebMCP signal: tool registration markup/API hints detectable | https://webmachinelearning.github.io/webmcp/ + https://developer.chrome.com/docs/ai/webmcp/imperative-api | detected signal | experimental API hinted | none | experimental — absence is expected [R2] |
 
 **Out (explicit):** Chromium/Playwright at audit runtime (optional later enhancement); any paid

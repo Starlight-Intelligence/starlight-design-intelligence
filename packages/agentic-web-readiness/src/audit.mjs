@@ -76,6 +76,14 @@ export async function runAudit(href, { fetcher } = {}) {
   const target = normalizeTargetUrl(href);
   const auditedAt = new Date().toISOString();
 
+  // The primary target is guarded like every other request: literal private
+  // addresses, internal hostnames, credentials and non-http(s) schemes are
+  // rejected before any fetch (the fetcher additionally resolves hostnames).
+  const targetGuard = guardEndpointUrl(target.href, target.origin);
+  if (!targetGuard.ok) {
+    return unreachableTarget(target, auditedAt, `target URL rejected by SSRF guard (${targetGuard.reason})`);
+  }
+
   const page = await fetcher.fetch(target.href, {
     capBytes: CAPS.PAGE,
     redirectGuard: publicRedirectGuard(target.origin),

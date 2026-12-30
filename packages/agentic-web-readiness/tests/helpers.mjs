@@ -16,6 +16,12 @@ globalThis.fetch = function blockedFetch() {
   throw new Error('LIVE NETWORK CALL BLOCKED IN TESTS (globalThis.fetch stubbed to throw)');
 };
 
+/**
+ * Offline DNS resolver for tests: treats every test hostname as a public
+ * address so hostname resolution never touches the network.
+ */
+export const PUBLIC_RESOLVE = async () => ['93.184.216.34'];
+
 // ---- mock responses -------------------------------------------------------
 
 export function res({ status = 200, headers = {}, body = '' } = {}) {

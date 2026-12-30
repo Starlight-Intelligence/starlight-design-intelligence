@@ -18,7 +18,11 @@ import {
   missingRoutes,
   collector,
   tempDir,
+  PUBLIC_RESOLVE,
 } from './helpers.mjs';
+
+/** runCli with the offline DNS resolver pre-injected (tests never resolve DNS). */
+const cli = (argv, opts = {}) => runCli(argv, { resolveHost: PUBLIC_RESOLVE, ...opts });
 
 async function cliFetch() {
   const routes = new Map([
@@ -36,7 +40,7 @@ test('exit 0 on a single completed target; stdout names the tool and the level',
   const fetchImpl = await cliFetch();
   const stdout = out();
   const stderr = err();
-  const { exitCode, report } = await runCli(['https://ready.example'], { fetchImpl, stdout, stderr });
+  const { exitCode, report } = await cli(['https://ready.example'], { fetchImpl, stdout, stderr });
   assert.equal(exitCode, 0);
   assert.equal(report.targets.length, 1);
   assert.equal(report.targets[0].overallLevel, 'ready');
@@ -47,7 +51,7 @@ test('exit 0 on a single completed target; stdout names the tool and the level',
 
 test('three URLs in one invocation produce three targets (AC3)', async () => {
   const fetchImpl = await cliFetch();
-  const { exitCode, report } = await runCli(
+  const { exitCode, report } = await cli(
     ['https://ready.example', 'https://partial.example', 'https://missing.example'],
     { fetchImpl, stdout: out(), stderr: err() },
   );
@@ -58,7 +62,7 @@ test('three URLs in one invocation produce three targets (AC3)', async () => {
 
 test('top-level JSON contract on the CLI report', async () => {
   const fetchImpl = await cliFetch();
-  const { exitCode, report } = await runCli(['https://ready.example'], { fetchImpl, stdout: out(), stderr: err() });
+  const { exitCode, report } = await cli(['https://ready.example'], { fetchImpl, stdout: out(), stderr: err() });
   assert.equal(exitCode, 0);
   assert.equal(report.schemaVersion, SCHEMA_VERSION);
   assert.match(report.generatedAt, /^\d{4}-\d{2}-\d{2}T/);
@@ -87,7 +91,7 @@ test('exit 2 on usage errors, with no network calls', async () => {
   for (const argv of cases) {
     const fetchImpl = await cliFetch();
     const stderr = err();
-    const { exitCode } = await runCli(argv, { fetchImpl, stdout: out(), stderr });
+    const { exitCode } = await cli(argv, { fetchImpl, stdout: out(), stderr });
     assert.equal(exitCode, 2, `expected exit 2 for ${JSON.stringify(argv)}`);
     assert.match(stderr.text(), /^usage error:/);
     assert.equal(fetchImpl.calls.length, 0, `no fetch for ${JSON.stringify(argv)}`);
@@ -102,7 +106,7 @@ test('exit 3 when every target is unreachable; report still written when --json 
   const jsonPath = path.join(dir, 'report.json');
   const stdout = out();
   const stderr = err();
-  const { exitCode, report } = await runCli(
+  const { exitCode, report } = await cli(
     ['https://down.example', '--json', jsonPath],
     { fetchImpl: failing, stdout, stderr },
   );
@@ -131,7 +135,7 @@ test('--fail-fast stops at the first unreachable target (second never requested)
   const base = await cliFetch();
   const fetchImpl = withFailingHost(base, 'https://down.example');
   const stderr = err();
-  const { exitCode } = await runCli(
+  const { exitCode } = await cli(
     ['https://down.example', 'https://ready.example', '--fail-fast'],
     { fetchImpl, stdout: out(), stderr },
   );
@@ -147,7 +151,7 @@ test('mixed run: one unreachable + one complete exits 0 with a stderr warning', 
   const base = await cliFetch();
   const fetchImpl = withFailingHost(base, 'https://down.example');
   const stderr = err();
-  const { exitCode, report } = await runCli(['https://down.example', 'https://ready.example'], {
+  const { exitCode, report } = await cli(['https://down.example', 'https://ready.example'], {
     fetchImpl,
     stdout: out(),
     stderr,
@@ -166,7 +170,7 @@ test('exit 3 on a sub-resource runtime failure; stderr names target and check id
   const dir = await tempDir();
   const jsonPath = path.join(dir, 'should-not-exist.json');
   const stderr = err();
-  const { exitCode } = await runCli(['https://ready.example', '--json', jsonPath], {
+  const { exitCode } = await cli(['https://ready.example', '--json', jsonPath], {
     fetchImpl,
     stdout: out(),
     stderr,
@@ -186,7 +190,7 @@ test('mixed run: one completed + one runtime failure exits 3 and keeps the compl
   const dir = await tempDir();
   const jsonPath = path.join(dir, 'partial.json');
   const stderr = err();
-  const { exitCode, report } = await runCli(
+  const { exitCode, report } = await cli(
     ['https://ready.example', 'https://partial.example', '--json', jsonPath],
     { fetchImpl, stdout: out(), stderr },
   );
@@ -205,7 +209,7 @@ test('--fail-fast stops at the first runtime failure', async () => {
   routes.set('https://ready.example/robots.txt', networkError('robots down'));
   const fetchImpl = mockFetch(routes);
   const stderr = err();
-  const { exitCode } = await runCli(
+  const { exitCode } = await cli(
     ['https://ready.example', 'https://partial.example', '--fail-fast'],
     { fetchImpl, stdout: out(), stderr },
   );
@@ -220,7 +224,7 @@ test('--json writes valid JSON (2-space indent, trailing newline) to a temp dir'
   const fetchImpl = await cliFetch();
   const dir = await tempDir();
   const jsonPath = path.join(dir, 'nested', 'report.json');
-  const { exitCode } = await runCli(['https://ready.example', '--json', jsonPath], {
+  const { exitCode } = await cli(['https://ready.example', '--json', jsonPath], {
     fetchImpl,
     stdout: out(),
     stderr: err(),
@@ -243,7 +247,7 @@ test('--html calls the renderer with the report and writes its output', async ()
     seen.push(options);
     return `<html>targets=${report.targets.length}</html>`;
   };
-  const { exitCode } = await runCli(['https://ready.example', '--html', htmlPath], {
+  const { exitCode } = await cli(['https://ready.example', '--html', htmlPath], {
     fetchImpl,
     stdout: out(),
     stderr: err(),
@@ -263,7 +267,7 @@ test('--gift passes includeGift: true to the renderer', async () => {
     seen.push(options);
     return '<html>gift</html>';
   };
-  const { exitCode } = await runCli(['https://ready.example', '--html', htmlPath, '--gift'], {
+  const { exitCode } = await cli(['https://ready.example', '--html', htmlPath, '--gift'], {
     fetchImpl,
     stdout: out(),
     stderr: err(),
@@ -280,7 +284,7 @@ test('--html exits 3 when the renderer throws; stderr names the stage', async ()
   const renderHtml = () => {
     throw new HtmlRenderError('renderer exploded');
   };
-  const { exitCode } = await runCli(['https://ready.example', '--html', path.join(dir, 'broken.html')], {
+  const { exitCode } = await cli(['https://ready.example', '--html', path.join(dir, 'broken.html')], {
     fetchImpl,
     stdout: out(),
     stderr,
@@ -292,7 +296,7 @@ test('--html exits 3 when the renderer throws; stderr names the stage', async ()
 
 test('duplicate URLs are audited once; bare domains normalize to https origin', async () => {
   const fetchImpl = await cliFetch();
-  const { exitCode, report } = await runCli(
+  const { exitCode, report } = await cli(
     ['https://ready.example', 'ready.example', '--url', 'https://ready.example/'],
     { fetchImpl, stdout: out(), stderr: err() },
   );

@@ -3,10 +3,11 @@
  * agent.json). A manifest served by an audited site must not be able to make
  * the audit fetch loopback, private-network, link-local or metadata addresses.
  *
- * Static checks only (no DNS lookup): public DNS names that resolve to internal
- * addresses remain a computable-host limitation of a local static CLI; literal
- * private addresses and obvious internal hostnames are rejected before any
- * request is made.
+ * This module holds the synchronous static guard (literal private addresses,
+ * internal hostnames, credentials, non-http schemes) and the asynchronous
+ * resolution guard (`resolvedHostGuard`) the fetcher applies to every request
+ * hop so a public hostname resolving to an internal address is also rejected
+ * before a request is made.
  */
 
 const INTERNAL_SUFFIXES = [
@@ -56,7 +57,7 @@ function isPrivateIpv6(host) {
   return false;
 }
 
-function hostRejectionReason(hostname) {
+export function hostRejectionReason(hostname) {
   const host = String(hostname ?? '')
     .toLowerCase()
     .replace(/\.$/, '');
@@ -101,4 +102,57 @@ export function guardEndpointUrl(raw, baseOrigin) {
     return { ok: false, reason: hostReason, candidate: text };
   }
   return { ok: true, url: url.href };
+}
+
+function bareHost(hostname) {
+  return String(hostname ?? '').replace(/^\[|\]$/g, '');
+}
+
+function isIpLiteral(host) {
+  return /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(':');
+}
+
+/**
+ * Resolve a URL's hostname with `resolveHost` (default: real DNS lookup,
+ * injected in tests) and reject the request when any resolved address is
+ * private, loopback, link-local, reserved or when resolution fails (fail
+ * closed). Literal IP hosts were already validated statically by
+ * `guardEndpointUrl`, so they are accepted here.
+ */
+export async function resolvedHostGuard(url, resolveHost) {
+  let parsed;
+  try {
+    parsed = new URL(url);
+  } catch {
+    return { ok: false, reason: 'unparseable URL' };
+  }
+  const host = bareHost(parsed.hostname);
+  if (isIpLiteral(host)) {
+    const staticReason = hostRejectionReason(host);
+    return staticReason ? { ok: false, reason: staticReason } : { ok: true, addresses: [host] };
+  }
+  if (typeof resolveHost !== 'function') {
+    return { ok: false, reason: 'no DNS resolver available' };
+  }
+  let raw;
+  try {
+    raw = await resolveHost(host);
+  } catch (err) {
+    const detail = err?.code || err?.message || String(err);
+    return { ok: false, reason: `DNS resolution failed for ${host} (${detail})` };
+  }
+  const list = Array.isArray(raw) ? raw : [raw];
+  const addresses = list
+    .map((entry) => (typeof entry === 'string' ? entry : entry && entry.address))
+    .filter((address) => typeof address === 'string' && address !== '');
+  if (addresses.length === 0) {
+    return { ok: false, reason: `DNS resolution returned no addresses for ${host}` };
+  }
+  for (const address of addresses) {
+    const reason = hostRejectionReason(bareHost(address));
+    if (reason) {
+      return { ok: false, reason: `${host} resolved to ${address} (${reason})` };
+    }
+  }
+  return { ok: true, addresses };
 }

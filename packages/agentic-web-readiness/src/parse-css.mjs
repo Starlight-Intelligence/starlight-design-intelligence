@@ -107,8 +107,10 @@ const TOKEN_DECL_RE = /(?:^|[;{\n])\s*(--[\w-]+)\s*:/;
 export function analyzeCss(cssItems) {
   const tokenNames = new Set();
   const fontDecls = [];
+  const unresolvedFontDecls = [];
   const smallDecls = [];
   const baseDecls = [];
+  const unresolvedBaseDecls = [];
   const focusRules = [];
 
   for (const { label, css } of cssItems) {
@@ -123,15 +125,22 @@ export function analyzeCss(cssItems) {
     for (const rule of splitRules(clean)) {
       if (isContainer(rule)) continue;
       const { selector, body } = rule;
-      const fs = body.match(/(?:^|[;{\s])font-size\s*:\s*([^;{}]+)/i);
-      if (fs) {
+      for (const fs of body.matchAll(/(?:^|[;{\s])font-size\s*:\s*([^;{}]+)/gi)) {
         const raw = fs[1].trim().replace(/!important$/i, '').trim();
+        if (raw === '') continue;
         const px = parseFontSizePx(raw);
         if (px != null) {
           const decl = { label, selector, value: raw, px };
           fontDecls.push(decl);
           if (isBaseSelector(selector)) baseDecls.push(decl);
           if (px < 12) smallDecls.push(decl);
+        } else {
+          // Relative units (em/rem/%/calc/vw/clamp), keywords and var() cannot
+          // be resolved statically; record them so the check never reports
+          // them as the UA default.
+          const decl = { label, selector, value: raw };
+          unresolvedFontDecls.push(decl);
+          if (isBaseSelector(selector)) unresolvedBaseDecls.push(decl);
         }
       }
 
@@ -159,7 +168,9 @@ export function analyzeCss(cssItems) {
   return {
     tokenNames: [...tokenNames].sort(),
     fontDecls,
+    unresolvedFontDecls,
     baseDecls,
+    unresolvedBaseDecls,
     baseEffective,
     baseViolation,
     smallDecls: distinctSmall,

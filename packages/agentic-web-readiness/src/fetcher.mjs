@@ -11,12 +11,24 @@
  *   are results, never retried.
  * - Body is read with a hard byte cap (`capBytes`): oversized bodies are
  *   truncated and flagged so the report can say so honestly.
+ * - Every request hop is guarded: redirects are always followed manually and
+ *   checked against `redirectGuard` (default: public http(s) guard for the
+ *   requested origin), and the hostname is resolved (`resolveHost`, default
+ *   real DNS) so a public-facing name that resolves to a private, loopback,
+ *   link-local or reserved address is rejected before any request is made.
  * - Returns a result object instead of throwing:
  *     { url, effectiveUrl, status, ok, headers, body, bytes, truncated, error }
  *   `url` is the requested URL; `effectiveUrl` is the final URL after redirects
  *   (`res.url` when the fetch implementation exposes it, otherwise `url`).
  *   `status: 0` + non-null `error` marks a network failure after all attempts.
  */
+import { lookup } from 'node:dns/promises';
+import { guardEndpointUrl, resolvedHostGuard } from './url-guard.mjs';
+
+async function defaultResolveHost(hostname) {
+  const rows = await lookup(hostname, { all: true, verbatim: true });
+  return rows.map((row) => row.address);
+}
 
 export const USER_AGENT =
   'StarlightAgenticWebReadinessAudit/0.1.0 (+https://github.com/Starlight-Intelligence/starlight-design-intelligence)';
@@ -91,7 +103,7 @@ async function readBody(res, capBytes) {
   return { text: raw, bytes: raw.length, truncated: false };
 }
 
-export function createFetcher({ fetchImpl, timeoutMs = 15000, retries = 2 } = {}) {
+export function createFetcher({ fetchImpl, timeoutMs = 15000, retries = 2, resolveHost = defaultResolveHost } = {}) {
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
     throw new Error('createFetcher: timeoutMs must be a positive number of milliseconds');
   }
@@ -102,14 +114,32 @@ export function createFetcher({ fetchImpl, timeoutMs = 15000, retries = 2 } = {}
     url,
     { capBytes = 1024 * 1024, method = 'GET', headers, redirectGuard } = {},
   ) {
+    // Never follow redirects implicitly: even without an explicit guard, every
+    // hop must pass the public-endpoint guard of the requested origin.
+    const guard = redirectGuard ?? ((next) => guardEndpointUrl(next, url));
     let lastError = null;
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       try {
         let currentUrl = url;
         for (let hop = 0; ; hop += 1) {
+          if (hop === 0) {
+            const firstHop = guard(currentUrl);
+            if (!firstHop || !firstHop.ok) {
+              return failed(
+                url,
+                currentUrl,
+                `BlockedHost: target URL ${currentUrl} rejected (${firstHop?.reason || 'rejected'})`,
+              );
+            }
+            if (typeof firstHop.url === 'string' && firstHop.url !== '') currentUrl = firstHop.url;
+          }
+          const hostCheck = await resolvedHostGuard(currentUrl, resolveHost);
+          if (!hostCheck.ok) {
+            return failed(url, currentUrl, `BlockedHost: ${hostCheck.reason}`);
+          }
           const opts = {
             method,
-            redirect: redirectGuard ? 'manual' : 'follow',
+            redirect: 'manual',
             headers: { 'user-agent': USER_AGENT, accept: '*/*', ...(headers ?? {}) },
           };
           if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
@@ -118,7 +148,6 @@ export function createFetcher({ fetchImpl, timeoutMs = 15000, retries = 2 } = {}
           const res = await doFetch(currentUrl, opts);
           const resHeaders = headersToObject(res.headers);
           if (
-            redirectGuard &&
             [301, 302, 303, 307, 308].includes(res.status) &&
             typeof resHeaders.location === 'string' &&
             resHeaders.location !== ''
@@ -139,7 +168,7 @@ export function createFetcher({ fetchImpl, timeoutMs = 15000, retries = 2 } = {}
             } catch {
               return failed(url, currentUrl, `InvalidRedirect: cannot parse Location "${resHeaders.location}"`);
             }
-            const check = redirectGuard(nextUrl);
+            const check = guard(nextUrl);
             if (!check || !check.ok) {
               return failed(
                 url,
