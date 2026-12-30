@@ -60,7 +60,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
   let sending: { request: Request; ask: Ask; at: string } | null = null
   const listeners = new Set<() => void>()
   /** What the server knows, by request. The same request is only ever done once, however often it arrives. */
-  const known = new Map<string, { decision: 'approved' | 'declined'; at: string; because?: string }>()
+  const known = new Map<string, { decision: 'approved' | 'declined'; at: string; because?: string; told?: boolean }>()
 
   const send = (...events: RunEvent[]) => { run = events.reduce(reduce, run); listeners.forEach((l) => l()) }
   const wait = (ms: number, then: () => void) => { clearTimeout(timer); timer = setTimeout(then, ms * pace) }
@@ -162,11 +162,14 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
         const fate = travel.fate?.() ?? 'arrives'
         await trip()
         if (mine !== turn) return
+        // The same request again. It was done before, so it hears what was decided then, whatever it says now.
+        const before = known.get(id)
+        if (before) { await take(id, print, before.decision, before.because, before); return before.decision }
         if (fate === 'refused') throw new Refused()
-        if (fate === 'arrives' || known.has(id)) { await take(id, print, decision, because); return }
+        if (fate === 'arrives') { await take(id, print, decision, because); return known.get(id)?.decision }
         // It arrived for exactly this version, so the server acts. Only its reply is lost.
         const asked = run.requests.find((r) => r.id === id)
-        if (asked?.state === 'open' && asked.print === print && !ranOut(asked, now())) { if (decision === 'approved') onAct?.(id); known.set(id, { decision, at: now().toISOString(), because }) }
+        if (asked?.state === 'open' && asked.print === print && !ranOut(asked, now())) { if (decision === 'approved') onAct?.(id); known.set(id, { decision, at: now().toISOString(), because }); send({ type: 'ask', request: { ...asked, unanswered: decision } }) }
         throw new Error('The answer got lost')
       })()
     },
@@ -178,7 +181,8 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
       if (!found) return 'nothing'
       const asked = run.requests.find((r) => r.id === id)
       if (asked?.state === 'open') await take(id, print, found.decision, found.because, found)
-      else if (asked && found.decision === 'approved') {
+      else if (asked?.state === 'changed' && found.decision === 'approved' && !found.told) {
+        found.told = true
         // The words changed while the answer was out. It was done for the old ones, and the receipt says so.
         const receipt = await proof(asked, found.at)
         send({ type: 'receipt', receipt }, { type: 'ended', reference: receipt.reference, ended: { at: now().toISOString(), what: 'The text changed before the answer came back.', now: openRequest(run)?.print } })
@@ -188,7 +192,7 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
     askAgain(id) {
       const old = run.requests.find((r) => r.id === id)
       const item = script.beats[next - 1]?.ask
-      if (!old || !item || sending || (old.state !== 'expired' && !(old.state === 'open' && ranOut(old, now())))) return
+      if (!old || !item || sending || known.has(id) || (old.state !== 'expired' && !(old.state === 'open' && ranOut(old, now())))) return
       if (old.state === 'open') send({ type: 'decide', id, decision: 'expired' })
       void ask(item, `${id}+`)
     },

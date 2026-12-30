@@ -207,3 +207,37 @@ test('a receipt keeps the version it was for, and ends when the text changes and
   assert.ok(Date.parse(run.ended[receipt.reference].at))
   assert.deepEqual(reduce(run, { type: 'ended', reference: receipt.reference }).ended, {})
 })
+
+test('another answer to a request that was already done does not change what was done', async () => {
+  for (const second of ['arrives', 'refused', 'lost']) {
+    const { r, acts, asked } = await travelling('lost', second)
+    await assert.rejects(r.decide(asked.id, asked.print, 'approved'))
+    assert.equal(openRequest(r.get()).unanswered, 'approved', 'a page that opens again knows that an answer is out')
+    assert.equal(await r.decide(asked.id, asked.print, 'declined'), 'approved', 'it hears what was really decided')
+    const run = await until(r, (x) => x.state === 'done')
+    assert.equal(run.requests[0].state, 'approved')
+    assert.equal(run.receipts.length, 1)
+    assert.equal(await r.lookUp(asked.id, asked.print), 'approved')
+    assert.deepEqual(acts, [asked.id])
+  }
+})
+
+test('looking up an answer again changes nothing, with and without an edit in between', async () => {
+  const { r, asked } = await travelling('lost')
+  await assert.rejects(r.decide(asked.id, asked.print, 'approved'))
+  await r.lookUp(asked.id, asked.print)
+  assert.equal(await r.lookUp(asked.id, asked.print), 'approved', 'also while it is still being done')
+  const run = await until(r, (x) => x.state === 'done')
+  assert.equal(await r.lookUp(asked.id, asked.print), 'approved')
+  assert.equal(r.get(), run)
+  assert.equal(run.receipts.length, 1)
+  assert.deepEqual(run.ended ?? {}, {})
+
+  const other = await travelling('lost')
+  await assert.rejects(other.r.decide(other.asked.id, other.asked.print, 'approved'))
+  other.r.edit(`${other.r.get().draft.versions.at(-1).body}\n\nOne more line.`)
+  await until(other.r, (x) => openRequest(x)?.print && openRequest(x).id !== other.asked.id)
+  await Promise.all([other.r.lookUp(other.asked.id, other.asked.print), other.r.lookUp(other.asked.id, other.asked.print)])
+  await other.r.lookUp(other.asked.id, other.asked.print)
+  assert.equal(other.r.get().receipts.length, 1)
+})

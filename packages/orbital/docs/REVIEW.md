@@ -97,6 +97,10 @@ Codex looked again, at commit `387fb45`, and found two edges of the fixes themse
 
 Found in the same files while fixing them: a run that a person had stopped was announced as finished, two quick presses could answer one approval twice, and for a moment after a yes the page could say that the connection had dropped. All three are fixed. The first and the last need a live chat to see, so no test covers them yet.
 
+### Code, by Codex on commit `a97e0df`
+
+It looked at the approval on the first screen and found two faults in the sample runtime, both P2, both real and fixed. After a yes was lost, a later no to the same request was believed, although the yes had been carried out. And looking up the same answer twice wrote a second receipt and said that the text had changed. Two unit tests cover them. The page and the receipt had no findings.
+
 ### Code, by DeepSeek on commit `21c175f`
 
 DeepSeek V4.1 Flash got 14 files twice and ran out of room before writing its answer, so this is not a finished review. Its notes hold one real fault, and it is fixed: after a dropped connection the sample runtime always ended with a receipt, even when the outside world would have said that nothing arrived. It can now end with no receipt and a new question to the person, and a test covers that.

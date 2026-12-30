@@ -221,7 +221,8 @@ export interface Runtime {
   subscribe(listener: () => void): () => void
   begin(question: string): void
   /**
-   * Return a promise and the sheet waits for it: it resolves once your server has the answer. Reject it
+   * Return a promise and the sheet waits for it: it resolves once your server has the answer,
+   * best with the decision it keeps for this request. Reject it
    * with `Refused` when nothing was done, and with any other error when no answer came in time. Send `requestId` along, so your server acts once for each request.
    */
   decide(requestId: string, print: string, decision: 'approved' | 'declined', because?: string): void | Promise<unknown>

@@ -138,7 +138,8 @@ export function Approval({ request, run, runtime, className, offer }: Props) {
     try { way = runtime.decide(request.id, request.print, decision, because) } catch (error) { way = Promise.reject(error) }
     if (typeof way?.then !== 'function') { setSent(null); return }
     void wait({ ...answer, state: 'going' }, way.then(
-      () => ({ ...answer, state: 'there' }),
+      // The server may have had another answer to this request before. What it says is what counts.
+      (has) => ({ ...answer, decision: has === 'approved' || has === 'declined' ? has : decision, state: 'there' }),
       (error: unknown) => (error instanceof Refused ? { ...answer, state: 'failed', says: error.message } : { ...answer, state: 'lost' }),
     ))
   }
