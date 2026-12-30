@@ -4,7 +4,7 @@
  */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile, link } from 'node:fs/promises';
 import path from 'node:path';
 
 import { runCli, parseArgs, SCHEMA_VERSION, TOOL_NAME, TOOL_VERSION, DEFAULT_TIMEOUT_MS } from '../src/cli.mjs';
@@ -303,6 +303,23 @@ test('duplicate URLs are audited once; bare domains normalize to https origin', 
   assert.equal(exitCode, 0);
   assert.equal(report.targets.length, 1);
   assert.equal(report.targets[0].url, 'https://ready.example/');
+});
+
+test('parseArgs rejects aliased output paths (hardlink alias of the same file)', async () => {
+  const dir = await tempDir();
+  const a = path.join(dir, 'report.json');
+  const b = path.join(dir, 'alias.json');
+  await writeFile(a, 'x', 'utf8');
+  try {
+    await link(a, b);
+  } catch {
+    // filesystem without hardlink support: same-path detection is covered elsewhere
+    return;
+  }
+  assert.throws(
+    () => parseArgs(['example.com', '--json', a, '--html', b]),
+    /must not name the same output file/,
+  );
 });
 
 test('parseArgs: option matrix', () => {

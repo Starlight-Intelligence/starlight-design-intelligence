@@ -144,6 +144,33 @@ export function analyzeCss(cssItems) {
         }
       }
 
+      // `font` shorthand (e.g. `font: 8px/1.2 Arial`) also sets font-size and
+      // must be counted, otherwise explicit tiny shorthand text reads as the
+      // UA default.
+      for (const sh of body.matchAll(/(?:^|[;{\s])font\s*:\s*([^;{}]+)/gi)) {
+        const raw = sh[1].trim();
+        if (raw === '') continue;
+        const parsed = parseFontShorthand(raw);
+        if (parsed.kind === 'none') continue;
+        if (parsed.kind === 'system') {
+          const decl = { label, selector, value: raw };
+          unresolvedFontDecls.push(decl);
+          if (isBaseSelector(selector)) unresolvedBaseDecls.push(decl);
+          continue;
+        }
+        const px = parseFontSizePx(parsed.size);
+        if (px != null) {
+          const decl = { label, selector, value: parsed.size, px };
+          fontDecls.push(decl);
+          if (isBaseSelector(selector)) baseDecls.push(decl);
+          if (px < 12) smallDecls.push(decl);
+        } else {
+          const decl = { label, selector, value: parsed.size };
+          unresolvedFontDecls.push(decl);
+          if (isBaseSelector(selector)) unresolvedBaseDecls.push(decl);
+        }
+      }
+
       if (/:focus(-visible|-within)?\b/i.test(selector)) {
         focusRules.push({ label, selector, body });
       }
@@ -190,6 +217,35 @@ export function parseFontSizePx(value) {
   let n = Number.parseFloat(m[1]);
   if (m[2].toLowerCase() === 'pt') n = (n * 96) / 72;
   return n;
+}
+
+const SIZE_TOKEN_RE =
+  /^(?:[+-]?(?:\d+\.?\d*|\.\d+))(px|pt|em|rem|%|ex|ch|vw|vh|vmin|vmax|cm|mm|in|pc|q)$/i;
+const SIZE_KEYWORD_RE = /^(?:xx-small|x-small|small|medium|large|x-large|xx-large|xxx-large|smaller|larger)$/i;
+const SYSTEM_FONT_RE = /^(?:caption|icon|menu|message-box|small-caption|status-bar)$/i;
+const CSS_WIDE_RE = /^(?:inherit|initial|unset|revert|revert-layer)$/i;
+
+/**
+ * Extract the font-size part of a CSS `font` shorthand (e.g. `italic 600
+ * 14px/1.5 Arial` → `14px`). Returns 'size' (size token found, incl. relative
+ * units and size keywords), 'system' (system-font keyword such as `caption` —
+ * an actual font, not the UA default) or 'none' (CSS-wide keyword or no
+ * recognizable size, e.g. the malformed/ignored shorthand).
+ */
+export function parseFontShorthand(value) {
+  const raw = String(value ?? '')
+    .trim()
+    .replace(/\s*!important\s*$/i, '')
+    .trim();
+  if (raw === '' || CSS_WIDE_RE.test(raw)) return { kind: 'none', size: null };
+  if (SYSTEM_FONT_RE.test(raw)) return { kind: 'system', size: raw };
+  for (const token of raw.split(/\s+/)) {
+    const size = token.split('/')[0];
+    if (SIZE_TOKEN_RE.test(size) || SIZE_KEYWORD_RE.test(size)) {
+      return { kind: 'size', size };
+    }
+  }
+  return { kind: 'none', size: null };
 }
 
 const VISIBLE_INDICATORS = [

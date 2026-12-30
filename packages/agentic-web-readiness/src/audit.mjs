@@ -98,8 +98,19 @@ export async function runAudit(href, { fetcher } = {}) {
   // The audited target is the document's final URL after redirects: relative
   // stylesheet hrefs, well-known paths and the reported url/origin all belong
   // to the response actually served (not necessarily the input URL). Every
-  // redirect hop was checked by publicRedirectGuard, so the final origin is a
-  // public http(s) origin.
+  // redirect hop was checked by publicRedirectGuard, and the effective URL is
+  // re-guarded here so a fetch implementation cannot smuggle a private or
+  // credentialed URL into the report through `res.url`.
+  if (typeof page.effectiveUrl === 'string' && page.effectiveUrl !== '') {
+    const effectiveGuard = guardEndpointUrl(page.effectiveUrl, target.origin);
+    if (!effectiveGuard.ok) {
+      return unreachableTarget(
+        target,
+        auditedAt,
+        `final URL rejected by SSRF guard (${effectiveGuard.reason})`,
+      );
+    }
+  }
   const auditedTarget = effectivePageTarget(page, target);
   const ctx = {
     targetHref: auditedTarget.href,

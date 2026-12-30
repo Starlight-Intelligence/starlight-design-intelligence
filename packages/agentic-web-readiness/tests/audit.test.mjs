@@ -9,7 +9,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { runAudit, CAPS, MAX_STYLESHEETS } from '../src/audit.mjs';
-import { createFetcher } from '../src/fetcher.mjs';
+import { createFetcher, pinnedLookup, defaultHttpFetch } from '../src/fetcher.mjs';
 import { computeLevel, summarize } from '../src/levels.mjs';
 import { uniqueSourceUrls } from '../src/sources.mjs';
 import { RuntimeAuditError } from '../src/errors.mjs';
@@ -447,7 +447,7 @@ test('A8 warns when Expires is in the past', async () => {
   assert.match(checkById(report, 'A8').evidence, /in the past/);
 });
 
-test('A3 passes on a well-formed but empty urlset, noting 0 entries', async () => {
+test('A3 warns on a well-formed but empty urlset (no entries)', async () => {
   const routes = miniRoutes(miniHtml(''));
   routes.set(
     'https://mini.example/sitemap.xml',
@@ -459,8 +459,8 @@ test('A3 passes on a well-formed but empty urlset, noting 0 entries', async () =
   );
   const { fetcher } = fetcherFor(routes);
   const report = await runAudit('https://mini.example', { fetcher });
-  assert.equal(checkById(report, 'A3').status, 'pass');
-  assert.match(checkById(report, 'A3').evidence, /0 <url> \+ 0 <sitemap> entries/);
+  assert.equal(checkById(report, 'A3').status, 'warn');
+  assert.match(checkById(report, 'A3').evidence, /0 <url> entries/);
 });
 
 // -- fetcher behaviour ------------------------------------------------------
@@ -1029,6 +1029,153 @@ test('H3 does not report relative font sizes as the UA default', async () => {
   const b = await runAudit('https://mini.example', { fetcher: fetcherFor(mixed).fetcher });
   assert.equal(checkById(b, 'H3').status, 'warn');
   assert.match(checkById(b, 'H3').evidence, /base \(html\) font-size: 0\.9rem \(relative/);
+});
+
+// -- round-4 hardening -----------------------------------------------------
+
+test('A3 warns when XML is well-formed but not a sitemap (wrong root element)', async () => {
+  const routes = miniRoutes(miniHtml(''));
+  routes.set(
+    'https://mini.example/sitemap.xml',
+    res({
+      status: 200,
+      headers: { 'content-type': 'application/xml' },
+      body: '<?xml version="1.0"?><rss version="2.0"><channel></channel></rss>',
+    }),
+  );
+  const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+  assert.equal(checkById(report, 'A3').status, 'warn');
+  assert.match(checkById(report, 'A3').evidence, /root element <rss> is not <urlset> or <sitemapindex>/);
+});
+
+test('A3 accepts a sitemapindex with entries', async () => {
+  const routes = miniRoutes(miniHtml(''));
+  routes.set(
+    'https://mini.example/sitemap.xml',
+    res({
+      status: 200,
+      headers: { 'content-type': 'application/xml' },
+      body: '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>https://mini.example/sm1.xml</loc></sitemap></sitemapindex>',
+    }),
+  );
+  const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+  assert.equal(checkById(report, 'A3').status, 'pass');
+  assert.match(checkById(report, 'A3').evidence, /<sitemapindex>/);
+});
+
+test('A8 warns when Contact values are not valid URIs', async () => {
+  const routes = miniRoutes(miniHtml(''));
+  routes.set(
+    'https://mini.example/.well-known/security.txt',
+    res({
+      status: 200,
+      headers: { 'content-type': 'text/plain' },
+      body: 'Contact: security (at) mini.example\nExpires: 2030-01-01T00:00:00.000Z\n',
+    }),
+  );
+  const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+  assert.equal(checkById(report, 'A8').status, 'warn');
+  assert.match(checkById(report, 'A8').evidence, /not valid URIs/);
+});
+
+test('H3 counts the font shorthand as a font-size declaration', async () => {
+  const tiny = miniRoutes(
+    miniHtml('', '<title>t</title><style>body { font: 8px/1.2 Arial; } .tiny { font: 10px/1.2 Arial; }</style>'),
+  );
+  const a = await runAudit('https://mini.example', { fetcher: fetcherFor(tiny).fetcher });
+  assert.notEqual(checkById(a, 'H3').status, 'pass');
+  assert.doesNotMatch(checkById(a, 'H3').evidence, /UA default \(16px\) applies/);
+  assert.match(checkById(a, 'H3').evidence, /10px/);
+
+  const relative = miniRoutes(
+    miniHtml('', '<title>t</title><style>body { font: 1rem/1.5 sans-serif; }</style>'),
+  );
+  const b = await runAudit('https://mini.example', { fetcher: fetcherFor(relative).fetcher });
+  assert.equal(checkById(b, 'H3').status, 'warn');
+  assert.match(checkById(b, 'H3').evidence, /not fully verifiable/);
+
+  const ok = miniRoutes(
+    miniHtml('', '<title>t</title><style>body { font: 16px/1.5 sans-serif; }</style>'),
+  );
+  const c = await runAudit('https://mini.example', { fetcher: fetcherFor(ok).fetcher });
+  assert.equal(checkById(c, 'H3').status, 'pass');
+});
+
+test('H1 rejects a malformed device-width token (device-widthx)', async () => {
+  const routes = miniRoutes(
+    miniHtml('', '<title>t</title><meta name="viewport" content="width=device-widthx, initial-scale=1">'),
+  );
+  const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+  assert.equal(checkById(report, 'H1').status, 'warn');
+  assert.match(checkById(report, 'H1').evidence, /malformed/);
+});
+
+test('A10 ignores commented-out WebMCP code', async () => {
+  const routes = miniRoutes(
+    miniHtml('<!-- <script>navigator.modelContext.registerTool({})</script> -->'),
+  );
+  const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+  assert.equal(checkById(report, 'A10').status, 'not-applicable');
+});
+
+test('audit re-guards an effective URL reported by the fetch implementation', async () => {
+  const routes = miniRoutes(miniHtml(''));
+  const base = mockFetch(routes);
+  const fetchImpl = async (url, opts) => {
+    const r = await base(url, opts);
+    if (String(url) === 'https://mini.example/') {
+      return { ...r, url: 'http://169.254.169.254/latest/meta-data/' };
+    }
+    return r;
+  };
+  const fetcher = createFetcher({ fetchImpl, timeoutMs: 5000, retries: 0, resolveHost: PUBLIC_RESOLVE });
+  const report = await runAudit('https://mini.example', { fetcher });
+  assert.equal(report.overallLevel, 'unreachable');
+  assert.match(checkById(report, 'H1').evidence, /final URL rejected by SSRF guard/);
+});
+
+test('pinnedLookup returns only validated addresses (no second resolution)', async () => {
+  const lookup = pinnedLookup(['93.184.216.34', '2606:2800:220:1:248:1893:25c8:1946']);
+  const single = await new Promise((resolve, reject) =>
+    lookup('rebind.example', {}, (err, address, family) =>
+      err ? reject(err) : resolve({ address, family }),
+    ),
+  );
+  assert.deepEqual(single, { address: '93.184.216.34', family: 4 });
+  const all = await new Promise((resolve, reject) =>
+    lookup('rebind.example', { all: true }, (err, rows) => (err ? reject(err) : resolve(rows))),
+  );
+  assert.deepEqual(
+    all.map((r) => r.address),
+    ['93.184.216.34', '2606:2800:220:1:248:1893:25c8:1946'],
+  );
+  const emptyErr = await new Promise((resolve) =>
+    pinnedLookup([])('x.example', {}, (err) => resolve(err)),
+  );
+  assert.match(String(emptyErr && emptyErr.message), /no validated address/);
+});
+
+test('default transport connects to the pinned address via lookup (loopback server)', async () => {
+  const http = await import('node:http');
+  const server = http.createServer((req, res) => {
+    res.writeHead(200, { 'content-type': 'text/plain' });
+    res.end('pinned-ok');
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  try {
+    const res = await defaultHttpFetch(`http://pinned.invalid:${port}/`, {
+      method: 'GET',
+      headers: { 'user-agent': 'test' },
+      signal: AbortSignal.timeout(3000),
+      lookup: pinnedLookup(['127.0.0.1']),
+    });
+    assert.equal(res.status, 200);
+    const text = await new Response(res.body).text();
+    assert.equal(text, 'pinned-ok');
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
 });
 
 // -- level thresholds (unit) -------------------------------------------------

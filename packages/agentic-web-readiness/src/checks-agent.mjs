@@ -157,11 +157,28 @@ export function a3(ctx) {
   const body = String(r.body ?? '');
   const check = looksWellFormedXml(body);
   if (check.ok) {
+    const root = String(check.root || '').toLowerCase();
+    if (root !== 'urlset' && root !== 'sitemapindex') {
+      return {
+        status: 'warn',
+        evidence: `GET ${url} → HTTP 200; XML is well-formed (static check) but root element <${check.root || 'unknown'}> is not <urlset> or <sitemapindex> — not a sitemaps.org sitemap.`,
+        remediation: A3_REMEDIATION,
+        evidenceUrl: url,
+      };
+    }
     const counts = countXmlEntries(body, ['url', 'sitemap']);
-    const total = counts.url + counts.sitemap;
+    const total = root === 'urlset' ? counts.url : counts.sitemap;
+    if (total === 0) {
+      return {
+        status: 'warn',
+        evidence: `GET ${url} → HTTP 200; well-formed <${root}> (static check) but 0 <${root === 'urlset' ? 'url' : 'sitemap'}> entries — a sitemap must list at least one entry.`,
+        remediation: A3_REMEDIATION,
+        evidenceUrl: url,
+      };
+    }
     return {
       status: 'pass',
-      evidence: `GET ${url} → HTTP 200; well-formed XML (static check); ${counts.url} <url> + ${counts.sitemap} <sitemap> entr${total === 1 ? 'y' : 'ies'}.`,
+      evidence: `GET ${url} → HTTP 200; well-formed <${root}> (static check); ${counts.url} <url> + ${counts.sitemap} <sitemap> entr${counts.url + counts.sitemap === 1 ? 'y' : 'ies'}.`,
       remediation: 'Keep the sitemap well-formed (sitemaps.org protocol) and listed in robots.txt.',
       evidenceUrl: url,
     };
@@ -568,6 +585,15 @@ export function a8(ctx) {
       evidenceUrl: url,
     };
   }
+  const invalidContacts = contacts.filter((value) => !isContactUri(value));
+  if (invalidContacts.length > 0) {
+    return {
+      status: 'warn',
+      evidence: `GET ${url} → HTTP 200; Contact value(s) are not valid URIs (RFC 9116 requires a URI such as mailto: or https:): ${invalidContacts.slice(0, 3).map((v) => `"${clip(v, 60)}"`).join(', ')}.`,
+      remediation: A8_REMEDIATION,
+      evidenceUrl: url,
+    };
+  }
   const parsedDate = Date.parse(expires);
   if (Number.isNaN(parsedDate)) {
     return {
@@ -591,6 +617,17 @@ export function a8(ctx) {
     remediation: 'Keep Contact reachable and renew Expires before it lapses (RFC 9116).',
     evidenceUrl: url,
   };
+}
+
+function isContactUri(value) {
+  const text = String(value ?? '').trim();
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(text)) return false;
+  try {
+    new URL(text);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 function parseSecurityTxt(body) {
@@ -723,7 +760,8 @@ const A10_SIGNATURES = [
 ];
 
 export function a10(ctx) {
-  const html = String(ctx.page.body ?? '');
+  // Comment-stripped HTML: commented-out API calls are not active WebMCP signals.
+  const html = typeof ctx.signals.html === 'string' ? ctx.signals.html : String(ctx.page.body ?? '');
   for (const [name, re] of A10_SIGNATURES) {
     if (re.test(html)) {
       return {

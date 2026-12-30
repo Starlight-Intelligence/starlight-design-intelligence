@@ -76,6 +76,7 @@ export function extractHtmlSignals({ body, contentType }) {
 
   return {
     isHtml,
+    html,
     lang,
     title,
     description,

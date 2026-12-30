@@ -154,20 +154,31 @@ Check-specific conventions (mirroring the grounded sources):
   private address or internal hostname yields `unreachable`, never a request). Every request
   hop also resolves the hostname via DNS (injectable `resolveHost`, real lookup by default)
   and rejects the request fail-closed when any resolved address is private, loopback,
-  link-local, reserved, or when resolution fails. Redirects are always followed manually
-  (never implicitly), even when no explicit guard is passed to the fetcher.
+  link-local, reserved, or when resolution fails. The production transport is
+  `defaultHttpFetch` (`node:http`/`node:https` `request`) and the socket is **pinned** to the
+  validated address via `pinnedLookup`, so no second DNS resolution happens at connect time
+  (DNS-rebinding TOCTOU closed); the request timeout (`AbortSignal.timeout`) also aborts the
+  body stream. Redirects are always followed manually (never implicitly), even when no
+  explicit guard is passed to the fetcher, and `res.url` is re-guarded before it becomes the
+  audited target.
 - **A7** looks for `authorization`/`oauth`/`securitySchemes`/`auth` in the manifests and
   `WWW-Authenticate` on the endpoint. Valid declaration passes; ambiguous (auth hinted, not
   verifiable — e.g. bare `Bearer` without `resource_metadata`) warns; structurally invalid
   fails; absence is N/A because authorization is optional in MCP.
+- **A3** passes only when the XML is well-formed **and** its root element is `<urlset>` or
+  `<sitemapindex>` with at least one `<url>`/`<sitemap>` entry; arbitrary well-formed XML,
+  wrong roots and empty sitemaps warn.
+- **A8** validates every `Contact:` value as an absolute URI (`mailto:`, `https:`, `tel:`,
+  …); non-URI contacts warn instead of passing.
 - **A9** is N/A when absent and nothing declared auth (A7 N/A); when auth **is** declared,
   an absent protected-resource metadata file fails. A present `resource` value passes only
   when it is an absolute `http(s)` URL without credentials whose origin matches the audited
   origin (RFC 9728 protected-resource identifier); anything else warns.
-- **A10** passes only on a real API signature in the HTML (`document.modelContext`,
-  `navigator.modelContext`, `window.toolManager`, or `registerTool` alongside
-  `modelContext`); a manifest claiming webMCP without a script signal warns; otherwise N/A.
-  A10 has no fail state by design (experimental surface, PRD R2).
+- **A10** passes only on a real API signature in the comment-stripped HTML
+  (`document.modelContext`, `navigator.modelContext`, `window.toolManager`, or
+  `registerTool` alongside `modelContext`); commented-out code does not count, a manifest
+  claiming webMCP without a script signal warns, and otherwise A10 is N/A. A10 has no fail
+  state by design (experimental surface, PRD R2).
 
 ## Static-signal limitation (honest by design, PRD R4)
 
@@ -184,21 +195,26 @@ approximate rendering and say so in every evidence string ("static signal"). Con
   the evidence; a stylesheet network failure after retries aborts the audit (exit 3, check id
   H2). Capping and truncation are disclosed in the evidence.
 - Relative font sizes (`em`/`rem`/`%`/`calc`/`clamp`/keywords/`var()`) are not resolved;
-  `px`/`pt` are. When only relative/unresolvable declarations exist (or a base size is
-  relative), H3 warns that sizes are not fully verifiable rather than reporting the UA
-  default as the measured size.
+  `px`/`pt` are. The `font` shorthand (e.g. `font: 8px/1.2 Arial`) is read for its size
+  token too (system-font keywords such as `caption` are recorded as unresolved; CSS-wide
+  keywords like `inherit` are not size declarations). When only relative/unresolvable
+  declarations exist (or a base size is relative), H3 warns that sizes are not fully
+  verifiable rather than reporting the UA default as the measured size.
 - Media-query context is ignored: a declaration inside any `@media` block counts as if
   unconditional.
 - A `maximum-scale` below 2 is flagged as zoom-blocking (WCAG 1.4.4 requires 200% resize) —
   a superset of the PRD's literal `maximum-scale=1`.
 - The sitemap XML check is a structural scan (single root element, balanced tags, quoted
-  attributes, no raw `&`), not a full parser.
+  attributes, no raw `&`), not a full parser; the root-element and entry-count rules above
+  are applied on top of it.
+- `--json` and `--html` naming the same file are rejected with exit 2, including aliases
+  through symlinks/junctions (`realpath`) and hardlinks (same device+inode).
 
 ## Development
 
 ```pwsh
 cd packages/agentic-web-readiness
-node --test                      # offline, zero network: 78 tests (engine, CLI, renderer)
+node --test                      # offline, zero network: 88 tests (engine, CLI, renderer)
 node scripts/verify-sources.mjs  # re-fetch the 12 grounding URLs (network; manual)
 node scripts/smoke-live.mjs      # live audit of the three estate properties (network; manual)
 ```
@@ -207,8 +223,9 @@ From the repo root the same suite runs as
 `node --test "packages/agentic-web-readiness/tests/*.test.mjs"` (Node 24 on Windows treats a
 directory argument to `--test` as a module, so pass the glob or run from the package directory).
 
-- **Tests**: 78 tests, zero network (helpers stub `globalThis.fetch` to throw and supply an
-  offline `PUBLIC_RESOLVE` DNS resolver). Fixtures
+- **Tests**: 88 tests, zero network (helpers stub `globalThis.fetch` to throw and supply an
+  offline `PUBLIC_RESOLVE` DNS resolver; the pinned-transport test uses a loopback HTTP
+  server only). Fixtures
   under `fixtures/` model four sites:
   `ready.example` (all pass), `partial.example` (warn-heavy), `missing.example`
   (fails + N/A), `edge.example` (remaining status cells). The mock fetch maps exact URLs and

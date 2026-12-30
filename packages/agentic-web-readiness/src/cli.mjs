@@ -16,6 +16,7 @@
  * 2-space indent and trailing newline; only generatedAt/auditedAt vary.
  */
 import fs from 'node:fs/promises';
+import fsSync from 'node:fs';
 import path from 'node:path';
 import { createFetcher } from './fetcher.mjs';
 import { runAudit } from './audit.mjs';
@@ -110,12 +111,46 @@ export function parseArgs(argv) {
   return { urls, jsonPath, htmlPath, gift, timeoutMs, failFast };
 }
 
+/**
+ * Canonical form of an output path for aliasing detection: resolve to an
+ * absolute path, resolve symlinks/junctions/8.3 names for the deepest existing
+ * ancestor (keeping any not-yet-created tail), and lowercase on Windows.
+ */
+function canonicalOutputPath(p) {
+  const abs = path.resolve(p);
+  let current = abs;
+  const tail = [];
+  for (;;) {
+    try {
+      const real = fsSync.realpathSync.native
+        ? fsSync.realpathSync.native(current)
+        : fsSync.realpathSync(current);
+      const joined = tail.length > 0 ? path.join(real, ...tail.reverse()) : real;
+      return process.platform === 'win32' ? joined.toLowerCase() : joined;
+    } catch {
+      const parent = path.dirname(current);
+      if (parent === current) break;
+      tail.push(path.basename(current));
+      current = parent;
+    }
+  }
+  return process.platform === 'win32' ? abs.toLowerCase() : abs;
+}
+
+/**
+ * True when two output paths name the same file: identical canonical path, the
+ * same existing inode (hardlinks), or symlinked/junction aliases.
+ */
 function sameOutputPath(a, b) {
-  const norm = (p) => {
-    const abs = path.resolve(p);
-    return process.platform === 'win32' ? abs.toLowerCase() : abs;
-  };
-  return norm(a) === norm(b);
+  if (canonicalOutputPath(a) === canonicalOutputPath(b)) return true;
+  try {
+    const sa = fsSync.statSync(a, { bigint: true });
+    const sb = fsSync.statSync(b, { bigint: true });
+    if (sa.ino !== 0n && sa.dev === sb.dev && sa.ino === sb.ino) return true;
+  } catch {
+    // a missing path cannot be aliased through an existing inode
+  }
+  return false;
 }
 
 async function writeTextFile(filePath, content) {

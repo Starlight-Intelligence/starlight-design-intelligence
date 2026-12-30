@@ -69,7 +69,7 @@ export function h1(ctx) {
 export function classifyViewport(content) {
   const c = String(content ?? '');
   if (c.trim() === '') return { verdict: 'malformed', reason: 'empty content attribute' };
-  const hasDeviceWidth = /(?:^|[,\s])width\s*=\s*["']?device-width(?:["']?|[,\s]|$)/i.test(c);
+  const hasDeviceWidth = /(?:^|[,\s])width\s*=\s*["']?device-width(?=["']?(?:[,\s]|$))/i.test(c);
   if (!hasDeviceWidth) return { verdict: 'malformed', reason: 'width=device-width missing' };
   if (/user-scalable\s*=\s*(?:no|0)\b/i.test(c)) {
     return { verdict: 'malformed', reason: 'user-scalable=no blocks zoom (WCAG 1.4.4)' };

@@ -1,9 +1,12 @@
 /**
  * createFetcher — the only network seam of the audit engine.
  *
- * Production uses globalThis.fetch. Tests inject `fetchImpl` (a mock) and
- * additionally stub globalThis.fetch to throw, proving no live network call
- * happens (tests/helpers.mjs sets that stub at module load).
+ * Production uses `defaultHttpFetch` (node:http/https.request) with the
+ * validated DNS address pinned into the socket connection via `lookup`, so the
+ * connection goes to exactly the address `resolvedHostGuard` approved — a
+ * second DNS answer cannot rebind the request. Tests inject `fetchImpl` (a
+ * mock) and additionally stub globalThis.fetch to throw, proving no live
+ * network call happens (tests/helpers.mjs sets that stub at module load).
  *
  * Behaviour:
  * - `retries` extra attempts on network errors only (fetch throws, timeout,
@@ -23,11 +26,76 @@
  *   `status: 0` + non-null `error` marks a network failure after all attempts.
  */
 import { lookup } from 'node:dns/promises';
+import http from 'node:http';
+import https from 'node:https';
+import net from 'node:net';
+import { Readable } from 'node:stream';
 import { guardEndpointUrl, resolvedHostGuard } from './url-guard.mjs';
 
 async function defaultResolveHost(hostname) {
   const rows = await lookup(hostname, { all: true, verbatim: true });
   return rows.map((row) => row.address);
+}
+
+/**
+ * Build an http.request-compatible `lookup` that returns only the addresses
+ * already validated by resolvedHostGuard. The socket therefore connects to the
+ * validated address (closing the DNS-rebinding TOCTOU gap) and never performs
+ * a second, independent DNS resolution.
+ */
+export function pinnedLookup(addresses) {
+  const list = (Array.isArray(addresses) ? addresses : [addresses])
+    .map((entry) => (typeof entry === 'string' ? entry : entry && entry.address))
+    .filter((address) => typeof address === 'string' && net.isIP(address) !== 0);
+  return (hostname, options, callback) => {
+    const cb = typeof options === 'function' ? options : callback;
+    const opts = typeof options === 'object' && options !== null ? options : {};
+    if (list.length === 0) {
+      cb(new Error(`no validated address for ${hostname}`));
+      return;
+    }
+    if (opts.all) {
+      cb(null, list.map((address) => ({ address, family: net.isIP(address) })));
+      return;
+    }
+    cb(null, list[0], net.isIP(list[0]));
+  };
+}
+
+/**
+ * Default production transport: node:http/https.request with the validated
+ * address pinned via `lookup`, manual redirects (http requests never follow
+ * them), timeout via AbortSignal, and a web ReadableStream body so the
+ * caller's byte cap applies to the live byte stream.
+ */
+export function defaultHttpFetch(url, opts = {}) {
+  const target = new URL(url);
+  const mod = target.protocol === 'https:' ? https : http;
+  const { method = 'GET', headers = {}, signal, lookup: pinned } = opts;
+  return new Promise((resolve, reject) => {
+    const req = mod.request(
+      target,
+      {
+        method,
+        headers,
+        signal,
+        lookup: typeof pinned === 'function' ? pinned : undefined,
+        ...(target.protocol === 'https:' ? { servername: target.hostname } : {}),
+      },
+      (res) => {
+        const status = res.statusCode ?? 0;
+        resolve({
+          status,
+          ok: status >= 200 && status < 300,
+          url: target.href,
+          headers: res.headers,
+          body: Readable.toWeb(res),
+        });
+      },
+    );
+    req.on('error', reject);
+    req.end();
+  });
 }
 
 export const USER_AGENT =
@@ -107,7 +175,8 @@ export function createFetcher({ fetchImpl, timeoutMs = 15000, retries = 2, resol
   if (!Number.isFinite(timeoutMs) || timeoutMs <= 0) {
     throw new Error('createFetcher: timeoutMs must be a positive number of milliseconds');
   }
-  const doFetch = fetchImpl ?? ((url, opts) => globalThis.fetch(url, opts));
+  const usesDefaultTransport = typeof fetchImpl !== 'function';
+  const doFetch = usesDefaultTransport ? defaultHttpFetch : fetchImpl;
   const attempts = Math.max(0, Math.floor(retries)) + 1;
 
   const fetchResource = async function (
@@ -142,6 +211,10 @@ export function createFetcher({ fetchImpl, timeoutMs = 15000, retries = 2, resol
             redirect: 'manual',
             headers: { 'user-agent': USER_AGENT, accept: '*/*', ...(headers ?? {}) },
           };
+          if (usesDefaultTransport) {
+            // Pin the socket to the addresses resolvedHostGuard just approved.
+            opts.lookup = pinnedLookup(hostCheck.addresses);
+          }
           if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
             opts.signal = AbortSignal.timeout(timeoutMs);
           }

@@ -22,6 +22,7 @@ export function looksWellFormedXml(input) {
   const stack = [];
   let rootSeen = false;
   let rootClosed = false;
+  let rootName = null;
   let lastIndex = 0;
   let m;
   while ((m = tagRe.exec(stripped)) !== null) {
@@ -54,6 +55,7 @@ export function looksWellFormedXml(input) {
         return { ok: false, reason: 'multiple root elements' };
       }
       rootSeen = true;
+      rootName = String(name).split(':').pop().toLowerCase();
       if (selfClosing) {
         rootClosed = true;
       } else {
@@ -88,7 +90,7 @@ export function looksWellFormedXml(input) {
   if (/&(?!#\d+;|#x[0-9a-fA-F]+;|lt;|gt;|amp;|quot;|apos;)/.test(stripped)) {
     return { ok: false, reason: 'raw "&" (unescaped entity)' };
   }
-  return { ok: true, reason: null };
+  return { ok: true, reason: null, root: rootName };
 }
 
 /** Count <url> and <sitemap> entries for the sitemap evidence line. */
