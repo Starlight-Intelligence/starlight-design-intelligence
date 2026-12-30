@@ -18,7 +18,10 @@ node packages/agentic-web-readiness/bin/audit.mjs https://example.com --json rep
 ```
 
 Bare domains default to `https://`. Page-layer checks (H1–H5) audit the exact URL given
-(default `/`); agent-layer well-known checks always audit the origin.
+(default `/`); agent-layer well-known checks always audit the origin. When the homepage
+redirects, the **final URL after redirects** is the audited target: relative stylesheet
+hrefs resolve against it, well-known paths are probed on its origin, and the report's
+`url`/`origin` name it.
 
 ## CLI
 
@@ -34,6 +37,9 @@ node bin/audit.mjs <url> [url2 url3 ...] [--url <url>]... [--json <path>] [--htm
 | `--gift` | include the staged waitlist-gift section in the HTML report (off by default; an honest carved-out slice — no fake counts, no prices, no dead links) |
 | `--timeout <ms>` | per-request timeout in milliseconds (default 15000; must be a positive integer) |
 | `--fail-fast` | stop at the first runtime failure |
+
+An option that takes a value rejects an option-looking next argument (`--json --html out.html`
+is a usage error, exit 2) so a missing path can never write a file named like a flag.
 
 Programmatic use: `runCli(argv, inject)` from `src/cli.mjs` accepts `inject.fetchImpl`
 (mock fetch), `inject.retries` (default 2 retries → 3 attempts on **network errors only**;
@@ -133,7 +139,12 @@ Check-specific conventions (mirroring the grounded sources):
   in `/.well-known/agent.json`, else the conventional `https://<origin>/api/mcp`. GET 200
   with an MCP-shaped body passes; **405 passes with honest evidence that POST was not
   probed** (v0 limitation, PRD R3); 401/403 with `WWW-Authenticate` passes as auth-gated;
-  404 fails when declared and is N/A when nothing was declared; 5xx fails.
+  404 fails when declared and is N/A when nothing was declared; 5xx fails. Manifest-declared
+  endpoints must be public `http(s)` URLs: loopback, private, link-local/metadata addresses and
+  internal hostnames are rejected before any request (SSRF guard, `src/url-guard.mjs`) and A6
+  fails without probing; redirects on guarded requests are checked against the same guard. The
+  guard is static (no DNS lookup), so a public hostname resolving to an internal address remains
+  a limitation of a local static CLI.
 - **A7** looks for `authorization`/`oauth`/`securitySchemes`/`auth` in the manifests and
   `WWW-Authenticate` on the endpoint. Valid declaration passes; ambiguous (auth hinted, not
   verifiable — e.g. bare `Bearer` without `resource_metadata`) warns; structurally invalid
@@ -152,21 +163,23 @@ approximate rendering and say so in every evidence string ("static signal"). Con
 
 - CSS is read from inline `<style>` blocks, `style=""` attributes and **same-origin**
   stylesheets only (max 10 files, 2 MB each; cross-origin links are recorded, never fetched;
-  `data:` URLs are skipped; `@import` is not followed). Capping and truncation are disclosed
-  in the evidence.
+  `data:` URLs are skipped; `@import` is not followed). A stylesheet response that is non-2xx
+  or whose declared content-type is not `text/css` is skipped (never analyzed) and disclosed in
+  the evidence; a stylesheet network failure after retries aborts the audit (exit 3, check id
+  H2). Capping and truncation are disclosed in the evidence.
 - Relative font sizes (`em`/`rem`/`%`/`calc`) are not resolved; `px`/`pt` are.
 - Media-query context is ignored: a declaration inside any `@media` block counts as if
   unconditional.
 - A `maximum-scale` below 2 is flagged as zoom-blocking (WCAG 1.4.4 requires 200% resize) —
   a superset of the PRD's literal `maximum-scale=1`.
-- The sitemap XML check is a structural scan (balanced tags, quoted attributes, no raw
-  `&`), not a full parser.
+- The sitemap XML check is a structural scan (single root element, balanced tags, quoted
+  attributes, no raw `&`), not a full parser.
 
 ## Development
 
 ```pwsh
 cd packages/agentic-web-readiness
-node --test                      # offline, zero network: 55 tests (engine, CLI, renderer)
+node --test                      # offline, zero network: 65 tests (engine, CLI, renderer)
 node scripts/verify-sources.mjs  # re-fetch the 12 grounding URLs (network; manual)
 node scripts/smoke-live.mjs      # live audit of the three estate properties (network; manual)
 ```
@@ -175,7 +188,7 @@ From the repo root the same suite runs as
 `node --test "packages/agentic-web-readiness/tests/*.test.mjs"` (Node 24 on Windows treats a
 directory argument to `--test` as a module, so pass the glob or run from the package directory).
 
-- **Tests**: 55 tests, zero network (helpers stub `globalThis.fetch` to throw). Fixtures
+- **Tests**: 65 tests, zero network (helpers stub `globalThis.fetch` to throw). Fixtures
   under `fixtures/` model four sites:
   `ready.example` (all pass), `partial.example` (warn-heavy), `missing.example`
   (fails + N/A), `edge.example` (remaining status cells). The mock fetch maps exact URLs and
@@ -184,5 +197,6 @@ directory argument to `--test` as a module, so pass the glob or run from the pac
 - **HTML renderer**: `src/render-html.mjs` + `src/report-styles.mjs`. `--html` imports
   `renderHtml(report, { includeGift })` dynamically; a missing or throwing renderer exits 3
   with stage `html-render`.
-- **smoke-live** writes to `C:/Users/frank/starlight/logs/agentic-web-readiness/<date>/`
-  by default (`--out` overrides); pass `--gift` to include the staged waitlist-gift band.
+- **smoke-live** writes to `<home>/starlight/logs/agentic-web-readiness/<date>/` by default
+  (`STARLIGHT_LOGS_DIR` overrides the logs root; `--out` overrides the whole directory); pass
+  `--gift` to include the staged waitlist-gift band.

@@ -12,12 +12,30 @@
  * - Body is read with a hard byte cap (`capBytes`): oversized bodies are
  *   truncated and flagged so the report can say so honestly.
  * - Returns a result object instead of throwing:
- *     { url, status, ok, headers, body, bytes, truncated, error }
+ *     { url, effectiveUrl, status, ok, headers, body, bytes, truncated, error }
+ *   `url` is the requested URL; `effectiveUrl` is the final URL after redirects
+ *   (`res.url` when the fetch implementation exposes it, otherwise `url`).
  *   `status: 0` + non-null `error` marks a network failure after all attempts.
  */
 
 export const USER_AGENT =
   'StarlightAgenticWebReadinessAudit/0.1.0 (+https://github.com/Starlight-Intelligence/starlight-design-intelligence)';
+
+const MAX_REDIRECTS = 5;
+
+function failed(url, effectiveUrl, error) {
+  return {
+    url,
+    effectiveUrl,
+    status: 0,
+    ok: false,
+    headers: {},
+    body: null,
+    bytes: 0,
+    truncated: false,
+    error,
+  };
+}
 
 export function headersToObject(headers) {
   const out = {};
@@ -80,46 +98,79 @@ export function createFetcher({ fetchImpl, timeoutMs = 15000, retries = 2 } = {}
   const doFetch = fetchImpl ?? ((url, opts) => globalThis.fetch(url, opts));
   const attempts = Math.max(0, Math.floor(retries)) + 1;
 
-  const fetchResource = async function (url, { capBytes = 1024 * 1024, method = 'GET', headers } = {}) {
+  const fetchResource = async function (
+    url,
+    { capBytes = 1024 * 1024, method = 'GET', headers, redirectGuard } = {},
+  ) {
     let lastError = null;
     for (let attempt = 0; attempt < attempts; attempt += 1) {
       try {
-        const opts = {
-          method,
-          redirect: 'follow',
-          headers: { 'user-agent': USER_AGENT, accept: '*/*', ...(headers ?? {}) },
-        };
-        if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
-          opts.signal = AbortSignal.timeout(timeoutMs);
+        let currentUrl = url;
+        for (let hop = 0; ; hop += 1) {
+          const opts = {
+            method,
+            redirect: redirectGuard ? 'manual' : 'follow',
+            headers: { 'user-agent': USER_AGENT, accept: '*/*', ...(headers ?? {}) },
+          };
+          if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+            opts.signal = AbortSignal.timeout(timeoutMs);
+          }
+          const res = await doFetch(currentUrl, opts);
+          const resHeaders = headersToObject(res.headers);
+          if (
+            redirectGuard &&
+            [301, 302, 303, 307, 308].includes(res.status) &&
+            typeof resHeaders.location === 'string' &&
+            resHeaders.location !== ''
+          ) {
+            // Redirect targets on guarded requests must pass the same SSRF
+            // guard as the manifest-declared URL itself.
+            try {
+              if (res.body && typeof res.body.cancel === 'function') await res.body.cancel();
+            } catch {
+              // body cancellation is best effort
+            }
+            if (hop >= MAX_REDIRECTS) {
+              return failed(url, currentUrl, `TooManyRedirects: more than ${MAX_REDIRECTS} redirects`);
+            }
+            let nextUrl;
+            try {
+              nextUrl = new URL(resHeaders.location, currentUrl).href;
+            } catch {
+              return failed(url, currentUrl, `InvalidRedirect: cannot parse Location "${resHeaders.location}"`);
+            }
+            const check = redirectGuard(nextUrl);
+            if (!check || !check.ok) {
+              return failed(
+                url,
+                currentUrl,
+                `BlockedRedirect: redirect to ${nextUrl} rejected (${check?.reason || 'rejected'})`,
+              );
+            }
+            currentUrl = check.url || nextUrl;
+            continue;
+          }
+          const { text, bytes, truncated } = await readBody(res, capBytes);
+          return {
+            url,
+            effectiveUrl:
+              typeof res.url === 'string' && res.url !== '' ? res.url : currentUrl,
+            status: res.status,
+            ok: Boolean(res.ok),
+            headers: resHeaders,
+            body: text,
+            bytes,
+            truncated,
+            error: null,
+          };
         }
-        const res = await doFetch(url, opts);
-        const { text, bytes, truncated } = await readBody(res, capBytes);
-        return {
-          url,
-          status: res.status,
-          ok: Boolean(res.ok),
-          headers: headersToObject(res.headers),
-          body: text,
-          bytes,
-          truncated,
-          error: null,
-        };
       } catch (err) {
         lastError = err; // network-level failure: retry, never a status retry
       }
     }
     const name = lastError && lastError.name ? lastError.name : 'Error';
     const message = lastError && lastError.message ? lastError.message : String(lastError);
-    return {
-      url,
-      status: 0,
-      ok: false,
-      headers: {},
-      body: null,
-      bytes: 0,
-      truncated: false,
-      error: `${name}: ${message}`,
-    };
+    return failed(url, url, `${name}: ${message}`);
   };
 
   return { fetch: fetchResource };

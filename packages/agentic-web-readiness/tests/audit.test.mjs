@@ -588,6 +588,198 @@ test('/llms-full.txt fetch error never aborts; A1 reports it honestly', async ()
   assert.match(checkById(report, 'A1').evidence, /not probed \(fetch error\)/);
 });
 
+// -- review regressions ------------------------------------------------------
+
+test('homepage redirects: final URL is the base for relative CSS and reported url', async () => {
+  const routes = miniRoutes(miniHtml(''));
+  routes.set('https://mini.example/start', {
+    ...res({
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' },
+      body: miniHtml('', '<title>t</title><link rel="stylesheet" href="main.css">'),
+    }),
+    url: 'https://mini.example/docs/',
+  });
+  routes.set(
+    'https://mini.example/docs/main.css',
+    res({
+      status: 200,
+      headers: { 'content-type': 'text/css' },
+      body: ':root{--brand:#000} body{font-size:16px} a:focus-visible{outline:2px solid #000}',
+    }),
+  );
+  const { fetcher, fetchImpl } = fetcherFor(routes);
+  const report = await runAudit('https://mini.example/start', { fetcher });
+  assert.equal(report.url, 'https://mini.example/docs/');
+  assert.equal(report.origin, 'https://mini.example');
+  assert.ok(fetchImpl.calls.includes('https://mini.example/docs/main.css'));
+  assert.equal(fetchImpl.calls.includes('https://mini.example/main.css'), false);
+  assert.equal(checkById(report, 'H2').status, 'pass');
+});
+
+test('homepage redirect to another origin: well-known probes and report use the final origin', async () => {
+  const routes = new Map();
+  routes.set('https://old.example/', {
+    ...res({
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' },
+      body: miniHtml('', '<title>t</title>'),
+    }),
+    url: 'https://new.example/docs/',
+  });
+  const { fetcher, fetchImpl } = fetcherFor(routes);
+  const report = await runAudit('https://old.example', { fetcher });
+  assert.equal(report.url, 'https://new.example/docs/');
+  assert.equal(report.origin, 'https://new.example');
+  assert.equal(
+    fetchImpl.calls.some((u) => u.startsWith('https://old.example/') && u !== 'https://old.example/'),
+    false,
+    'well-known probes must not stay on the pre-redirect origin',
+  );
+  assert.ok(fetchImpl.calls.includes('https://new.example/robots.txt'));
+});
+
+test('A4 accepts a JSON-LD array of valid schema.org nodes and rejects non-schema contexts', async () => {
+  const valid = miniRoutes(
+    miniHtml(
+      '',
+      '<title>t</title><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite"}]</script>',
+    ),
+  );
+  const a = await runAudit('https://mini.example', { fetcher: fetcherFor(valid).fetcher });
+  assert.equal(checkById(a, 'A4').status, 'pass');
+  assert.match(checkById(a, 'A4').evidence, /@type "WebSite"/);
+  const bad = miniRoutes(
+    miniHtml(
+      '',
+      '<title>t</title><script type="application/ld+json">[{"@context":"https://example.org/ns","@type":"WebSite"}]</script>',
+    ),
+  );
+  const b = await runAudit('https://mini.example', { fetcher: fetcherFor(bad).fetcher });
+  assert.equal(checkById(b, 'A4').status, 'warn');
+});
+
+test('H4 warns when focus suppression carries !important', async () => {
+  for (const decl of ['outline: none !important;', 'outline: 0 !important;']) {
+    const routes = miniRoutes(miniHtml('', `<style>a:focus { ${decl} }</style>`));
+    const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+    assert.equal(checkById(report, 'H4').status, 'warn', decl);
+    assert.match(checkById(report, 'H4').evidence, /suppress visible indication/);
+  }
+});
+
+test('A3 warns on multiple roots or content outside the single root element', async () => {
+  for (const body of ['<urlset></urlset><urlset></urlset>', '<urlset></urlset>trailing', '<urlset/><urlset/>']) {
+    const routes = miniRoutes(miniHtml(''));
+    routes.set('https://mini.example/sitemap.xml', res({ status: 200, headers: { 'content-type': 'application/xml' }, body }));
+    const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+    assert.equal(checkById(report, 'A3').status, 'warn', body);
+  }
+});
+
+test('stylesheets returning non-2xx or non-CSS content-type are skipped and disclosed, not analyzed', async () => {
+  const html = miniHtml(
+    '',
+    '<title>t</title><link rel="stylesheet" href="/css/error.css"><link rel="stylesheet" href="/css/notcss.css"><style>:root{--ok:#111} body{font-size:16px}</style>',
+  );
+  const routes = miniRoutes(html);
+  routes.set(
+    'https://mini.example/css/error.css',
+    res({ status: 503, headers: { 'content-type': 'text/css' }, body: '.error{font-size:9px}' }),
+  );
+  routes.set(
+    'https://mini.example/css/notcss.css',
+    res({ status: 200, headers: { 'content-type': 'text/html' }, body: '<style>.x{font-size:8px}</style>' }),
+  );
+  const { fetcher } = fetcherFor(routes);
+  const report = await runAudit('https://mini.example', { fetcher });
+  assert.equal(checkById(report, 'H2').status, 'pass');
+  assert.equal(checkById(report, 'H3').status, 'pass');
+  assert.match(checkById(report, 'H3').evidence, /2 stylesheet resource\(s\) not analyzed/);
+  assert.match(checkById(report, 'H3').evidence, /HTTP 503/);
+  assert.match(checkById(report, 'H3').evidence, /content-type text\/html/);
+});
+
+test('stylesheet network failure after retries aborts with check id H2', async () => {
+  const routes = miniRoutes(miniHtml('', '<title>t</title><link rel="stylesheet" href="/css/down.css">'));
+  routes.set('https://mini.example/css/down.css', networkError('css down'));
+  const { fetcher } = fetcherFor(routes, { retries: 0 });
+  await assert.rejects(
+    runAudit('https://mini.example', { fetcher }),
+    (err) => err instanceof RuntimeAuditError && err.checkId === 'H2',
+  );
+});
+
+test('manifest-declared internal MCP endpoints are rejected and never fetched (SSRF guard)', async () => {
+  const internal = [
+    'http://169.254.169.254/latest/meta-data/',
+    'http://localhost:8080/mcp',
+    'http://127.0.0.1:9000/mcp',
+    'http://[::1]/mcp',
+    'http://10.0.0.5/mcp',
+    'file:///etc/passwd',
+  ];
+  for (const endpoint of internal) {
+    const routes = miniRoutes(miniHtml(''));
+    routes.set(
+      'https://mini.example/.well-known/mcp.json',
+      res({ status: 200, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ endpoint }) }),
+    );
+    const { fetcher, fetchImpl } = fetcherFor(routes);
+    const report = await runAudit('https://mini.example', { fetcher });
+    const a6 = checkById(report, 'A6');
+    assert.equal(a6.status, 'fail', endpoint);
+    assert.match(a6.evidence, /rejected/, endpoint);
+    assert.match(a6.evidence, /SSRF guard/, endpoint);
+    assert.equal(
+      fetchImpl.calls.some((u) => !u.startsWith('https://mini.example/')),
+      false,
+      `internal endpoint fetched: ${endpoint}`,
+    );
+  }
+});
+
+test('manifest-declared public cross-origin MCP endpoint is still allowed', async () => {
+  const routes = miniRoutes(miniHtml(''));
+  routes.set(
+    'https://mini.example/.well-known/mcp.json',
+    res({ status: 200, headers: { 'content-type': 'application/json' }, body: '{"endpoint":"https://mcp.example.net/mcp"}' }),
+  );
+  routes.set(
+    'https://mcp.example.net/mcp',
+    res({ status: 200, headers: { 'content-type': 'application/json' }, body: '{"transport":"streamable-http","protocol":"mcp/2025-06-18"}' }),
+  );
+  const { fetcher, fetchImpl } = fetcherFor(routes);
+  const report = await runAudit('https://mini.example', { fetcher });
+  assert.equal(checkById(report, 'A6').status, 'pass');
+  assert.ok(fetchImpl.calls.includes('https://mcp.example.net/mcp'));
+});
+
+test('redirect from a declared endpoint to an internal address is blocked, never fetched', async () => {
+  const routes = miniRoutes(miniHtml(''));
+  routes.set(
+    'https://mini.example/.well-known/mcp.json',
+    res({ status: 200, headers: { 'content-type': 'application/json' }, body: '{"endpoint":"https://mcp.example.net/mcp"}' }),
+  );
+  routes.set(
+    'https://mcp.example.net/mcp',
+    res({ status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' }, body: '' }),
+  );
+  const { fetcher, fetchImpl } = fetcherFor(routes, { retries: 0 });
+  await assert.rejects(
+    runAudit('https://mini.example', { fetcher }),
+    (err) =>
+      err instanceof RuntimeAuditError &&
+      err.checkId === 'A6' &&
+      /BlockedRedirect/.test(err.message),
+  );
+  assert.equal(
+    fetchImpl.calls.some((u) => u.includes('169.254.169.254')),
+    false,
+    'the internal redirect target must never be requested',
+  );
+});
+
 // -- level thresholds (unit) -------------------------------------------------
 
 test('level thresholds: ready/partial/not-ready boundaries per the frozen formula', () => {

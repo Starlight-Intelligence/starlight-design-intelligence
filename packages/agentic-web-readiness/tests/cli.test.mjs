@@ -76,6 +76,8 @@ test('exit 2 on usage errors, with no network calls', async () => {
     ['example.com', '--timeout', '-5'],
     ['example.com', '--json'],
     ['example.com', '--html'],
+    ['example.com', '--json', '--html', 'out.html'],
+    ['example.com', '--url', '--json'],
     ['example.com', '--url'],
     ['example.com', '--wat'],
     ['example.com', '-x'],
@@ -293,4 +295,6 @@ test('parseArgs: option matrix', () => {
   assert.throws(() => parseArgs(['--timeout', '0']), /positive integer/);
   assert.throws(() => parseArgs(['--bogus']), /unknown option/);
   assert.throws(() => parseArgs([]), /no target URL/);
+  assert.throws(() => parseArgs(['a.example', '--json', '--html', 'x.html']), /missing value for --json/);
+  assert.throws(() => parseArgs(['a.example', '--url', '--json']), /missing value for --url/);
 });

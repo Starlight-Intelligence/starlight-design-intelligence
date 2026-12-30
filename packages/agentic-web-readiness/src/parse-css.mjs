@@ -154,7 +154,11 @@ const VISIBLE_INDICATORS = [
 ];
 
 function suppressedValue(value) {
-  const v = value.trim().toLowerCase();
+  const v = value
+    .trim()
+    .toLowerCase()
+    .replace(/\s*!important\s*$/i, '')
+    .trim();
   return v === 'none' || v === '0' || v === '0px' || v === 'transparent';
 }
 
@@ -164,7 +168,7 @@ function suppressedValue(value) {
  * or 'none' (no focus rules at all).
  */
 export function classifyFocusRules(focusRules) {
-  if (focusRules.length === 0) return 'none';
+  if (focusRules.length === 0) return { verdict: 'none', rule: null };
   for (const rule of focusRules) {
     for (const prop of VISIBLE_INDICATORS) {
       const re = new RegExp(`(?:^|[;{\\s])${prop}\\s*:\\s*([^;}]+)`, 'i');

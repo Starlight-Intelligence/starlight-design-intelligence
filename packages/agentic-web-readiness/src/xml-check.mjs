@@ -19,21 +19,44 @@ export function looksWellFormedXml(input) {
 
   const tagRe = /<(\/?)([\w:.-]*)((?:"[^"]*"|'[^']*'|[^"'>])*?)(\/?)>/g;
   const stack = [];
+  let rootSeen = false;
+  let rootClosed = false;
   let lastIndex = 0;
   let m;
   while ((m = tagRe.exec(stripped)) !== null) {
-    if (stripped.slice(lastIndex, m.index).includes('<')) {
+    const between = stripped.slice(lastIndex, m.index);
+    if (between.includes('<')) {
       return { ok: false, reason: 'stray "<" outside a tag' };
+    }
+    if (stack.length === 0 && between.trim() !== '') {
+      return {
+        ok: false,
+        reason: rootClosed ? 'content after the root element' : 'text before the root element',
+      };
     }
     lastIndex = tagRe.lastIndex;
     const [, closing, name, attrs, selfClosing] = m;
     if (closing) {
+      if (stack.length === 0) {
+        return { ok: false, reason: `unexpected close tag </${name}> (no open element)` };
+      }
       const top = stack.pop();
       if (top !== name) {
         return {
           ok: false,
           reason: `mismatched close tag </${name}> (open element: <${top ?? 'none'}>)`,
         };
+      }
+      if (stack.length === 0) rootClosed = true;
+    } else if (stack.length === 0) {
+      if (rootSeen) {
+        return { ok: false, reason: 'multiple root elements' };
+      }
+      rootSeen = true;
+      if (selfClosing) {
+        rootClosed = true;
+      } else {
+        stack.push(name);
       }
     } else if (!selfClosing) {
       stack.push(name);
@@ -51,8 +74,15 @@ export function looksWellFormedXml(input) {
   if (stack.length > 0) {
     return { ok: false, reason: `unclosed element <${stack[stack.length - 1]}>` };
   }
-  if (stripped.slice(lastIndex).includes('<')) {
+  const tail = stripped.slice(lastIndex);
+  if (tail.includes('<')) {
     return { ok: false, reason: 'stray "<" outside a tag' };
+  }
+  if (tail.trim() !== '') {
+    return { ok: false, reason: rootClosed ? 'content after the root element' : 'text before the root element' };
+  }
+  if (!rootSeen) {
+    return { ok: false, reason: 'no root element found' };
   }
   if (/&(?!#\d+;|#x[0-9a-fA-F]+;|lt;|gt;|amp;|quot;|apos;)/.test(stripped)) {
     return { ok: false, reason: 'raw "&" (unescaped entity)' };

@@ -71,6 +71,9 @@ export function parseArgs(argv) {
       }
       const value = i + 1 < argv.length ? argv[i + 1] : undefined;
       if (value === undefined || value === '') throw new UsageError(`missing value for ${arg}`);
+      if (value.startsWith('-')) {
+        throw new UsageError(`missing value for ${arg} (option-looking argument "${value}" rejected)`);
+      }
       i += 1;
       if (arg === '--url') positional.push(value);
       else if (arg === '--json') jsonPath = value;

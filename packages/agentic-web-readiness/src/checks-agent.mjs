@@ -208,10 +208,13 @@ export function a4(ctx) {
   const valid = parsed.filter((p) => p.ok && isValidJsonLd(p.value));
   if (valid.length > 0) {
     const first = valid[0].value;
-    const typeValue = first && typeof first === 'object' && !Array.isArray(first) ? first['@type'] : Array.isArray(first) ? first.map((v) => v?.['@type']).filter(Boolean) : undefined;
+    const sample = Array.isArray(first)
+      ? first.find((v) => v && typeof v === 'object' && !Array.isArray(v))
+      : first;
+    const typeValue = sample ? (sample['@type'] ?? (Array.isArray(sample['@graph']) ? `${sample['@graph'].length} @graph node(s)` : undefined)) : undefined;
     return {
       status: 'pass',
-      evidence: `${scripts.length} JSON-LD script(s) in served HTML; ${valid.length} parse(s) to a valid schema.org graph (static signal): @context "${clip(String(first?.['@context'] ?? ''), 60)}", @type ${clip(JSON.stringify(typeValue ?? first?.['@graph']?.length ?? ''), 60)}.`,
+      evidence: `${scripts.length} JSON-LD script(s) in served HTML; ${valid.length} parse(s) to a valid schema.org graph (static signal): @context "${clip(String(sample?.['@context'] ?? ''), 60)}", @type ${clip(JSON.stringify(typeValue ?? ''), 60)}.`,
       remediation: 'Keep the JSON-LD graph valid and current (schema.org).',
       evidenceUrl: ctx.targetHref,
     };
@@ -232,19 +235,31 @@ export function a4(ctx) {
   };
 }
 
+function schemaContextOk(context) {
+  return Boolean(
+    (typeof context === 'string' && /schema\.org/i.test(context)) ||
+      (context && typeof context === 'object' && /schema\.org/i.test(JSON.stringify(context))),
+  );
+}
+
+function isTypedNode(node) {
+  if (!node || typeof node !== 'object' || Array.isArray(node)) return false;
+  if (node['@type']) return true;
+  return Array.isArray(node['@graph']) && node['@graph'].length > 0;
+}
+
 function isValidJsonLd(value) {
   if (!value || typeof value !== 'object') return false;
-  const context = value && typeof value === 'object' && !Array.isArray(value) ? value['@context'] : undefined;
-  const contextOk =
-    (typeof context === 'string' && /schema\.org/i.test(context)) ||
-    (context && typeof context === 'object' && /schema\.org/i.test(JSON.stringify(context)));
-  if (!contextOk) return false;
   if (Array.isArray(value)) {
-    return value.some((v) => v && typeof v === 'object' && (v['@type'] || (Array.isArray(v['@graph']) && v['@graph'].length > 0)));
+    if (value.length === 0) return false;
+    const nodes = value.filter((v) => v && typeof v === 'object' && !Array.isArray(v));
+    if (nodes.length === 0 || nodes.length !== value.length) return false;
+    const contextsValid = nodes.every((n) => !('@context' in n) || schemaContextOk(n['@context']));
+    const hasSchemaContext = nodes.some((n) => schemaContextOk(n['@context']));
+    return contextsValid && hasSchemaContext && nodes.some(isTypedNode);
   }
-  const typed = Boolean(value['@type']);
-  const graphOk = Array.isArray(value['@graph']) && value['@graph'].length > 0;
-  return typed || graphOk;
+  if (!schemaContextOk(value['@context'])) return false;
+  return isTypedNode(value);
 }
 
 // A5 — A2A agent card ------------------------------------------------------
@@ -344,6 +359,15 @@ export function a6(ctx) {
   const declared = ctx.mcp.declaredBy;
   const notes = ctx.mcp.notes.length ? ` Notes: ${ctx.mcp.notes.join('; ')}.` : '';
   const r = ctx.res.endpoint;
+
+  if (r && r.blocked) {
+    return {
+      status: 'fail',
+      evidence: `${ctx.mcp.notes.join('; ')}. The declared endpoint was NOT probed (SSRF guard: only public http(s) endpoints are fetched).`,
+      remediation: A6_REMEDIATION,
+      evidenceUrl: `${ctx.origin}/.well-known/${ctx.mcp.blockedFrom || 'mcp.json'}`,
+    };
+  }
 
   const prefix = declared
     ? `declared MCP endpoint ${url} (via /.well-known/${declared})`

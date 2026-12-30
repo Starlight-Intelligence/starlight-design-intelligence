@@ -3,13 +3,14 @@
  * Live smoke run (network-dependent, run manually — not part of the test
  * suite). Audits the given URLs, defaulting to the three estate properties,
  * and writes report JSON (and HTML once the renderer module has landed) under
- * C:/Users/frank/starlight/logs/agentic-web-readiness/<date>/ unless --out
- * names another directory.
+ * <home>/starlight/logs/agentic-web-readiness/<date>/ (override the logs root
+ * with STARLIGHT_LOGS_DIR) unless --out names another directory.
  *
  * Run: node packages/agentic-web-readiness/scripts/smoke-live.mjs [url ...] [--out <dir>] [--gift]
  * Exit: 0 on success, 3 on audit runtime failure (per the CLI contract).
  */
 import { existsSync } from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { runCli } from '../src/cli.mjs';
 
@@ -35,8 +36,10 @@ for (let i = 0; i < args.length; i += 1) {
   (arg.startsWith('--') ? passthrough : urls).push(arg);
 }
 
+const logsRoot = process.env.STARLIGHT_LOGS_DIR || path.join(os.homedir(), 'starlight', 'logs');
 const defaultDir = path.join(
-  'C:/Users/frank/starlight/logs/agentic-web-readiness',
+  logsRoot,
+  'agentic-web-readiness',
   new Date().toISOString().slice(0, 10),
 );
 const dir = outDir ?? defaultDir;

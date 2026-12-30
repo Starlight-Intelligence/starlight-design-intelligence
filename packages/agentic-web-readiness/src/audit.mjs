@@ -15,6 +15,7 @@
  *  6. Run A1–A10 in fixed order and compute levels/summary.
  */
 import { normalizeTargetUrl } from './normalize.mjs';
+import { guardEndpointUrl } from './url-guard.mjs';
 import { RuntimeAuditError } from './errors.mjs';
 import { extractHtmlSignals } from './parse-html.mjs';
 import { sourceFor } from './sources.mjs';
@@ -80,15 +81,20 @@ export async function runAudit(href, { fetcher } = {}) {
     return unreachableTarget(target, auditedAt, page.error);
   }
 
+  // The audited target is the document's final URL after redirects: relative
+  // stylesheet hrefs, well-known paths and the reported url/origin all belong
+  // to the response actually served (not necessarily the input URL).
+  const auditedTarget = effectivePageTarget(page, target);
   const ctx = {
-    targetHref: target.href,
-    origin: target.origin,
+    targetHref: auditedTarget.href,
+    origin: auditedTarget.origin,
     page,
     signals: extractHtmlSignals({ body: page.body, contentType: page.headers['content-type'] }),
     res: {},
     css: null,
     mcp: null,
     authDecls: [],
+    guardRedirect: (next) => guardEndpointUrl(next, auditedTarget.origin),
   };
 
   ctx.css = await assembleCss(ctx, fetcher);
@@ -104,7 +110,25 @@ export async function runAudit(href, { fetcher } = {}) {
     checks.push(makeCheck(id, 'agent', AGENT_CHECKS[id](ctx)));
   }
 
-  return buildTargetReport(target, auditedAt, checks);
+  return buildTargetReport(auditedTarget, auditedAt, checks);
+}
+
+function effectivePageTarget(page, fallback) {
+  if (typeof page.effectiveUrl !== 'string' || page.effectiveUrl === '') return fallback;
+  try {
+    const url = new URL(page.effectiveUrl);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return fallback;
+    if (url.username || url.password) return fallback;
+    url.hash = '';
+    return { href: url.href, origin: url.origin };
+  } catch {
+    return fallback;
+  }
+}
+
+function preview(value, max = 90) {
+  const s = String(value ?? '');
+  return s.length > max ? `${s.slice(0, max)}…` : s;
 }
 
 function makeCheck(id, layer, result) {
@@ -177,9 +201,19 @@ async function assembleCss(ctx, fetcher) {
 
   const limited = sameOrigin.slice(0, MAX_STYLESHEETS);
   for (const url of limited) {
-    const res = await fetcher.fetch(url, { capBytes: CAPS.CSS });
+    const res = await fetcher.fetch(url, { capBytes: CAPS.CSS, redirectGuard: ctx.guardRedirect });
     if (res.error) {
-      skipped.push({ href: url, reason: `fetch failed after retries: ${res.error}` });
+      // A network failure after retries is a runtime failure (exit 3), like
+      // every other primary sub-resource — never a silently partial report.
+      throw new RuntimeAuditError('H2', `stylesheet fetch failed after retries: ${url} (${res.error})`);
+    }
+    if (res.status < 200 || res.status >= 300) {
+      skipped.push({ href: url, reason: `HTTP ${res.status} — not analyzed` });
+      continue;
+    }
+    const mediaType = String(res.headers?.['content-type'] ?? '').split(';')[0].trim().toLowerCase();
+    if (mediaType !== '' && mediaType !== 'text/css') {
+      skipped.push({ href: url, reason: `content-type ${mediaType} is not text/css — not analyzed` });
       continue;
     }
     if (res.truncated) truncatedAny = true;
@@ -192,6 +226,12 @@ async function assembleCss(ctx, fetcher) {
   if (sameOrigin.length > MAX_STYLESHEETS) {
     notes.push(
       `same-origin stylesheets capped at ${MAX_STYLESHEETS} (${sameOrigin.length - MAX_STYLESHEETS} not fetched)`,
+    );
+  }
+  if (skipped.length > 0) {
+    const shown = skipped.slice(0, 3).map((s) => `${preview(s.href, 70)} (${s.reason})`);
+    notes.push(
+      `${skipped.length} stylesheet resource(s) not analyzed: ${shown.join('; ')}${skipped.length > 3 ? '; …' : ''}`,
     );
   }
 
@@ -207,7 +247,7 @@ async function assembleCss(ctx, fetcher) {
 
 async function prefetchAgentResources(ctx, fetcher) {
   const mustFetch = async (checkId, url, capBytes = CAPS.WELLKNOWN) => {
-    const r = await fetcher.fetch(url, { capBytes });
+    const r = await fetcher.fetch(url, { capBytes, redirectGuard: ctx.guardRedirect });
     if (r.error) {
       throw new RuntimeAuditError(checkId, `fetch failed after retries: ${r.error}`);
     }
@@ -216,14 +256,33 @@ async function prefetchAgentResources(ctx, fetcher) {
 
   ctx.res.llms = await mustFetch('A1', `${ctx.origin}/llms.txt`);
   // /llms-full.txt is a note only — never aborts the audit.
-  ctx.res.llmsFull = await fetcher.fetch(`${ctx.origin}/llms-full.txt`, { capBytes: CAPS.WELLKNOWN });
+  ctx.res.llmsFull = await fetcher.fetch(`${ctx.origin}/llms-full.txt`, {
+    capBytes: CAPS.WELLKNOWN,
+    redirectGuard: ctx.guardRedirect,
+  });
   ctx.res.robots = await mustFetch('A2', `${ctx.origin}/robots.txt`);
   ctx.res.sitemap = await mustFetch('A3', `${ctx.origin}/sitemap.xml`);
   ctx.res.mcpJson = await mustFetch('A6', `${ctx.origin}/.well-known/mcp.json`);
   ctx.res.agentJson = await mustFetch('A6', `${ctx.origin}/.well-known/agent.json`);
 
   ctx.mcp = resolveMcpEndpoint(ctx);
-  ctx.res.endpoint = await mustFetch('A6', ctx.mcp.url);
+  if (ctx.mcp.blockedEndpoint) {
+    // Never fetch an endpoint a remote manifest pointed at an internal address.
+    ctx.res.endpoint = {
+      url: ctx.mcp.url,
+      effectiveUrl: ctx.mcp.url,
+      status: 0,
+      ok: false,
+      headers: {},
+      body: null,
+      bytes: 0,
+      truncated: false,
+      error: null,
+      blocked: true,
+    };
+  } else {
+    ctx.res.endpoint = await mustFetch('A6', ctx.mcp.url);
+  }
 
   ctx.res.agentCard = await mustFetch('A5', `${ctx.origin}/.well-known/agent-card.json`);
   ctx.res.securityTxt = await mustFetch('A8', `${ctx.origin}/.well-known/security.txt`);
@@ -243,7 +302,29 @@ function parseJsonObject(res) {
 }
 
 function resolveMcpEndpoint(ctx) {
-  const out = { url: `${ctx.origin}/api/mcp`, declaredBy: null, notes: [] };
+  const originUrl = `${ctx.origin}/api/mcp`;
+  const out = {
+    url: originUrl,
+    declaredBy: null,
+    notes: [],
+    blockedEndpoint: null,
+    blockedFrom: null,
+  };
+  const consider = (endpoint, from) => {
+    const guard = guardEndpointUrl(endpoint, ctx.origin);
+    if (!guard.ok) {
+      out.blockedEndpoint = String(endpoint).trim();
+      out.blockedFrom = from;
+      out.notes.push(
+        `declared endpoint "${preview(endpoint, 80)}" from ${from} rejected (${guard.reason}); only public http(s) endpoints are probed`,
+      );
+      return false;
+    }
+    out.url = guard.url;
+    out.declaredBy = from;
+    return true;
+  };
+
   const mcpJson = parseJsonObject(ctx.res.mcpJson);
   if (mcpJson) {
     let endpoint = null;
@@ -258,8 +339,7 @@ function resolveMcpEndpoint(ctx) {
       endpoint = mcpJson.remotes[0].url.trim();
     }
     if (endpoint) {
-      out.url = resolveEndpointUrl(endpoint, ctx.origin);
-      out.declaredBy = 'mcp.json';
+      consider(endpoint, 'mcp.json');
     } else {
       out.notes.push('/.well-known/mcp.json present but declares no endpoint');
     }
@@ -267,24 +347,16 @@ function resolveMcpEndpoint(ctx) {
     out.notes.push('/.well-known/mcp.json returned HTTP 200 with unparseable JSON');
   }
   const agentJson = parseJsonObject(ctx.res.agentJson);
-  if (!out.declaredBy && agentJson) {
+  if (!out.declaredBy && !out.blockedEndpoint && agentJson) {
     const candidate =
       (agentJson.mcp && typeof agentJson.mcp.endpoint === 'string' && agentJson.mcp.endpoint.trim()) ||
       (agentJson.discovery && typeof agentJson.discovery.mcpEndpoint === 'string' && agentJson.discovery.mcpEndpoint.trim()) ||
       null;
     if (candidate) {
-      out.url = resolveEndpointUrl(candidate, ctx.origin);
-      out.declaredBy = 'agent.json';
+      consider(candidate, 'agent.json');
     }
   }
   return out;
-}
-
-function resolveEndpointUrl(endpoint, origin) {
-  const e = String(endpoint).trim();
-  if (/^https?:\/\//i.test(e)) return e;
-  if (e.startsWith('//')) return `https:${e}`;
-  return new URL(e, `${origin}/`).href;
 }
 
 const AUTH_KEYS = ['authorization', 'oauth', 'securitySchemes', 'auth'];
