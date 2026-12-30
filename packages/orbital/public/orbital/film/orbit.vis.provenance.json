@@ -1,0 +1,27 @@
+{
+  "asset": "orbit",
+  "provider": "Blender",
+  "model": "Blender 4.5.18 LTS Cycles CPU",
+  "prompt": null,
+  "generativeModel": null,
+  "scene": "packages/orbital/art/films.py --film orbit --frame wide",
+  "render": {
+    "width": 1600,
+    "height": 1000,
+    "frames": 192,
+    "samples": 64,
+    "lightAngle": 23.5,
+    "seconds": 10107
+  },
+  "files": {
+    "orbit.webm": 154991,
+    "orbit.mp4": 230437,
+    "orbit-first.webp": 52214,
+    "orbit-first.avif": 26699
+  },
+  "derivation": "Frames compressed and joined by packages/orbital/scripts/pack_films.mjs",
+  "agent": {
+    "coding_agent": "Claude Code"
+  },
+  "rights_status": "generated-owned"
+}

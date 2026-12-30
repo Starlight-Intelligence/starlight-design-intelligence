@@ -1,0 +1,18 @@
+{
+  "asset": "emblem-alpha-1254.webp",
+  "provider": "OpenAI, through ChatGPT",
+  "model": "gpt-image, version not stated in the file",
+  "prompt": null,
+  "promptNote": "Not stored in the board. It is in the ChatGPT history of the person who made it.",
+  "generativeModel": "gpt-image",
+  "evidence": "Signed content credentials (C2PA) inside the source board",
+  "source": "Blue orbital glass emblem.png",
+  "sourceSha256": "98541324423b1fc1d7572759fc6fd1da254d137a775c2a65a3b965e358d543f8",
+  "derivation": "pure black background turned into transparency, colour unpremultiplied",
+  "script": "packages/orbital/scripts/derive_art.py",
+  "agent": {
+    "coding_agent": "Claude Code",
+    "did": "the crop and the colour, not the picture"
+  },
+  "rights_status": "supplied-by-founder"
+}

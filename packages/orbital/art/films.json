@@ -1,0 +1,49 @@
+{
+  "about": "What orbital-film.yml renders. at = single test frames, count and jobs = a whole film.",
+  "films": [
+    {
+      "film": "through",
+      "count": 96,
+      "jobs": 7,
+      "scale": 0.6,
+      "samples": 72
+    },
+    {
+      "film": "through",
+      "frame": "tall",
+      "count": 64,
+      "jobs": 4,
+      "scale": 0.8,
+      "samples": 64
+    },
+    {
+      "film": "day",
+      "count": 48,
+      "jobs": 8,
+      "scale": 0.6667,
+      "samples": 64
+    },
+    {
+      "film": "day",
+      "frame": "tall",
+      "count": 48,
+      "jobs": 6,
+      "scale": 0.8,
+      "samples": 64
+    },
+    {
+      "film": "orbit",
+      "count": 192,
+      "jobs": 14,
+      "scale": 0.6667,
+      "samples": 64
+    },
+    {
+      "film": "sun",
+      "count": 96,
+      "jobs": 12,
+      "scale": 0.6,
+      "samples": 72
+    }
+  ]
+}

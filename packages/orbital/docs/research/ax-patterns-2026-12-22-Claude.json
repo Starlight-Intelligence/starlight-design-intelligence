@@ -1,0 +1,708 @@
+[
+  {
+    "pattern": "Intent capture",
+    "states": [
+      "draft",
+      "submitting",
+      "question_open",
+      "partly_answered",
+      "answered",
+      "declined",
+      "dismissed",
+      "expired_unanswered",
+      "plan_ready",
+      "plan_edited",
+      "plan_approved",
+      "failed_draft_kept"
+    ],
+    "rule": "Restate the goal, limits and definition of done as an editable plan, and never treat silence as an answer.",
+    "a11y": [
+      "In screen reader mode, menus become numbered lists with a stated range, and an invalid number is announced and can be retried. (https://code.claude.com/docs/en/accessibility)",
+      "If a question opens as a modal dialog, focus moves inside, Tab stays inside, Escape closes it, and focus returns to the control that opened it. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/dialog-modal/dialog-modal-pattern.html)"
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/specification/2026-07-28/client/elicitation.mdx",
+        "readDate": "2026-12-22",
+        "claim": "MCP elicitation separates three answers: accept, decline and cancel. Clients must let people review and change a form before it is sent, and secrets must go through a URL, not a form."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code plan mode reads and proposes first. The person can edit the plan, approve it with a chosen permission mode, or keep planning."
+      },
+      {
+        "url": "https://github.com/langchain-ai/docs/blob/e3c41b4045d50faf648d6f4dffb2628199414769/src/oss/langchain/frontend/human-in-the-loop.mdx",
+        "readDate": "2026-12-22",
+        "claim": "LangChain has a separate respond decision for tools that ask the person something, and warns against using it to refuse an action, because the model reads it as success."
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/issues/73490",
+        "readDate": "2026-12-22",
+        "claim": "A person reported that a question dialog closed itself after about 60 seconds while they were still answering, and partial answers were sent. The maintainer says version 2.1.200 fixed it."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/accessibility",
+        "readDate": "2026-12-22",
+        "claim": "In screen reader mode, menus become numbered lists with a stated range, and an invalid number is announced and can be retried."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/dialog-modal/dialog-modal-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "If a question opens as a modal dialog, focus moves inside, Tab stays inside, Escape closes it, and focus returns to the control that opened it."
+      }
+    ]
+  },
+  {
+    "pattern": "Transparent execution",
+    "states": [
+      "input_streaming",
+      "input_ready",
+      "awaiting_approval",
+      "approved_not_run",
+      "running",
+      "succeeded",
+      "failed",
+      "denied",
+      "cancelled",
+      "outcome_unknown"
+    ],
+    "rule": "Show what was asked, what ran and what came back as three separate facts, and link the summary to the raw result.",
+    "a11y": [
+      "Use a real button with `aria-expanded` for step details. Enter and Space toggle it. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html)",
+      "AI Elements sets `role=\"log\"` on the conversation container, as our transcript does. (https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/packages/elements/src/conversation.tsx)",
+      "Every line starts with a spoken label such as tool or tool error, and no meaning depends on color alone. (https://code.claude.com/docs/en/accessibility)"
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/vercel/ai/blob/382a415a50546d406089df7392668d04043f327d/content/docs/04-ai-sdk-ui/03-chatbot-tool-usage.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AI SDK gives each tool part a named state: `input-streaming`, `input-available`, `approval-requested`, `approval-responded`, `output-available`, `output-error` and `output-denied`."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub Copilot links each agent commit to its session log, so a reviewer can go from a change to the reason for it."
+      },
+      {
+        "url": "https://github.com/ag-ui-protocol/ag-ui/blob/ba56da743b1522fb938ba529e04f0d5d9a720915/docs/concepts/events.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AG-UI has separate event families for lifecycle, text, tool calls, state, activity, reasoning and subagents, so a client does not have to parse prose to learn what happened."
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/issues/39981",
+        "readDate": "2026-12-22",
+        "claim": "A person reported summaries that did not match the tool output beneath them, such as inflated counts and partial searches described as complete. The evidence is their own estimate, and the issue was closed as a duplicate."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "Use a real button with `aria-expanded` for step details. Enter and Space toggle it."
+      },
+      {
+        "url": "https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/packages/elements/src/conversation.tsx",
+        "readDate": "2026-12-22",
+        "claim": "AI Elements sets `role=\"log\"` on the conversation container, as our transcript does."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/accessibility",
+        "readDate": "2026-12-22",
+        "claim": "Every line starts with a spoken label such as tool or tool error, and no meaning depends on color alone."
+      }
+    ]
+  },
+  {
+    "pattern": "Long-running work",
+    "states": [
+      "queued",
+      "starting",
+      "running",
+      "running_unattended",
+      "reconnecting",
+      "needs_input",
+      "paused",
+      "stopping",
+      "stopped",
+      "completed",
+      "failed",
+      "expired"
+    ],
+    "rule": "Give every run a durable ID and make leave, pause and stop three different controls with three different results.",
+    "a11y": [
+      "In screen reader mode, the terminal bell rings when a reply ends, when a prompt needs an answer, and when a tool that ran longer than five seconds finishes. (https://code.claude.com/docs/en/accessibility)",
+      "Do not put a ticking timer in a live region. A person reported NVDA announcing the elapsed time about once a second. The issue was closed for inactivity. (https://github.com/anthropics/claude-code/issues/72698)",
+      "A meter must not be used for task progress. Use the progressbar role. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/meter/meter-pattern.html)"
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/modelcontextprotocol/modelcontextprotocol/blob/fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad/docs/extensions/tasks/overview.mdx",
+        "readDate": "2026-12-22",
+        "claim": "MCP tasks return a durable task ID that survives a disconnect, with five states: `working`, `input_required`, `completed`, `failed` and `cancelled`."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-view",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code agent view keeps sessions running without a terminal, puts the ones that need input first, and lets a person peek and reply without opening the full session."
+      },
+      {
+        "url": "https://github.com/langchain-ai/docs/blob/e3c41b4045d50faf648d6f4dffb2628199414769/src/oss/langchain/frontend/join-rejoin.mdx",
+        "readDate": "2026-12-22",
+        "claim": "LangChain separates `disconnect()`, which leaves the run going, from `stop()`, which cancels the run on the server."
+      },
+      {
+        "url": "https://github.com/vercel/ai/issues/6502",
+        "readDate": "2026-12-22",
+        "claim": "People reported that stop no longer stopped generation once resumable streams were on. The maintainer explained that the server cannot tell a deliberate stop from a closed tab without a separate signal."
+      },
+      {
+        "url": "https://github.com/vercel/ai/blob/382a415a50546d406089df7392668d04043f327d/content/docs/04-ai-sdk-ui/03-chatbot-resume-streams.mdx",
+        "readDate": "2026-12-22",
+        "claim": "The AI SDK page now warns about this and tells builders to add a dedicated stop endpoint."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/accessibility",
+        "readDate": "2026-12-22",
+        "claim": "In screen reader mode, the terminal bell rings when a reply ends, when a prompt needs an answer, and when a tool that ran longer than five seconds finishes."
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/issues/72698",
+        "readDate": "2026-12-22",
+        "claim": "Do not put a ticking timer in a live region. A person reported NVDA announcing the elapsed time about once a second. The issue was closed for inactivity."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/meter/meter-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "A meter must not be used for task progress. Use the progressbar role."
+      }
+    ]
+  },
+  {
+    "pattern": "Several agents at once",
+    "states": [
+      "unknown",
+      "queued",
+      "idle",
+      "working",
+      "needs_input",
+      "waiting_on_agent",
+      "suspended",
+      "ready_for_review",
+      "completed",
+      "failed",
+      "stopped"
+    ],
+    "rule": "Order agents by who needs a person, and attribute every message, file and approval to one agent run.",
+    "a11y": [
+      "Arrow keys, Home and End move between rows, Enter opens a session, Space toggles a preview, and a question mark lists the shortcuts. (https://code.claude.com/docs/en/agent-view)",
+      "For a long activity stream, the feed pattern gives each item an article role, a label and its position, with Page Up and Page Down between items. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/feed/feed-pattern.html)"
+    ],
+    "evidence": [
+      {
+        "url": "https://code.claude.com/docs/en/agent-view",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code groups sessions as pinned, ready for review, needs input, working and completed, and gives each its own worktree so edits do not collide."
+      },
+      {
+        "url": "https://github.com/ag-ui-protocol/ag-ui/blob/ba56da743b1522fb938ba529e04f0d5d9a720915/docs/concepts/subagents.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AG-UI attributes every event to one invocation with `subagentRunId`, supports nesting, and marks a paused subagent as suspended, not finished."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/agent-management.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub has one page to start, watch, steer and review several agent sessions, including agents from other vendors."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-teams",
+        "readDate": "2026-12-22",
+        "claim": "Anthropic lists the problems itself: two teammates editing one file overwrite each other, task status can lag and block dependent work, and a lead can stop before the work is done."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/agent-view",
+        "readDate": "2026-12-22",
+        "claim": "Arrow keys, Home and End move between rows, Enter opens a session, Space toggles a preview, and a question mark lists the shortcuts."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/feed/feed-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "For a long activity stream, the feed pattern gives each item an article role, a label and its position, with Page Up and Page Down between items."
+      }
+    ]
+  },
+  {
+    "pattern": "Source-backed output",
+    "states": [
+      "uncited",
+      "cited_not_checked",
+      "checking",
+      "supported",
+      "partly_supported",
+      "not_supported",
+      "sources_disagree",
+      "unreachable",
+      "stale"
+    ],
+    "rule": "Attach each claim to the passage that supports it, with the date it was read and a support verdict.",
+    "a11y": [
+      "Avoid this: the citation opens from a hover card around a badge, and the badge renders as a `span` by default. From the source, it does not look reachable by keyboard. I did not test it in a browser. (https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/packages/elements/src/inline-citation.tsx)",
+      "Open source details from a button that works with Enter and Space, not from hover alone. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html)"
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/concepts/prompting-and-context/copilot-memory.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub Copilot stores repository facts with citations to the code that supports them, and checks those citations against the current branch before use."
+      },
+      {
+        "url": "https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/apps/docs/content/components/%28chatbot%29/inline-citation.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AI Elements has an inline citation with title, URL, description and an optional quote, placed next to the claim."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automation-rationale-and-approvals.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub Copilot automations record a reason and a confidence level for each issue change. This is a rationale, not a source."
+      },
+      {
+        "url": "https://github.com/Vamshidhar3467/awesome-citation-fabrication",
+        "readDate": "2026-12-22",
+        "claim": "One curated list says deep research systems give nonexistent URLs or wrong metadata in 3 to 18 percent of citations. The page does not tie the figure to a named paper, so treat it as weak evidence."
+      },
+      {
+        "url": "https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/apps/docs/content/components/%28chatbot%29/inline-citation.mdx",
+        "readDate": "2026-12-22",
+        "claim": "The same component page says models do not naturally answer with inline citations and that the AI SDK has no built-in support for them."
+      },
+      {
+        "url": "https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/packages/elements/src/inline-citation.tsx",
+        "readDate": "2026-12-22",
+        "claim": "Avoid this: the citation opens from a hover card around a badge, and the badge renders as a `span` by default. From the source, it does not look reachable by keyboard. I did not test it in a browser."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "Open source details from a button that works with Enter and Space, not from hover alone."
+      }
+    ]
+  },
+  {
+    "pattern": "Approval and authorization",
+    "states": [
+      "proposed",
+      "viewed",
+      "edited",
+      "approving",
+      "approved_once",
+      "approved_for_scope",
+      "rejected_with_reason",
+      "expired",
+      "superseded",
+      "denied_by_policy",
+      "auto_approved",
+      "acknowledgement_unknown",
+      "executed",
+      "execution_failed"
+    ],
+    "rule": "Bind each decision to the exact action, version and person, make one-time approval the default, and show the receipt separately.",
+    "a11y": [
+      "For an approval that must interrupt, use role `alertdialog` with a label and an `aria-describedby` that points to the message. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/alertdialog/alertdialog-pattern.html)",
+      "When the action is hard to reverse, put first focus on the least destructive choice. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/dialog-modal/dialog-modal-pattern.html)",
+      "Read a proposed change line by line in plain text before asking for the answer. (https://code.claude.com/docs/en/accessibility)"
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/ag-ui-protocol/ag-ui/blob/ba56da743b1522fb938ba529e04f0d5d9a720915/docs/concepts/interrupts.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AG-UI interrupts carry an ID, reason, message, response schema and expiry. A resume must answer every open interrupt, be safe to replay, and may include edited arguments when the schema allows it."
+      },
+      {
+        "url": "https://github.com/vercel/ai/blob/382a415a50546d406089df7392668d04043f327d/content/docs/03-agents/06-tool-approvals.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AI SDK checks the input and policy again before running, and can sign an approval so it only fits the same tool, call and arguments."
+      },
+      {
+        "url": "https://github.com/openai/openai-agents-js/blob/fec077b7649d702e8c6fb3b75710d5a407152c9d/docs/src/content/docs/guides/human-in-the-loop.mdx",
+        "readDate": "2026-12-22",
+        "claim": "OpenAI Agents SDK says to keep run state on the server, take reviewer identity from the session, and use up each pending request once."
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/issues/102136",
+        "readDate": "2026-12-22",
+        "claim": "A person reported that the desktop prompt made the permanent grant the main button and hid the one-time grant in a menu. Some later comments say the one-time choice came back."
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/issues/16762",
+        "readDate": "2026-12-22",
+        "claim": "People reported that an always-allow choice was not saved, so the same prompt returned. The issue was closed for inactivity."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/alertdialog/alertdialog-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "For an approval that must interrupt, use role `alertdialog` with a label and an `aria-describedby` that points to the message."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/dialog-modal/dialog-modal-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "When the action is hard to reverse, put first focus on the least destructive choice."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/accessibility",
+        "readDate": "2026-12-22",
+        "claim": "Read a proposed change line by line in plain text before asking for the answer."
+      }
+    ]
+  },
+  {
+    "pattern": "Context and memory visibility",
+    "states": [
+      "off",
+      "empty",
+      "loaded",
+      "used_in_this_answer",
+      "proposed_to_save",
+      "saved",
+      "conflicting",
+      "stale",
+      "truncated_or_compacted",
+      "excluded",
+      "deleting",
+      "deleted"
+    ],
+    "rule": "Show which memories shaped an answer, with origin, age and scope, and let the person correct or remove them there.",
+    "a11y": [
+      "List what is in context behind a labelled button with `aria-expanded`. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html)",
+      "Give a context gauge the meter role, a label, and `aria-valuetext` when a percentage alone is not clear. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/meter/meter-pattern.html)"
+    ],
+    "evidence": [
+      {
+        "url": "https://code.claude.com/docs/en/memory",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code shows a message when it saves or recalls memory. Files are plain Markdown that people can open, edit and delete from `/memory`, and memory can be turned off."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/concepts/prompting-and-context/copilot-memory.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub Copilot separates shared repository facts from personal preferences and documents who can see, create and delete each."
+      },
+      {
+        "url": "https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/apps/docs/content/components/%28chatbot%29/context.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AI Elements shows how full the context window is, with a breakdown by token type."
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/issues/85075",
+        "readDate": "2026-12-22",
+        "claim": "A person found a memory file about three months old still loading in every session, with no sign of its age. The issue was closed for inactivity."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "List what is in context behind a labelled button with `aria-expanded`."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/meter/meter-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "Give a context gauge the meter role, a label, and `aria-valuetext` when a percentage alone is not clear."
+      }
+    ]
+  },
+  {
+    "pattern": "Cost and usage",
+    "states": [
+      "unknown",
+      "estimated_before_start",
+      "measuring",
+      "estimated",
+      "measured",
+      "near_limit",
+      "final_answer_only",
+      "limit_reached",
+      "limit_raised",
+      "billed",
+      "last_known"
+    ],
+    "rule": "Show an estimate and a limit before work starts, include every subagent, and always label estimate, measured or billed.",
+    "a11y": [
+      "Budget used against a fixed limit is a valid meter. Spend with no limit is not, so show it as text. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/meter/meter-pattern.html)",
+      "Claude Code gives the cost summary at exit in screen reader mode, not every turn. (https://code.claude.com/docs/en/accessibility)",
+      "The live token count beside the spinner is hidden in screen reader mode. (https://code.claude.com/docs/en/costs)"
+    ],
+    "evidence": [
+      {
+        "url": "https://code.claude.com/docs/en/costs",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code shows estimated session cost by model, labels it as an estimate that is not a bill, and attributes plan usage to skills, subagents, plugins and servers."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/how-tos/copilot-cli/use-copilot-cli/set-session-limit.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub Copilot CLI takes a credit limit per session, makes the next call a final answer without tools at 90 percent, then stops and lets the person raise the limit. It says the limit is soft."
+      },
+      {
+        "url": "https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/apps/docs/content/components/%28chatbot%29/context.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AI Elements estimates cost from token counts and shows it with context use."
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/issues/94013",
+        "readDate": "2026-12-22",
+        "claim": "A person reported three background agents using about 1.7 million tokens. In their words, \"Nothing required the model to state their cost or get approval first\"."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/costs",
+        "readDate": "2026-12-22",
+        "claim": "Anthropic says teams use about seven times the tokens of a standard session when teammates run in plan mode."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/meter/meter-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "Budget used against a fixed limit is a valid meter. Spend with no limit is not, so show it as text."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/accessibility",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code gives the cost summary at exit in screen reader mode, not every turn."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/costs",
+        "readDate": "2026-12-22",
+        "claim": "The live token count beside the spinner is hidden in screen reader mode."
+      }
+    ]
+  },
+  {
+    "pattern": "Recoverable errors and interruption",
+    "states": [
+      "retrying",
+      "waiting_for_limit",
+      "interrupted_by_person",
+      "connection_lost",
+      "failed_no_effect",
+      "failed_partial_effect",
+      "outcome_unknown",
+      "reconciling",
+      "restorable",
+      "partly_restorable",
+      "not_restorable",
+      "restored"
+    ],
+    "rule": "After any stop or failure, say what changed, what did not and what is unknown before offering retry or undo.",
+    "a11y": [
+      "Use role `alert` for errors, do not move focus, do not make alerts disappear on their own, and keep them rare. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/alert/alert-pattern.html)",
+      "Escape first shows a reminder and a second press cancels the work. On a permission dialog one press denies. (https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes.md)"
+    ],
+    "evidence": [
+      {
+        "url": "https://code.claude.com/docs/en/checkpointing",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code offers separate restore choices for code, conversation or both, and lists what it cannot restore."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub Copilot CLI restores only files it changed and skips any file that no longer matches what it last wrote. It warns that rewinding cannot be undone."
+      },
+      {
+        "url": "https://github.com/vercel/ai/blob/382a415a50546d406089df7392668d04043f327d/content/docs/03-agents/06-tool-approvals.mdx",
+        "readDate": "2026-12-22",
+        "claim": "AI SDK says an approved call with no result has an unknown outcome and must be checked with the outside system before it is run again."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/checkpointing",
+        "readDate": "2026-12-22",
+        "claim": "Anthropic documents the gaps: files changed only by shell commands and most subagent edits are not restored, and a restore can discard later edits made by a person."
+      },
+      {
+        "url": "https://github.com/langchain-ai/docs/blob/e3c41b4045d50faf648d6f4dffb2628199414769/src/oss/langgraph/interrupts.mdx",
+        "readDate": "2026-12-22",
+        "claim": "LangGraph runs a node again from its start after an interrupt, so code before the pause runs twice."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/alert/alert-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "Use role `alert` for errors, do not move focus, do not make alerts disappear on their own, and keep them rare."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes.md",
+        "readDate": "2026-12-22",
+        "claim": "Escape first shows a reminder and a second press cancels the work. On a permission dialog one press denies."
+      }
+    ]
+  },
+  {
+    "pattern": "Artifact creation and editing",
+    "states": [
+      "empty",
+      "generating",
+      "partial",
+      "ready",
+      "invalid",
+      "unsupported",
+      "editing_by_person",
+      "editing_by_agent",
+      "unsaved",
+      "saving",
+      "saved",
+      "conflict",
+      "superseded",
+      "shared",
+      "exported"
+    ],
+    "rule": "Give each artifact an ID, a version and an author for every change, and refuse a write based on an old version.",
+    "a11y": [
+      "If comparison cells can be edited, use the grid pattern. If they only display data, use a plain table. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/grid/grid-pattern.html)",
+      "Set live regions per component to off, polite or assertive, so streaming content does not all announce. (https://github.com/google/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/specification/v1_0/docs/a2ui_protocol.md)"
+    ],
+    "evidence": [
+      {
+        "url": "https://code.claude.com/docs/en/artifacts",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code artifacts keep one address across updates. A publish built on an older copy is refused and must be merged. New pages are private until shared."
+      },
+      {
+        "url": "https://github.com/modelcontextprotocol/ext-apps/blob/28501ce9f6db6f3adf170915ebdbb2dac6915da3/specification/2026-01-26/apps.mdx",
+        "readDate": "2026-12-22",
+        "claim": "MCP Apps put interactive pages in a sandboxed frame with declared network access, and negotiate inline, fullscreen and picture-in-picture views."
+      },
+      {
+        "url": "https://github.com/google/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/specification/v1_0/docs/a2ui_protocol.md",
+        "readDate": "2026-12-22",
+        "claim": "A2UI sends data against a named component catalog, and each component can carry a label, description and live-region setting."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/artifacts",
+        "readDate": "2026-12-22",
+        "claim": "The vendor documents the conflict case directly: when an editor publishes while the agent holds an older copy, the older one must be refused."
+      },
+      {
+        "url": "https://github.com/vercel/ai-elements/blob/3f8282d135ca36a51120a3400c9ff5e12bc1dc51/apps/docs/content/components/%28code%29/artifact.mdx",
+        "readDate": "2026-12-22",
+        "claim": "The AI Elements artifact documentation describes a container with a header, actions and content. It has no version, conflict or author props."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/grid/grid-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "If comparison cells can be edited, use the grid pattern. If they only display data, use a plain table."
+      },
+      {
+        "url": "https://github.com/google/a2ui/blob/e5b34f59902b75d491eb3a9221aefa97351d8ab4/specification/v1_0/docs/a2ui_protocol.md",
+        "readDate": "2026-12-22",
+        "claim": "Set live regions per component to off, polite or assertive, so streaming content does not all announce."
+      }
+    ]
+  },
+  {
+    "pattern": "Independent verification",
+    "states": [
+      "not_checked",
+      "self_reported",
+      "check_queued",
+      "checking",
+      "passed",
+      "passed_with_findings",
+      "failed",
+      "inconclusive",
+      "stale_after_change",
+      "waived_by_person"
+    ],
+    "rule": "Never let the maker's own word show as a pass: name the checker, the check, the evidence and the version checked.",
+    "a11y": [
+      "Give each verdict a word, not only a color or icon. (https://code.claude.com/docs/en/accessibility)",
+      "Put the evidence behind a labelled button next to the verdict. (https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html)"
+    ],
+    "evidence": [
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub Copilot has a critic that uses a different model by default, can read but not edit, and sorts findings into blocking, non-blocking and suggestions."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub stops the person who asked Copilot for a pull request from approving it, and the agent cannot approve or merge."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/best-practices",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code guidance asks for evidence such as the command and its output, and for a reviewer that did not see the work being done."
+      },
+      {
+        "url": "https://github.com/anthropics/claude-code/issues/39981",
+        "readDate": "2026-12-22",
+        "claim": "A person estimated that 20 to 30 percent of subagent reports held a claim that did not match the tool output. No controlled test was given."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/responsible-use/agents.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub warns that its own reviewer can miss problems, report false ones and suggest wrong fixes."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/accessibility",
+        "readDate": "2026-12-22",
+        "claim": "Give each verdict a word, not only a color or icon."
+      },
+      {
+        "url": "https://github.com/w3c/aria-practices/blob/cd214bd34a458293874367971d546c7c08c0e5d7/content/patterns/disclosure/disclosure-pattern.html",
+        "readDate": "2026-12-22",
+        "claim": "Put the evidence behind a labelled button next to the verdict."
+      }
+    ]
+  },
+  {
+    "pattern": "User control and trust",
+    "states": [
+      "read_only",
+      "ask_each_time",
+      "ask_above_threshold",
+      "automatic_within_scope",
+      "paused",
+      "person_has_control",
+      "agent_has_control",
+      "handing_over",
+      "blocked_by_policy",
+      "revoked"
+    ],
+    "rule": "Always show who is in control and what the agent may do, and enforce limits outside the model.",
+    "a11y": [
+      "Announce the new permission mode once when a person cycles it. Claude Code notes a gap: a mode set by a command is not announced. (https://code.claude.com/docs/en/accessibility)",
+      "Give every control a unique accessible name. The same names serve screen readers and agents. (https://github.com/vercel-labs/ui/blob/c6507be6c850ecf69147101ec01d8b8aeff181c6/packages/core/skills/ui-sdk/references/agent-ready.md)"
+    ],
+    "evidence": [
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "readDate": "2026-12-22",
+        "claim": "Claude Code has six named modes, deny rules that hold in every mode, and a fallback to asking after repeated blocks."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automation-rationale-and-approvals.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub Copilot automations have four levels, from every change held for review to all applied, and default to cautious."
+      },
+      {
+        "url": "https://github.com/vercel-labs/ui/blob/c6507be6c850ecf69147101ec01d8b8aeff181c6/packages/core/skills/ui-sdk/references/agent-ready.md",
+        "readDate": "2026-12-22",
+        "claim": "The UI SDK bridge lets an app mark controls that need a person, hide secrets, see that a change came from an agent and refuse it."
+      },
+      {
+        "url": "https://github.com/github/docs/blob/c31498743de93403add24bf4f5ffcfe7812433c4/content/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automation-rationale-and-approvals.md",
+        "readDate": "2026-12-22",
+        "claim": "GitHub states the limit plainly: \"Approvals are a workflow convenience, not a security control.\""
+      },
+      {
+        "url": "https://code.claude.com/docs/en/permission-modes",
+        "readDate": "2026-12-22",
+        "claim": "Anthropic warns that limits stated only in conversation can be lost when the context is compacted, and says to use a deny rule."
+      },
+      {
+        "url": "https://code.claude.com/docs/en/accessibility",
+        "readDate": "2026-12-22",
+        "claim": "Announce the new permission mode once when a person cycles it. Claude Code notes a gap: a mode set by a command is not announced."
+      },
+      {
+        "url": "https://github.com/vercel-labs/ui/blob/c6507be6c850ecf69147101ec01d8b8aeff181c6/packages/core/skills/ui-sdk/references/agent-ready.md",
+        "readDate": "2026-12-22",
+        "claim": "Give every control a unique accessible name. The same names serve screen readers and agents."
+      }
+    ]
+  }
+]

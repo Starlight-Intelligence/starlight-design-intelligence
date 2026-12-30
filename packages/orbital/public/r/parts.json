@@ -1,0 +1,292 @@
+{
+  "version": "0.1.0",
+  "parts": [
+    {
+      "name": "orbit",
+      "title": "Orbit",
+      "group": "Identity",
+      "what": "A status instrument. The far side of the path is work nobody has to watch, the near side is the part that needs a person, and a second orbit means someone else checked it.",
+      "use": "Beside anything that runs, waits or has been checked.",
+      "avoid": "As a logo or a loading spinner for ordinary page loads.",
+      "access": "Carries its own words. Measured work is a progress bar, everything else is a labelled image. It stands still when motion is turned down.",
+      "source": "kit/identity/Orbit.tsx",
+      "install": "/r/orbit.json"
+    },
+    {
+      "name": "light-pass",
+      "title": "Light pass",
+      "group": "Identity",
+      "what": "One pass of light over a finished picture, at the kit's angle of 23.5 degrees.",
+      "use": "Once per page, on the picture that carries the brand.",
+      "avoid": "On photographs of people, on more than one picture at a time, or in a loop.",
+      "access": "The picture is a plain image underneath. No WebGL, no script or reduced motion all leave it whole.",
+      "source": "kit/identity/LightPass.tsx",
+      "install": "/r/light-pass.json"
+    },
+    {
+      "name": "button",
+      "title": "Button",
+      "group": "Controls",
+      "what": "Four tones and two sizes, plus a link that looks the same and stays a link.",
+      "use": "Name what happens: Send it, Release, Raise the limit.",
+      "avoid": "Two action tones side by side, or a label like Submit.",
+      "access": "48 pixels high, 40 when small. Visible focus in every expression. Readable by agents through the UI SDK bridge.",
+      "source": "kit/ui/Button.tsx",
+      "install": "/r/button.json"
+    },
+    {
+      "name": "write",
+      "title": "Write",
+      "group": "Controls",
+      "what": "A short form with labels, hints and errors. An agent may fill it in, and a person presses the button.",
+      "use": "Contact, requests and applications of up to five fields.",
+      "avoid": "Payment details, passwords, or anything longer than one screen.",
+      "access": "Every field has a visible label. Errors sit under the field. Text is 16 pixels so a phone does not zoom.",
+      "source": "kit/site/Write.tsx",
+      "install": "/r/write.json"
+    },
+    {
+      "name": "questions",
+      "title": "Questions",
+      "group": "Controls",
+      "what": "Questions that open to their answers.",
+      "use": "Four to eight real questions, answered in two sentences.",
+      "avoid": "Hiding something a person must know before paying.",
+      "access": "Each question is a heading with a button that says whether it is open.",
+      "source": "kit/site/Questions.tsx",
+      "install": "/r/questions.json"
+    },
+    {
+      "name": "ask",
+      "title": "Ask",
+      "group": "Agents",
+      "what": "A question, the files that may be opened for it, a spending limit and the expected cost, before anything starts.",
+      "use": "At the start of any run that opens files or costs money.",
+      "avoid": "For a chat message that needs no permission.",
+      "access": "One form, reachable by keyboard, with the cost read out as text.",
+      "source": "kit/ax/Ask.tsx",
+      "install": "/r/ask.json"
+    },
+    {
+      "name": "run-head",
+      "title": "Run head",
+      "group": "Agents",
+      "what": "Where the work is, in one sentence, with pause and stop. Includes the spend line, where the estimate is a mark and never the bar.",
+      "use": "At the top of every run.",
+      "avoid": "More than one per screen, because it owns the live region.",
+      "access": "One polite live region says each new state once. Spend is a meter with words.",
+      "source": "kit/ax/RunHead.tsx",
+      "install": "/r/run-head.json"
+    },
+    {
+      "name": "steps",
+      "title": "Steps and crew",
+      "group": "Agents",
+      "what": "What was asked, what ran and what came back, as three separate facts. Crew adds who did it, the estimate and the real cost.",
+      "use": "When a person may want to know how an answer came about.",
+      "avoid": "As the main thing on a screen that already has an answer.",
+      "access": "An ordered list. Every state is a word as well as a mark.",
+      "source": "kit/ax/Steps.tsx",
+      "install": "/r/steps.json"
+    },
+    {
+      "name": "findings",
+      "title": "Findings",
+      "group": "Agents",
+      "what": "The answer, how far it can be trusted, and every claim with the passage it rests on. Not found is a finding.",
+      "use": "For any answer that somebody will act on.",
+      "avoid": "For opinions or creative writing that has no source.",
+      "access": "Sources open with a press, never on hover alone.",
+      "source": "kit/ax/Findings.tsx",
+      "install": "/r/findings.json"
+    },
+    {
+      "name": "approval",
+      "title": "Approval and receipt",
+      "group": "Agents",
+      "what": "One decision about one exact action, tied to a fingerprint of the text a person is reading. The receipt keeps the moment of approval apart from the moment it happened.",
+      "use": "Before anything is sent, signed, paid, booked or deleted.",
+      "avoid": "For reading or drafting. If everything asks, nobody reads.",
+      "access": "Focus is not stolen. The less harmful answer comes first. The yes is marked as a person's to press. It ignores a click made by a script, and any click in its first half second.",
+      "source": "kit/ax/Approval.tsx",
+      "install": "/r/approval.json"
+    },
+    {
+      "name": "halted",
+      "title": "Halted",
+      "group": "Agents",
+      "what": "After any stop: what is safe, what did not happen, and what nobody knows yet.",
+      "use": "Lost connections, limits, errors and a person pressing stop.",
+      "avoid": "Offering to try again before saying whether anything went out.",
+      "access": "Announced once when the machine stopped. Silent when the person did it.",
+      "source": "kit/ax/Halted.tsx",
+      "install": "/r/halted.json"
+    },
+    {
+      "name": "letter",
+      "title": "Letter and notes",
+      "group": "Agents",
+      "what": "The thing being made, with every version, its author and the changed words. Notes shows what is remembered, who said it, and a way to take it back.",
+      "use": "For documents that a person may edit before they go out.",
+      "avoid": "For source code, which needs a real editor.",
+      "access": "Changes are marked up as insertions, not only as colour.",
+      "source": "kit/ax/Letter.tsx",
+      "install": "/r/letter.json"
+    },
+    {
+      "name": "run-list",
+      "title": "Run list",
+      "group": "Agents",
+      "what": "Questions sorted by who has to act: waiting for you, working, finished.",
+      "use": "As the way into a workspace with more than two runs.",
+      "avoid": "Sorting by time alone.",
+      "access": "Each entry says its title and its state in one label.",
+      "source": "kit/ax/RunList.tsx",
+      "install": "/r/run-list.json"
+    },
+    {
+      "name": "desk",
+      "title": "Desk",
+      "group": "Agents",
+      "what": "A whole run on one sheet: what is happening, what it found, what needs you.",
+      "use": "To embed a live run in a page.",
+      "avoid": "Inside a narrow column. Use the parts instead.",
+      "access": "Three named regions that stack on a phone.",
+      "source": "kit/ax/Desk.tsx",
+      "install": "/r/desk.json"
+    },
+    {
+      "name": "runtime",
+      "title": "Contract and sample runtime",
+      "group": "Agents",
+      "what": "The types, the reducer and a runtime with no server that plays a script through the same contract. Swap it for an adapter to go live.",
+      "use": "For prototypes, tests and client demonstrations.",
+      "avoid": "Trusting it for security. Your server must check the fingerprint again.",
+      "access": "One function writes the sentence that every status, title and label uses.",
+      "source": "kit/ax/scripted.ts",
+      "install": "/r/runtime.json"
+    },
+    {
+      "name": "ai-sdk",
+      "title": "Vercel AI SDK adapter",
+      "group": "Agents",
+      "what": "Turns the messages of an AI SDK chat into the events of the contract. A receipt appears when your server hands one over.",
+      "use": "When your agent already streams through the AI SDK.",
+      "avoid": "As a place for policy. It only translates.",
+      "access": "Nothing to see. The parts above draw the result.",
+      "source": "kit/adapters/use-ai-sdk-run.ts",
+      "install": "/r/ai-sdk.json"
+    },
+    {
+      "name": "masthead",
+      "title": "Masthead and footer",
+      "group": "Pages",
+      "alone": true,
+      "what": "Clear at the top of a page, glass once the page passes behind it. On a phone the places move to a sheet.",
+      "use": "On every page of a site.",
+      "avoid": "More than five places.",
+      "access": "The current page is marked. The sheet traps focus and gives it back.",
+      "source": "kit/site/Masthead.tsx",
+      "install": "/r/masthead.json"
+    },
+    {
+      "name": "gate",
+      "title": "Gate",
+      "group": "Pages",
+      "alone": true,
+      "film": [
+        "orbit",
+        "through"
+      ],
+      "what": "The first screen is a ring of glass. Scrolling takes a visitor through it and into a product that is already working.",
+      "use": "Once, on the first page of something you can show at work.",
+      "avoid": "On a page people come back to every day, or with nothing real behind the ring.",
+      "access": "What lies behind is an ordinary part of the page, and it opens at once for a keyboard. With less motion, less data or no script there is a still ring with the product below it.",
+      "source": "kit/site/Gate.tsx",
+      "install": "/r/gate.json"
+    },
+    {
+      "name": "film",
+      "title": "Film",
+      "group": "Pages",
+      "alone": true,
+      "film": [
+        "day"
+      ],
+      "what": "A film that keeps its place and moves with the scroll, while short lines come and go beside it.",
+      "use": "For one thing that happens over time, such as a day, a journey or a build.",
+      "avoid": "For a list of features, or for more than four moments.",
+      "access": "The words are ordinary text in reading order. With less motion the first picture stays and the lines follow below it.",
+      "source": "kit/site/Film.tsx",
+      "install": "/r/film.json"
+    },
+    {
+      "name": "loop",
+      "title": "Loop",
+      "group": "Pages",
+      "film": [
+        "sun"
+      ],
+      "what": "A still that comes to life while somebody is looking at it.",
+      "use": "For slow light, or for a short recording of a product at work.",
+      "avoid": "Two on one screen, or anything a person has to follow to understand the page.",
+      "access": "It comes with a button that stops it, it has no sound, and it stays a still for people who asked for less motion or less data.",
+      "source": "kit/site/Loop.tsx",
+      "install": "/r/loop.json"
+    },
+    {
+      "name": "crossing",
+      "title": "Crossing",
+      "group": "Pages",
+      "alone": true,
+      "film": [
+        "orbit"
+      ],
+      "art": [
+        "ring-light.webp",
+        "ring-light-1100.webp",
+        "ring-shape.webp",
+        "ring-shape-1100.webp"
+      ],
+      "what": "A headline threaded through a glass ring. The near half tints the words it covers, and the pearl travels round.",
+      "use": "Once, on the first screen of the first page.",
+      "avoid": "Headlines longer than four words, or on a light ground.",
+      "access": "The headline is ordinary text. The glass is hidden from assistive technology and never covers more than a letter or two.",
+      "source": "kit/site/Crossing.tsx",
+      "install": "/r/crossing.json"
+    },
+    {
+      "name": "passage",
+      "title": "Passage",
+      "group": "Pages",
+      "what": "Choose a finding and the page lights up at the line it came from.",
+      "use": "Contracts, letters, policies and research.",
+      "avoid": "Text you may not reproduce.",
+      "access": "Buttons that say which one is chosen. The highlight is a real mark element.",
+      "source": "kit/site/Passage.tsx",
+      "install": "/r/passage.json"
+    },
+    {
+      "name": "stages",
+      "title": "Stages",
+      "group": "Pages",
+      "what": "One instrument keeps its place while the stages of a process pass it.",
+      "use": "Three to six stages in a true order.",
+      "avoid": "A list of features that has no order.",
+      "access": "An ordered list of headings. The sticky orbit is decoration, and a phone shows one per stage.",
+      "source": "kit/site/Stages.tsx",
+      "install": "/r/stages.json"
+    },
+    {
+      "name": "picture",
+      "title": "Picture",
+      "group": "Pages",
+      "what": "Ten-bit pictures in two sizes, with a separate composition for phones.",
+      "use": "For the first picture on a page and for full-width art.",
+      "avoid": "Small images that a plain img serves better.",
+      "access": "Needs a description, or an empty one when it only decorates.",
+      "source": "kit/site/Picture.tsx",
+      "install": "/r/picture.json"
+    }
+  ]
+}

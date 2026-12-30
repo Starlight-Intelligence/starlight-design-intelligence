@@ -1,0 +1,113 @@
+/* Film. A still is always there first, the film covers it once it plays, and a button stops it. */
+.orb-loop { position: relative; display: block; }
+.orb-loop > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.orb-loop > video[data-on] { opacity: 1; }
+.orb-button.orb-hold { position: absolute; z-index: 5; bottom: max(1rem, env(safe-area-inset-bottom)); right: calc(var(--gutter) - 0.9rem); color: var(--ink-soft); pointer-events: auto; }
+@media (prefers-reduced-motion: no-preference) { .orb-loop > video { transition: opacity 0.9s var(--ease-arc); } }
+
+/* On a full first screen the film lies where the picture lies. The phone picture keeps its own place. */
+.orb-loop.orb-stage-film { position: absolute; inset: 0; }
+.orb-stage-film > video { object-position: 80% 50%; }
+@media (width < 56rem) { .orb-loop.orb-stage-film { position: relative; grid-row: 2; } }
+
+/* The gate. The wall is painted on the canvas with a hole where the ring is, so the page behind it is never redrawn. */
+.orb-gate { --track: 190svh; --at: 0; position: relative; margin-top: calc(-1 * var(--under)); background: var(--ground); }
+.orb-gate-mark { position: absolute; top: 100lvh; }
+.orb-gate-stage { position: relative; z-index: 2; display: grid; align-items: end; justify-items: center; height: 100lvh; padding-bottom: calc(100lvh - 100svh); overflow: clip; background: var(--ground); isolation: isolate; }
+.orb-gate-stage > canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.orb-gate-rest { position: absolute; z-index: 1; left: 50%; top: 35svh; height: 58svh; aspect-ratio: 8 / 5; translate: -50% -50%; mix-blend-mode: screen; pointer-events: none; }
+/* A hair larger than the film on top of it, so the still is and stays the main picture of the page. */
+.orb-gate-rest img { width: calc(100% + 4px); height: calc(100% + 4px); max-width: none; margin: -2px; }
+.orb-gate-words { position: relative; z-index: 3; display: grid; justify-items: center; gap: clamp(1rem, 2.4svh, 1.6rem); width: 100%; max-width: 66rem; padding: 0 var(--gutter) clamp(1.75rem, 6svh, 4.25rem); text-align: center; opacity: calc(1 - var(--at) * 8); }
+.orb-gate-words > h1 { font-size: calc(clamp(2.5rem, min(1.4rem + 4.3vw, 9.4svh), 5.75rem) * var(--display-scale)); }
+.orb-gate-words > .orb-lead { max-width: 46rem; text-wrap: balance; }
+.orb-gate-words > .orb-row { justify-content: center; }
+.orb-gate-beyond { position: relative; min-height: 100svh; padding-block: 6.5rem var(--space-section); }
+/* With script and motion, the product stands behind the first screen from the first paint on, so nothing jumps later. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  /* While the way through is open the browser finds nothing to hold on to in here. It must not take the next part of the page instead. */
+  .orb-gate:not([data-still], [data-through]) ~ * { overflow-anchor: none; }
+  .orb-gate:not([data-still]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    & > :is(.orb-gate-stage, .orb-gate-room) { grid-area: 1 / 1; min-width: 0; }
+    & > .orb-gate-stage { position: sticky; top: 0; align-self: start; pointer-events: none; }
+    &[data-ready] > .orb-gate-stage { background: none; }
+    & .orb-gate-beyond { position: sticky; top: 0; }
+    &[data-through] .orb-gate-beyond { position: relative; top: var(--track); }
+    &[data-open]:not([data-through]) .orb-gate-beyond { will-change: filter; }
+    & .orb-gate-room::after { content: ''; display: block; height: var(--track); }
+    /* Links land once the ring has gone by, below the bar that stays on top of the page. */
+    & .orb-gate-mark { top: calc(var(--track) + 6.6rem); }
+    &:not([data-open]) .orb-gate-words > * { pointer-events: auto; }
+    &[data-open] .orb-hold { visibility: hidden; }
+  }
+}
+@media (width < 56rem) {
+  .orb-gate-words { justify-items: start; text-align: start; }
+  .orb-gate-words > .orb-row { justify-content: start; }
+}
+@media (orientation: portrait) {
+  .orb-gate { --track: 160svh; }
+  .orb-gate-rest { top: 25svh; height: min(37svh, 62vw); }
+}
+
+/* A film that keeps its place. The words scroll over it like any other text, so they work without it. */
+.orb-film { --track: 340svh; --at: 0; --hold: 38svh; --close: 24svh; --night: #f6f1e7; --room: #24262f; position: relative; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: calc(-1 * var(--under)); }
+.orb-film > * { grid-area: 1 / 1; min-width: 0; }
+.orb-film-stage { position: relative; align-self: start; height: 100lvh; overflow: clip; background: var(--ground-alt); }
+.orb-film-stage :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 62%) 50%; }
+.orb-film-stage > canvas { opacity: 0; }
+.orb-film-stage > canvas[data-on] { opacity: 1; }
+.orb-film-flow { position: relative; z-index: 1; }
+.orb-film-words, .orb-film-moments, .orb-film-end > div { width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.orb-film-words { display: grid; align-content: center; justify-items: start; gap: 1.75rem; min-height: 100svh; padding-block: 7rem 6rem; }
+.orb-film-words > * { max-width: 27rem; }
+.orb-film-words > h1 { max-width: min(100%, 36rem); }
+.orb-film-moments { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2.5rem clamp(2rem, 5vw, 5rem); padding-block: var(--space-section) 0; }
+.orb-film-moments h2 { font-size: var(--text-ui); font-weight: 520; color: var(--ink-soft); }
+.orb-film-moments p { margin-top: 0.5rem; max-width: 15em; font-family: var(--display-family); font-size: calc(clamp(1.875rem, 1.2rem + 1.9vw, 3.125rem) * var(--display-scale)); font-weight: var(--display-weight); font-stretch: var(--display-stretch); letter-spacing: calc(var(--display-tracking) * 0.8); line-height: 1.04; text-wrap: balance; }
+.orb-film-end { position: relative; padding-block: var(--space-section); }
+.orb-film-close > div { display: grid; gap: 1.1rem; max-width: 36rem; }
+.orb-film-over { position: relative; margin-top: clamp(3rem, 14svh, 8rem); }
+/* A dark last picture belongs to a dark room, with or without the film. */
+.orb-film-end[data-dark], .orb-film[data-bar][data-over] { background: var(--room); }
+.orb-film-end[data-dark] .orb-film-close { --ink: var(--night); --ink-soft: color-mix(in oklab, var(--night) 82%, var(--room)); color: var(--ink); }
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .orb-film:not([data-still]) {
+    & > .orb-film-stage { position: sticky; top: 0; }
+    & .orb-film-moments { display: block; position: relative; height: var(--track); padding-block: 0; }
+    & .orb-film-moments > li { position: absolute; top: calc(var(--track) * (var(--when) - 0.08) - 100svh + var(--hold)); height: calc(var(--track) * 0.16 + 12rem); }
+    & .orb-film-moments > li > div { position: sticky; top: var(--hold); }
+    /* The closing words are in their place before the film ends. What comes over them starts at the lower edge of the window. */
+    --into: calc(var(--track) * 0.07);
+    & .orb-film-end { margin-top: calc(var(--close) - 100svh - var(--into)); padding-top: 0; }
+    & .orb-film-end > div { position: relative; padding-top: calc(100svh - var(--close) + var(--into)); }
+    & .orb-film-close { position: absolute; inset: 0 var(--gutter); }
+    & .orb-film-close > div { position: sticky; top: var(--close); }
+    & .orb-film-over { margin-top: 0; }
+    /* No film yet. The room goes dark all the same, so the closing words can be read. */
+    &[data-bar][data-over] > .orb-film-stage:not(:has(> canvas[data-on])) { background: var(--room); & > picture { visibility: hidden; } }
+    /* Each line fades in as its moment comes and out as it goes. The last words wait for the picture they are written for. */
+    &[data-ready] {
+      & .orb-film-moments > li > div { opacity: calc(1 - max(0, max(var(--at) - var(--when), var(--when) - var(--at)) - 0.075) * 24); }
+      & .orb-film-end { background: none; }
+      & .orb-film-close > div { opacity: 0; }
+      &[data-over] .orb-film-close > div { opacity: calc((var(--at) - 0.945) * 22); }
+    }
+  }
+}
+@media (width < 56rem) {
+  .orb-film-words { align-content: start; padding-block: 6.5rem 0; }
+}
+@media (orientation: portrait) { .orb-film { --hold: 14svh; --close: 13svh; --track: 280svh; } }
+@media (orientation: landscape) and (height < 46rem) { .orb-film { --close: 13svh; } }
+
+/* The crossing, with the pearl on its way round. */
+/* The film itself is only a source here. People see it on the two halves of the ring. */
+.orb-crossing-reel { position: absolute; top: 0; left: 0; z-index: -1; width: 2px; height: 2px; overflow: clip; opacity: 0.001; pointer-events: none; }
+.orb-crossing-reel > video { width: 100%; height: 100%; }
+.orb-ring[data-film] { background: none; opacity: 0; }
+.orb-crossing[data-film] .orb-ring[data-film] { opacity: 1; }
+.orb-crossing[data-film] .orb-ring:not([data-film], [data-tint], [data-light]) { opacity: 0; }
+.orb-crossing-stage > .orb-hold { bottom: 0; z-index: 4; }

@@ -1,0 +1,82 @@
+{
+  "about": "Twelve answers turn the sample company into yours. Each one says what a good answer looks like and where it goes.",
+  "answers": [
+    {
+      "id": "name",
+      "ask": "What is the company called?",
+      "good": "Up to eight letters pass through the ring in one line, and up to 24 fit in two.",
+      "goes": "NAME in content/caldane.ts"
+    },
+    {
+      "id": "who",
+      "ask": "Who decides to buy, and what are they afraid of getting wrong?",
+      "good": "One person you could phone. Not a segment.",
+      "goes": "The line under the headline, and the first screen of the product page"
+    },
+    {
+      "id": "gain",
+      "ask": "What can that person do afterwards that they could not do before?",
+      "good": "Two to four words, a break, and two or three more. Say what they gain and leave the technology out.",
+      "goes": "The headline in app/company/page.tsx"
+    },
+    {
+      "id": "first",
+      "ask": "What is the smallest thing they can ask you for today?",
+      "good": "One action, in the same words on every button.",
+      "goes": "ACTION in content/caldane.ts"
+    },
+    {
+      "id": "show",
+      "ask": "Which piece of real work can run on the page?",
+      "good": "One case from question to decision, with sums that are right and one thing that was not found.",
+      "goes": "The script in content/lease.ts"
+    },
+    {
+      "id": "limits",
+      "ask": "What may your agents do alone, what only with a yes, and what never?",
+      "good": "Four short lines under each. A buyer reads the third column first.",
+      "goes": "LIMITS in content/caldane.ts"
+    },
+    {
+      "id": "stop",
+      "ask": "Where does the work stop and wait for a person?",
+      "good": "Before anything is sent, signed, paid, booked or deleted.",
+      "goes": "The tools you give to useAiSdkRun, under ask"
+    },
+    {
+      "id": "check",
+      "ask": "Who checks the work, and did they see it being made?",
+      "good": "Name them. Someone who made the work cannot be the one who checked it.",
+      "goes": "The people in your run, and the check it reports"
+    },
+    {
+      "id": "price",
+      "ask": "What does one unit cost, and what is in it?",
+      "good": "One figure a person can picture, such as one question or one month.",
+      "goes": "app/company/pricing"
+    },
+    {
+      "id": "person",
+      "ask": "Whose name stands behind it, and what do they believe?",
+      "good": "A real person, and one opinion that some people will dislike.",
+      "goes": "content/founder.ts"
+    },
+    {
+      "id": "look",
+      "ask": "Which look speaks for which page?",
+      "good": "Midnight for the product, Porcelain for an institution or a private client, First light for a person.",
+      "goes": "data-expression on the page or the section"
+    },
+    {
+      "id": "not",
+      "ask": "What do you not do?",
+      "good": "Three honest lines. Careful buyers look for them, and trust you more for having them.",
+      "goes": "The page people read last before they write to you"
+    }
+  ],
+  "never": [
+    "Customers, quotes, awards or figures that nobody can check",
+    "A picture of a person who does not exist",
+    "The four-pointed star, which is Starlight’s own mark"
+  ]
+}

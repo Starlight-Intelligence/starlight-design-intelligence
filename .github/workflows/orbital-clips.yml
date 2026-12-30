@@ -1,0 +1,41 @@
+name: Orbital clips
+# Films the five sites, frame by frame, for the page about the kit. Runs only when the shooting script changes.
+on:
+  push:
+    branches: ['agent/claude/orbital-kit']
+    paths: ['packages/orbital/e2e/clips.spec.ts', 'packages/orbital/scripts/pack_clips.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: orbital-clips-${{ github.ref }}
+  cancel-in-progress: true
+defaults:
+  run:
+    working-directory: packages/orbital
+jobs:
+  film:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [company, workspace, private, founder, docs, launch-wide, launch-tall]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { package_json_file: packages/orbital/package.json }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - uses: actions/cache@v4
+        with: { path: ~/.local/share/pnpm/store, key: "orbital-store-${{ hashFiles('packages/orbital/package.json') }}" }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: "orbital-browser-${{ hashFiles('packages/orbital/package.json') }}" }
+      - run: pnpm install --ignore-workspace ${{ hashFiles('packages/orbital/pnpm-lock.yaml') != '' && '--frozen-lockfile' || '--no-frozen-lockfile' }}
+      - run: pnpm build
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: for i in 1 2 3; do timeout 150 sudo apt-get install -y -qq ffmpeg > /dev/null && break; done; ffmpeg -version | head -1
+      - run: pnpm e2e e2e/clips --project desktop --grep "${{ matrix.site }}$"
+      - run: node scripts/pack_clips.mjs e2e/.clips packed
+      - uses: actions/upload-artifact@v4
+        with: { name: 'clip-${{ matrix.site }}', path: packages/orbital/packed, retention-days: 14 }

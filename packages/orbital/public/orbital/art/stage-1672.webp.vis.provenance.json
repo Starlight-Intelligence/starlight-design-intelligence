@@ -1,0 +1,18 @@
+{
+  "asset": "stage-1672.webp",
+  "provider": "OpenAI, through ChatGPT",
+  "model": "gpt-image, version not stated in the file",
+  "prompt": null,
+  "promptNote": "Not stored in the board. It is in the ChatGPT history of the person who made it.",
+  "generativeModel": "gpt-image",
+  "evidence": "Signed content credentials (C2PA) inside the source board",
+  "source": "Orbital Glass - First Light.png",
+  "sourceSha256": "44950f0c7be24a74bbb5b879a94096251a09ef2e53083246f3a5d7b3feb14169",
+  "derivation": "lossy WebP, quality 86, no change to the picture",
+  "script": "packages/orbital/scripts/derive_art.py",
+  "agent": {
+    "coding_agent": "Claude Code",
+    "did": "the crop and the colour, not the picture"
+  },
+  "rights_status": "supplied-by-founder"
+}

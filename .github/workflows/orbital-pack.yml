@@ -1,0 +1,35 @@
+name: Orbital pack
+# Packs the frames of a finished render again when the packing rules change, without tracing them again.
+on:
+  push:
+    branches: ['agent/claude/orbital-kit']
+    paths: ['packages/orbital/scripts/pack_films.mjs', 'packages/orbital/art/pack.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: orbital-pack-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pack:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: packages/orbital }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - id: frames
+        run: echo "run=$(node -p 'require("./packages/orbital/art/pack.json").run')" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: ${{ steps.frames.outputs.run }}
+          github-token: ${{ github.token }}
+          pattern: 'film-*'
+          path: frames
+          merge-multiple: true
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: node packages/orbital/scripts/pack_films.mjs frames packed
+      - uses: actions/upload-artifact@v4
+        with: { name: packed-films, path: packed/, retention-days: 14 }

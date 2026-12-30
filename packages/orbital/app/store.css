@@ -1,0 +1,191 @@
+/* Starlight's own page about the kit. None of this ships with the kit. */
+
+/* Behind the ring: a product that is already working. */
+.orb-working { align-content: center; min-height: calc(100svh - 6.5rem - var(--space-section)); }
+.orb-working .orb-live { margin-top: 0; }
+
+/* The letter lies on the table. The decision stands in front of it. */
+.orb-yes { row-gap: 1.25rem; }
+.orb-seal { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; margin-top: clamp(2.5rem, 6vw, 5rem); }
+.orb-seal-text { display: grid; gap: 0.75rem; }
+.orb-seal-text [data-slot='field-label'] { font-size: var(--text-ui); font-weight: 520; }
+.orb-seal-text [data-slot='field-description'] { font-size: var(--text-note); color: var(--ink-faint); }
+.orb-seal-text textarea.orb-letter-body { min-height: 0; padding: clamp(1.5rem, 3.8vw, 3.5rem) clamp(1.5rem, 8vw, 8rem) clamp(1.25rem, 2.6vw, 2.25rem) clamp(1.5rem, 3.8vw, 3.5rem); background: var(--raised); font-family: var(--font-serif); font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem); line-height: 1.42; box-shadow: 1.1rem 2.6rem 4.5rem -2.4rem color-mix(in oklab, var(--ink) 42%, transparent); }
+.orb-seal > .orb-approval { position: relative; z-index: 1; margin: clamp(3rem, 8vw, 7rem) 0 0 clamp(-6rem, -5vw, -2rem); background: var(--raised); box-shadow: 1.6rem 3rem 5rem -2rem color-mix(in oklab, var(--ink) 55%, transparent); }
+.orb-seal-state { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1.5rem; min-height: 11rem; --orbit-ground: var(--raised); }
+.orb-seal-state .orb-text { margin-top: 0.35rem; }
+.orb-seal-state .orb-approval-act { grid-column: 1 / -1; }
+.orb-seal-state ins { padding-inline: 0.15em; text-decoration: none; color: var(--ink); background: color-mix(in oklab, var(--danger) 26%, transparent); }
+.orb-seal-state[data-holds] { border-color: var(--pearl); }
+.orb-seal > .orb-note { grid-column: 1 / -1; margin-top: 1.5rem; }
+.orb-holds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 5rem); margin-top: var(--space-9); }
+.orb-holds > li { display: grid; align-content: start; justify-items: start; gap: 0.6rem; }
+.orb-holds .orb-title { margin-top: 1.25rem; }
+@media (width < 56rem) {
+  .orb-seal { grid-template-columns: minmax(0, 1fr); }
+  .orb-seal > .orb-approval { margin: -3.5rem 0 0 clamp(0rem, 5vw, 2rem); }
+  /* The sheet lies over the empty foot of the letter and says the fingerprint itself, so the line for it is only read aloud here. */
+  .orb-seal-text [data-slot='field-description'] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .orb-seal-text textarea.orb-letter-body { min-height: 19rem; padding-bottom: 5rem; }
+}
+
+/* Three looks on one stage. The edges run at the kit's light angle, and each picture keeps its subject in the middle of its own band. */
+.orb-looks-head { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.orb-looks-stage { --slant: calc(var(--rise) * 0.2174); --rise: min(82svh, 54rem); position: relative; container-type: inline-size; height: var(--rise); overflow: clip; user-select: none; cursor: ew-resize; touch-action: pan-y; }
+.orb-look { --from: 0; --to: var(--a); position: absolute; inset: 0; }
+.orb-look:nth-child(2) { --from: var(--a); --to: var(--b); }
+.orb-look:nth-child(3) { --from: var(--b); --to: 100; }
+.orb-look:nth-child(n + 2) { clip-path: polygon(calc(var(--from) * 1% + var(--slant)) 0, 100% 0, 100% 100%, calc(var(--from) * 1% - var(--slant)) 100%); }
+.orb-look-art { --down: 0%; position: absolute; inset: 0; translate: clamp(var(--to) * 1cqw - 100cqw, (var(--from) + var(--to)) * 0.5cqw - 70cqw, var(--from) * 1cqw) var(--down); }
+.orb-look[data-expression='meridian'] .orb-look-art { --down: 27%; mix-blend-mode: screen; }
+.orb-look-words { position: absolute; top: clamp(1.75rem, 7%, 4rem); left: calc(var(--from) * 1cqw + var(--slant) * 0.86 + clamp(1rem, 1.6vw, 2rem)); width: max(12rem, (var(--to) - var(--from)) * 1cqw - 4rem); }
+.orb-look:first-child .orb-look-words { left: max(var(--gutter), 50cqw - var(--measure) / 2); }
+.orb-look-words h3 { font-size: calc(clamp(2.25rem, 1rem + 3.2vw, 4.25rem) * var(--display-scale)); white-space: nowrap; }
+.orb-look-words p { max-width: 11rem; margin-top: 0.6rem; color: var(--ink-soft); }
+.orb-look-edge { --x: var(--a); position: absolute; inset: 0; pointer-events: none; }
+.orb-look-edge[data-edge='1'] { --x: var(--b); }
+.orb-look-edge > i { position: absolute; inset: 0; background: linear-gradient(transparent, #fff 24%, #fff 76%, transparent); clip-path: polygon(calc(var(--x) * 1% + var(--slant) - 1px) 0, calc(var(--x) * 1% + var(--slant) + 1px) 0, calc(var(--x) * 1% - var(--slant) + 1px) 100%, calc(var(--x) * 1% - var(--slant) - 1px) 100%); }
+.orb-look-edge::after { content: ''; position: absolute; top: 50%; left: calc(var(--x) * 1%); width: 1.5rem; height: 1.5rem; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle at 34% 30%, #fff, #8fe0f5 62%); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.7), 0 0.4rem 1.4rem rgb(0 0 0 / 0.45); }
+.orb-look-edge > input { position: absolute; top: 50%; left: calc(var(--x) * 1%); width: 3rem; height: 3rem; translate: -50% -50%; margin: 0; opacity: 0; }
+.orb-look-edge:has(:focus-visible)::after { outline: 3px solid #fff; outline-offset: 4px; }
+@media (width < 56rem) {
+  /* On a phone the bands lie on top of each other, so nothing competes with scrolling. */
+  .orb-looks-stage { --rise: 132vw; --slant: 21.7vw; height: calc(var(--rise) + 60vw); cursor: auto; }
+  .orb-look { inset: auto 0 auto 0; top: 0; height: 100%; }
+  .orb-look:nth-child(2) { clip-path: polygon(0 calc(33% + var(--slant) * 0.5), 100% calc(33% - var(--slant) * 0.5), 100% 100%, 0 100%); }
+  .orb-look:nth-child(3) { clip-path: polygon(0 calc(66% + var(--slant) * 0.5), 100% calc(66% - var(--slant) * 0.5), 100% 100%, 0 100%); }
+  .orb-look-art { --edge: linear-gradient(90deg, transparent, #000 30%), linear-gradient(transparent, #000 18%, #000 78%, transparent); inset: auto 0 auto 34%; top: -14vw; height: 84vw; translate: none; -webkit-mask: var(--edge); -webkit-mask-composite: source-in; mask: var(--edge); mask-composite: intersect; }
+  .orb-look:nth-child(2) .orb-look-art { top: calc(33% - 26vw); }
+  .orb-look:nth-child(3) .orb-look-art { top: calc(66% - 24vw); }
+  .orb-look-art > img { object-position: 50% 78%; }
+  .orb-look[data-expression='meridian'] .orb-look-art > img { object-position: 86% 50%; }
+  .orb-look-words, .orb-look:first-child .orb-look-words { top: 14vw; left: var(--gutter); width: 46vw; }
+  .orb-look:nth-child(2) .orb-look-words { top: calc(33% + 21vw); }
+  .orb-look:nth-child(3) .orb-look-words { top: calc(66% + 21vw); }
+  .orb-look-edge, .orb-looks-head .orb-lead > span { display: none; }
+}
+
+/* The sites, each in its own light. */
+.orb-sites-head { padding-bottom: 0; }
+.orb-sites-index { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 1rem; font-size: var(--text-ui); }
+.orb-sites-index a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--ink-soft); text-underline-offset: 0.35em; text-decoration-color: var(--edge); }
+.orb-sites-index a:hover { color: var(--ink); }
+.orb-shot { position: relative; overflow: clip; border-radius: var(--radius-cut); background: var(--sunken); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent), 1.4rem 3.2rem 5rem -2.6rem color-mix(in oklab, black 46%, transparent); }
+.orb-shot img { width: 100%; height: auto; }
+.orb-shot-over { position: absolute; inset: 0; }
+.orb-shot .orb-hold { right: 0.5rem; bottom: 0.5rem; background: color-mix(in oklab, var(--ground) 82%, transparent); color: var(--ink); }
+.orb-room { display: grid; align-items: center; padding-block: clamp(4rem, 9vw, 9rem); }
+.orb-room-words { display: grid; justify-items: start; align-content: start; gap: 1rem; }
+.orb-room-words .orb-button { margin-top: 0.75rem; }
+.orb-room[data-shape='wide'] { gap: clamp(2rem, 4vw, 3.5rem); }
+.orb-room[data-shape='wide'] > .orb-shot { width: min(100% - 2 * var(--gutter), 100rem); margin-inline: auto; }
+.orb-room[data-shape='wide'] > .orb-room-words { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.orb-room[data-shape='wide'] > .orb-room-words > .orb-button { grid-column: 2; }
+.orb-room:is([data-shape='left'], [data-shape='right']) { --words: minmax(0, calc(var(--measure) * 0.3)); --shot: minmax(0, calc(var(--measure) * 0.7)); grid-template-columns: minmax(var(--gutter), 1fr) var(--shot) var(--words) minmax(var(--gutter), 1fr); }
+.orb-room[data-shape='left'] > .orb-shot { grid-column: 1 / 3; border-start-start-radius: 0; border-end-start-radius: 0; }
+.orb-room[data-shape='left'] > .orb-room-words { grid-column: 3; padding-inline-start: clamp(1.5rem, 4vw, 4rem); }
+.orb-room[data-shape='right'] { grid-template-columns: minmax(var(--gutter), 1fr) var(--words) var(--shot) minmax(var(--gutter), 1fr); }
+.orb-room[data-shape='right'] > .orb-shot { grid-column: 3 / 5; grid-row: 1; border-start-end-radius: 0; border-end-end-radius: 0; }
+.orb-room[data-shape='right'] > .orb-room-words { grid-column: 2; padding-inline-end: clamp(1.5rem, 4vw, 4rem); }
+@media (width < 56rem) {
+  .orb-room.orb-room, .orb-room[data-shape] { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  /* A phone sees phones. */
+  .orb-room[data-shape] > .orb-shot { grid-column: 1; grid-row: 1; width: 62vw; margin-inline: var(--gutter) auto; border-radius: var(--radius-cut); box-shadow: 0 0 0 1px color-mix(in oklab, var(--ink) 14%, transparent); }
+  .orb-room[data-shape='right'] > .orb-shot { margin-inline: auto var(--gutter); }
+  .orb-room[data-shape] > .orb-room-words { grid-column: 1; grid-template-columns: minmax(0, 1fr); padding-inline: var(--gutter); }
+  .orb-room[data-shape='wide'] > .orb-room-words > .orb-button { grid-column: 1; }
+}
+
+/* A wall of parts. Every one of them works. */
+.orb-parts-head { padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+.orb-wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.orb-wall-band { display: grid; align-content: start; gap: clamp(2.5rem, 4vw, 4rem); padding: clamp(2rem, 4vw, 4.5rem) clamp(1.25rem, 2.8vw, 3.25rem) clamp(3rem, 6vw, 6rem); min-width: 0; }
+.orb-wall-band > section { min-width: 0; }
+.orb-wall .orb-ask { margin-top: 0; }
+.orb-wall-when { margin-bottom: 1.1rem; padding-top: 0.7rem; border-top: 1px solid var(--line); font-size: var(--text-ui); font-weight: 520; color: var(--ink-soft); }
+@media (width < 72rem) {
+  .orb-wall { position: relative; grid-template-columns: repeat(3, min(86vw, 30rem)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .orb-wall-band { scroll-snap-align: center; }
+}
+@media (width < 56rem) { .orb-wall-band > section:not([data-main]) { display: none; } }
+
+/* The files a part arrives as, next to the code that uses it. */
+.orb-own > [data-at='before'] > .orb-lead { margin-top: 1.25rem; }
+.orb-own > [data-at='after'] { display: grid; gap: 1rem; min-width: 0; }
+.orb-files { margin-top: 2.25rem; border-bottom: 1px solid var(--line); font-size: var(--text-ui); }
+.orb-files li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1.25rem; padding-block: 0.75rem; border-top: 1px solid var(--line); }
+.orb-files span { color: var(--ink-soft); }
+
+/* The visitor's own name, in the glass. */
+.orb-name .orb-crossing { margin-top: 0; padding-top: 0; }
+.orb-name .orb-crossing-title { font-size: min(clamp(3.5rem, 0.9rem + 8.9vw, 9.25rem), 60vw / (var(--letters) * 0.5)); overflow-wrap: anywhere; }
+.orb-name-ask { display: grid; gap: 1.25rem; width: 100%; }
+.orb-name .orb-input { font-size: 1.5rem; }
+@media (width < 56rem) { .orb-name .orb-crossing-title { font-size: min(17.2vw, 84vw / (var(--letters) * 0.5)); } }
+
+.orb-maker { align-items: center; padding-block: var(--space-section) 0; overflow: clip; }
+.orb-maker .orb-text { margin-top: 0.75rem; max-width: 24rem; }
+.orb-maker .orb-pass { width: min(100%, 40rem); margin-inline: auto; mix-blend-mode: screen; --round: radial-gradient(closest-side, #000 74%, transparent 98%); -webkit-mask: var(--round); mask: var(--round); }
+
+/* Three stops on one line. The pearl travels to the look that is on. */
+.orb-voice { position: relative; justify-self: start; display: inline-flex; gap: 0; padding-top: 0.55rem; }
+.orb-voice::before { content: ''; position: absolute; inset: 0.55rem 0 auto; height: 1px; background: var(--edge); }
+.orb-voice [data-slot='segmented-control-item'] { min-width: 6.5rem; min-height: 2.75rem; padding: 0.75rem 1.5rem 0 0; font-size: var(--text-ui); font-weight: 500; line-height: 1.3; text-align: start; color: var(--ink-faint); }
+.orb-voice [data-slot='segmented-control-item'][aria-checked='true'] { color: var(--ink); }
+.orb-voice [data-slot='segmented-control-indicator'] { position: absolute; top: 0; left: var(--segmented-control-indicator-left); width: 1.15rem; height: 1.15rem; border-radius: 50%; background: radial-gradient(circle at 34% 30%, color-mix(in oklab, var(--pearl) 38%, white), var(--pearl) 62%); box-shadow: 0 0 0 0.3rem var(--ground); pointer-events: none; }
+.orb-voice [data-slot='segmented-control-indicator']:not([data-visible]) { opacity: 0; }
+@media (hover: hover) and (pointer: fine) { .orb-voice [data-slot='segmented-control-item']:hover { color: var(--ink); } }
+@media (prefers-reduced-motion: no-preference) {
+  .orb-voice [data-slot='segmented-control-indicator']:not([data-activation-direction='none']) { transition: left var(--time-arc) var(--ease-arc); }
+}
+
+/* The docs. */
+.orb-docs { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) var(--space-section); }
+.orb-docs-list { position: sticky; top: 6rem; align-self: start; display: grid; gap: 1.5rem; max-height: calc(100svh - 7rem); padding-bottom: 3rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; -webkit-mask: linear-gradient(#000 calc(100% - 4rem), transparent); mask: linear-gradient(#000 calc(100% - 4rem), transparent); }
+.orb-docs-list h2 { font-size: var(--text-note); font-weight: 500; color: var(--ink-faint); }
+.orb-docs-list a { display: flex; align-items: center; min-height: 2.125rem; font-size: var(--text-ui); color: var(--ink-soft); text-decoration: none; }
+.orb-docs-list a:is(:hover, [aria-current]) { color: var(--ink); }
+.orb-docs-list a[aria-current]::before { content: ''; width: 0.5rem; height: 0.5rem; margin-inline-end: 0.55rem; border-radius: 50%; background: var(--pearl); }
+.orb-docs-body { display: grid; align-content: start; gap: clamp(3rem, 6vw, 5rem); min-width: 0; }
+.orb-docs-body > header { display: grid; gap: 1.25rem; }
+.orb-docs-body section { display: grid; gap: 1.25rem; min-width: 0; }
+.orb-docs-body .orb-head { font-size: calc(clamp(2.5rem, 1.9rem + 2vw, 3.75rem) * var(--display-scale)); }
+.orb-docs-body p a, .orb-docs-body li a { text-decoration-color: var(--pearl-text); }
+.orb-demo { display: grid; gap: 0; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-cut); }
+.orb-demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.9rem clamp(1rem, 2.4vw, 1.75rem); border-bottom: 1px solid var(--line); }
+.orb-demo-stage { min-width: 0; padding: clamp(1.5rem, 4vw, 3.25rem) clamp(1rem, 3.2vw, 2.5rem); overflow-x: clip; }
+.orb-demo-stage .orb-passage, .orb-demo-stage .orb-stages { margin-top: 0; }
+.orb-demo-window { display: block; width: 100%; height: min(78svh, 46rem); border: 1px solid var(--line); border-radius: var(--radius-cut); background: var(--ground-alt); }
+.orb-code { position: relative; min-width: 0; }
+.orb-code pre { margin: 0; padding: 1.25rem clamp(1rem, 2.4vw, 1.75rem); overflow-x: auto; background: var(--ground-alt); border: 1px solid var(--line); border-radius: var(--radius-cut); font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.7; tab-size: 2; color: var(--ink-soft); scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+.orb-code .orb-button { position: absolute; top: 0.55rem; inset-inline-end: 0.55rem; background: var(--ground-alt); }
+.orb-code[data-short] pre { padding-inline-end: 6.5rem; }
+.orb-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 2.25rem 1.5rem; }
+.orb-states li { display: grid; justify-items: start; gap: 0.75rem; }
+.orb-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--radius-cut); overflow: clip; box-shadow: 0 0 0 1px var(--line); }
+.orb-swatches > div { display: grid; align-content: start; gap: 1.5rem; padding: 1.5rem clamp(1rem, 2.4vw, 1.75rem) 1.75rem; }
+.orb-swatches ul { display: flex; gap: 0; }
+.orb-swatches ul i { display: block; width: 1.6rem; height: 1.6rem; border-radius: 50%; box-shadow: 0 0 0 2px var(--ground); }
+.orb-swatches ul li + li { margin-inline-start: -0.45rem; }
+.orb-asks { counter-reset: ask; }
+.orb-asks > li { counter-increment: ask; display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.35rem 0; padding-block: 1.35rem 1.5rem; border-top: 1px solid var(--line); }
+.orb-asks > li:last-child { border-bottom: 1px solid var(--line); }
+.orb-asks > li::before { content: counter(ask); grid-row: 1 / 4; font-size: 1.1875rem; line-height: 1.35; font-variant-numeric: tabular-nums; color: var(--ink-faint); }
+.orb-asks > li > * { grid-column: 2; }
+.orb-asks h3 { font-size: 1.1875rem; font-weight: 520; line-height: 1.35; letter-spacing: -0.018em; }
+.orb-asks p:not(.orb-note) { color: var(--ink-soft); }
+.orb-rules > li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.4rem 2rem; padding-block: 1.1rem 1.3rem; border-top: 1px solid var(--line); }
+.orb-rules > li:last-child { border-bottom: 1px solid var(--line); }
+.orb-rules h3 { font-weight: 540; line-height: 1.35; }
+.orb-rules p { color: var(--ink-soft); }
+@media (width < 56rem) {
+  .orb-docs { grid-template-columns: minmax(0, 1fr); }
+  .orb-code .orb-button { position: static; display: flex; margin: 0.5rem 0 0 auto; }
+  .orb-code[data-short] pre { padding-inline-end: clamp(1rem, 2.4vw, 1.75rem); white-space: pre-wrap; overflow-wrap: anywhere; }
+  .orb-docs-list { position: static; max-height: none; overflow: visible; padding-bottom: 0; -webkit-mask: none; mask: none; order: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-top: 2rem; border-top: 1px solid var(--line); }
+  .orb-docs-list a { min-height: 2.75rem; }
+  .orb-swatches { grid-template-columns: minmax(0, 1fr); }
+  .orb-rules > li { grid-template-columns: minmax(0, 1fr); }
+}
+
+.orb-lost { display: grid; justify-items: start; align-content: center; gap: 1.5rem; min-height: 100svh; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); margin-inline: auto; padding: 4rem var(--gutter); }

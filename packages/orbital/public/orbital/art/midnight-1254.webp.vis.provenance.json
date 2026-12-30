@@ -1,0 +1,18 @@
+{
+  "asset": "midnight-1254.webp",
+  "provider": "OpenAI, through ChatGPT",
+  "model": "gpt-image, version not stated in the file",
+  "prompt": null,
+  "promptNote": "Not stored in the board. It is in the ChatGPT history of the person who made it.",
+  "generativeModel": "gpt-image",
+  "evidence": "Signed content credentials (C2PA) inside the source board",
+  "source": "Orbital Glass - Midnight Meridian.png",
+  "sourceSha256": "d6caff6d0edb41dc371621d25cd515e778e2535d27f7a2d24890925488e6ec5e",
+  "derivation": "lossy WebP, quality 86, no change to the picture",
+  "script": "packages/orbital/scripts/derive_art.py",
+  "agent": {
+    "coding_agent": "Claude Code",
+    "did": "the crop and the colour, not the picture"
+  },
+  "rights_status": "supplied-by-founder"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:block",
+  "title": "Button",
+  "description": "Four tones and two sizes, plus a link that looks the same and stays a link.",
+  "docs": "Needs the styles item. Use it: Name what happens: Send it, Release, Raise the limit. Avoid: Two action tones side by side, or a label like Submit.",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.24",
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "files": [
+    {
+      "path": "kit/ui/Button.tsx",
+      "type": "registry:file",
+      "target": "~/components/orbital/ui/Button.tsx",
+      "content": "import { Button as Base } from '@ui-sdk/react/button'\nimport type { ComponentProps, ReactNode } from 'react'\n\nexport type Tone = 'action' | 'line' | 'quiet' | 'danger'\nexport type ButtonProps = ComponentProps<typeof Base> & { tone?: Tone; size?: 'full' | 'small' }\n\nexport function Button({ tone = 'action', size = 'full', className, ...props }: ButtonProps) {\n  return <Base className={['orb-button', className].filter(Boolean).join(' ')} data-tone={tone} data-size={size} {...props} />\n}\n\ntype LinkProps = { href: string; tone?: Tone; size?: 'full' | 'small'; children: ReactNode; className?: string } & Omit<ComponentProps<'a'>, 'href' | 'children'>\n\n/** A link that looks like a button. It stays a link, so it opens in a new tab and reads as one. */\nexport function ButtonLink({ tone = 'action', size = 'full', className, ...props }: LinkProps) {\n  return <a className={['orb-button', className].filter(Boolean).join(' ')} data-tone={tone} data-size={size} {...props} />\n}\n"
+    }
+  ]
+}

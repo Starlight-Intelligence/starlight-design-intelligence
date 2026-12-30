@@ -1,0 +1,24 @@
+{
+  "asset": "through",
+  "provider": "Blender",
+  "model": "Blender 4.5.18 LTS Cycles CPU",
+  "prompt": null,
+  "generativeModel": null,
+  "scene": "packages/orbital/art/films.py --film through --frame wide",
+  "render": {
+    "width": 1440,
+    "height": 900,
+    "frames": 96,
+    "samples": 72,
+    "lightAngle": 23.5,
+    "seconds": 4111
+  },
+  "files": {
+    "through.film": 3778148
+  },
+  "derivation": "Frames compressed and joined by packages/orbital/scripts/pack_films.mjs",
+  "agent": {
+    "coding_agent": "Claude Code"
+  },
+  "rights_status": "generated-owned"
+}
