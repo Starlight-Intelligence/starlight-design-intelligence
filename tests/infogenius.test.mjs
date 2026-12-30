@@ -74,6 +74,19 @@ test("result that asserts rights or approval is rejected", () => {
   assert.match(r.blocked[0].reason, /invalid resolver result/);
 });
 
+test("a fixture flag never bypasses the Mini Frank V5 source check", () => {
+  const fixtureResult = () => ({
+    status: "resolved", identity_id: "host.frank", identity_name: "Mini Frank", query: "mini-frank",
+    matched_alias: null, class: "character", rights: "unknown", approval: "unknown",
+    positive_references: [], proposals: [], rejected_lineages: [], missing_references: [], conflicts: [],
+    fixture: true, fixture_revision: "V5"
+  });
+  const r = resolveCasting({ brief: story(["mini-frank"]), transport: fixtureResult });
+  assert.equal(r.use_character, false);
+  assert.equal(r.cast.length, 0);
+  assert.match(r.blocked[0].reason, /Verified Mini Frank V5 source required/);
+});
+
 test("tampered bytes never report verified", () => {
   const r = resolveCasting({ brief: story(["synthetic.tampered-c"]), transport: T });
   assert.equal(r.cast[0].asset_hashes_verified, false);

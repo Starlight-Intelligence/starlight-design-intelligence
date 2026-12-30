@@ -1,5 +1,7 @@
 # Character canon retrieval
 
+For FrankX Mini Me, resolve `host.frank` V5 (`AST-MF-V5-SHEET`) and `mini-cast-model` as separate anchors. Retire the October host sheet even when a historical manifest verifies it. Use clear sky or steel-blue visible eyes, swept warm brown curls, full trimmed beard and black crew neck. Amsterdam governs Living Worlds styling and opaque sunglasses only. Distinguish Nilo, Brio and Riff from unnamed robots and provider mascots. Verify the actual model inputs and inspect every output crop. Reference approval never grants publication.
+
 Load identity evidence before character generation. This protocol governs retrieval and provenance; it does not approve new brand identities, change the existing brand packs, or imply downstream adoption.
 
 ## Source routing
@@ -22,11 +24,11 @@ Before generation, record:
 
 ```json
 {
-  "reference_revision": "2026-10-09.4",
+  "reference_revision": "V5",
   "character_ids": ["host.frank", "custom.nilo"],
-  "assets_loaded": ["mini-frank-model", "mini-cast-model"],
+  "assets_loaded": ["AST-MF-V5-SHEET", "mini-cast-model"],
   "asset_hashes_verified": true,
-  "output_class": "approved-canon-continuity",
+  "output_class": "reference-check-only",
   "integration_status": "not_asserted"
 }
 ```
