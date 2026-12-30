@@ -166,8 +166,9 @@ Check-specific conventions (mirroring the grounded sources):
   verifiable — e.g. bare `Bearer` without `resource_metadata`) warns; structurally invalid
   fails; absence is N/A because authorization is optional in MCP.
 - **A3** passes only when the XML is well-formed **and** its root element is `<urlset>` or
-  `<sitemapindex>` with at least one `<url>`/`<sitemap>` entry; arbitrary well-formed XML,
-  wrong roots and empty sitemaps warn.
+  `<sitemapindex>` with at least one active `<url>`/`<sitemap>` entry; arbitrary well-formed
+  XML, wrong roots and empty sitemaps warn. Comments, processing instructions and CDATA are
+  stripped before counting, so commented-out entries do not count.
 - **A8** validates every `Contact:` value as an absolute URI (`mailto:`, `https:`, `tel:`,
   …); non-URI contacts warn instead of passing.
 - **A9** is N/A when absent and nothing declared auth (A7 N/A); when auth **is** declared,
@@ -196,10 +197,12 @@ approximate rendering and say so in every evidence string ("static signal"). Con
   H2). Capping and truncation are disclosed in the evidence.
 - Relative font sizes (`em`/`rem`/`%`/`calc`/`clamp`/keywords/`var()`) are not resolved;
   `px`/`pt` are. The `font` shorthand (e.g. `font: 8px/1.2 Arial`) is read for its size
-  token too (system-font keywords such as `caption` are recorded as unresolved; CSS-wide
-  keywords like `inherit` are not size declarations). When only relative/unresolvable
-  declarations exist (or a base size is relative), H3 warns that sizes are not fully
-  verifiable rather than reporting the UA default as the measured size.
+  token too; system-font keywords such as `caption` and any valid shorthand whose size
+  cannot be read statically (`font: var(--body-font)`, `font: calc(8px + 0px) Arial`) are
+  recorded as unresolved, so they never read as absent declarations; CSS-wide keywords like
+  `inherit` are not size declarations. When only relative/unresolvable declarations exist
+  (or a base size is relative), H3 warns that sizes are not fully verifiable rather than
+  reporting the UA default as the measured size.
 - Media-query context is ignored: a declaration inside any `@media` block counts as if
   unconditional.
 - A `maximum-scale` below 2 is flagged as zoom-blocking (WCAG 1.4.4 requires 200% resize) —
@@ -214,7 +217,7 @@ approximate rendering and say so in every evidence string ("static signal"). Con
 
 ```pwsh
 cd packages/agentic-web-readiness
-node --test                      # offline, zero network: 88 tests (engine, CLI, renderer)
+node --test                      # offline, zero network: 90 tests (engine, CLI, renderer)
 node scripts/verify-sources.mjs  # re-fetch the 12 grounding URLs (network; manual)
 node scripts/smoke-live.mjs      # live audit of the three estate properties (network; manual)
 ```
@@ -223,7 +226,7 @@ From the repo root the same suite runs as
 `node --test "packages/agentic-web-readiness/tests/*.test.mjs"` (Node 24 on Windows treats a
 directory argument to `--test` as a module, so pass the glob or run from the package directory).
 
-- **Tests**: 88 tests, zero network (helpers stub `globalThis.fetch` to throw and supply an
+- **Tests**: 90 tests, zero network (helpers stub `globalThis.fetch` to throw and supply an
   offline `PUBLIC_RESOLVE` DNS resolver; the pinned-transport test uses a loopback HTTP
   server only). Fixtures
   under `fixtures/` model four sites:

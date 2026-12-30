@@ -1178,6 +1178,45 @@ test('default transport connects to the pinned address via lookup (loopback serv
   }
 });
 
+test('A3 counts only active <url> entries (comments, PIs and CDATA are inactive markup)', async () => {
+  const commented = miniRoutes(miniHtml(''));
+  commented.set(
+    'https://mini.example/sitemap.xml',
+    res({
+      status: 200,
+      headers: { 'content-type': 'application/xml' },
+      body: '<urlset><!-- <url><loc>https://inactive.example/</loc></url> --></urlset>',
+    }),
+  );
+  const a = await runAudit('https://mini.example', { fetcher: fetcherFor(commented).fetcher });
+  assert.equal(checkById(a, 'A3').status, 'warn');
+  assert.match(checkById(a, 'A3').evidence, /0 <url> entries/);
+
+  const pi = miniRoutes(miniHtml(''));
+  pi.set(
+    'https://mini.example/sitemap.xml',
+    res({
+      status: 200,
+      headers: { 'content-type': 'application/xml' },
+      body: '<urlset><?styling <url><loc>https://inactive.example/</loc></url> ?></urlset>',
+    }),
+  );
+  const b = await runAudit('https://mini.example', { fetcher: fetcherFor(pi).fetcher });
+  assert.equal(checkById(b, 'A3').status, 'warn');
+  assert.match(checkById(b, 'A3').evidence, /0 <url> entries/);
+});
+
+test('H3 treats unresolved font shorthands (var/calc) as unresolved, never the UA default', async () => {
+  for (const css of ['body { font: var(--body-font); }', 'body { font: calc(8px + 0px) Arial; }']) {
+    const routes = miniRoutes(miniHtml('', `<title>t</title><style>${css}</style>`));
+    const report = await runAudit('https://mini.example', { fetcher: fetcherFor(routes).fetcher });
+    const h3 = checkById(report, 'H3');
+    assert.equal(h3.status, 'warn', css);
+    assert.match(h3.evidence, /not fully verifiable/);
+    assert.doesNotMatch(h3.evidence, /UA default \(16px\) applies/);
+  }
+});
+
 // -- level thresholds (unit) -------------------------------------------------
 
 test('level thresholds: ready/partial/not-ready boundaries per the frozen formula', () => {

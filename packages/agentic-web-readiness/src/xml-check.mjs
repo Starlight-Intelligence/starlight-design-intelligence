@@ -93,12 +93,21 @@ export function looksWellFormedXml(input) {
   return { ok: true, reason: null, root: rootName };
 }
 
-/** Count <url> and <sitemap> entries for the sitemap evidence line. */
+/** Count <url> and <sitemap> entries for the sitemap evidence line.
+ * Comments, processing instructions, CDATA sections and the doctype are
+ * inactive markup and are stripped first: a commented-out `<url>` is not an
+ * entry. */
 export function countXmlEntries(text, localNames) {
+  const active = String(text ?? '')
+    .replace(/^\uFEFF/, '')
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<\?[\s\S]*?\?>/g, '')
+    .replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, '')
+    .replace(/^<!DOCTYPE[^>]*>/i, '');
   const counts = {};
   for (const name of localNames) {
     const re = new RegExp(`<([\\w.-]+:)?${name}[\\s>/]`, 'gi');
-    counts[name] = [...String(text ?? '').matchAll(re)].length;
+    counts[name] = [...active.matchAll(re)].length;
   }
   return counts;
 }

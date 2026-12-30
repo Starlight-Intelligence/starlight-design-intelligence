@@ -152,7 +152,7 @@ export function analyzeCss(cssItems) {
         if (raw === '') continue;
         const parsed = parseFontShorthand(raw);
         if (parsed.kind === 'none') continue;
-        if (parsed.kind === 'system') {
+        if (parsed.kind === 'system' || parsed.kind === 'unresolved') {
           const decl = { label, selector, value: raw };
           unresolvedFontDecls.push(decl);
           if (isBaseSelector(selector)) unresolvedBaseDecls.push(decl);
@@ -227,10 +227,14 @@ const CSS_WIDE_RE = /^(?:inherit|initial|unset|revert|revert-layer)$/i;
 
 /**
  * Extract the font-size part of a CSS `font` shorthand (e.g. `italic 600
- * 14px/1.5 Arial` → `14px`). Returns 'size' (size token found, incl. relative
- * units and size keywords), 'system' (system-font keyword such as `caption` —
- * an actual font, not the UA default) or 'none' (CSS-wide keyword or no
- * recognizable size, e.g. the malformed/ignored shorthand).
+ * 14px/1.5 Arial` → `14px`). Returns:
+ *   'size'       — a literal size token found (incl. relative units/keywords)
+ *   'system'     — system-font keyword such as `caption` (an actual font)
+ *   'unresolved' — a valid shorthand whose size cannot be read statically,
+ *                  e.g. `font: var(--body-font)` or `font: calc(8px + 0px) Arial`;
+ *                  it sets font-size, so it must not be treated as absent
+ *   'none'       — an empty value or a CSS-wide keyword (`inherit`, `initial`,
+ *                  `unset`, `revert`, `revert-layer`), which is not a size
  */
 export function parseFontShorthand(value) {
   const raw = String(value ?? '')
@@ -245,7 +249,7 @@ export function parseFontShorthand(value) {
       return { kind: 'size', size };
     }
   }
-  return { kind: 'none', size: null };
+  return { kind: 'unresolved', size: null };
 }
 
 const VISIBLE_INDICATORS = [
