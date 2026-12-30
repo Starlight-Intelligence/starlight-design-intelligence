@@ -94,6 +94,10 @@ export function parseArgs(argv) {
     throw new UsageError('no target URL provided (pass one or more URLs, e.g. node bin/audit.mjs example.com)');
   }
 
+  if (jsonPath && htmlPath && sameOutputPath(jsonPath, htmlPath)) {
+    throw new UsageError(`--json and --html must not name the same output file: ${jsonPath}`);
+  }
+
   const urls = [];
   const seen = new Set();
   for (const raw of positional) {
@@ -104,6 +108,14 @@ export function parseArgs(argv) {
     }
   }
   return { urls, jsonPath, htmlPath, gift, timeoutMs, failFast };
+}
+
+function sameOutputPath(a, b) {
+  const norm = (p) => {
+    const abs = path.resolve(p);
+    return process.platform === 'win32' ? abs.toLowerCase() : abs;
+  };
+  return norm(a) === norm(b);
 }
 
 async function writeTextFile(filePath, content) {
@@ -179,7 +191,7 @@ export async function runCli(argv, inject = {}) {
     }
   }
 
-  if (runtimeFailures.length > 0) {
+  if (runtimeFailures.length > 0 && targets.length === 0) {
     stderr.write(`audit aborted: ${runtimeFailures.length} target(s) failed at runtime; no report written\n`);
     return { exitCode: 3 };
   }
@@ -217,6 +229,13 @@ export async function runCli(argv, inject = {}) {
       stderr.write(`runtime failure: html render [html-render] ${err?.message || err}\n`);
       return { exitCode: 3 };
     }
+  }
+
+  if (runtimeFailures.length > 0) {
+    stderr.write(
+      `audit incomplete: ${runtimeFailures.length} target(s) failed at runtime; report covers ${targets.length} completed target(s)\n`,
+    );
+    return { exitCode: 3, report };
   }
 
   if (targets.every((t) => t.overallLevel === 'unreachable')) {

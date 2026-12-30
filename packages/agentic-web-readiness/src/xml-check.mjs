@@ -11,10 +11,11 @@ export function looksWellFormedXml(input) {
   if (!text.startsWith('<')) return { ok: false, reason: 'does not start with an element' };
   if (!text.includes('>')) return { ok: false, reason: 'no closed element found (no ">" present)' };
 
-  // Comments and the prolog can contain '<'/'>' and must not confuse the scan.
+  // Comments, processing instructions (XML declaration, xml-stylesheet) and
+  // the doctype can contain '<'/'>' and must not confuse the scan.
   const stripped = text
     .replace(/<!--[\s\S]*?-->/g, '')
-    .replace(/^<\?[\s\S]*?\?>/, '')
+    .replace(/<\?[\s\S]*?\?>/g, '')
     .replace(/^<!DOCTYPE[^>]*>/i, '');
 
   const tagRe = /<(\/?)([\w:.-]*)((?:"[^"]*"|'[^']*'|[^"'>])*?)(\/?)>/g;

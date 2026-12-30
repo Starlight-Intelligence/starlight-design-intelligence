@@ -29,7 +29,8 @@ function metaContent(html, name) {
 }
 
 export function extractHtmlSignals({ body, contentType }) {
-  const html = body ?? '';
+  // Inactive markup (HTML comments) must not trigger fetches or affect checks.
+  const html = String(body ?? '').replace(/<!--[\s\S]*?-->/g, '');
   const type = typeof contentType === 'string' ? contentType.toLowerCase() : '';
   const sniffed = /<\s*(?:!doctype|html|head|body|meta|title|style|script|div|p|a)\b/i.test(html);
   // Explicit html content-type wins; an explicit non-html type (json/xml/plain)

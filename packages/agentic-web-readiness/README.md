@@ -39,7 +39,8 @@ node bin/audit.mjs <url> [url2 url3 ...] [--url <url>]... [--json <path>] [--htm
 | `--fail-fast` | stop at the first runtime failure |
 
 An option that takes a value rejects an option-looking next argument (`--json --html out.html`
-is a usage error, exit 2) so a missing path can never write a file named like a flag.
+is a usage error, exit 2) so a missing path can never write a file named like a flag. `--json` and
+`--html` naming the same resolved file is also a usage error (exit 2).
 
 Programmatic use: `runCli(argv, inject)` from `src/cli.mjs` accepts `inject.fetchImpl`
 (mock fetch), `inject.retries` (default 2 retries → 3 attempts on **network errors only**;
@@ -54,13 +55,18 @@ HTTP 4xx/5xx are results and are never retried), `inject.renderHtml` (test seam)
 | **2** | usage/input error: no URL, invalid URL or scheme, non-positive/non-numeric `--timeout`, missing option value, unknown option. No network call is made. |
 | **3** | runtime failure: a target's sub-resource fetch failed after retries, an internal error escaped, or `--html` rendering failed. stderr names the failing target and the check id (or stage: `homepage-fetch`, `html-render`, `json-write`, `internal`). Also exit 3 when **no target completed** (all unreachable) — PRD §4.2. |
 
-Semantics (documented interpretation): an unreachable homepage is a *finding* — the target
-stays in the report as `unreachable` and the run exits 0 as long as at least one target
-completed. A sub-resource (well-known file, MCP endpoint, stylesheet) failing at the network
-level after retries is a *tool failure* — the run aborts, nothing is written, exit 3. The one
-optional resource `/llms-full.txt` never aborts; its evidence line says "not probed".
-With `--json` requested, a run that audited every target writes the file even when the exit
-is 3 (all-unreachable); aborted runs write nothing.
+Semantics (documented interpretation): an unreachable homepage — network failure after retries
+**or a non-2xx HTTP status** — is a *finding*; the target stays in the report as `unreachable`
+with every check `not-applicable` and the run exits 0 as long as at least one target completed.
+A sub-resource (well-known file, MCP endpoint, stylesheet) failing at the network level after
+retries is a *tool failure*: exit 3. If other targets completed, their report is still written
+(`--json`/`--html`) and stderr says the run is incomplete; if no target completed, nothing is
+written. The one optional resource `/llms-full.txt` never aborts; its evidence line says
+"not probed". A run that audited every target writes the file even when the exit is 3
+(all-unreachable). Redirects are guarded: homepage redirects and declared MCP endpoint
+redirects must target public `http(s)` hosts; same-origin stylesheets and well-known probes
+must stay on the same origin (and public). A blocked redirect on a sub-resource is a runtime
+failure (exit 3); on the homepage it yields `unreachable`.
 
 ## JSON contract (frozen)
 
@@ -103,7 +109,7 @@ Weights: `pass = 2`, `warn = 1`, `fail = 0`; `not-applicable` checks are exclude
 | `ready` | share ≥ 0.85 **and** no fails |
 | `partial` | share ≥ 0.5 |
 | `not-ready` | anything else, including zero scored checks |
-| `unreachable` | homepage fetch failed after retries; every check `not-applicable` with the fetch error |
+| `unreachable` | homepage fetch failed after retries or returned a non-2xx status; every check `not-applicable` with the reason as evidence |
 
 ## The 15 checks (fixed order, PRD §3)
 
@@ -142,9 +148,10 @@ Check-specific conventions (mirroring the grounded sources):
   404 fails when declared and is N/A when nothing was declared; 5xx fails. Manifest-declared
   endpoints must be public `http(s)` URLs: loopback, private, link-local/metadata addresses and
   internal hostnames are rejected before any request (SSRF guard, `src/url-guard.mjs`) and A6
-  fails without probing; redirects on guarded requests are checked against the same guard. The
-  guard is static (no DNS lookup), so a public hostname resolving to an internal address remains
-  a limitation of a local static CLI.
+  fails without probing; redirects on guarded requests are checked against the same guard
+  (public hosts for homepage and declared endpoints; same origin for well-known probes and
+  stylesheets). The guard is static (no DNS lookup), so a public hostname resolving to an
+  internal address remains a limitation of a local static CLI.
 - **A7** looks for `authorization`/`oauth`/`securitySchemes`/`auth` in the manifests and
   `WWW-Authenticate` on the endpoint. Valid declaration passes; ambiguous (auth hinted, not
   verifiable — e.g. bare `Bearer` without `resource_metadata`) warns; structurally invalid
@@ -161,6 +168,9 @@ Check-specific conventions (mirroring the grounded sources):
 All human-layer checks are **regex-based static reads** of the served HTML and CSS — they
 approximate rendering and say so in every evidence string ("static signal"). Concretely:
 
+- HTML comments and CSS comments are removed before extraction, so inactive markup cannot
+  trigger requests or count as tokens, font sizes or focus rules; XML processing instructions
+  (for example `xml-stylesheet`) are skipped by the sitemap scan.
 - CSS is read from inline `<style>` blocks, `style=""` attributes and **same-origin**
   stylesheets only (max 10 files, 2 MB each; cross-origin links are recorded, never fetched;
   `data:` URLs are skipped; `@import` is not followed). A stylesheet response that is non-2xx
@@ -179,7 +189,7 @@ approximate rendering and say so in every evidence string ("static signal"). Con
 
 ```pwsh
 cd packages/agentic-web-readiness
-node --test                      # offline, zero network: 65 tests (engine, CLI, renderer)
+node --test                      # offline, zero network: 72 tests (engine, CLI, renderer)
 node scripts/verify-sources.mjs  # re-fetch the 12 grounding URLs (network; manual)
 node scripts/smoke-live.mjs      # live audit of the three estate properties (network; manual)
 ```
@@ -188,7 +198,7 @@ From the repo root the same suite runs as
 `node --test "packages/agentic-web-readiness/tests/*.test.mjs"` (Node 24 on Windows treats a
 directory argument to `--test` as a module, so pass the glob or run from the package directory).
 
-- **Tests**: 65 tests, zero network (helpers stub `globalThis.fetch` to throw). Fixtures
+- **Tests**: 72 tests, zero network (helpers stub `globalThis.fetch` to throw). Fixtures
   under `fixtures/` model four sites:
   `ready.example` (all pass), `partial.example` (warn-heavy), `missing.example`
   (fails + N/A), `edge.example` (remaining status cells). The mock fetch maps exact URLs and

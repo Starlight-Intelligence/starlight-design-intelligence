@@ -93,8 +93,9 @@ no numeric overall score), per-layer `layers: { human: {level}, agent: {level} }
 (observed value, string), `remediation` (string), `source {title, url, fetchedAt, status}`,
 `evidenceUrl` (the well-known URL or page anchor). Levels are computed from counts of pass/warn/fail
 per layer; thresholds stated in code and in the README.
-- For a target whose homepage cannot be fetched, `overallLevel: "unreachable"` and every check is
-  `not-applicable` with the fetch error as evidence; the CLI exits 3 if no target completed.
+- For a target whose homepage cannot be fetched (network failure after retries or a non-2xx HTTP
+  status), `overallLevel: "unreachable"` and every check is `not-applicable` with the fetch
+  error/status as evidence; the CLI exits 3 if no target completed.
 - The source catalog lives in `src/sources.mjs` with URLs, titles, grounding date, HTTP status and
   content hash measured 2026-12-21. `source.fetchedAt` is the grounding timestamp; a
   `scripts/verify-sources.mjs` check re-fetches every source URL and exits non-zero on any non-200.

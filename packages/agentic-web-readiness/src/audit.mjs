@@ -76,14 +76,22 @@ export async function runAudit(href, { fetcher } = {}) {
   const target = normalizeTargetUrl(href);
   const auditedAt = new Date().toISOString();
 
-  const page = await fetcher.fetch(target.href, { capBytes: CAPS.PAGE });
+  const page = await fetcher.fetch(target.href, {
+    capBytes: CAPS.PAGE,
+    redirectGuard: publicRedirectGuard(target.origin),
+  });
   if (page.error) {
-    return unreachableTarget(target, auditedAt, page.error);
+    return unreachableTarget(target, auditedAt, `homepage fetch failed after retries (${page.error})`);
+  }
+  if (page.status < 200 || page.status >= 300) {
+    return unreachableTarget(target, auditedAt, `homepage returned HTTP ${page.status}`);
   }
 
   // The audited target is the document's final URL after redirects: relative
   // stylesheet hrefs, well-known paths and the reported url/origin all belong
-  // to the response actually served (not necessarily the input URL).
+  // to the response actually served (not necessarily the input URL). Every
+  // redirect hop was checked by publicRedirectGuard, so the final origin is a
+  // public http(s) origin.
   const auditedTarget = effectivePageTarget(page, target);
   const ctx = {
     targetHref: auditedTarget.href,
@@ -94,7 +102,8 @@ export async function runAudit(href, { fetcher } = {}) {
     css: null,
     mcp: null,
     authDecls: [],
-    guardRedirect: (next) => guardEndpointUrl(next, auditedTarget.origin),
+    guardRedirect: sameOriginRedirectGuard(auditedTarget.origin),
+    guardEndpointRedirect: publicRedirectGuard(auditedTarget.origin),
   };
 
   ctx.css = await assembleCss(ctx, fetcher);
@@ -111,6 +120,31 @@ export async function runAudit(href, { fetcher } = {}) {
   }
 
   return buildTargetReport(auditedTarget, auditedAt, checks);
+}
+
+function publicRedirectGuard(origin) {
+  return (next) => guardEndpointUrl(next, origin);
+}
+
+function sameOriginRedirectGuard(origin) {
+  return (next) => {
+    const guard = guardEndpointUrl(next, origin);
+    if (!guard.ok) return guard;
+    let nextOrigin;
+    try {
+      nextOrigin = new URL(guard.url).origin;
+    } catch {
+      return { ok: false, reason: 'unparseable redirect URL', candidate: String(next) };
+    }
+    if (nextOrigin !== origin) {
+      return {
+        ok: false,
+        reason: `cross-origin redirect to ${nextOrigin} (same-origin resources must stay on ${origin})`,
+        candidate: guard.url,
+      };
+    }
+    return guard;
+  };
 }
 
 function effectivePageTarget(page, fallback) {
@@ -144,11 +178,11 @@ function makeCheck(id, layer, result) {
   };
 }
 
-function unreachableTarget(target, auditedAt, error) {
+function unreachableTarget(target, auditedAt, reason) {
   const checks = CHECK_ORDER.map((id) =>
     makeCheck(id, id.startsWith('H') ? 'human' : 'agent', {
       status: 'not-applicable',
-      evidence: `target unreachable: homepage fetch failed after retries (${error}) — no static or agent signal could be read.`,
+      evidence: `target unreachable: ${reason} — no static or agent signal could be read.`,
       remediation: UNREACHABLE_REMEDIATION,
       evidenceUrl: target.href,
     }),
@@ -246,8 +280,13 @@ async function assembleCss(ctx, fetcher) {
 }
 
 async function prefetchAgentResources(ctx, fetcher) {
-  const mustFetch = async (checkId, url, capBytes = CAPS.WELLKNOWN) => {
-    const r = await fetcher.fetch(url, { capBytes, redirectGuard: ctx.guardRedirect });
+  const mustFetch = async (
+    checkId,
+    url,
+    capBytes = CAPS.WELLKNOWN,
+    redirectGuard = ctx.guardRedirect,
+  ) => {
+    const r = await fetcher.fetch(url, { capBytes, redirectGuard });
     if (r.error) {
       throw new RuntimeAuditError(checkId, `fetch failed after retries: ${r.error}`);
     }
@@ -281,7 +320,9 @@ async function prefetchAgentResources(ctx, fetcher) {
       blocked: true,
     };
   } else {
-    ctx.res.endpoint = await mustFetch('A6', ctx.mcp.url);
+    // A declared MCP endpoint may be cross-origin by design, so its redirects
+    // are checked against the public-endpoint guard rather than same-origin.
+    ctx.res.endpoint = await mustFetch('A6', ctx.mcp.url, CAPS.WELLKNOWN, ctx.guardEndpointRedirect);
   }
 
   ctx.res.agentCard = await mustFetch('A5', `${ctx.origin}/.well-known/agent-card.json`);

@@ -275,7 +275,7 @@ test('non-HTML homepage: page-layer checks are not-applicable with honest eviden
   assert.match(checkById(report, 'H1').evidence, /application\/json/);
 });
 
-test('404 homepage: page-layer checks are not-applicable (page has no HTML)', async () => {
+test('404 homepage: target is unreachable and every check is not-applicable with HTTP evidence', async () => {
   const routes = new Map();
   routes.set(
     'https://mini.example/',
@@ -283,10 +283,12 @@ test('404 homepage: page-layer checks are not-applicable (page has no HTML)', as
   );
   const { fetcher } = fetcherFor(routes);
   const report = await runAudit('https://mini.example', { fetcher });
-  for (const id of ['H1', 'H2', 'H3', 'H4', 'H5', 'A4']) {
-    assert.equal(checkById(report, id).status, 'not-applicable', id);
+  assert.equal(report.overallLevel, 'unreachable');
+  assert.deepEqual(report.summary, { pass: 0, warn: 0, fail: 0, notApplicable: 15 });
+  for (const check of report.checks) {
+    assert.equal(check.status, 'not-applicable', check.id);
+    assert.match(check.evidence, /HTTP 404/, check.id);
   }
-  assert.match(checkById(report, 'H1').evidence, /HTTP 404/);
 });
 
 test('H2 fails when CSS exists without tokens and no JS token signal', async () => {
@@ -329,7 +331,7 @@ test('H1 warns on missing device-width and on maximum-scale below 2', async () =
 // -- agent-layer edge cases -------------------------------------------------
 
 test('A1 fails on 5xx (404 stays not-applicable per Lighthouse convention)', async () => {
-  const routes = new Map();
+  const routes = miniRoutes(miniHtml(''));
   routes.set(
     'https://mini.example/llms.txt',
     res({ status: 500, headers: { 'content-type': 'text/plain' }, body: 'boom' }),
@@ -778,6 +780,131 @@ test('redirect from a declared endpoint to an internal address is blocked, never
     false,
     'the internal redirect target must never be requested',
   );
+});
+
+test('homepage redirect to an internal address is blocked before fetch', async () => {
+  const routes = new Map();
+  routes.set(
+    'https://mini.example/',
+    res({ status: 302, headers: { location: 'http://169.254.169.254/latest/meta-data/' }, body: '' }),
+  );
+  const { fetcher, fetchImpl } = fetcherFor(routes, { retries: 0 });
+  const report = await runAudit('https://mini.example', { fetcher });
+  assert.equal(report.overallLevel, 'unreachable');
+  assert.match(checkById(report, 'H1').evidence, /BlockedRedirect/);
+  assert.equal(
+    fetchImpl.calls.some((u) => u.includes('169.254.169.254')),
+    false,
+    'the internal redirect target must never be requested',
+  );
+});
+
+test('homepage redirect to a public origin is followed under the guard and becomes the audited target', async () => {
+  const routes = new Map();
+  routes.set(
+    'https://mini.example/',
+    res({ status: 302, headers: { location: 'https://www.mini.example/docs/' }, body: '' }),
+  );
+  routes.set(
+    'https://www.mini.example/docs/',
+    res({
+      status: 200,
+      headers: { 'content-type': 'text/html; charset=utf-8' },
+      body: miniHtml('', '<title>t</title><link rel="stylesheet" href="main.css">'),
+    }),
+  );
+  routes.set(
+    'https://www.mini.example/docs/main.css',
+    res({
+      status: 200,
+      headers: { 'content-type': 'text/css' },
+      body: ':root{--brand:#000} body{font-size:16px} a:focus-visible{outline:2px solid #000}',
+    }),
+  );
+  const { fetcher, fetchImpl } = fetcherFor(routes);
+  const report = await runAudit('https://mini.example', { fetcher });
+  assert.equal(report.url, 'https://www.mini.example/docs/');
+  assert.equal(report.origin, 'https://www.mini.example');
+  assert.ok(fetchImpl.calls.includes('https://www.mini.example/docs/main.css'));
+  assert.equal(fetchImpl.calls.includes('https://www.mini.example/main.css'), false);
+  assert.equal(checkById(report, 'H2').status, 'pass');
+});
+
+test('same-origin resources block redirects to internal hosts and other origins', async () => {
+  const targets = ['http://169.254.169.254/x.css', 'http://127.0.0.1/x.css', 'https://evil.example/x.css'];
+  for (const target of targets) {
+    const routes = miniRoutes(miniHtml('', '<title>t</title><link rel="stylesheet" href="/css/a.css">'));
+    routes.set('https://mini.example/css/a.css', res({ status: 302, headers: { location: target }, body: '' }));
+    const { fetcher, fetchImpl } = fetcherFor(routes, { retries: 0 });
+    await assert.rejects(
+      runAudit('https://mini.example', { fetcher }),
+      (err) => err instanceof RuntimeAuditError && err.checkId === 'H2' && /BlockedRedirect/.test(err.message),
+      target,
+    );
+    assert.equal(
+      fetchImpl.calls.some((u) => u.includes('169.254.169.254') || u.includes('127.0.0.1') || u.includes('evil.example')),
+      false,
+      `redirect target fetched: ${target}`,
+    );
+  }
+  for (const target of ['http://169.254.169.254/robots.txt', 'https://evil.example/robots.txt']) {
+    const routes = miniRoutes(miniHtml('', '<title>t</title>'));
+    routes.set('https://mini.example/robots.txt', res({ status: 302, headers: { location: target }, body: '' }));
+    const { fetcher, fetchImpl } = fetcherFor(routes, { retries: 0 });
+    await assert.rejects(
+      runAudit('https://mini.example', { fetcher }),
+      (err) => err instanceof RuntimeAuditError && err.checkId === 'A2' && /BlockedRedirect/.test(err.message),
+      target,
+    );
+    assert.equal(fetchImpl.calls.some((u) => u.includes('169.254') || u.includes('evil.example')), false, target);
+  }
+});
+
+test('HTML comments are ignored: commented-out stylesheets are not fetched and cannot abort the audit', async () => {
+  const html = miniHtml(
+    '',
+    '<title>t</title><!-- <link rel="stylesheet" href="/retired.css"> --><style>:root{--color-a:#111} body{font-size:16px} a:focus-visible{outline:2px solid #000}</style>',
+  );
+  const routes = miniRoutes(html);
+  routes.set('https://mini.example/retired.css', networkError('gone'));
+  const { fetcher, fetchImpl } = fetcherFor(routes, { retries: 0 });
+  const report = await runAudit('https://mini.example', { fetcher });
+  assert.equal(fetchImpl.calls.includes('https://mini.example/retired.css'), false);
+  assert.equal(checkById(report, 'H2').status, 'pass');
+});
+
+test('CSS comments are ignored before token, font-size and focus analysis', async () => {
+  const css =
+    '/* body { font-size: 9px; } */ :root { /* --commented-token: #fff; */ --color-ok: #111; } body { /* font-size: 9px; */ font-size: 16px; } a:focus-visible { /* outline: 2px solid #000; */ outline: none; }';
+  const routes = miniRoutes(miniHtml('', '<title>t</title><link rel="stylesheet" href="/css/main.css">'));
+  routes.set(
+    'https://mini.example/css/main.css',
+    res({ status: 200, headers: { 'content-type': 'text/css' }, body: css }),
+  );
+  const { fetcher } = fetcherFor(routes);
+  const report = await runAudit('https://mini.example', { fetcher });
+  assert.equal(checkById(report, 'H2').status, 'pass');
+  assert.equal(checkById(report, 'H3').status, 'pass');
+  assert.equal(checkById(report, 'H4').status, 'warn');
+
+  const onlyCommentedToken = miniRoutes(
+    miniHtml('', '<title>t</title><style>body { font-size: 16px; } /* :root { --x: #fff; } */</style>'),
+  );
+  const b = await runAudit('https://mini.example', { fetcher: fetcherFor(onlyCommentedToken).fetcher });
+  assert.equal(checkById(b, 'H2').status, 'fail');
+});
+
+test('A3 accepts sitemaps with processing instructions after the XML declaration', async () => {
+  const routes = await readyRoutes();
+  const xml =
+    '<?xml version="1.0" encoding="UTF-8"?>\n<?xml-stylesheet type="text/xsl" href="/sitemap.xsl"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://ready.example/</loc></url></urlset>';
+  routes.set(
+    'https://ready.example/sitemap.xml',
+    res({ status: 200, headers: { 'content-type': 'application/xml' }, body: xml }),
+  );
+  const report = await runAudit('https://ready.example', { fetcher: fetcherFor(routes).fetcher });
+  assert.equal(checkById(report, 'A3').status, 'pass');
 });
 
 // -- level thresholds (unit) -------------------------------------------------

@@ -77,6 +77,8 @@ test('exit 2 on usage errors, with no network calls', async () => {
     ['example.com', '--json'],
     ['example.com', '--html'],
     ['example.com', '--json', '--html', 'out.html'],
+    ['example.com', '--json', 'out/report.json', '--html', 'out/report.json'],
+    ['example.com', '--json', './report.json', '--html', 'report.json'],
     ['example.com', '--url', '--json'],
     ['example.com', '--url'],
     ['example.com', '--wat'],
@@ -172,6 +174,30 @@ test('exit 3 on a sub-resource runtime failure; stderr names target and check id
   assert.equal(exitCode, 3);
   assert.match(stderr.text(), /runtime failure: https:\/\/ready\.example\/ \[A2\]/);
   await assert.rejects(readFile(jsonPath, 'utf8'), /ENOENT/);
+});
+
+test('mixed run: one completed + one runtime failure exits 3 and keeps the completed report', async () => {
+  const routes = new Map([
+    ...(await readyRoutes()).entries(),
+    ...(await partialRoutes()).entries(),
+  ]);
+  routes.set('https://partial.example/robots.txt', networkError('robots down'));
+  const fetchImpl = mockFetch(routes);
+  const dir = await tempDir();
+  const jsonPath = path.join(dir, 'partial.json');
+  const stderr = err();
+  const { exitCode, report } = await runCli(
+    ['https://ready.example', 'https://partial.example', '--json', jsonPath],
+    { fetchImpl, stdout: out(), stderr },
+  );
+  assert.equal(exitCode, 3);
+  assert.equal(report.targets.length, 1);
+  assert.equal(report.targets[0].url, 'https://ready.example/');
+  assert.match(stderr.text(), /runtime failure: https:\/\/partial\.example\/ \[A2\]/);
+  assert.match(stderr.text(), /audit incomplete: 1 target\(s\) failed at runtime; report covers 1 completed target\(s\)/);
+  const written = JSON.parse(await readFile(jsonPath, 'utf8'));
+  assert.equal(written.targets.length, 1);
+  assert.equal(written.targets[0].overallLevel, 'ready');
 });
 
 test('--fail-fast stops at the first runtime failure', async () => {

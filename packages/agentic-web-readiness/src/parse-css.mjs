@@ -17,8 +17,50 @@ const MAX_NESTING_DEPTH = 12;
 
 export function splitRules(css) {
   const rules = [];
-  collectRules(String(css ?? ''), rules, 0);
+  collectRules(stripCssComments(css), rules, 0);
   return rules;
+}
+
+/**
+ * Remove CSS comments before analysis so commented-out declarations never
+ * count as active tokens, font sizes or focus rules. String contents are kept
+ * intact (a `/*` inside quotes is not a comment).
+ */
+function stripCssComments(css) {
+  const text = String(css ?? '');
+  let out = '';
+  let i = 0;
+  let quote = null;
+  while (i < text.length) {
+    const ch = text[i];
+    if (quote) {
+      out += ch;
+      if (ch === '\\' && i + 1 < text.length) {
+        out += text[i + 1];
+        i += 2;
+        continue;
+      }
+      if (ch === quote) quote = null;
+      i += 1;
+      continue;
+    }
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      out += ch;
+      i += 1;
+      continue;
+    }
+    if (ch === '/' && text[i + 1] === '*') {
+      const end = text.indexOf('*/', i + 2);
+      if (end === -1) break; // unterminated comment: drop the remainder
+      out += ' ';
+      i = end + 2;
+      continue;
+    }
+    out += ch;
+    i += 1;
+  }
+  return out;
 }
 
 function collectRules(text, out, depth) {
@@ -71,13 +113,14 @@ export function analyzeCss(cssItems) {
 
   for (const { label, css } of cssItems) {
     if (!css) continue;
-    if (TOKEN_DECL_RE.test(css)) {
-      for (const m of css.matchAll(/(?:^|[;{\n])\s*(--[\w-]+)\s*:/g)) {
+    const clean = stripCssComments(css);
+    if (TOKEN_DECL_RE.test(clean)) {
+      for (const m of clean.matchAll(/(?:^|[;{\n])\s*(--[\w-]+)\s*:/g)) {
         tokenNames.add(m[1]);
       }
     }
 
-    for (const rule of splitRules(css)) {
+    for (const rule of splitRules(clean)) {
       if (isContainer(rule)) continue;
       const { selector, body } = rule;
       const fs = body.match(/(?:^|[;{\s])font-size\s*:\s*([^;{}]+)/i);
