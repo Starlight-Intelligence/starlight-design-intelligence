@@ -1,0 +1,280 @@
+[
+  {
+    "id": "plate-01",
+    "brand": "frankx",
+    "source": "ultimate-guide-ai-coding-agents-2026",
+    "franchise": "benchmark",
+    "thesis": "Start with the plan you already pay for.",
+    "headlines": {
+      "hero": "Pick a coding agent",
+      "og": "Choose your first coding agent",
+      "youtube": "Claude Code or Codex?",
+      "social": "Your first coding agent",
+      "plate": "Which agent fits your setup?"
+    },
+    "panel": {
+      "label": "Your starting point",
+      "table": [
+        [
+          "Claude plan",
+          "Claude Code"
+        ],
+        [
+          "ChatGPT plan",
+          "Codex CLI"
+        ],
+        [
+          "Bring your own model",
+          "OpenCode"
+        ]
+      ]
+    },
+    "alt": "Claude plan — Claude Code. ChatGPT plan — Codex CLI. Bring your own model — OpenCode.",
+    "section": "Coding agents",
+    "sectionTitle": "Which coding agent should a founder start with?",
+    "feature": {
+      "art": "01",
+      "alt": "One prism splits a single beam into several paths.",
+      "kicker": "Claude plan?",
+      "line": "Start with Claude Code.",
+      "advice": "Try the agent your plan includes.",
+      "discovery": [
+        "Claude",
+        "Code or",
+        "Codex?"
+      ]
+    },
+    "articleDigest": "de47cad5f29ae5698dc671ff151b2743554b7032e5108b9b9f463f463809ffb5",
+    "rowSources": [
+      "**Claude Code** | Claude / Anthropic API",
+      "**Codex CLI** | ChatGPT / OpenAI API",
+      "**OpenCode** | Whatever model you bring"
+    ]
+  },
+  {
+    "id": "plate-02",
+    "brand": "frankx",
+    "source": "multi-agent-orchestration-patterns-2026",
+    "franchise": "lesson",
+    "thesis": "Agree on what the next agent must check.",
+    "headlines": {
+      "hero": "The handoff test",
+      "og": "A test for AI teams",
+      "youtube": "Who checks?",
+      "social": "Check the join",
+      "plate": "Will the handoff work?"
+    },
+    "character": "Mini Frank · Architect",
+    "alt": "Contract — Name the fields. Partial failure — Keep completed work. Checkpoint — Resume mid-task.",
+    "panel": {
+      "label": "Sequential handoff",
+      "table": [
+        [
+          "Contract",
+          "Name the fields"
+        ],
+        [
+          "Partial failure",
+          "Keep completed work"
+        ],
+        [
+          "Checkpoint",
+          "Resume mid-task"
+        ]
+      ]
+    },
+    "section": "Working in teams",
+    "sectionTitle": "Pattern 1: The Handoff Strategies",
+    "feature": {
+      "art": "05",
+      "alt": "Mini Frank lines up the brass comparator with the bridge drawing.",
+      "kicker": "Before the handoff",
+      "line": "Name the next check.",
+      "advice": "Give the next agent one test."
+    },
+    "articleDigest": "96fb87cf96d7617f97de0cd99a9f48d86610238172c0fb67539a5d298a7b24c2",
+    "rowSources": [
+      "Define clear contracts between agents",
+      "Handle partial failures",
+      "Consider checkpointing"
+    ]
+  },
+  {
+    "id": "plate-03",
+    "brand": "frankx",
+    "source": "wispr-flow-vs-superwhisper-vs-macwhisper-vs-willow",
+    "franchise": "comparison",
+    "thesis": "Try the same message in two apps.",
+    "headlines": {
+      "hero": "What did the app change?",
+      "og": "Four ways to dictate",
+      "youtube": "Keep the um?",
+      "social": "The dictation test",
+      "plate": "Where the audio is processed"
+    },
+    "panel": {
+      "label": "Audio processing · Oct 2026",
+      "table": [
+        [
+          "Wispr Flow",
+          "Cloud"
+        ],
+        [
+          "Superwhisper",
+          "Local or cloud"
+        ],
+        [
+          "MacWhisper",
+          "Local"
+        ],
+        [
+          "Willow Voice",
+          "Cloud"
+        ]
+      ]
+    },
+    "alt": "Wispr Flow — Cloud. Superwhisper — Local or cloud. MacWhisper — Local. Willow Voice — Cloud.",
+    "section": "Dictation",
+    "sectionTitle": "How do the four tools compare?",
+    "feature": {
+      "art": null,
+      "alt": "Editing example. “Send it, um, today.” becomes “Send it today.”",
+      "kicker": "One message",
+      "line": "Try two dictation apps.",
+      "advice": "Count the edits you make by hand."
+    },
+    "articleDigest": "5959e5b53815f92cdd8af959278a8312b3ce15a01861349fb6ab0e64402c1071",
+    "rowSources": [
+      {
+        "column": "Wispr Flow",
+        "field": "Where audio is processed",
+        "value": "Cloud"
+      },
+      {
+        "column": "Superwhisper",
+        "field": "Where audio is processed",
+        "value": "On device, optional cloud models"
+      },
+      {
+        "column": "MacWhisper",
+        "field": "Where audio is processed",
+        "value": "On device"
+      },
+      {
+        "column": "Willow Voice",
+        "field": "Where audio is processed",
+        "value": "Cloud"
+      }
+    ]
+  },
+  {
+    "id": "plate-04",
+    "brand": "frankx",
+    "source": "claude-code-pricing-explained-2026",
+    "franchise": "essay",
+    "thesis": "Log each interruption for a week.",
+    "headlines": {
+      "hero": "Pay more for Claude Code?",
+      "og": "Claude Pro or Max?",
+      "youtube": "Worth $80 more?",
+      "social": "The cost of Max",
+      "plate": "Which plan deserves a trial?"
+    },
+    "panel": {
+      "label": "Claude Code usage",
+      "table": [
+        [
+          "A few times a week",
+          "Consider Pro"
+        ],
+        [
+          "Daily coding",
+          "Compare Max"
+        ],
+        [
+          "Scheduled jobs",
+          "Estimate API cost"
+        ]
+      ]
+    },
+    "alt": "A few times a week — Consider Pro. Daily coding — Compare Max. Scheduled jobs — Estimate API cost.",
+    "section": "Subscription costs",
+    "sectionTitle": "The decision table: if you do X, pick Y",
+    "feature": {
+      "art": null,
+      "specimen": "monthly-gap",
+      "pricing": {
+        "source": "https://claude.com/pricing?currency=USD",
+        "checked": "2026-12-14",
+        "period": "monthly",
+        "currency": "USD",
+        "pro": 20,
+        "max": 100
+      },
+      "alt": "US monthly prices on 14 December 2026. Max costs $100 and Pro costs $20, a difference of $80.",
+      "kicker": "Claude Code",
+      "line": "Track a week of work.",
+      "advice": "Count interruptions before upgrading."
+    },
+    "articleDigest": "cc8100c174d49861111566083190bc9edc43739830951d2129a3d22143aec3aa",
+    "rowSources": [
+      "Code a few times a week | **Pro",
+      "Use it as your daily primary tool | **Max 5x",
+      "Run it headless in CI or scheduled automation | **Pure API"
+    ]
+  },
+  {
+    "id": "plate-05",
+    "brand": "frankx",
+    "source": "autonomous-agentic-product-dev-ai-foundry-2026",
+    "franchise": "architecture",
+    "thesis": "Give visual review to a separate agent.",
+    "headlines": {
+      "hero": "Can AI catch this?",
+      "og": "A visual test for AI agents",
+      "youtube": "Spot the flaw",
+      "social": "Check the narrow view",
+      "plate": "Who builds what?"
+    },
+    "panel": {
+      "label": "Four specialist roles",
+      "table": [
+        [
+          "System architect",
+          "API contracts"
+        ],
+        [
+          "Frontend specialist",
+          "UI components"
+        ],
+        [
+          "Backend engineer",
+          "Edge routes"
+        ],
+        [
+          "Visual QA critic",
+          "Screenshot checks"
+        ]
+      ]
+    },
+    "alt": "System architect — API contracts. Frontend specialist — UI components. Backend engineer — Edge routes. Visual QA critic — Screenshot checks.",
+    "section": "Autonomous agents",
+    "sectionTitle": "1. The Core Architecture of an AI Software Foundry",
+    "feature": {
+      "art": null,
+      "specimen": "label-proof",
+      "sample": "Save changes",
+      "alt": "Type exercise. A narrow measure cuts off “Save changes”. A second proof shows the whole label.",
+      "kicker": "After the build",
+      "line": "Inspect the screenshot.",
+      "advice": "Check the narrowest layout first."
+    },
+    "articleDigest": "991f6da36e17bbc5d560bb0132acd3d2596775a580dab22997a98cd5fe080f16",
+    "rowSources": [
+      "API contracts, and architectural invariants",
+      "Implements responsive, accessible UI components",
+      "Implements serverless edge routes",
+      "Inspects rendered DOM screenshots"
+    ]
+  }
+]

@@ -1,0 +1,319 @@
+[
+  {
+    "id": "plate-01",
+    "brand": "frankx",
+    "source": "frontier-model-landscape-2026-claude-gpt-gemini-deepseek",
+    "franchise": "essay",
+    "headlines": {
+      "hero": "One prompt, many paths",
+      "youtube": "Which model?",
+      "social": "Route by task"
+    },
+    "alt": "A glass prism splits a single beam.",
+    "thesis": "Separate task fit from model reputation."
+  },
+  {
+    "id": "plate-02",
+    "brand": "frankx",
+    "source": "ai-agent-memory-persistent-systems",
+    "franchise": "essay",
+    "headlines": {
+      "hero": "What should an agent keep?",
+      "youtube": "Memory has layers",
+      "social": "Keep or forget?"
+    },
+    "alt": "A stack of dark discs separates memory layers.",
+    "thesis": "Distinguish a saved fact from a useful memory."
+  },
+  {
+    "id": "plate-03",
+    "brand": "agentic-income",
+    "source": "Diagnostic ledger",
+    "franchise": "essay",
+    "headlines": {
+      "hero": "The cost behind the quote",
+      "youtube": "Count the work",
+      "social": "Trace your margin"
+    },
+    "alt": "Counters sit beside a blank cost ledger.",
+    "thesis": "Separate a quoted fee from the cost of delivery."
+  },
+  {
+    "id": "plate-04",
+    "brand": "frankx",
+    "source": "frontier-model-convergence-reasoning-wave-2026",
+    "franchise": "essay",
+    "headlines": {
+      "hero": "When the gap narrows",
+      "youtube": "Still a winner?",
+      "social": "Test the gap"
+    },
+    "alt": "Three empty plinths invite a comparison.",
+    "thesis": "Ask which test could distinguish similar models."
+  },
+  {
+    "id": "plate-05",
+    "brand": "frankx",
+    "source": "intent-architecture-agentic-delegation",
+    "franchise": "lesson",
+    "headlines": {
+      "hero": "Before the handoff",
+      "youtube": "Test the bridge",
+      "social": "Check the join"
+    },
+    "alt": "Mini Frank adjusts a brass comparator over a bridge drawing.",
+    "thesis": "Teach one acceptance check before delegation.",
+    "character": "Mini Frank · Architect"
+  },
+  {
+    "id": "plate-06",
+    "brand": "frankx",
+    "source": "Mini Me Storyboard · building a world",
+    "franchise": "lesson",
+    "headlines": {
+      "hero": "A world in pieces",
+      "youtube": "Build the scene",
+      "social": "Give each hand a job"
+    },
+    "alt": "Mini Frank and collaborators align a paper city.",
+    "thesis": "Assign a specific action to each participant.",
+    "character": "Mini Frank · Creator"
+  },
+  {
+    "id": "plate-07",
+    "brand": "frankx",
+    "source": "suno-music-production-workflow",
+    "franchise": "lesson",
+    "headlines": {
+      "hero": "Find the first note",
+      "youtube": "Hear the turn",
+      "social": "Start with a feeling"
+    },
+    "alt": "Mini Frank plays a synthesizer on a winding record.",
+    "thesis": "Start a composition by choosing its emotional turn.",
+    "character": "Mini Frank · Composer"
+  },
+  {
+    "id": "plate-08",
+    "brand": "frankx",
+    "source": "Mini Me Storyboard · travel sequence",
+    "franchise": "lesson",
+    "headlines": {
+      "hero": "Make the journey visible",
+      "youtube": "Move the story",
+      "social": "Change the setting"
+    },
+    "alt": "Mini Frank steers a folded boat along the canal.",
+    "thesis": "Let a physical journey carry the lesson.",
+    "character": "Mini Frank · Creator"
+  },
+  {
+    "id": "plate-09",
+    "brand": "frankx",
+    "source": "wispr-flow-vs-superwhisper-vs-macwhisper-vs-willow",
+    "franchise": "benchmark",
+    "headlines": {
+      "hero": "Where does your voice go?",
+      "youtube": "Local or cloud?",
+      "social": "Four dictation apps"
+    },
+    "alt": "An acoustic column stands in a dark sound chamber.",
+    "thesis": "Wispr Flow, Superwhisper, MacWhisper and Willow."
+  },
+  {
+    "id": "plate-10",
+    "brand": "frankx",
+    "source": "ai-video-generation-2026-sora-runway-kling-veo",
+    "franchise": "benchmark",
+    "headlines": {
+      "hero": "One shot, four tools",
+      "youtube": "Keep the shot",
+      "social": "Compare camera control"
+    },
+    "alt": "A studio camera faces a panoramic backdrop.",
+    "thesis": "Sora, Runway, Kling and Veo. Compare motion control."
+  },
+  {
+    "id": "plate-11",
+    "brand": "gencreator",
+    "source": "GenCreator creative workflow",
+    "franchise": "benchmark",
+    "headlines": {
+      "hero": "The edit between frames",
+      "youtube": "Find the cut",
+      "social": "Build a sequence"
+    },
+    "alt": "A winding timeline joins separate frames.",
+    "thesis": "Use rhythm to decide which take follows."
+  },
+  {
+    "id": "plate-12",
+    "brand": "gencreator",
+    "source": "Creator Pack",
+    "franchise": "benchmark",
+    "headlines": {
+      "hero": "One source, many cuts",
+      "youtube": "Reuse the master",
+      "social": "From master to variants"
+    },
+    "alt": "A blue faceted prism rests on an inspection plinth.",
+    "thesis": "Track each channel version back to the master."
+  },
+  {
+    "id": "plate-13",
+    "brand": "sis",
+    "source": "Starlight Queen · authority",
+    "franchise": "architecture",
+    "headlines": {
+      "hero": "Where Queen must pause",
+      "youtube": "Who can approve?",
+      "social": "Trace the decision"
+    },
+    "alt": "A mechanical lever stands at a physical stop.",
+    "thesis": "An order and an authorization are different events."
+  },
+  {
+    "id": "plate-14",
+    "brand": "sis",
+    "source": "Starlight Kernel · release",
+    "franchise": "architecture",
+    "headlines": {
+      "hero": "Design for reversal",
+      "youtube": "Can it roll back?",
+      "social": "Keep a return path"
+    },
+    "alt": "A detachable frame closes on a brass pivot.",
+    "thesis": "Specify the recovery action before release."
+  },
+  {
+    "id": "plate-15",
+    "brand": "agentic-income",
+    "source": "Precision relay",
+    "franchise": "architecture",
+    "headlines": {
+      "hero": "How a handoff works",
+      "youtube": "Follow the relay",
+      "social": "Map the handoff"
+    },
+    "alt": "A cutaway mechanism exposes the transmission path.",
+    "thesis": "Name the owner at each transfer."
+  },
+  {
+    "id": "plate-16",
+    "brand": "sis",
+    "source": "Starlight Academy · evidence",
+    "franchise": "architecture",
+    "headlines": {
+      "hero": "What proves a run?",
+      "youtube": "Show the receipt",
+      "social": "Inspect the record"
+    },
+    "alt": "A metal disc fits a precisely cut recess.",
+    "thesis": "Trace the result to the evidence behind it."
+  },
+  {
+    "id": "plate-17",
+    "brand": "frankx",
+    "source": "Founder education · connect",
+    "franchise": "founder",
+    "headlines": {
+      "hero": "Before I touch the slides",
+      "youtube": "Ask the room",
+      "social": "Start with a question"
+    },
+    "alt": "Frank gestures beside a workshop flip chart.",
+    "thesis": "A workshop begins by finding the audience’s problem."
+  },
+  {
+    "id": "plate-18",
+    "brand": "frankx",
+    "source": "Partnerships · applied workshop",
+    "franchise": "founder",
+    "headlines": {
+      "hero": "What the room teaches",
+      "youtube": "Read the room",
+      "social": "A workshop in practice"
+    },
+    "alt": "A workshop group faces a shared display.",
+    "thesis": "Watch where participants ask for clarification."
+  },
+  {
+    "id": "plate-19",
+    "brand": "frankx",
+    "source": "Founder education · technical teaching",
+    "franchise": "founder",
+    "headlines": {
+      "hero": "The moment to stop explaining",
+      "youtube": "Show one thing",
+      "social": "Teach with one example"
+    },
+    "alt": "A presenter gestures toward an on-screen example.",
+    "thesis": "Choose a single example the room can discuss."
+  },
+  {
+    "id": "plate-20",
+    "brand": "frankx",
+    "source": "Founder essay · Oracle presentation",
+    "franchise": "founder",
+    "headlines": {
+      "hero": "A lesson from the stage",
+      "youtube": "Keep it concrete",
+      "social": "A field note on teaching"
+    },
+    "alt": "A presenter speaks beside a projected slide.",
+    "thesis": "Connect the architecture to a decision people face."
+  },
+  {
+    "id": "plate-21",
+    "brand": "arcanea",
+    "source": "Gate of Flow · Leyla",
+    "franchise": "story",
+    "headlines": {
+      "hero": "Where the water listens",
+      "youtube": "Meet Leyla",
+      "social": "The Gate of Flow"
+    },
+    "alt": "A figure gathers a current of water between her hands.",
+    "thesis": "Explore the Flow Guardian through her relationship with water.",
+    "character": "Leyla"
+  },
+  {
+    "id": "plate-22",
+    "brand": "arcanea",
+    "source": "Mirror Depths · Still Water Gallery",
+    "franchise": "story",
+    "headlines": {
+      "hero": "A hall beneath the tide",
+      "youtube": "Below the surface",
+      "social": "Still Water Gallery"
+    },
+    "alt": "Curved ribs reflect in the still water of a vaulted hall.",
+    "thesis": "Teach worldbuilding through a single material."
+  },
+  {
+    "id": "plate-23",
+    "brand": "animelegends",
+    "source": "Anime Legends · scene workshop",
+    "franchise": "story",
+    "headlines": {
+      "hero": "The hour before practice",
+      "youtube": "Before the bell",
+      "social": "Stage the silence"
+    },
+    "alt": "Moonlight crosses the floor of a blossom-lined dojo.",
+    "thesis": "Set the emotional stakes before the first movement."
+  },
+  {
+    "id": "plate-24",
+    "brand": "arcanea",
+    "source": "Arcanea · library worldbuilding",
+    "franchise": "story",
+    "headlines": {
+      "hero": "A library made of light",
+      "youtube": "Enter the archive",
+      "social": "Write the threshold"
+    },
+    "alt": "Light spills along a submerged aisle between shelves.",
+    "thesis": "Let a place suggest its own story."
+  }
+]
