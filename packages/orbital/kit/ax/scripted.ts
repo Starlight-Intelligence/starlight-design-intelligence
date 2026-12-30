@@ -1,4 +1,4 @@
-import { emptyRun, fingerprint, openRequest, ranOut, reduce, type Intent, type Party, type Receipt, type Request, type Run, type RunEvent, type Runtime, type Step } from './contracts'
+import { emptyRun, fingerprint, openRequest, ranOut, reduce, Refused, type Intent, type Party, type Receipt, type Request, type Run, type RunEvent, type Runtime, type Step } from './contracts'
 
 type Ask = {
   id: string
@@ -34,17 +34,24 @@ export type Script = { parties: Party[]; limit: number; currency: string; questi
 /** `lose` drops the connection on purpose, so the recovery screen can be shown and tested. */
 export type ScriptedRuntime = Runtime & { lose(): void }
 
+/** What becomes of an answer on its way. `lost`: the server got it and acted, and its reply never came back. */
+export type Fate = 'arrives' | 'refused' | 'lost'
+
 /**
  * A runtime with no server and no model. It plays a script through the same contract a real
  * adapter uses, so every state in the interface can be seen, tested and shown to a client.
  */
-export function scripted(script: Script, { pace = 1, now = () => new Date(), ahead = 0, held = false }: {
+export function scripted(script: Script, { pace = 1, now = () => new Date(), ahead = 0, held = false, travel, onAct }: {
   pace?: number
   now?: () => Date
   /** Beats already played when the page opens, so a screen can start in the middle of the work. */
   ahead?: number
   /** With `ahead`: stay at that moment until resume() is called, for example when the work comes into view. */
   held?: boolean
+  /** Lets an answer travel for this long, in milliseconds, and says what becomes of it. Without it an answer is there at once. */
+  travel?: { takes: number; fate?: () => Fate }
+  /** Called each time the outside world really does something, so a test can count. */
+  onAct?: (requestId: string) => void
 } = {}): ScriptedRuntime {
   let run = (script.memory ?? []).reduce(reduce, emptyRun('run', script.parties, script.limit, script.currency))
   let next = 0
@@ -52,6 +59,8 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
   let timer: ReturnType<typeof setTimeout> | undefined
   let sending: { request: Request; ask: Ask; at: string } | null = null
   const listeners = new Set<() => void>()
+  /** What the server knows, by request. The same request is only ever done once, however often it arrives. */
+  const known = new Map<string, { decision: 'approved' | 'declined'; at: string; because?: string }>()
 
   const send = (...events: RunEvent[]) => { run = events.reduce(reduce, run); listeners.forEach((l) => l()) }
   const wait = (ms: number, then: () => void) => { clearTimeout(timer); timer = setTimeout(then, ms * pace) }
@@ -96,12 +105,16 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
     if (!sending) return
     const { request: asked, ask: item, at } = sending
     const mine = turn
-    const body: Omit<Receipt, 'fingerprint'> = { intent: asked.intent, by: 'agent-with-approval', approvedAt: at, completedAt: now().toISOString(), reference: asked.print.slice(0, 8) }
-    const receipt = { ...body, fingerprint: await fingerprint(body) }
+    const receipt = await proof(asked, at)
     if (mine !== turn || !sending) return
     sending = null
     send({ type: 'receipt', receipt }, ...item.done)
     play()
+  }
+
+  const proof = async (asked: Request, at: string): Promise<Receipt> => {
+    const body: Omit<Receipt, 'fingerprint'> = { intent: asked.intent, by: 'agent-with-approval', approvedAt: at, completedAt: now().toISOString(), reference: ((await fingerprint({ id: asked.id, print: asked.print, at })) ?? asked.id).slice(0, 8) }
+    return { ...body, fingerprint: await fingerprint(body) }
   }
 
   const wake = () => {
@@ -111,6 +124,29 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
     else if (active()) play()
   }
 
+  /** `done`: the server did this earlier and only its reply was lost, so no limit or change can undo it. */
+  const take = (id: string, print: string, decision: 'approved' | 'declined', because?: string, done?: { at: string }): void | Promise<void> => {
+    const asked = run.requests.find((r) => r.id === id)
+    const item = script.beats[next - 1]?.ask
+    if (!asked || !asked.print || asked.state !== 'open' || !item) return
+    if (!done && decision === 'approved' && ranOut(asked, now())) { send({ type: 'decide', id, decision: 'expired' }); return }
+    const mine = turn
+    return (async () => {
+      const same = !!done || print === asked.print && ((await fingerprint(item.intent(run))) ?? 'unavailable') === print
+      if (mine !== turn || run.requests.find((r) => r.id === id)?.state !== 'open') return
+      if (!same) { send({ type: 'decide', id, decision: 'changed' }); await ask(item, `${id}+`); return }
+      if (decision === 'approved' && !known.has(id)) onAct?.(id)
+      const at = done?.at ?? now().toISOString()
+      known.set(id, { decision, at, because })
+      send({ type: 'decide', id, decision, ...(because ? { because } : {}) }, { type: 'state', state: 'working' })
+      if (decision === 'declined') { send(...item.declined); play(); return }
+      sending = { request: asked, ask: item, at }
+      send(...item.doing)
+      wait(item.takes, () => void finish())
+    })()
+  }
+  const trip = () => new Promise<void>((there) => setTimeout(there, (travel?.takes ?? 0) * pace))
+
   return {
     get: () => run,
     subscribe(listener) {
@@ -118,23 +154,36 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
       if (asleep && !held) wake()
       return () => { listeners.delete(listener) }
     },
-    begin(question) { asleep = false; clearTimeout(timer); turn++; next = 0; sending = null; send({ type: 'begin', question }); play() },
+    begin(question) { asleep = false; clearTimeout(timer); turn++; next = 0; sending = null; known.clear(); send({ type: 'begin', question }); play() },
     decide(id, print, decision, because) {
-      const asked = run.requests.find((r) => r.id === id)
-      const item = script.beats[next - 1]?.ask
-      if (!asked || !asked.print || asked.state !== 'open' || !item) return
-      if (decision === 'approved' && ranOut(asked, now())) { send({ type: 'decide', id, decision: 'expired' }); return }
+      if (!travel) { void take(id, print, decision, because); return }
       const mine = turn
-      void (async () => {
-        const same = print === asked.print && ((await fingerprint(item.intent(run))) ?? 'unavailable') === print
-        if (mine !== turn || run.requests.find((r) => r.id === id)?.state !== 'open') return
-        if (!same) { send({ type: 'decide', id, decision: 'changed' }); await ask(item, `${id}+`); return }
-        send({ type: 'decide', id, decision, ...(because ? { because } : {}) }, { type: 'state', state: 'working' })
-        if (decision === 'declined') { send(...item.declined); play(); return }
-        sending = { request: asked, ask: item, at: now().toISOString() }
-        send(...item.doing)
-        wait(item.takes, () => void finish())
+      return (async () => {
+        const fate = travel.fate?.() ?? 'arrives'
+        await trip()
+        if (mine !== turn) return
+        if (fate === 'refused') throw new Refused()
+        if (fate === 'arrives' || known.has(id)) { await take(id, print, decision, because); return }
+        // It arrived for exactly this version, so the server acts. Only its reply is lost.
+        const asked = run.requests.find((r) => r.id === id)
+        if (asked?.state === 'open' && asked.print === print && !ranOut(asked, now())) { if (decision === 'approved') onAct?.(id); known.set(id, { decision, at: now().toISOString(), because }) }
+        throw new Error('The answer got lost')
       })()
+    },
+    async lookUp(id, print) {
+      const mine = turn
+      await trip()
+      const found = known.get(id)
+      if (mine !== turn) throw new Error('This run has started again')
+      if (!found) return 'nothing'
+      const asked = run.requests.find((r) => r.id === id)
+      if (asked?.state === 'open') await take(id, print, found.decision, found.because, found)
+      else if (asked && found.decision === 'approved') {
+        // The words changed while the answer was out. It was done for the old ones, and the receipt says so.
+        const receipt = await proof(asked, found.at)
+        send({ type: 'receipt', receipt }, { type: 'ended', reference: receipt.reference, ended: { at: now().toISOString(), what: 'The text changed before the answer came back.', now: openRequest(run)?.print } })
+      }
+      return found.decision
     },
     askAgain(id) {
       const old = run.requests.find((r) => r.id === id)
@@ -180,9 +229,15 @@ export function scripted(script: Script, { pace = 1, now = () => new Date(), ahe
     edit(body) {
       const events = script.edited?.(run, body)
       if (!events) return
+      const at = now().toISOString()
       send(...events)
       const open = openRequest(run)
       const item = script.beats[next - 1]?.ask
+      // A yes that was given for the old text does not cover the new one. Its receipt stays and says so.
+      if (events.length && item) for (const receipt of run.receipts) void (async () => {
+        const [was, is] = [await fingerprint(receipt.intent), await fingerprint(item.intent(run))]
+        if (was && is) send({ type: 'ended', reference: receipt.reference, ...(was === is ? {} : { ended: { at, what: 'You changed the text.', now: is } }) })
+      })()
       if (open && item) { send({ type: 'decide', id: open.id, decision: 'changed' }); void ask(item, `${open.id}+`) }
     },
   }

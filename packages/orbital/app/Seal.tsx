@@ -1,72 +1,124 @@
 'use client'
 
-import { Field, FieldDescription, FieldLabel } from '@ui-sdk/react/field'
 import { Textarea } from '@ui-sdk/react/textarea'
-import { useEffect, useMemo, useState } from 'react'
-import { Approval } from '../kit/ax/Approval'
-import { fingerprint, openRequest, type Intent, type Party } from '../kit/ax/contracts'
-import { changes } from '../kit/ax/Letter'
+import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { RECORD, RULE, SIGNERS, signOff, WORDS } from '../content/signoff'
+import { Approval, Receipt } from '../kit/ax/Approval'
+import { fingerprint, openRequest, version, type Ended, type Receipt as Proof } from '../kit/ax/contracts'
+import { changes, whatChanged } from '../kit/ax/Letter'
+import { useHandOver } from '../kit/ax/outcome'
 import { still } from '../kit/ax/scripted'
-import { Orbit } from '../kit/identity/Orbit'
 import { Button } from '../kit/ui/Button'
 
-const FIRST = `Dear Ms de Vries,
+type Yes = { body: string; receipt: Proof; ended?: Ended }
 
-We accept your offer of €48,000 for the east unit. We will pay on 31 January 2027, once the roof has been inspected.
-
-Mara Elzinga`
-const PARTIES: Party[] = [{ id: 'writer', name: 'Writer', does: 'Prepares letters', kind: 'agent' }]
-const letter = (body: string): Intent => ({ journey: 'letters', action: 'Send this letter', lines: [{ label: 'To', value: 'Ms J. de Vries' }, { label: 'How', value: 'By email, today' }], data: { to: 'j.devries@example.com', body } })
-
-/** The promise of the approval, in the reader's own hands: say yes, change a word, and your yes is gone. */
-export function Seal() {
-  const [body, setBody] = useState(FIRST)
-  const [print, setPrint] = useState('')
-  const [yes, setYes] = useState<{ print: string; body: string }>()
-  const [no, setNo] = useState(false)
+/** The promise of the approval, in the visitor's own hands: read, say yes, change one word, and the yes ends. */
+export function Seal({ first }: { /** The fingerprint of the text as it arrives, so the page never has to wait for it. */ first: string }) {
+  const id = useId()
+  const [body, setBody] = useState(RULE)
+  const [made, setMade] = useState({ body: RULE, print: first })
+  const [given, setGiven] = useState<Yes[]>([])
+  const [view, setView] = useState<'ask' | 'given' | 'no'>('ask')
+  const [said, say] = useState('')
 
   useEffect(() => {
     let gone = false
-    void fingerprint(letter(body)).then((p) => { if (!gone && p) setPrint(p) })
+    void fingerprint(signOff(body)).then((print) => { if (!gone && print) setMade({ body, print }) })
     return () => { gone = true }
   }, [body])
+  // A fingerprint that is still being made belongs to the words before these.
+  const print = made.body === body ? made.print : ''
 
-  const runtime = useMemo(() => still([
-    { type: 'begin', question: 'Do we take the east unit?' },
-    { type: 'ask', request: { id: 'send', by: 'writer', intent: letter(body), print, why: 'The offer ends tomorrow at noon.', ifNot: 'Nothing is sent and the letter stays here.', undo: 'A letter that has gone out cannot be called back.', yes: 'Approve this letter', state: 'open' } },
-  ], PARTIES, 5), [body, print])
+  const counts = given.find((y) => y.body === body)
+  const shown = counts ?? (view === 'given' ? given.at(-1) : undefined)
+  const kept = given.filter((y) => y !== shown)
+  const base = shown?.body ?? RULE
+
+  const change = (text: string) => {
+    const at = new Date().toISOString()
+    const back = given.find((y) => y.body === text)
+    const now = given.map((y) => (y.body === text ? { ...y, ended: undefined } : { ...y, ended: { at: y.ended?.at ?? at, what: whatChanged(y.body, text) } }))
+    setGiven(now)
+    setBody(text)
+    if (back) setView('given')
+    else if (view === 'no') setView('ask')
+    say(back ? 'Your yes counts again. The words you read are back.' : counts ? `Your yes no longer counts. ${whatChanged(counts.body, text)}` : '')
+  }
+  const other = base.includes(WORDS.from) ? [WORDS.from, WORDS.to] as const : base.includes(WORDS.to) ? [WORDS.to, WORDS.from] as const : null
+  const swap = body !== base
+    ? { say: other && body === base.replace(other[0], other[1]) ? `Put “${other[0]}” back` : 'Put the old words back', text: base }
+    : other ? { say: `Change “${other[0]}” to “${other[1]}”`, text: base.replace(other[0], other[1]) } : { say: 'Start with the first text', text: RULE }
+
+  const runtime = useMemo(() => ({
+    ...still([
+      { type: 'begin', question: 'Does this version count?' },
+      { type: 'ask', request: { id: 'sign-off', by: 'kit', intent: signOff(body), print, why: '', ifNot: '', undo: '', yes: `Sign off ${version(print)}`, state: 'open' } },
+    ], SIGNERS, 0),
+    decide: (_: string, seen: string, decision: 'approved' | 'declined') => {
+      if (decision === 'declined') { setView('no'); return }
+      const at = new Date().toISOString()
+      const proof = { intent: signOff(body), by: 'person' as const, approvedAt: at, completedAt: at, reference: `${version(seen)}-${given.length + 1}` }
+      setGiven([...given, { body, receipt: { ...proof, fingerprint: null } }])
+      setView('given')
+      say('')
+    },
+  }), [body, print, given])
   const run = runtime.get()
-  const holds = yes?.print === print
 
   return (
     <div className="orb-seal">
-      <Field className="orb-seal-text">
-        <FieldLabel>The letter. You can change it</FieldLabel>
-        <Textarea className="orb-letter-body" rows={7} spellCheck={false} value={body} onValueChange={(text: string) => { setBody(text); setNo(false) }} />
-        <FieldDescription>Fingerprint of the letter as it stands: <code>{print.slice(0, 16) || 'working it out'}</code></FieldDescription>
-      </Field>
-      {!yes
-        ? <Approval request={openRequest(run)!} run={run} runtime={{ ...runtime, decide: (_, seen, said) => { if (said === 'approved') setYes({ print: seen, body }); else setNo(true) } }} />
-        : (
-          <section className="orb-approval orb-seal-state" data-holds={holds || undefined} role="status">
-            <Orbit state={holds ? 'verified' : 'needs-you'} size={88} label="" />
-            <div>
-              <h3 className="orb-title">{holds ? 'Your yes holds, for this text' : 'You did not say yes to this text'}</h3>
-              <p className="orb-text">
-                {holds
-                  ? 'Now change a word in the letter, or the amount.'
-                  : <>New since your yes: {changes(yes.body, body).filter((c) => c.fresh && c.text.trim()).map((c) => c.text.trim()).slice(0, 4).map((text, i) => <span key={i}>{i > 0 && ', '}<ins>{text}</ins></span>)}{changes(yes.body, body).some((c) => c.fresh && c.text.trim()) ? '.' : 'something was taken out.'} It has to ask you again.</>}
-              </p>
-            </div>
-            {!holds && (
-              <div className="orb-approval-act">
-                <Button tone="line" onClick={() => setBody(yes.body)}>Put the old words back</Button>
-                <Button onClick={() => setYes(undefined)}>Read it again</Button>
-              </div>
-            )}
-          </section>
-        )}
-      <p className="orb-note" role="status">{no ? 'You said not now. Nothing was sent, and the letter is still here.' : 'This runs in your browser and sends nothing. On a real desk your server makes the same sum before it acts.'}</p>
+      <div className="orb-seal-text">
+        <div className="orb-seal-head">
+          <label htmlFor={`${id}text`}>The text. You can edit it</label>
+          <span>Version <code>{version(print) || 'on its way'}</code></span>
+        </div>
+        {/* A text field cannot mark a word, so the same words lie behind it and carry the mark. */}
+        <div className="orb-seal-page">
+          <div aria-hidden="true">{body === base ? mark(body, other?.[0]) : changes(base, body).map((c, i) => (c.fresh && c.text.trim() ? fresh(c.text, i) : c.text))}{'\u200b'}</div>
+          <Textarea id={`${id}text`} rows={1} spellCheck={false} value={body} onValueChange={(text: string) => change(text)} />
+        </div>
+        <Button className="orb-seal-swap" tone={counts ? 'action' : 'line'} size="small" onClick={() => change(swap.text)}>{swap.say}</Button>
+      </div>
+      <p className="orb-hidden" role="status">{said}</p>
+      {shown
+        ? (
+          <Receipt key={shown.receipt.reference} short receipt={shown.receipt} ended={shown.ended && { ...shown.ended, now: print || undefined }}>
+            {shown.ended ? (
+              <>
+                <p className="orb-note orb-seal-record">It happened here on 24 December 2026. An AI reviewer <a href={RECORD.signed.href}>signed off {RECORD.signed.version}</a> at 03:10 UTC. <a href={RECORD.next.href}>Version {RECORD.next.version}</a> came at 14:14 UTC, and that sign-off no longer counted.</p>
+                <Button tone="line" onClick={() => setView('ask')}>Ask me about the new version</Button>
+              </>
+            ) : <p className="orb-seal-next">Now change one word of the text.</p>}
+          </Receipt>
+        )
+        : view === 'no'
+          ? <Declined onBack={() => setView('ask')} />
+          : <Approval request={openRequest(run)!} run={run} runtime={runtime} />}
+      {kept.map((y) => <Receipt key={y.receipt.reference} folded short receipt={y.receipt} ended={y.ended && { ...y.ended, now: print || undefined }} />)}
+      <p className="orb-note orb-seal-true">You are trying the part, and nothing is sent. An AI reviewer gave the real sign-off on <a href={RECORD.pull}>pull request 183</a>.</p>
     </div>
+  )
+}
+
+/** Marks the word and leaves the comma behind it alone. */
+const fresh = (text: string, key: number) => {
+  const [, word, rest] = /^(.*?)([\s.,;:!?]*)$/s.exec(text)!
+  return <span key={key}><ins>{word}</ins>{rest}</span>
+}
+
+const mark = (text: string, word?: string) => {
+  const at = word ? text.indexOf(word) : -1
+  return at < 0 ? text : <>{text.slice(0, at)}<mark>{word}</mark>{text.slice(at + word!.length)}</>
+}
+
+function Declined({ onBack }: { onBack: () => void }) {
+  const box = useRef<HTMLElement>(null)
+  useHandOver(box)
+  return (
+    <section ref={box} className="orb-approval" data-outcome="" tabIndex={-1} aria-label="You said not now">
+      <h3 className="orb-title">You said not now</h3>
+      <p className="orb-approval-why">Nobody signed off this version. The text is still here.</p>
+      <div className="orb-approval-act"><Button tone="line" onClick={onBack}>Show it to me again</Button></div>
+    </section>
   )
 }

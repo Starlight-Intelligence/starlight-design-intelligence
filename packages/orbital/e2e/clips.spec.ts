@@ -209,7 +209,7 @@ test('docs', async ({ page }) => {
   await c.hold(1.2)
 })
 
-/** What people see before they see the page: through the ring, a yes that falls away, three looks, the sites, and their own name. */
+/** What people see before they see the page: a yes that falls away, through the ring, three looks, the sites, and their own name. */
 for (const [name, tall, device] of [
   ['launch-wide', false, { viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 }],
   ['launch-tall', true, { viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5, isMobile: true, hasTouch: true }],
@@ -219,22 +219,19 @@ for (const [name, tall, device] of [
     const page = await (await browser.newContext(device)).newPage()
     const c = new Camera(page, name, tall)
     await c.open('/')
+    // The approval first, because it is what people meet first. Then through the ring.
     await c.hold(1.4)
+    await c.press(page.getByRole('button', { name: /^Sign off/ }), 0.8)
+    await c.hold(1.1)
+    await c.press(page.getByRole('button', { name: 'Change “once” to “twice”' }), 0.8)
+    await c.hold(2.4)
+    await c.press(page.getByRole('button', { name: 'Put “once” back' }), 0.6)
+    await c.hold(1)
+    const gate = page.locator('.orb-gate')
+    await c.ride(await c.place(gate, 0), 1.3)
+    await c.hold(0.8)
     await c.ride(await c.place(page.locator('.orb-gate-mark'), 104), 4.8, 1, (t) => (1 - Math.cos(t * Math.PI)) / 2)
     await c.hold(2.6, 1.7)
-
-    const seal = page.locator('.orb-seal')
-    const yes = page.getByRole('button', { name: 'Approve this letter' })
-    await c.ride(await c.place(seal, tall ? 92 : 104), 1.3)
-    if (tall) { await c.hold(0.5); await c.ride(await c.place(yes, 520), 0.8) }
-    await c.press(yes, 0.8)
-    if (tall) await c.ride(await c.place(seal, 92), 0.8)
-    await c.hold(0.9)
-    const text = page.getByRole('textbox', { name: /^The letter/ })
-    await text.evaluate((e: HTMLTextAreaElement) => { const at = e.value.indexOf('48,000'); e.focus({ preventScroll: true }); e.setSelectionRange(at, at + 2) })
-    await c.hold(0.45)
-    for (const digit of '84') { await page.keyboard.type(digit); await c.hold(0.2) }
-    await c.hold(1.7)
 
     const stage = page.locator('.orb-looks-stage')
     await c.ride(await c.place(stage, tall ? 96 : 84), 1.2)

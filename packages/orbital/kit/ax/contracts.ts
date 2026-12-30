@@ -80,11 +80,23 @@ export type Request = {
   reasons?: string[]
   /** What the person wanted changed. The agent gets it together with the no. */
   because?: string
+  /** This answer was sent earlier and nobody knows whether it arrived. Set it when a page opens again: the sheet then looks it up before it asks anything. */
+  unanswered?: 'approved' | 'declined'
   state: 'open' | 'approved' | 'declined' | 'changed' | 'expired'
 }
 
 /** Proof of what ran. Being approved is not the same as having happened, so both times are kept. */
 export type Receipt = { intent: Intent; by: 'person' | 'agent-with-approval'; approvedAt: string; completedAt: string; reference: string; fingerprint: string | null }
+
+/** A yes ends when the version it covered is no longer the one that stands there. The receipt is kept. */
+export type Ended = {
+  /** When it changed (ISO). */
+  at: string
+  /** What changed, in one short sentence. */
+  what: string
+  /** Fingerprint of what stands there now. */
+  now?: string
+}
 
 export type Memory = { id: string; text: string; from: string; keeps: 'this question' | 'this workspace'; learned: string; used: number }
 
@@ -108,6 +120,8 @@ export type Run = {
   claims: Claim[]
   requests: Request[]
   receipts: Receipt[]
+  /** Which receipts no longer count, by their reference. */
+  ended?: Record<string, Ended>
   memory: Memory[]
   check: Check | null
   draft: { title: string; versions: Version[] } | null
@@ -133,6 +147,8 @@ export type RunEvent =
   | { type: 'ask'; request: Request }
   | { type: 'decide'; id: string; decision: 'approved' | 'declined' | 'changed' | 'expired'; because?: string }
   | { type: 'receipt'; receipt: Receipt }
+  /** The version changed after this yes. Without `ended` the version that was agreed to is back. */
+  | { type: 'ended'; reference: string; ended?: Ended }
   | { type: 'check'; check: Check }
   | { type: 'state'; state: RunState; halt?: Halt }
 
@@ -164,6 +180,10 @@ export function reduce(run: Run, event: RunEvent): Run {
     case 'ask': return { ...run, state: 'needs-you', requests: put(run.requests, event.request) }
     case 'decide': return { ...run, requests: run.requests.map((r) => (r.id === event.id ? { ...r, state: event.decision, ...(event.because ? { because: event.because } : {}) } : r)) }
     case 'receipt': return { ...run, receipts: [...run.receipts, event.receipt] }
+    case 'ended': {
+      const { [event.reference]: _, ...others } = run.ended ?? {}
+      return { ...run, ended: event.ended ? { ...others, [event.reference]: event.ended } : others }
+    }
     case 'check': {
       const latest = run.draft?.versions.at(-1)?.id
       const late = (event.check.state === 'passed' || event.check.state === 'fixed') && !!latest && event.check.of !== latest
@@ -188,12 +208,28 @@ export function standing(run: Run): Standing {
   }
 }
 
+/**
+ * Reject `decide` with this when your server is sure that nothing was done. The page then asks again,
+ * and shows the message if there is one. Any other error means that nobody knows, and that is treated
+ * as a lost answer.
+ */
+export class Refused extends Error { override name = 'Refused' }
+
 /** What a runtime has to offer the interface. The scripted demo and the AI SDK adapter both do. */
 export interface Runtime {
   get(): Run
   subscribe(listener: () => void): () => void
   begin(question: string): void
-  decide(requestId: string, print: string, decision: 'approved' | 'declined', because?: string): void
+  /**
+   * Return a promise and the sheet waits for it: it resolves once your server has the answer. Reject it
+   * with `Refused` when nothing was done, and with any other error when no answer came in time. Send `requestId` along, so your server acts once for each request.
+   */
+  decide(requestId: string, print: string, decision: 'approved' | 'declined', because?: string): void | Promise<unknown>
+  /**
+   * What became of an answer that got lost, asked under the same request. It must only look, and never act.
+   * 'nothing' means your server is sure that it never arrived and never will. Reject it when that is still not known.
+   */
+  lookUp?(requestId: string, print: string): Promise<'approved' | 'declined' | 'nothing'>
   /** Puts a question that ran out to the person again, with a fresh fingerprint and a new time. */
   askAgain?(requestId: string): void
   /** Holds the work where it is. */
@@ -221,6 +257,9 @@ export async function fingerprint(value: unknown): Promise<string | null> {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(canonical(value)))
   return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('')
 }
+
+/** The short name of a version. People compare the first eight signs, and a server compares all of them. */
+export const version = (print: string) => print.slice(0, 8)
 
 export function money({ amount, currency, per }: Money, locale = 'en-IE'): string {
   const text = new Intl.NumberFormat(locale, { style: 'currency', currency }).format(amount)

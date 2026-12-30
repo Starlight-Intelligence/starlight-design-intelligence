@@ -1,15 +1,15 @@
 import parts from '../kit/parts.json'
 import { ButtonLink } from '../kit/ui/Button'
-import Approval from './docs/demos/approval'
 import Ask from './docs/demos/ask'
 import Findings from './docs/demos/findings'
 import Halted from './docs/demos/halted'
 import RunHead from './docs/demos/run-head'
 import Steps from './docs/demos/steps'
+import Why from './docs/demos/why'
 
 /** The same parts the docs run, side by side in the three looks. Nothing here is a picture, and each one says which moment it is for. */
 const BANDS = [
-  { look: 'meridian', main: 'approval', shows: [['run-head', 'While it works', RunHead], ['approval', 'Before it sends anything', Approval]] },
+  { look: 'meridian', main: 'why', shows: [['run-head', 'While it works', RunHead], ['why', 'Before it goes online', Why]] },
   { look: 'porcelain', main: 'findings', shows: [['findings', 'When it answers', Findings], ['halted', 'If the connection drops', Halted]] },
   { look: 'first-light', main: 'ask', shows: [['ask', 'When you ask', Ask], ['steps', 'What it has done so far', Steps]] },
 ] as const

@@ -4,29 +4,51 @@
 .orb-working { align-content: center; min-height: calc(100svh - 6.5rem - var(--space-section)); }
 .orb-working .orb-live { margin-top: 0; }
 
-/* The letter lies on the table. The decision stands in front of it. */
-.orb-yes { row-gap: 1.25rem; }
-.orb-seal { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: start; margin-top: clamp(2.5rem, 6vw, 5rem); }
-.orb-seal-text { display: grid; gap: 0.75rem; }
-.orb-seal-text [data-slot='field-label'] { font-size: var(--text-ui); font-weight: 520; }
-.orb-seal-text [data-slot='field-description'] { font-size: var(--text-note); color: var(--ink-faint); }
-.orb-seal-text textarea.orb-letter-body { min-height: 0; padding: clamp(1.5rem, 3.8vw, 3.5rem) clamp(1.5rem, 8vw, 8rem) clamp(1.25rem, 2.6vw, 2.25rem) clamp(1.5rem, 3.8vw, 3.5rem); background: var(--raised); font-family: var(--font-serif); font-size: clamp(1.1875rem, 1rem + 0.7vw, 1.5rem); line-height: 1.42; box-shadow: 1.1rem 2.6rem 4.5rem -2.4rem color-mix(in oklab, var(--ink) 42%, transparent); }
-.orb-seal > .orb-approval { position: relative; z-index: 1; margin: clamp(3rem, 8vw, 7rem) 0 0 clamp(-6rem, -5vw, -2rem); background: var(--raised); box-shadow: 1.6rem 3rem 5rem -2rem color-mix(in oklab, var(--ink) 55%, transparent); }
-.orb-seal-state { grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 1.5rem; min-height: 11rem; --orbit-ground: var(--raised); }
-.orb-seal-state .orb-text { margin-top: 0.35rem; }
-.orb-seal-state .orb-approval-act { grid-column: 1 / -1; }
-.orb-seal-state ins { padding-inline: 0.15em; text-decoration: none; color: var(--ink); background: color-mix(in oklab, var(--danger) 26%, transparent); }
-.orb-seal-state[data-holds] { border-color: var(--pearl); }
-.orb-seal > .orb-note { grid-column: 1 / -1; margin-top: 1.5rem; }
+/* The first screen. What this is on the left, and the approval at work on the right. On a phone the approval comes straight after the headline. */
+/* The ring may run out of the picture at the side, and never makes the page wider. */
+main:has(> .orb-first) { overflow-x: clip; }
+.orb-first { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); grid-template-rows: auto 1fr; align-items: start; gap: 1.75rem 0; width: 100%; max-width: calc(var(--measure) + 2 * var(--gutter)); min-height: calc(100svh - var(--under)); margin-inline: auto; padding: clamp(1rem, 4svh, 3rem) var(--gutter) 2rem; }
+.orb-first { position: relative; }
+.orb-first-ring { position: absolute; z-index: -1; left: 50%; bottom: -2.6rem; width: 51rem; translate: -45.6rem 0; mix-blend-mode: screen; pointer-events: none; }
+.orb-first-ring > img { width: 100%; height: auto; }
+/* It never crosses a word. Where there is no room for that, it is left out. */
+@media (width < 84rem) or (height < 54rem) { .orb-first-ring { display: none; } }
+:is([data-expression='porcelain'], [data-expression='first-light']) .orb-first-ring { display: none; }
+.orb-first > h1 { padding-inline-end: 3rem; font-size: calc(clamp(2.125rem, 1rem + 3.3vw, 4.5rem) * var(--display-scale)); }
+.orb-first-try { grid-column: 2; grid-row: 1 / 3; display: grid; gap: 0.9rem; }
+.orb-first-how { font-size: var(--text-lead); font-weight: 520; letter-spacing: -0.014em; }
+.orb-first-more { display: grid; justify-items: start; gap: 1.75rem; padding-inline-end: 4rem; }
+/* As tall as its longest step, so nothing below it moves between the steps. */
+.orb-seal { display: grid; grid-template-rows: auto 1fr; min-height: 39.5rem; }
+.orb-seal > .orb-approval { align-content: start; }
+.orb-seal > :is(.orb-approval, .orb-receipt) { border-radius: 0; }
+.orb-seal > .orb-approval { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); animation: none; }
+.orb-seal > .orb-receipt.orb-receipt { padding-inline: clamp(1.1rem, 2.2vw, 1.85rem); }
+.orb-seal > :is(.orb-seal-text, .orb-receipt) { box-shadow: 0 0 0 1px var(--line); }
+.orb-seal > .orb-receipt { border-top: 1px dashed #b9b4a7; }
+.orb-seal-text { display: grid; justify-items: start; gap: 0.7rem; padding: clamp(1rem, 1.9vw, 1.6rem) clamp(1.1rem, 2.2vw, 1.85rem); background: #f6f3ec; color: #14161b; border-radius: var(--radius-cut) var(--radius-cut) 0 0; --ink: #14161b; --edge: #7c7f86; --action: #15171c; --action-ink: #f9f8f4; --action-hover: #2b2e36; --pearl: #4fa7ab; --pearl-text: #0c6469; --danger: #a8322a; }
+.orb-seal-head { display: flex; justify-content: space-between; gap: 0.25rem 1rem; width: 100%; font-size: var(--text-note); color: #5a5d65; }
+.orb-seal-head label { color: #14161b; font-weight: 520; }
+.orb-seal-head code { color: #14161b; }
+.orb-seal-page { position: relative; width: 100%; font-family: var(--font-serif); font-size: clamp(1.3125rem, 1.1rem + 0.75vw, 1.75rem); line-height: 1.3; letter-spacing: -0.006em; white-space: pre-wrap; overflow-wrap: break-word; }
+.orb-seal-page > div { color: transparent; }
+.orb-seal-page > textarea { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; line-height: inherit; letter-spacing: inherit; white-space: inherit; overflow: hidden; resize: none; }
+.orb-seal-page > textarea:focus-visible { outline-offset: 6px; }
+.orb-seal-page mark { background: none; color: inherit; box-shadow: inset 0 -2px 0 0 var(--pearl-text); }
+.orb-seal-page ins { color: inherit; text-decoration: none; background: color-mix(in oklab, var(--danger) 26%, transparent); box-shadow: inset 0 -2px 0 0 var(--danger); }
+.orb-seal-record { margin-top: 0.9rem; }
+.orb-seal-next { margin-top: 0.9rem; font-size: var(--text-ui); }
+.orb-seal-true { margin-top: 0.8rem; }
 .orb-holds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 3rem clamp(2rem, 5vw, 5rem); margin-top: var(--space-9); }
 .orb-holds > li { display: grid; align-content: start; justify-items: start; gap: 0.6rem; }
 .orb-holds .orb-title { margin-top: 1.25rem; }
 @media (width < 56rem) {
-  .orb-seal { grid-template-columns: minmax(0, 1fr); }
-  .orb-seal > .orb-approval { margin: -3.5rem 0 0 clamp(0rem, 5vw, 2rem); }
-  /* The sheet lies over the empty foot of the letter and says the fingerprint itself, so the line for it is only read aloud here. */
-  .orb-seal-text [data-slot='field-description'] { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .orb-seal-text textarea.orb-letter-body { min-height: 19rem; padding-bottom: 5rem; }
+  .orb-first { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 0.75rem; padding-top: 0.25rem; }
+  .orb-first > h1 { padding-inline-end: 0; }
+  .orb-first-try { grid-column: 1; grid-row: auto; gap: 0.5rem; }
+  .orb-first-how { font-size: var(--text-body); }
+  .orb-seal { min-height: 0; }
+  .orb-first-more { margin-top: 1.5rem; padding-inline-end: 0; }
 }
 
 /* Three looks on one stage. The edges run at the kit's light angle, and each picture keeps its subject in the middle of its own band. */

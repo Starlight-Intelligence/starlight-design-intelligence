@@ -4,7 +4,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import './ts.mjs'
 
 // Loaded after the helper above, so these files also run on their own with a plain `node --test`.
-const { canonical, describe, emptyRun, fingerprint, openRequest, reduce, standing } = await import('../kit/ax/contracts.ts')
+const { canonical, describe, emptyRun, fingerprint, openRequest, reduce, Refused, standing } = await import('../kit/ax/contracts.ts')
 const { scripted } = await import('../kit/ax/scripted.ts')
 const { LEASE } = await import('../content/lease.ts')
 
@@ -140,4 +140,70 @@ test('an agent saying it is finished never counts as checked', () => {
   assert.equal(standing(run), 'own word')
   run = reduce(run, { type: 'state', state: 'done' })
   assert.match(describe(run), /Nobody else has checked/)
+})
+
+const travelling = async (...fates) => {
+  const acts = []
+  const r = scripted(LEASE, { pace: 0.004, travel: { takes: 500, fate: () => fates.shift() ?? 'arrives' }, onAct: (id) => acts.push(id) })
+  r.begin(LEASE.question)
+  await until(r, (x) => openRequest(x)?.print)
+  return { r, acts, asked: openRequest(r.get()) }
+}
+
+test('a lost answer is found again under the same request and is never acted on twice', async () => {
+  const { r, acts, asked } = await travelling('lost', 'lost')
+  await assert.rejects(r.decide(asked.id, asked.print, 'approved'), (e) => !(e instanceof Refused))
+  assert.equal(acts.length, 1)
+  assert.equal(r.get().receipts.length, 0)
+  assert.equal(openRequest(r.get()).id, asked.id, 'the page still waits')
+  assert.equal(await r.lookUp(asked.id, asked.print), 'approved')
+  const run = await until(r, (x) => x.state === 'done')
+  assert.equal(run.receipts.length, 1)
+  assert.deepEqual(acts, [asked.id])
+})
+
+test('even a page that sends a lost answer again gets one action', async () => {
+  const { r, acts, asked } = await travelling('lost', 'arrives')
+  await assert.rejects(r.decide(asked.id, asked.print, 'approved'))
+  await r.decide(asked.id, asked.print, 'approved')
+  await until(r, (x) => x.state === 'done')
+  assert.deepEqual(acts, [asked.id])
+})
+
+test('an answer that failed did nothing, and looking it up says so', async () => {
+  const { r, acts, asked } = await travelling('refused')
+  await assert.rejects(r.decide(asked.id, asked.print, 'approved'), Refused)
+  assert.equal(await r.lookUp(asked.id, asked.print), 'nothing')
+  assert.deepEqual(acts, [])
+  assert.equal(openRequest(r.get()).id, asked.id)
+})
+
+test('words that change while an answer is lost do not hide what was done for the old ones', async () => {
+  const { r, acts, asked } = await travelling('lost')
+  await assert.rejects(r.decide(asked.id, asked.print, 'approved'))
+  r.edit(`${r.get().draft.versions.at(-1).body}\n\nOne more line.`)
+  await until(r, (x) => openRequest(x)?.print && openRequest(x).id !== asked.id)
+  assert.equal(await r.lookUp(asked.id, asked.print), 'approved')
+  const run = r.get()
+  assert.equal(run.receipts.length, 1)
+  assert.equal(await fingerprint(run.receipts[0].intent), asked.print)
+  assert.equal(run.ended[run.receipts[0].reference].now, openRequest(run).print)
+  assert.deepEqual(acts, [asked.id])
+})
+
+test('a receipt keeps the version it was for, and ends when the text changes and not before', async () => {
+  const r = await reach()
+  const { id, print } = openRequest(r.get())
+  r.decide(id, print, 'approved')
+  const { receipts: [receipt], draft } = await until(r, (x) => x.state === 'done')
+  assert.equal(await fingerprint(receipt.intent), print, 'the version can be worked out from the receipt alone')
+  assert.notEqual(receipt.fingerprint, print, 'the fingerprint of the receipt is not the version')
+  assert.deepEqual(r.get().ended ?? {}, {})
+  const body = draft.versions.at(-1).body
+  r.edit(`${body}\n\nOne more line.`)
+  const run = await until(r, (x) => x.ended?.[receipt.reference])
+  assert.deepEqual(run.receipts, [receipt], 'the receipt itself is not touched')
+  assert.notEqual(run.ended[receipt.reference].now, print)
+  assert.ok(Date.parse(run.ended[receipt.reference].at))
+  assert.deepEqual(reduce(run, { type: 'ended', reference: receipt.reference }).ended, {})
 })

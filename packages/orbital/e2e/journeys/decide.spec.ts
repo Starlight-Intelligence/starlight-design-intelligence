@@ -63,7 +63,7 @@ test('a question that ran out can no longer be approved, and can be asked again'
   await page.goto('/docs/why/')
   await expect(page.getByRole('button', { name: 'Put it online' })).toBeVisible()
   // The time only runs once it is really asked, and then the fingerprint is there.
-  await expect(page.getByText(/^Good for this exact version, once, until .* Fingerprint [0-9a-f]{8}$/)).toBeVisible()
+  await expect(page.getByText(/^Your yes covers version [0-9a-f]{8} and nothing else\. It counts once, until .*\.$/)).toBeVisible()
   await page.clock.fastForward('31:00')
   await expect(page.getByRole('heading', { name: 'This question ran out' })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Put it online' })).toHaveCount(0)
