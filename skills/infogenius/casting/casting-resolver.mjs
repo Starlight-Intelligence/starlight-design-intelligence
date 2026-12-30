@@ -235,7 +235,9 @@ export function resolveCasting({ brief, transport = null, routing = ROUTING }) {
     if (asserted && (asserted !== res.identity_id || (res.rejected_lineages ?? []).some((l) => (l.id ?? l) === asserted))) { blocked.push({ id: e.id, reason: `identity mismatch (${res.identity_id} != ${asserted}) or lineage rejected; lineages are never substituted` }); continue; }
     const hashes = verifyReferenceHashes(res, { cacheDir: brief.cache_dir });
     const positives = res.positive_references ?? [];
-    if (e.id === 'mini-frank' && !res.fixture &&
+    // V5 host sheet pin is a SHA-256 commitment (VIS core/mini-frank.mjs isV5): sha256(hex digest).
+    // The check applies to fixture results too - a fixture flag never bypasses the V5 source requirement.
+    if (e.id === 'mini-frank' &&
         (!hashes.all_verified || positives.length !== 1 ||
          sha256(positives[0].sha256) !== 'ffbc71301d7a0aebcd6c0c07eac40d8c0fd07b0adea1345076d2e338094e91a3')) {
       blocked.push({id:e.id, reason:'Verified Mini Frank V5 source required'});
