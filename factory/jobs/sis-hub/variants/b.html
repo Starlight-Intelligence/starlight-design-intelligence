@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Starlight Intelligence · the product index</title>
+<meta name="description" content="Starlight Intelligence runs agent systems with an owner, a boundary and a bill. Select any of the thirteen products to read the job it does and the first step into it.">
+<style>
+:root{
+  --ink:#070a10;
+  --raised:#0d1118;
+  --ivory:#ede6d8;
+  --bright:#fbf6eb;
+  --muted:rgba(237,230,216,.68);
+  --rule:rgba(237,230,216,.14);
+  --rule-2:rgba(237,230,216,.28);
+  --gold:#c9a15c;
+  --serif:"Instrument Serif","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:"Instrument Sans","Segoe UI Variable Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono","Cascadia Mono",Consolas,"SF Mono",Menlo,monospace;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  background:var(--ink);
+}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--ivory);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;text-align:left}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ivory);outline-offset:3px;border-radius:2px}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.mono{
+  font-family:var(--mono);
+  font-size:11.5px;
+  letter-spacing:.07em;
+  font-variant-numeric:tabular-nums;
+  color:var(--muted);
+}
+.skip{position:absolute;left:-9999px;top:0;padding:10px 14px;background:var(--ivory);color:var(--ink);font-size:14px;z-index:9}
+.skip:focus{left:12px;top:12px}
+
+.page{
+  max-width:1240px;
+  margin:0 auto;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  padding:
+    max(18px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(28px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+@media (min-width:760px){
+  .page{
+    padding:
+      max(24px, env(safe-area-inset-top))
+      clamp(24px, 4.6vw, 56px)
+      max(40px, env(safe-area-inset-bottom))
+      clamp(24px, 4.6vw, 56px);
+  }
+}
+
+.bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--rule);
+}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:15px;text-decoration:none;color:var(--ivory)}
+.brand svg{display:block;flex:0 0 auto}
+.bar-note{text-align:right;font-size:11px}
+
+main{flex:1 1 auto}
+
+/* ---------- opening ---------- */
+
+.intro{padding-top:clamp(26px, 5vw, 46px)}
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.kicker::before{content:"";width:22px;height:1px;background:var(--rule-2)}
+h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(31px, 7.6vw, 44px);
+  line-height:1.03;
+  letter-spacing:-.018em;
+  color:var(--bright);
+  max-width:19ch;
+  text-wrap:balance;
+}
+h1 em{font-style:italic;letter-spacing:-.01em}
+.lead{
+  margin:16px 0 0;
+  max-width:42ch;
+  font-size:15.5px;
+  line-height:1.58;
+  color:var(--muted);
+}
+
+/* ---------- toolbar ---------- */
+
+.toolbar{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:16px;
+  margin-top:clamp(24px, 4vw, 36px);
+  padding:14px 0 12px;
+  border-top:1px solid var(--rule-2);
+}
+.filter{display:block;flex:1 1 auto;max-width:300px}
+.flabel{display:block;margin:0 0 6px}
+input[type="search"]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  margin:0;
+  padding:6px 0 7px;
+  border:0;
+  border-bottom:1px solid var(--rule-2);
+  border-radius:0;
+  background:transparent;
+  color:var(--bright);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.3;
+}
+input[type="search"]::-webkit-search-cancel-button{filter:invert(.8) grayscale(1)}
+input[type="search"]:focus-visible{outline:1px solid var(--ivory);outline-offset:4px;border-bottom-color:var(--ivory)}
+.count{margin:0 0 10px;color:var(--ivory);white-space:nowrap}
+
+/* ---------- the list ---------- */
+
+.list{list-style:none;margin:0;padding:0}
+.item{border-bottom:1px solid var(--rule)}
+.item.is-selected{box-shadow:inset 2px 0 0 var(--gold)}
+.item-btn{
+  display:grid;
+  grid-template-columns:2.2rem minmax(0,1fr);
+  column-gap:8px;
+  width:100%;
+  padding:12px 0 13px;
+  cursor:pointer;
+}
+.item-btn .idx{grid-column:1;grid-row:1 / span 2;padding-top:2px;font-size:11px}
+.name{grid-column:2;grid-row:1;font-size:15.5px;line-height:1.3;color:var(--ivory)}
+.clause{grid-column:2;grid-row:2;margin-top:2px;font-size:13px;line-height:1.4;color:var(--muted)}
+.item.is-selected .name{color:var(--bright)}
+.item.is-selected .idx{color:var(--gold)}
+
+/* the row's own open control, mobile only: the pane carries it on wide screens */
+@media (max-width:939px){
+  .item-btn{position:relative;padding-right:1.7rem}
+  .item-btn::before,.item-btn::after{
+    content:"";
+    position:absolute;
+    right:5px;
+    top:21px;
+    width:9px;
+    height:1px;
+    background:var(--rule-2);
+    transition:transform .2s var(--ease), background-color .2s var(--ease);
+  }
+  .item-btn::before{transform:rotate(90deg)}
+  .item-btn[aria-expanded="true"]::before{transform:rotate(0)}
+  .item-btn[aria-expanded="true"]::before,
+  .item-btn[aria-expanded="true"]::after{background:var(--gold)}
+  .item-btn[aria-expanded="true"] .name{color:var(--bright)}
+  .item-btn[aria-expanded="true"] .idx{color:var(--gold)}
+}
+
+/* inline detail, the mobile form of the inspector */
+.item-detail{padding:0 0 16px calc(2.2rem + 8px)}
+.clause-lg{
+  margin:0 0 14px;
+  font-family:var(--serif);
+  font-style:italic;
+  font-size:18px;
+  line-height:1.3;
+  letter-spacing:-.005em;
+  color:rgba(237,230,216,.82);
+}
+.dl{margin:0;font-size:10.5px;letter-spacing:.09em;color:var(--gold)}
+.step{margin:6px 0 0;font-size:14.5px;line-height:1.55;color:rgba(237,230,216,.9)}
+
+/* ---------- the inspector ---------- */
+
+.pane{display:none}
+
+.pane-inner{
+  position:relative;
+  padding:26px 24px 22px;
+  background:var(--raised);
+  border:1px solid var(--rule);
+  border-radius:16px;
+  min-height:330px;
+  display:flex;
+  flex-direction:column;
+}
+.pane-inner::before{
+  content:"";
+  position:absolute;
+  left:24px;
+  top:-1px;
+  width:44px;
+  height:1px;
+  background:var(--gold);
+}
+.pane-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin:0 0 18px;
+}
+.pane-h{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(26px, 2.4vw, 34px);
+  line-height:1.06;
+  letter-spacing:-.016em;
+  color:var(--bright);
+  text-wrap:balance;
+}
+.pane-inner .clause-lg{margin:10px 0 0;font-size:19px;max-width:34ch}
+.pane-rule{height:1px;background:var(--rule);margin:20px 0 16px}
+.pane-step{margin:0;font-size:15px;line-height:1.58;color:rgba(237,230,216,.9);max-width:44ch}
+.pane-foot{
+  margin-top:auto;
+  padding-top:22px;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.pane-foot a{
+  font-size:13px;
+  color:var(--ivory);
+  text-decoration:none;
+  border-bottom:1px solid var(--rule-2);
+  padding-bottom:2px;
+}
+.pane-empty{
+  margin:0;
+  font-family:var(--serif);
+  font-size:20px;
+  line-height:1.25;
+  color:var(--bright);
+  max-width:24ch;
+}
+.pane-empty + p{margin:10px 0 0;font-size:14px;color:var(--muted);max-width:32ch}
+
+/* ---------- empty result ---------- */
+
+.empty{padding:24px 0 28px;border-top:1px solid var(--rule)}
+.empty-h{margin:0;font-family:var(--serif);font-size:20px;line-height:1.2;color:var(--bright)}
+.empty-p{margin:8px 0 0;font-size:14.5px;color:var(--muted);max-width:44ch}
+.reset{
+  display:inline-block;
+  margin-top:12px;
+  min-height:44px;
+  padding:10px 0 8px;
+  border-bottom:1px solid var(--rule-2);
+  font-size:15px;
+  color:var(--ivory);
+  cursor:pointer;
+}
+
+/* ---------- foot ---------- */
+
+.foot{
+  margin-top:clamp(28px, 5vw, 52px);
+  padding-top:16px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  flex-wrap:wrap;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px 20px;
+}
+.foot a{font-size:13px;color:var(--ivory);text-decoration:none;border-bottom:1px solid var(--rule-2);padding-bottom:2px}
+
+/* ---------- desktop: two panes ---------- */
+
+@media (min-width:940px){
+  .split{
+    display:grid;
+    grid-template-columns:minmax(340px, 0.9fr) minmax(380px, 1fr);
+    column-gap:clamp(36px, 5.6vw, 84px);
+    align-items:start;
+  }
+  .intro{padding-top:clamp(34px, 5vw, 56px)}
+  .lead{font-size:16px;max-width:40ch}
+  .list .clause{font-size:13px}
+  .item-btn{padding:11px 0 12px}
+  .item-detail{display:none}
+  .pane{display:block;position:sticky;top:24px}
+  .pane-inner{padding:30px 30px 26px;min-height:360px}
+  .pane-inner::before{left:30px}
+}
+
+/* ---------- hover, only where hover exists ---------- */
+
+@media (hover: hover) and (pointer: fine){
+  .item-btn:hover .name{color:var(--bright)}
+  .item-btn:hover .clause{color:rgba(237,230,216,.82)}
+  .brand:hover{color:var(--bright)}
+  .foot a:hover,.pane-foot a:hover{border-bottom-color:var(--ivory)}
+  .reset:hover{border-bottom-color:var(--ivory);color:var(--bright)}
+}
+
+/* ---------- motion ---------- */
+
+@media (prefers-reduced-motion: no-preference){
+  .item-detail,
+  .pane-inner{animation:fade .2s var(--ease) both}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .intro{animation:settle .55s var(--ease) both}
+  @keyframes settle{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#list">Skip to the product list</a>
+<div class="page">
+
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Starlight Intelligence, top of page">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <path d="M24 3.5 L28.9 19.1 L44.5 24 L28.9 28.9 L24 44.5 L19.1 28.9 L3.5 24 L19.1 19.1 Z" fill="currentColor"/>
+        <circle cx="37" cy="11" r="2.7" fill="#c9a15c"/>
+      </svg>
+      <span>Starlight Intelligence</span>
+    </a>
+    <span class="mono bar-note">operator index</span>
+  </header>
+
+  <main id="top" class="split">
+
+    <section class="col-list" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="kicker mono">thirteen products</p>
+        <h1 id="page-title">Run agent systems with an owner, a boundary and a bill.</h1>
+        <p class="lead">Starlight Intelligence is the operating layer for agent work. Select any line to read what that product is for and the first step into it.</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter">
+          <label class="mono flabel" for="q">filter the index</label>
+          <input id="q" type="search" autocomplete="off" spellcheck="false" aria-describedby="count">
+        </div>
+        <p class="mono count" id="count" role="status" aria-live="polite">13 of 13</p>
+      </div>
+
+      <ol class="list" id="list">
+        <li class="item" id="line-01">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d01">
+            <span class="idx mono">01</span>
+            <span class="name">Visual Creation Loop</span>
+            <span class="clause">repeatable on-brand visual output from agents</span>
+          </button>
+          <div class="item-detail" id="d01" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">Start with one surface you already publish. The loop keeps the source, the brand rules and the output together, so the second asset begins where the first one ended.</p>
+          </div>
+        </li>
+        <li class="item" id="line-02">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d02">
+            <span class="idx mono">02</span>
+            <span class="name">Portfolio architecture audit</span>
+            <span class="clause">for an operator holding more domains and repos than they can staff</span>
+          </button>
+          <div class="item-detail" id="d02" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">List the domains and repos you hold. The audit sorts them into staffed, parked and unowned, then names what to close and what to keep.</p>
+          </div>
+        </li>
+        <li class="item" id="line-03">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d03">
+            <span class="idx mono">03</span>
+            <span class="name">Personal OS kit</span>
+            <span class="clause">one written authority across several harnesses</span>
+          </button>
+          <div class="item-detail" id="d03" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">One written authority across your harnesses: who owns the work, where memory stops, and what a handover has to carry.</p>
+          </div>
+        </li>
+        <li class="item" id="line-04">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d04">
+            <span class="idx mono">04</span>
+            <span class="name">Starlight Academy Operator Lab</span>
+            <span class="clause">reviewed proof of judgement, not a certificate</span>
+          </button>
+          <div class="item-detail" id="d04" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">Bring a decision you have already made. What comes back is a reviewed argument with its evidence attached.</p>
+          </div>
+        </li>
+        <li class="item" id="line-05">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d05">
+            <span class="idx mono">05</span>
+            <span class="name">Build sheet packs</span>
+            <span class="clause">before spending four figures on an AI-native stack</span>
+          </button>
+          <div class="item-detail" id="d05" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">Read the sheet for the stack you are considering before the invoice arrives, so the four-figure decision has a parts list.</p>
+          </div>
+        </li>
+        <li class="item" id="line-06">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d06">
+            <span class="idx mono">06</span>
+            <span class="name">Skills that ship with their evals</span>
+            <span class="clause">for someone burned by a skill with no tests</span>
+          </button>
+          <div class="item-detail" id="d06" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">Every skill arrives with the test that fails when the skill is wrong. Run the test before you install it.</p>
+          </div>
+        </li>
+        <li class="item" id="line-07">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d07">
+            <span class="idx mono">07</span>
+            <span class="name">Starlight Human Roster</span>
+            <span class="clause">event ops that need the right humans, not more tools</span>
+          </button>
+          <div class="item-detail" id="d07" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">Name the event and the roles it needs. The roster matches people to roles instead of tools to problems.</p>
+          </div>
+        </li>
+        <li class="item" id="line-08">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d08">
+            <span class="idx mono">08</span>
+            <span class="name">Starlight Knowledge Tree Pro &amp; Swarm Canon</span>
+            <span class="clause">for architects and swarm engineers</span>
+          </button>
+          <div class="item-detail" id="d08" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">The tree and the canon behind a swarm: what the system knows, who may cite it, and how a new agent joins.</p>
+          </div>
+        </li>
+        <li class="item" id="line-09">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d09">
+            <span class="idx mono">09</span>
+            <span class="name">Starlight Kernel</span>
+            <span class="clause">for a team already running two or more coding agents</span>
+          </button>
+          <div class="item-detail" id="d09" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">Write the boundary once: which agent may touch which files, what runs in parallel, and who signs the merge.</p>
+          </div>
+        </li>
+        <li class="item" id="line-10">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d10">
+            <span class="idx mono">10</span>
+            <span class="name">Starlight MCP Catalog</span>
+            <span class="clause">the canonical list, for a developer or their agent</span>
+          </button>
+          <div class="item-detail" id="d10" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">One list of servers with their owner and version, readable by a developer and by the agent that needs the tool.</p>
+          </div>
+        </li>
+        <li class="item" id="line-11">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d11">
+            <span class="idx mono">11</span>
+            <span class="name">Multi-Agent Ops Playbook &amp; Kit</span>
+            <span class="clause">running two or more agents without collisions</span>
+          </button>
+          <div class="item-detail" id="d11" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">The collisions named in advance: shared files, duplicated tasks, and the handover that keeps two agents from overwriting each other.</p>
+          </div>
+        </li>
+        <li class="item" id="line-12">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d12">
+            <span class="idx mono">12</span>
+            <span class="name">Starlight Managed Agent Teams</span>
+            <span class="clause">an agent team run for you</span>
+          </button>
+          <div class="item-detail" id="d12" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">An agent team run for you, with a named operator, a stated scope, and a handover you can read at the end.</p>
+          </div>
+        </li>
+        <li class="item" id="line-13">
+          <button class="item-btn" type="button" aria-expanded="false" aria-controls="d13">
+            <span class="idx mono">13</span>
+            <span class="name">TokenPass</span>
+            <span class="clause">per-request model calls without a subscription</span>
+          </button>
+          <div class="item-detail" id="d13" hidden>
+            <p class="dl mono">next step</p>
+            <p class="step">Pay for the call instead of the seat. Per-request model calls with the spend visible before the request goes out.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="empty" id="empty" hidden>
+        <p class="empty-h">Nothing in the index matches that.</p>
+        <p class="empty-p">The filter reads the product names and the clause under each one.</p>
+        <button class="reset" id="reset" type="button">Show all thirteen</button>
+      </div>
+    </section>
+
+    <aside class="col-pane">
+      <div class="pane" aria-label="Selected product">
+        <div class="pane-inner" id="pane" aria-live="polite">
+          <div class="pane-top">
+            <p class="mono" id="pane-count">line 01 of 13</p>
+            <p class="mono">selected</p>
+          </div>
+          <h2 class="pane-h" id="pane-name">Visual Creation Loop</h2>
+          <p class="clause-lg" id="pane-clause">repeatable on-brand visual output from agents</p>
+          <div class="pane-rule" aria-hidden="true"></div>
+          <p class="mono dl">next step</p>
+          <p class="pane-step" id="pane-step">Start with one surface you already publish. The loop keeps the source, the brand rules and the output together, so the second asset begins where the first one ended.</p>
+          <div class="pane-foot">
+            <span class="mono">starlight intelligence</span>
+            <a href="https://starlightintelligence.ai/">starlightintelligence.ai</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <footer class="foot">
+    <p class="mono">starlight intelligence</p>
+    <a href="https://starlightintelligence.ai/">starlightintelligence.ai</a>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var wide = window.matchMedia("(min-width: 940px)");
+  var list = document.getElementById("list");
+  var input = document.getElementById("q");
+  var count = document.getElementById("count");
+  var empty = document.getElementById("empty");
+  var reset = document.getElementById("reset");
+  var pane = document.getElementById("pane");
+
+  var items = Array.prototype.map.call(list.querySelectorAll(".item"), function (li) {
+    var btn = li.querySelector(".item-btn");
+    return {
+      li: li,
+      btn: btn,
+      detail: li.querySelector(".item-detail"),
+      idx: btn.querySelector(".idx").textContent,
+      name: btn.querySelector(".name").textContent,
+      clause: btn.querySelector(".clause").textContent,
+      step: li.querySelector(".step").textContent,
+      text: (btn.querySelector(".name").textContent + " " +
+             btn.querySelector(".clause").textContent).toLowerCase()
+    };
+  });
+
+  var selected = wide.matches ? 0 : -1;
+
+  function paint(rowHtml) {
+    pane.innerHTML = rowHtml;
+  }
+
+  function showProduct(it) {
+    if (!it) {
+      paint(
+        '<p class="pane-empty">No line in the index matches that filter.</p>' +
+        '<p>Clear the filter to read all thirteen products and what each one is for.</p>'
+      );
+      return;
+    }
+    paint(
+      '<div class="pane-top"><p class="mono">line ' + it.idx + ' of 13</p>' +
+      '<p class="mono">selected</p></div>' +
+      '<h2 class="pane-h">' + escapeHtml(it.name) + '</h2>' +
+      '<p class="clause-lg">' + escapeHtml(it.clause) + '</p>' +
+      '<div class="pane-rule" aria-hidden="true"></div>' +
+      '<p class="mono dl">next step</p>' +
+      '<p class="pane-step">' + escapeHtml(it.step) + '</p>' +
+      '<div class="pane-foot"><span class="mono">starlight intelligence</span>' +
+      '<a href="https://starlightintelligence.ai/">starlightintelligence.ai</a></div>'
+    );
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function mark(index) {
+    items.forEach(function (it, i) {
+      var on = i === index;
+      it.li.classList.toggle("is-selected", on);
+      if (wide.matches) {
+        it.btn.removeAttribute("aria-expanded");
+        it.btn.removeAttribute("aria-controls");
+        it.btn.setAttribute("aria-current", on ? "true" : "false");
+      } else {
+        it.btn.removeAttribute("aria-current");
+        it.btn.setAttribute("aria-expanded", on && !it.detail.hidden ? "true" : "false");
+        it.btn.setAttribute("aria-controls", "d" + it.idx);
+      }
+    });
+  }
+
+  function select(index, opts) {
+    var options = opts || {};
+    if (index < 0 || index >= items.length) return;
+    selected = index;
+    var it = items[index];
+
+    if (!wide.matches) {
+      items.forEach(function (other) {
+        if (other !== it) {
+          other.detail.hidden = true;
+          other.btn.setAttribute("aria-expanded", "false");
+        }
+      });
+      it.detail.hidden = false;
+      it.btn.setAttribute("aria-expanded", "true");
+    }
+
+    mark(index);
+    if (wide.matches) showProduct(it);
+
+    if (options.hash !== false && wide.matches) {
+      if (window.history && window.history.replaceState) {
+        try { window.history.replaceState(null, "", "#" + it.li.id); } catch (e) { /* file:// can refuse the write */ }
+      }
+    }
+  }
+
+  function visibleIndexes() {
+    var out = [];
+    items.forEach(function (it, i) {
+      if (!it.li.hidden) out.push(i);
+    });
+    return out;
+  }
+
+  function applyFilter() {
+    var q = input.value.trim().toLowerCase();
+    items.forEach(function (it) {
+      it.li.hidden = !!q && it.text.indexOf(q) === -1;
+    });
+    var shown = visibleIndexes();
+    count.textContent = shown.length + " of 13";
+    empty.hidden = shown.length > 0;
+
+    if (wide.matches) {
+      if (!shown.length) {
+        showProduct(null);
+      } else if (shown.indexOf(selected) === -1) {
+        select(shown[0]);
+      }
+    }
+  }
+
+  items.forEach(function (it, i) {
+    it.btn.addEventListener("click", function () {
+      var alreadyOpen = i === selected && !wide.matches && !it.detail.hidden;
+      if (alreadyOpen) {
+        it.detail.hidden = true;
+        it.btn.setAttribute("aria-expanded", "false");
+      } else {
+        select(i);
+      }
+    });
+  });
+
+  list.addEventListener("keydown", function (e) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
+    var shown = visibleIndexes();
+    if (!shown.length) return;
+    var current = shown.indexOf(selected);
+    var next = current;
+    if (e.key === "ArrowDown") next = Math.min(shown.length - 1, current + 1);
+    if (e.key === "ArrowUp") next = Math.max(0, current - 1);
+    if (e.key === "Home") next = 0;
+    if (e.key === "End") next = shown.length - 1;
+    e.preventDefault();
+    var target = items[shown[next]];
+    target.btn.focus();
+    if (wide.matches) select(shown[next]);
+    else mark(shown[next]);
+  });
+
+  input.addEventListener("input", applyFilter);
+  reset.addEventListener("click", function () {
+    input.value = "";
+    applyFilter();
+    input.focus();
+  });
+
+  var onModeChange = function () {
+    if (wide.matches) {
+      items.forEach(function (it) { it.detail.hidden = true; });
+      if (selected < 0) selected = 0;
+      select(selected, { hash: false });
+    } else {
+      items.forEach(function (it) {
+        it.btn.removeAttribute("aria-current");
+        it.btn.setAttribute("aria-controls", "d" + it.idx);
+      });
+      mark(selected);
+    }
+  };
+  if (wide.addEventListener) wide.addEventListener("change", onModeChange);
+  else if (wide.addListener) wide.addListener(onModeChange);
+
+  var fromHash = null;
+  if (window.location.hash) {
+    items.forEach(function (it, i) {
+      if ("#" + it.li.id === window.location.hash) fromHash = i;
+    });
+  }
+
+  applyFilter();
+  if (fromHash !== null && !items[fromHash].li.hidden) {
+    select(fromHash, { hash: false });
+    if (wide.matches) items[fromHash].btn.focus({ preventScroll: true });
+  } else if (wide.matches) {
+    select(0, { hash: false });
+  }
+})();
+</script>
+</body>
+</html>

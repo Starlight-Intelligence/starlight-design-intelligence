@@ -1,0 +1,78 @@
+{
+  "generatedAt": "2026-12-19T12:53:57.644Z",
+  "captures": [
+    {
+      "variant": "a",
+      "width": 390,
+      "height": 844,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/a-390.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "variant": "a",
+      "width": 768,
+      "height": 1024,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/a-768.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "variant": "a",
+      "width": 1440,
+      "height": 900,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/a-1440.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "variant": "b",
+      "width": 390,
+      "height": 844,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/b-390.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "variant": "b",
+      "width": 768,
+      "height": 1024,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/b-768.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "variant": "b",
+      "width": 1440,
+      "height": 900,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/b-1440.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "variant": "c",
+      "width": 390,
+      "height": 844,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/c-390.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "variant": "c",
+      "width": 768,
+      "height": 1024,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/c-768.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    },
+    {
+      "variant": "c",
+      "width": 1440,
+      "height": 900,
+      "path": "C:/Users/frank/AppData/Local/Temp/opencode/design-factory-view/factory/jobs/gencreator-hero/captures/c-1440.png",
+      "consoleErrors": 0,
+      "failedRequests": 0
+    }
+  ],
+  "runtimeErrors": []
+}

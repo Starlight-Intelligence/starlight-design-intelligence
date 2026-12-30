@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GenCreator · make an edition from three of your own lines</title>
+<meta name="description" content="A working surface: type three lines of your own, cut them into an edition, read every line against its source, sign it and keep the file.">
+<style>
+:root{
+  --paper:#fbf9f5;
+  --ink:#221f1b;
+  --ink-2:#6b635a;
+  --ink-3:#746b61;
+  --rule:rgba(34,31,27,.13);
+  --rule-2:rgba(34,31,27,.30);
+  --wash:rgba(34,31,27,.035);
+  --red:#c8322a;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  --sans:"Instrument Sans","Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  background:var(--paper);
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button,a{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--red);outline-offset:2px}
+
+.mono{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.06em;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.visually-hidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+.app{
+  max-width:1180px;
+  margin:0 auto;
+  padding:
+    max(14px, env(safe-area-inset-top))
+    max(18px, env(safe-area-inset-right))
+    max(52px, env(safe-area-inset-bottom))
+    max(18px, env(safe-area-inset-left));
+}
+
+/* ---- toolbar ---- */
+
+.bar{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+}
+.brand{font-size:15px;font-weight:500;letter-spacing:.005em}
+.bar-right{display:flex;align-items:baseline;gap:14px}
+
+/* ---- head ---- */
+
+.head{padding:26px 0 22px}
+h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(26px,7vw,44px);
+  line-height:1.08;
+  letter-spacing:-.016em;
+  max-width:24ch;
+}
+.sub{
+  margin:11px 0 0;
+  font-size:14.5px;
+  line-height:1.5;
+  color:var(--ink-2);
+  max-width:46ch;
+}
+
+/* ---- surface ---- */
+
+.surface{
+  border-top:1px solid var(--rule-2);
+  border-bottom:1px solid var(--rule-2);
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+}
+.pane{padding:18px 0 22px}
+.pane + .pane{
+  border-top:1px solid var(--rule-2);
+  padding-top:20px;
+}
+.pane-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  margin-bottom:6px;
+}
+h2{
+  margin:0;
+  font-size:12.5px;
+  font-weight:500;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+}
+.pane-hint{font-size:11.5px;color:var(--ink-3)}
+
+/* ---- source fields ---- */
+
+.fields{
+  list-style:none;
+  margin:0 0 18px;
+  padding:0;
+}
+.fields li{
+  display:grid;
+  grid-template-columns:28px minmax(0,1fr);
+  align-items:start;
+  border-bottom:1px solid var(--rule);
+  transition:background-color .15s ease, box-shadow .15s ease;
+}
+.fields li:focus-within{
+  background:var(--wash);
+  box-shadow:inset 0 -1px 0 var(--ink);
+}
+.fields .num{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.06em;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+  padding-top:19px;
+}
+.fields label{display:block;cursor:text}
+.fields textarea{
+  display:block;
+  width:100%;
+  min-height:52px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:17px;
+  line-height:1.45;
+  padding:13px 4px 13px 0;
+  appearance:none;
+  resize:none;
+  overflow:hidden;
+}
+.fields textarea::placeholder{color:var(--ink-3)}
+.fields textarea:focus{outline:none}
+
+/* ---- one parameter ---- */
+
+.param{
+  border:0;
+  margin:0;
+  padding:0;
+  display:grid;
+  gap:9px;
+}
+.param legend{
+  padding:0;
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+}
+.seg{
+  display:flex;
+  border:1px solid var(--rule-2);
+  border-radius:2px;
+  overflow:hidden;
+  width:100%;
+}
+.seg button{
+  flex:1 1 0;
+  min-height:42px;
+  padding:0 10px;
+  border:0;
+  background:transparent;
+  font-size:15px;
+  letter-spacing:.005em;
+  cursor:pointer;
+  transition:background-color .15s ease, color .15s ease;
+}
+.seg button + button{border-left:1px solid var(--rule-2)}
+.seg button[aria-pressed="true"]{
+  background:var(--ink);
+  color:var(--paper);
+}
+.param-note{
+  margin:0;
+  font-size:11.5px;
+  line-height:1.45;
+  color:var(--ink-3);
+}
+
+/* ---- edition output ---- */
+
+.out-lines{
+  list-style:none;
+  margin:4px 0 0;
+  padding:0;
+}
+.out-lines li{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:12px;
+  align-items:baseline;
+  padding:12px 0;
+  border-bottom:1px solid var(--rule);
+}
+.out-lines p{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(17px,4.4vw,20px);
+  line-height:1.3;
+  letter-spacing:-.004em;
+  overflow-wrap:anywhere;
+}
+.out-lines li.is-lead p{
+  font-size:clamp(23px,6.2vw,30px);
+  line-height:1.16;
+  letter-spacing:-.014em;
+}
+.out-lines .src{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.06em;
+  color:var(--ink-3);
+  white-space:nowrap;
+}
+.empty{
+  padding:22px 0;
+  border-bottom:1px solid var(--rule);
+}
+.empty p{margin:0}
+.empty .empty-lead{
+  font-family:var(--serif);
+  font-size:20px;
+  line-height:1.25;
+  color:var(--ink-2);
+  letter-spacing:-.008em;
+}
+.empty .empty-note{
+  margin-top:6px;
+  font-size:13px;
+  color:var(--ink-3);
+}
+.out-foot{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  padding-top:11px;
+}
+.state{
+  font-size:12.5px;
+  letter-spacing:.015em;
+  color:var(--ink-2);
+}
+.state.is-signed{color:var(--red)}
+.state.is-signed::before{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;
+  margin-right:7px;
+  vertical-align:1px;
+  border-radius:50%;
+  background:var(--red);
+}
+
+/* ---- decision row ---- */
+
+.decision{
+  margin-top:22px;
+  padding-top:20px;
+  border-top:1px solid var(--rule-2);
+  display:grid;
+  gap:16px;
+}
+.credit{
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr);
+  align-items:center;
+  border-bottom:1px solid var(--rule);
+}
+.credit label{
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+  cursor:text;
+}
+.credit input{
+  width:100%;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  padding:11px 0;
+  appearance:none;
+}
+.credit input::placeholder{color:var(--ink-3)}
+.credit:focus-within{box-shadow:inset 0 -1px 0 var(--ink);background:var(--wash)}
+.credit input:focus{outline:none}
+.check{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:6px 0;
+  font-size:15px;
+  line-height:1.4;
+  cursor:pointer;
+}
+.check input{
+  flex:0 0 auto;
+  width:19px;
+  height:19px;
+  margin:2px 0 0;
+  accent-color:#221f1b;
+}
+.action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:0 20px;
+  border:1px solid var(--ink);
+  border-radius:2px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:.005em;
+  cursor:pointer;
+  transition:background-color .18s ease, color .18s ease, opacity .18s ease;
+}
+.action[disabled]{opacity:.3;cursor:not-allowed}
+.keep-note{
+  margin:0;
+  font-size:11.5px;
+  line-height:1.45;
+  color:var(--ink-3);
+}
+.link-quiet{
+  justify-self:start;
+  margin-top:2px;
+  padding:10px 0 8px;
+  border:0;
+  border-bottom:1px solid var(--rule-2);
+  border-radius:0;
+  background:none;
+  font-size:14px;
+  letter-spacing:.01em;
+  color:var(--ink-2);
+  cursor:pointer;
+  transition:color .16s ease, border-color .16s ease;
+}
+
+.foot{
+  margin-top:34px;
+  padding-top:16px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+}
+.foot p{
+  margin:0;
+  font-size:12px;
+  color:var(--ink-3);
+  max-width:52ch;
+  line-height:1.55;
+}
+
+/* ---- desktop ---- */
+
+@media (min-width:860px){
+  .app{padding-left:max(32px, env(safe-area-inset-left));padding-right:max(32px, env(safe-area-inset-right))}
+  .head{padding:48px 0 34px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr);column-gap:64px;align-items:end}
+  h1{font-size:clamp(38px,3.6vw,52px);max-width:22ch}
+  .sub{margin-top:0;max-width:34ch;font-size:15.5px}
+  .surface{grid-template-columns:minmax(0,0.92fr) minmax(0,1fr)}
+  .pane{padding:24px 0 26px}
+  .pane + .pane{
+    border-top:0;
+    border-left:1px solid var(--rule-2);
+    padding-left:34px;
+    padding-top:24px;
+  }
+  .pane--source{padding-right:34px}
+  .seg{width:fit-content}
+  .seg button{flex:0 0 auto;padding:0 20px}
+  .decision{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:32px;
+    align-items:start;
+  }
+  .credit{grid-template-columns:72px minmax(0,1fr);grid-column:1;grid-row:1}
+  .decision .check{grid-column:2;grid-row:1}
+  .decision .action{grid-column:1;grid-row:2;justify-self:start}
+  .keep-note{grid-column:2;grid-row:2;align-self:center;max-width:none;font-size:12px}
+  .decision .link-quiet{grid-column:1 / -1;grid-row:3}
+  .foot{flex-direction:row;align-items:baseline;justify-content:space-between}
+}
+
+/* ---- hover, only where hover exists ---- */
+
+@media (hover: hover) and (pointer: fine){
+  .action:hover:not([disabled]){background:transparent;color:var(--ink)}
+  .seg button:hover:not([aria-pressed="true"]){background:var(--wash)}
+  .fields li:hover{background:var(--wash)}
+  .credit:hover{background:var(--wash)}
+  .link-quiet:hover{color:var(--ink);border-bottom-color:var(--ink)}
+}
+
+/* ---- motion ---- */
+
+@media (prefers-reduced-motion: no-preference){
+  .out-lines li{
+    animation:settle .32s cubic-bezier(.2,.75,.2,1) both;
+  }
+}
+@keyframes settle{
+  from{opacity:.35;transform:translateY(3px)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="bar">
+    <span class="brand">GenCreator</span>
+    <div class="bar-right">
+      <span class="mono">draft 001</span>
+      <span class="mono">runs in this tab</span>
+    </div>
+  </header>
+
+  <div class="head">
+    <h1>Your three lines, made into an edition.</h1>
+    <p class="sub">Type over the sample. The edition keeps your words and prints the number of the line each one came from.</p>
+  </div>
+
+  <div class="surface">
+
+    <section class="pane pane--source" aria-labelledby="sourceHead">
+      <div class="pane-head">
+        <h2 id="sourceHead">Source</h2>
+        <span class="mono" id="count">3 lines</span>
+      </div>
+
+      <ol class="fields">
+        <li>
+          <span class="num" id="n1" aria-hidden="true">1</span>
+          <label for="s1"><span class="visually-hidden">Source line 1</span>
+            <textarea id="s1" rows="1" autocomplete="off" spellcheck="true"
+              placeholder="One line of yours">I stopped making things for the feed and started making them for the folder.</textarea>
+          </label>
+        </li>
+        <li>
+          <span class="num" id="n2" aria-hidden="true">2</span>
+          <label for="s2"><span class="visually-hidden">Source line 2</span>
+            <textarea id="s2" rows="1" autocomplete="off" spellcheck="true"
+              placeholder="A second line">Every draft now has a place it came from, so I can point at the line and say why it is there.</textarea>
+          </label>
+        </li>
+        <li>
+          <span class="num" id="n3" aria-hidden="true">3</span>
+          <label for="s3"><span class="visually-hidden">Source line 3</span>
+            <textarea id="s3" rows="1" autocomplete="off" spellcheck="true"
+              placeholder="A third line">The work got slower for two days and faster for the rest of the month.</textarea>
+          </label>
+        </li>
+      </ol>
+
+      <fieldset class="param">
+        <legend>Line treatment</legend>
+        <div class="seg" role="group" aria-label="Line treatment">
+          <button type="button" data-treat="whole" aria-pressed="true">Whole line</button>
+          <button type="button" data-treat="clause" aria-pressed="false">First clause</button>
+        </div>
+        <p class="param-note" id="treatNote">Each line is printed as you wrote it.</p>
+      </fieldset>
+    </section>
+
+    <section class="pane pane--edition" aria-labelledby="editionHead">
+      <div class="pane-head">
+        <h2 id="editionHead">Edition</h2>
+        <span class="mono">edition 001</span>
+      </div>
+
+      <div id="output">
+        <ol class="out-lines" id="outLines">
+          <li data-row="1"><p></p><span class="src">src 1</span></li>
+          <li data-row="2"><p></p><span class="src">src 2</span></li>
+          <li data-row="3"><p></p><span class="src">src 3</span></li>
+        </ol>
+        <div class="empty" id="emptyState" hidden>
+          <p class="empty-lead">Nothing to compose yet.</p>
+          <p class="empty-note">Write one line in the source above and it becomes the opening line here.</p>
+        </div>
+      </div>
+
+      <div class="out-foot">
+        <span class="state" id="state" role="status" aria-live="polite">draft, unsigned</span>
+        <span class="mono" id="outMeta">source 1–3</span>
+      </div>
+
+      <div class="decision">
+        <div class="credit">
+          <label for="author">Author</label>
+          <input id="author" type="text" autocomplete="name" placeholder="Name on the edition">
+        </div>
+
+        <label class="check" for="read">
+          <input type="checkbox" id="read">
+          <span>I read each line against the source.</span>
+        </label>
+
+        <button class="action" id="keep" type="button" disabled>Download the edition (.md)</button>
+
+        <p class="keep-note" id="keepNote">Signing is a record on this page. Nothing is uploaded, and nothing publishes.</p>
+
+        <button class="link-quiet" id="reset" type="button">Start over with the sample</button>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <p>This page makes one edition and keeps nothing once the tab closes. The file you download is the record: the lines, the source they came from, and the day you signed.</p>
+    <span class="mono">gencreator</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var inputs = [
+    document.getElementById("s1"),
+    document.getElementById("s2"),
+    document.getElementById("s3")
+  ];
+  var nums = [
+    document.getElementById("n1"),
+    document.getElementById("n2"),
+    document.getElementById("n3")
+  ];
+  var segButtons = Array.prototype.slice.call(document.querySelectorAll(".seg button"));
+  var treatNote = document.getElementById("treatNote");
+  var countEl = document.getElementById("count");
+  var outLines = document.getElementById("outLines");
+  var rowEls = Array.prototype.slice.call(outLines.children);
+  var emptyEl = document.getElementById("emptyState");
+  var stateEl = document.getElementById("state");
+  var outMeta = document.getElementById("outMeta");
+  var authorEl = document.getElementById("author");
+  var readEl = document.getElementById("read");
+  var keepBtn = document.getElementById("keep");
+  var keepNote = document.getElementById("keepNote");
+
+  var treatment = "whole";
+  var signed = false;
+  var signedOn = null;
+  var SAMPLE = inputs.map(function (el) { return el.value; });
+
+  function clauseOf(text) {
+    var clean = text.replace(/\s+/g, " ").trim();
+    var parts = clean.split(/\s*[,;:—–]\s*|\s+(?:and|but|then|because|so)\s+/i);
+    var first = (parts[0] || clean).replace(/[.,;:—–\s]+$/, "").trim();
+    if (first.split(/\s+/).length < 3) first = clean.replace(/[.\s]+$/, "");
+    return first;
+  }
+
+  function today() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function rows() {
+    return inputs.map(function (input, i) {
+      var raw = input.value.replace(/\s+/g, " ").trim();
+      if (!raw) return null;
+      var text = treatment === "clause" ? clauseOf(raw) : raw;
+      return { text: text, index: i + 1 };
+    }).filter(Boolean);
+  }
+
+  function renderLines(list) {
+    var live = {};
+    list.forEach(function (row) { live[row.index] = row.text; });
+
+    rowEls.forEach(function (li, i) {
+      var index = i + 1;
+      var text = live[index];
+      li.hidden = !text;
+      li.querySelector("p").textContent = text || "";
+      if (text) li.style.animationDelay = (i * 40) + "ms";
+    });
+
+    // The first filled line carries the edition, whichever it is.
+    var firstShown = false;
+    rowEls.forEach(function (li) {
+      var isLead = !firstShown && !li.hidden;
+      li.classList.toggle("is-lead", isLead);
+      if (isLead) firstShown = true;
+    });
+
+    outLines.hidden = list.length === 0;
+    emptyEl.hidden = list.length > 0;
+  }
+
+  function resetSignature() {
+    if (!signed) return;
+    signed = false;
+    signedOn = null;
+    readEl.checked = false;
+    stateEl.classList.remove("is-signed");
+  }
+
+  function compose() {
+    var list = rows();
+    resetSignature();
+
+    countEl.textContent = list.length + (list.length === 1 ? " line" : " lines");
+
+    renderLines(list);
+
+    outMeta.textContent = list.length
+      ? "source " + list.map(function (r) { return r.index; }).join(", ")
+      : "source empty";
+
+    stateEl.textContent = "draft, unsigned";
+    keepBtn.disabled = true;
+    authorEl.placeholder = "Name on the edition";
+    keepNote.textContent = "Signing is a record on this page. Nothing is uploaded, and nothing publishes.";
+  }
+
+  function editionFile() {
+    var list = rows();
+    var author = authorEl.value.replace(/\s+/g, " ").trim();
+    var out = ["edition 001"];
+    out.push(signed && signedOn ? "signed " + signedOn : "draft, unsigned");
+    out.push("treatment: " + (treatment === "clause" ? "first clause" : "whole line"));
+    out.push("author: " + (author || "unsigned"));
+    out.push("");
+    list.forEach(function (row) { out.push(row.text); });
+    out.push("");
+    out.push("source");
+    inputs.forEach(function (input, i) {
+      var raw = input.value.replace(/\s+/g, " ").trim();
+      if (raw) out.push((i + 1) + ". " + raw);
+    });
+    out.push("");
+    out.push("Nothing publishes until you sign.");
+    return out.join("\n");
+  }
+
+  function sign() {
+    var list = rows();
+    if (!list.length || !readEl.checked) return;
+    signed = true;
+    signedOn = today();
+    stateEl.textContent = "signed " + signedOn;
+    stateEl.classList.add("is-signed");
+    var author = authorEl.value.replace(/\s+/g, " ").trim();
+    outMeta.textContent = author ? "author " + author : "source only";
+    keepNote.textContent = "The file carries the lines, the source and the signature line. Nothing was uploaded.";
+  }
+
+  function download() {
+    if (!signed) return;
+    var blob = new Blob([editionFile()], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "edition-001.md";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function autosize(el) {
+    el.style.height = "auto";
+    el.style.height = Math.max(52, el.scrollHeight) + "px";
+  }
+
+  inputs.forEach(function (input, i) {
+    input.addEventListener("input", function () {
+      nums[i].style.color = input.value.trim() ? "var(--ink-2)" : "var(--ink-3)";
+      autosize(input);
+      compose();
+    });
+  });
+
+  segButtons.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      treatment = btn.getAttribute("data-treat");
+      segButtons.forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      treatNote.textContent = treatment === "clause"
+        ? "Each line is cut at its first clause. No word is added."
+        : "Each line is printed as you wrote it.";
+      compose();
+    });
+  });
+
+  readEl.addEventListener("change", function () {
+    var hasLines = rows().length > 0;
+    if (!readEl.checked) signed = false;
+    if (readEl.checked && hasLines) sign();
+    keepBtn.disabled = !(signed && readEl.checked);
+    if (!readEl.checked) {
+      stateEl.textContent = "draft, unsigned";
+      stateEl.classList.remove("is-signed");
+    }
+  });
+
+  authorEl.addEventListener("input", function () {
+    if (signed) {
+      resetSignature();
+      stateEl.textContent = "draft, unsigned";
+      keepBtn.disabled = true;
+      outMeta.textContent = "source " + rows().map(function (r) { return r.index; }).join(", ");
+    }
+  });
+
+  keepBtn.addEventListener("click", download);
+
+  function resetAll() {
+    inputs.forEach(function (input, i) {
+      input.value = SAMPLE[i];
+      nums[i].style.color = "var(--ink-2)";
+      autosize(input);
+    });
+    authorEl.value = "";
+    readEl.checked = false;
+    signed = false;
+    signedOn = null;
+    stateEl.classList.remove("is-signed");
+    keepNote.textContent = "Signing is a record on this page. Nothing is uploaded, and nothing publishes.";
+    compose();
+    inputs[0].focus();
+  }
+
+  document.getElementById("reset").addEventListener("click", resetAll);
+
+  inputs.forEach(function (input, i) {
+    nums[i].style.color = input.value.trim() ? "var(--ink-2)" : "var(--ink-3)";
+    autosize(input);
+  });
+  compose();
+})();
+</script>
+</body>
+</html>

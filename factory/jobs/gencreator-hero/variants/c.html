@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GenCreator · source, draft, review, signed edition</title>
+<meta name="description" content="Three steps from a page you wrote to an edition you signed: choose the source, read the draft it became, decide on every line, then keep the file.">
+<style>
+:root{
+  --paper:#fbf9f5;
+  --ink:#221f1b;
+  --ink-2:#6b635a;
+  --ink-3:#746b61;
+  --rule:rgba(34,31,27,.13);
+  --rule-2:rgba(34,31,27,.30);
+  --wash:rgba(34,31,27,.04);
+  --red:#c8322a;
+  --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  --sans:"Instrument Sans","Segoe UI Variable Text","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular","SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --ease:cubic-bezier(.2,.75,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none !important}
+html{
+  -webkit-text-size-adjust:100%;
+  -webkit-tap-highlight-color:transparent;
+  background:var(--paper);
+}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+button,a{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+button{font:inherit;color:inherit}
+:focus-visible{outline:1.5px solid var(--red);outline-offset:2px}
+
+.mono{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.06em;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.visually-hidden{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+
+.page{
+  max-width:1040px;
+  margin:0 auto;
+  padding:
+    max(14px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(56px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
+}
+
+/* ---- bar ---- */
+
+.bar{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:16px;
+  padding-bottom:10px;
+}
+.brand{font-size:15px;font-weight:500;letter-spacing:.005em}
+
+/* ---- the rail ---- */
+
+.rail{
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  border-top:1px solid var(--rule-2);
+  margin:0 0 24px;
+  padding:0;
+  list-style:none;
+}
+.rail li{
+  padding:9px 0 0;
+  border-top:2px solid transparent;
+  margin-top:-1px;
+  transition:border-color .25s var(--ease), color .25s var(--ease);
+}
+.rail li > span{display:block}
+.rail .num{
+  font-family:var(--mono);
+  font-size:10.5px;
+  letter-spacing:.06em;
+  color:var(--ink-3);
+  font-variant-numeric:tabular-nums;
+}
+.rail .name{
+  font-size:12.5px;
+  letter-spacing:.015em;
+  color:var(--ink-3);
+  padding-right:8px;
+}
+.rail li[data-state="current"]{border-top-color:var(--ink)}
+.rail li[data-state="current"] .name{color:var(--ink)}
+.rail li[data-state="current"] .num{color:var(--ink-2)}
+.rail li[data-state="done"]{border-top-color:var(--rule-2)}
+.rail li[data-state="done"] .name{color:var(--ink-2)}
+.rail li[data-state="done"] .num::after{content:" ✓";letter-spacing:0}
+
+/* ---- screens ---- */
+
+.screen{padding-bottom:8px}
+.screen h1:focus,
+.screen h2:focus{outline:none}
+
+h1{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(32px,8.6vw,54px);
+  line-height:1.06;
+  letter-spacing:-.018em;
+  max-width:18ch;
+  text-wrap:balance;
+}
+.lede{
+  margin:16px 0 0;
+  font-size:15.5px;
+  line-height:1.55;
+  color:var(--ink-2);
+  max-width:40ch;
+}
+h2{
+  margin:0;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:clamp(24px,6vw,34px);
+  line-height:1.12;
+  letter-spacing:-.014em;
+}
+.label{
+  margin:0 0 4px;
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+}
+
+/* ---- step one: the sources ---- */
+
+.sources{
+  border:0;
+  margin:22px 0 0;
+  padding:0;
+  min-width:0;
+}
+.sources legend{
+  padding:0;
+  margin-bottom:10px;
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+}
+.source-row{
+  display:grid;
+  grid-template-columns:22px minmax(0,1fr);
+  gap:13px;
+  align-items:start;
+  padding:12px 12px 13px 8px;
+  border-top:1px solid var(--rule);
+  cursor:pointer;
+  transition:background-color .16s ease;
+}
+.source-top{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:2px;
+}
+.source-row:last-of-type{border-bottom:1px solid var(--rule)}
+.source-row input{
+  width:18px;
+  height:18px;
+  margin:3px 0 0;
+  accent-color:#221f1b;
+  flex:0 0 auto;
+}
+.source-title{
+  display:block;
+  font-size:15px;
+  font-weight:500;
+  letter-spacing:.005em;
+}
+.source-preview{
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  font-size:13px;
+  line-height:1.45;
+  color:var(--ink-2);
+}
+.source-meta{
+  flex:0 0 auto;
+  padding-top:1px;
+}
+.source-row.is-selected{background:var(--wash)}
+
+/* ---- actions ---- */
+
+.acts{
+  margin-top:26px;
+  display:grid;
+  gap:10px;
+  max-width:380px;
+}
+.action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:0 20px;
+  border:1px solid var(--ink);
+  border-radius:2px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:16px;
+  font-weight:500;
+  letter-spacing:.005em;
+  cursor:pointer;
+  transition:background-color .18s ease, color .18s ease, opacity .18s ease;
+}
+.action[disabled]{opacity:.3;cursor:not-allowed}
+.back{
+  justify-self:start;
+  border:0;
+  background:none;
+  padding:8px 0 6px;
+  font-size:14.5px;
+  color:var(--ink-2);
+  cursor:pointer;
+  border-bottom:1px solid var(--rule-2);
+  border-radius:0;
+  transition:color .16s ease, border-color .16s ease;
+}
+.fine{
+  margin:0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--ink-3);
+}
+
+/* ---- step two: composing ---- */
+
+.composing{
+  display:grid;
+  gap:6px;
+  padding:26px 0;
+}
+.composing .bar-line{
+  height:1px;
+  background:var(--rule-2);
+  transform-origin:0 50%;
+  animation:sweep 1.1s var(--ease) infinite;
+}
+.composing p{margin:0}
+
+.draft-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  padding-bottom:11px;
+  border-bottom:1px solid var(--rule);
+  margin:24px 0 2px;
+}
+.state{
+  font-size:12.5px;
+  letter-spacing:.015em;
+  color:var(--ink-2);
+}
+
+.cut-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.cut-list li{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:14px;
+  align-items:baseline;
+  padding:17px 0;
+  border-bottom:1px solid var(--rule);
+}
+.cut-list .cut{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(19px,5.4vw,25px);
+  line-height:1.2;
+  letter-spacing:-.01em;
+  overflow-wrap:anywhere;
+}
+.cut-list .src{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:.06em;
+  color:var(--ink-3);
+  white-space:nowrap;
+}
+
+/* ---- step three: review ---- */
+
+.review-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.review-row{
+  padding:16px 0 18px;
+  border-bottom:1px solid var(--rule);
+}
+.review-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+}
+.verdict{
+  font-size:12px;
+  letter-spacing:.015em;
+  color:var(--ink-3);
+}
+.review-row[data-verdict="kept"] .verdict,
+.review-row[data-verdict="corrected"] .verdict{color:var(--ink-2)}
+.cut{
+  margin:8px 0 0;
+  font-family:var(--serif);
+  font-size:clamp(19px,5.2vw,24px);
+  line-height:1.22;
+  letter-spacing:-.01em;
+  overflow-wrap:anywhere;
+}
+.from{
+  margin:7px 0 12px;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--ink-2);
+  overflow-wrap:anywhere;
+}
+.row-acts{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  min-height:42px;
+  padding:0 15px;
+  border:1px solid var(--rule-2);
+  border-radius:2px;
+  background:transparent;
+  font-size:14.5px;
+  cursor:pointer;
+  transition:background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.pill[aria-pressed="true"]{
+  background:var(--ink);
+  color:var(--paper);
+  border-color:var(--ink);
+}
+.fix{
+  margin-top:12px;
+  display:grid;
+  gap:8px;
+}
+.fix label{
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--ink-2);
+}
+.fix input{
+  width:100%;
+  border:0;
+  border-bottom:1px solid var(--ink);
+  border-radius:0;
+  background:var(--wash);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.4;
+  padding:11px 10px;
+  appearance:none;
+}
+.fix input:focus{outline:none;box-shadow:inset 0 -2px 0 var(--ink)}
+.fix .row-acts{margin-top:2px}
+
+.progress{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  padding-top:14px;
+}
+.progress p{margin:0}
+
+/* ---- signed ---- */
+
+.signed-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--rule-2);
+}
+.signed-state{
+  font-size:12.5px;
+  letter-spacing:.015em;
+  color:var(--red);
+}
+.signed-state::before{
+  content:"";
+  display:inline-block;
+  width:6px;height:6px;
+  margin-right:7px;
+  vertical-align:1px;
+  border-radius:50%;
+  background:var(--red);
+}
+.signed-sheet{
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.signed-sheet li{
+  padding:18px 0;
+  border-bottom:1px solid var(--rule);
+}
+.signed-sheet p{
+  margin:0;
+  font-family:var(--serif);
+  font-size:clamp(20px,5.6vw,26px);
+  line-height:1.22;
+  letter-spacing:-.011em;
+  overflow-wrap:anywhere;
+}
+.signed-foot{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:14px;
+  padding:12px 0 0;
+}
+.seal{
+  margin:24px 0 0;
+  padding:16px 0 0;
+  border-top:1px solid var(--rule);
+  display:grid;
+  gap:14px;
+  max-width:380px;
+}
+.keep-link{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:0 20px;
+  border:1px solid var(--ink);
+  border-radius:2px;
+  background:var(--ink);
+  color:var(--paper);
+  font-size:16px;
+  font-weight:500;
+  text-decoration:none;
+}
+
+.foot{
+  margin-top:44px;
+  padding-top:16px;
+  border-top:1px solid var(--rule);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:9px;
+}
+.foot p{
+  margin:0;
+  font-size:12px;
+  line-height:1.55;
+  color:var(--ink-3);
+  max-width:52ch;
+}
+
+/* ---- desktop ---- */
+
+@media (min-width:820px){
+  .page{
+    max-width:860px;
+    padding-left:max(36px, env(safe-area-inset-left));
+    padding-right:max(36px, env(safe-area-inset-right));
+  }
+  .rail{max-width:none}
+  .rail .name{font-size:13px}
+  h1{font-size:clamp(44px,4.6vw,62px);max-width:20ch}
+  .lede{font-size:16px;margin-top:20px;max-width:44ch}
+  .sources{max-width:none}
+  .cut-list .cut{font-size:26px}
+  .review-row{padding:20px 0 22px}
+  .cut{font-size:25px}
+  .screen{max-width:none}
+}
+
+/* ---- hover, only where hover exists ---- */
+
+@media (hover: hover) and (pointer: fine){
+  .source-row:hover{background:var(--wash)}
+  .pill:hover:not([aria-pressed="true"]){border-color:var(--ink);background:var(--wash)}
+  .back:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  .action:hover:not([disabled]),
+  .keep-link:hover{background:transparent;color:var(--ink)}
+}
+
+/* ---- motion ---- */
+
+@keyframes sweep{
+  0%{transform:scaleX(.08)}
+  60%{transform:scaleX(1)}
+  100%{transform:scaleX(1);opacity:.2}
+}
+@keyframes enter{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: no-preference){
+  .cut-list li,
+  .review-row,
+  .signed-sheet li{
+    animation:enter .5s var(--ease) both;
+    animation-delay:calc(var(--i,0) * 70ms);
+  }
+  .review-row.no-enter{animation:none}
+}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{
+    animation:none !important;
+    transition:none !important;
+  }
+  .composing .bar-line{transform:none;opacity:.4}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="bar">
+    <span class="brand">GenCreator</span>
+    <span class="mono" id="stepCount">step 1 of 3</span>
+  </header>
+
+  <ol class="rail" aria-label="Progress">
+    <li id="rail1" data-state="current"><span class="num">1</span><span class="name">Source</span></li>
+    <li id="rail2" data-state="ahead"><span class="num">2</span><span class="name">Draft</span></li>
+    <li id="rail3" data-state="ahead"><span class="num">3</span><span class="name">Review</span></li>
+  </ol>
+
+  <main>
+
+    <section class="screen" id="screen1" aria-labelledby="step1head">
+      <h1 id="step1head" tabindex="-1">Bring one line. Leave with an edition.</h1>
+      <p class="lede">Choose something you already wrote. This takes it the rest of the way: three cut lines, a decision on each, your signature on the result.</p>
+
+      <fieldset class="sources" id="sources">
+        <legend>Source</legend>
+
+        <label class="source-row" data-index="0">
+          <input type="radio" name="source" value="0">
+          <span>
+            <span class="source-top">
+              <span class="source-title">A notebook page</span>
+              <span class="mono source-meta">3 sentences</span>
+            </span>
+            <span class="source-preview">The door in the drawing is not the door in the room, and I keep redrawing it to find out why.</span>
+          </span>
+        </label>
+
+        <label class="source-row" data-index="1">
+          <input type="radio" name="source" value="1">
+          <span>
+            <span class="source-top">
+              <span class="source-title">A talk outline</span>
+              <span class="mono source-meta">3 sentences</span>
+            </span>
+            <span class="source-preview">Start with the thing you can prove, not the thing you want to be true.</span>
+          </span>
+        </label>
+
+        <label class="source-row" data-index="2">
+          <input type="radio" name="source" value="2">
+          <span>
+            <span class="source-top">
+              <span class="source-title">A client note</span>
+              <span class="mono source-meta">3 sentences</span>
+            </span>
+            <span class="source-preview">They want the launch page to feel like the workshop, not like a store.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      <div class="acts">
+        <button class="action" id="toDraft" type="button" disabled>Draft the edition</button>
+        <p class="fine" id="pickState" role="status" aria-live="polite">Choose one source to begin.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="screen2" hidden aria-labelledby="step2head">
+      <h2 id="step2head" tabindex="-1">The draft, cut from your source.</h2>
+      <p class="lede" id="cutNote">Each line is the opening of one of your sentences. No word was added.</p>
+
+      <div class="draft-head">
+        <span class="mono">edition 001</span>
+        <span class="state" id="draftState" role="status" aria-live="polite">draft, unreviewed</span>
+      </div>
+
+      <div id="composing" class="composing">
+        <p class="mono">cutting three lines from the source</p>
+        <div class="bar-line"></div>
+      </div>
+
+      <ol class="cut-list" id="cutList"></ol>
+
+      <div class="acts" id="draftActs" hidden>
+        <button class="action" id="toReview" type="button">Review each line</button>
+        <button class="back" id="back1" type="button">Back to the source</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen3" hidden aria-labelledby="step3head">
+      <h2 id="step3head" tabindex="-1">Keep the line, or correct it.</h2>
+      <p class="lede">Every line here came out of your sentence. If a cut lost the point, rewrite it and the edition takes your wording instead.</p>
+
+      <ul class="review-list" id="reviewList"></ul>
+
+      <div class="progress">
+        <p class="state" id="progressState" role="status" aria-live="polite">0 of 3 decided</p>
+        <span class="mono">edition 001</span>
+      </div>
+
+      <div class="acts" id="reviewActs">
+        <button class="action" id="toSign" type="button" disabled>Sign the edition</button>
+        <button class="back" id="back2" type="button">Back to the draft</button>
+      </div>
+    </section>
+
+    <section class="screen" id="screen4" hidden aria-labelledby="step4head">
+      <div class="signed-head">
+        <h2 id="step4head" tabindex="-1">Edition 001</h2>
+        <span class="signed-state" id="signedState">signed</span>
+      </div>
+
+      <ol class="signed-sheet" id="signedSheet"></ol>
+
+      <div class="signed-foot">
+        <span class="mono" id="signedSource">source</span>
+        <span class="mono" id="signedAuthor">author · you</span>
+      </div>
+
+      <div class="seal">
+        <a class="keep-link" id="keep" href="#" download="edition-001.md">Keep the edition (.md)</a>
+        <button class="back" id="reopen" type="button">Reopen the review</button>
+        <button class="back" id="restart" type="button">Start over with another source</button>
+        <p class="fine">The file carries the lines you kept, the ones you corrected, the source they came from and the date you signed.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <p>This page keeps nothing once the tab closes. The file you keep holds the lines, the source and the date.</p>
+    <span class="mono">gencreator</span>
+  </footer>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  var SOURCES = [
+    {
+      name: "A notebook page",
+      lines: [
+        "The door in the drawing is not the door in the room, and I keep redrawing it to find out why.",
+        "Half of what I write is an argument with the last thing I wrote.",
+        "The good line was in the margin, where I had nothing to prove."
+      ]
+    },
+    {
+      name: "A talk outline",
+      lines: [
+        "Start with the thing you can prove, not the thing you want to be true.",
+        "Two sentences a slide, and the room follows the count.",
+        "The ending should name what the audience has to do next."
+      ]
+    },
+    {
+      name: "A client note",
+      lines: [
+        "They want the launch page to feel like the workshop, not like a store.",
+        "The contact sheet is the whole argument, so show it above the fold.",
+        "Two weeks, one page, and no new headline after Friday."
+      ]
+    }
+  ];
+
+  var screens = {
+    1: document.getElementById("screen1"),
+    2: document.getElementById("screen2"),
+    3: document.getElementById("screen3"),
+    4: document.getElementById("screen4")
+  };
+  var rails = [
+    document.getElementById("rail1"),
+    document.getElementById("rail2"),
+    document.getElementById("rail3")
+  ];
+  var stepCount = document.getElementById("stepCount");
+  var radios = Array.prototype.slice.call(document.querySelectorAll('input[name="source"]'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".source-row"));
+  var toDraft = document.getElementById("toDraft");
+  var pickState = document.getElementById("pickState");
+  var cutNote = document.getElementById("cutNote");
+  var draftState = document.getElementById("draftState");
+  var composing = document.getElementById("composing");
+  var cutList = document.getElementById("cutList");
+  var draftActs = document.getElementById("draftActs");
+  var toReview = document.getElementById("toReview");
+  var back1 = document.getElementById("back1");
+  var back2 = document.getElementById("back2");
+  var reviewList = document.getElementById("reviewList");
+  var progressState = document.getElementById("progressState");
+  var toSign = document.getElementById("toSign");
+  var signedSheet = document.getElementById("signedSheet");
+  var signedState = document.getElementById("signedState");
+  var signedSource = document.getElementById("signedSource");
+  var signedAuthor = document.getElementById("signedAuthor");
+  var keep = document.getElementById("keep");
+  var restart = document.getElementById("restart");
+
+  var reopen = document.getElementById("reopen");
+
+  var chosen = -1;
+  var cuts = [];
+  var finals = [];
+  var verdicts = [];
+  var fixedText = [];
+  var composingTimer = null;
+  var openFixIndex = -1;
+  var reviewFresh = false;
+  var blobUrl = null;
+
+  function clauseOf(text) {
+    var clean = text.replace(/\s+/g, " ").trim();
+    var parts = clean.split(/\s*[,;:—–]\s*|\s+(?:and|but|then|because|so)\s+/i);
+    var first = (parts[0] || clean).replace(/[.,;:—–\s]+$/, "").trim();
+    if (first.split(/\s+/).length < 3) first = clean.replace(/[.\s]+$/, "");
+    return first;
+  }
+
+  function today() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function setStep(n, moveFocus) {
+    [1, 2, 3, 4].forEach(function (key) {
+      screens[key].hidden = key !== n;
+    });
+    var railAt = n > 3 ? 3 : n;
+    rails.forEach(function (li, i) {
+      var step = i + 1;
+      li.setAttribute("data-state", step < railAt ? "done" : step === railAt ? "current" : "ahead");
+    });
+    stepCount.textContent = n > 3 ? "step 3 of 3, signed" : "step " + railAt + " of 3";
+    window.scrollTo({ top: 0, behavior: reduceQuery.matches ? "auto" : "smooth" });
+
+    // The control that advanced the flow is now hidden, so the new screen's
+    // heading takes focus rather than the document body.
+    if (moveFocus) {
+      var head = screens[n].querySelector("h1, h2");
+      if (head) head.focus({ preventScroll: true });
+    }
+  }
+
+  function renderCutList() {
+    cutList.innerHTML = "";
+    cuts.forEach(function (line, i) {
+      var li = document.createElement("li");
+      li.style.setProperty("--i", String(i));
+      var p = document.createElement("p");
+      p.className = "cut";
+      p.textContent = line;
+      var tag = document.createElement("span");
+      tag.className = "src";
+      tag.textContent = "src " + (i + 1);
+      li.appendChild(p);
+      li.appendChild(tag);
+      cutList.appendChild(li);
+    });
+  }
+
+  function decidedCount() {
+    return verdicts.filter(Boolean).length;
+  }
+
+  function updateProgress() {
+    var n = decidedCount();
+    progressState.textContent = n + " of 3 decided";
+    toSign.disabled = n !== 3;
+    return n;
+  }
+
+  function verdictLabel(v) {
+    if (v === "kept") return "kept as cut";
+    if (v === "corrected") return "corrected";
+    return "undecided";
+  }
+
+  // Updates one row in place. Rebuilding the list would move focus and the
+  // page under the visitor's thumb on every decision.
+  function syncRow(i) {
+    var li = reviewList.children[i];
+    if (!li) return;
+    li.setAttribute("data-verdict", verdicts[i] || "undecided");
+    li.querySelector(".verdict").textContent = verdictLabel(verdicts[i]);
+    li.querySelector(".cut").textContent = finals[i];
+    var pills = li.querySelectorAll(".row-acts > .pill");
+    if (pills[0]) pills[0].setAttribute("aria-pressed", verdicts[i] === "kept" ? "true" : "false");
+    if (pills[1]) pills[1].setAttribute("aria-pressed", verdicts[i] === "corrected" ? "true" : "false");
+  }
+
+  function closeFix() {
+    var open = reviewList.querySelector(".fix");
+    if (open) open.remove();
+    openFixIndex = -1;
+  }
+
+  function buildReview() {
+    var fresh = reviewFresh;
+    reviewFresh = false;
+    reviewList.innerHTML = "";
+
+    cuts.forEach(function (line, i) {
+      var li = document.createElement("li");
+      li.className = "review-row";
+      if (!fresh) li.classList.add("no-enter");
+      li.style.setProperty("--i", String(i));
+
+      var head = document.createElement("div");
+      head.className = "review-head";
+      var num = document.createElement("span");
+      num.className = "mono";
+      num.textContent = "line " + (i + 1);
+      var verdictEl = document.createElement("span");
+      verdictEl.className = "verdict";
+      head.appendChild(num);
+      head.appendChild(verdictEl);
+
+      var cutP = document.createElement("p");
+      cutP.className = "cut";
+
+      var from = document.createElement("p");
+      from.className = "from";
+      from.textContent = "cut from: " + SOURCES[chosen].lines[i];
+
+      var acts = document.createElement("div");
+      acts.className = "row-acts";
+
+      var keepBtn = document.createElement("button");
+      keepBtn.type = "button";
+      keepBtn.className = "pill";
+      keepBtn.textContent = "Keep as cut";
+      keepBtn.addEventListener("click", function () {
+        closeFix();
+        verdicts[i] = "kept";
+        finals[i] = cuts[i];
+        fixedText[i] = null;
+        syncRow(i);
+        updateProgress();
+      });
+
+      var fixBtn = document.createElement("button");
+      fixBtn.type = "button";
+      fixBtn.className = "pill";
+      fixBtn.textContent = "Correct it";
+      fixBtn.addEventListener("click", function () {
+        openFix(i);
+      });
+
+      acts.appendChild(keepBtn);
+      acts.appendChild(fixBtn);
+
+      li.appendChild(head);
+      li.appendChild(cutP);
+      li.appendChild(from);
+      li.appendChild(acts);
+      reviewList.appendChild(li);
+
+      syncRow(i);
+    });
+
+    updateProgress();
+  }
+
+  function openFix(i) {
+    var existing = reviewList.children[i].querySelector(".fix");
+    if (existing) {
+      var openInput = existing.querySelector("input");
+      if (openInput) openInput.focus();
+      return;
+    }
+    closeFix();
+    openFixIndex = i;
+    var li = reviewList.children[i];
+    li.appendChild(fixForm(i));
+    var input = li.querySelector(".fix input");
+    if (input) {
+      input.focus();
+      if (input.setSelectionRange) {
+        var end = input.value.length;
+        input.setSelectionRange(end, end);
+      }
+    }
+  }
+
+  function fixForm(i) {
+    var wrap = document.createElement("div");
+    wrap.className = "fix";
+
+    var label = document.createElement("label");
+    label.setAttribute("for", "fix" + i + "-input");
+    label.textContent = "Your wording for line " + (i + 1);
+
+    var input = document.createElement("input");
+    input.type = "text";
+    input.id = "fix" + i + "-input";
+    input.autocomplete = "off";
+    input.value = fixedText[i] != null ? fixedText[i] : finals[i];
+
+    var row = document.createElement("div");
+    row.className = "row-acts";
+
+    var use = document.createElement("button");
+    use.type = "button";
+    use.className = "pill";
+    use.setAttribute("aria-pressed", "true");
+    use.textContent = "Use this line";
+    use.addEventListener("click", function () {
+      var value = input.value.replace(/\s+/g, " ").trim();
+      if (!value) {
+        input.focus();
+        return;
+      }
+      fixedText[i] = value;
+      finals[i] = value;
+      verdicts[i] = "corrected";
+      closeFix();
+      syncRow(i);
+      updateProgress();
+    });
+
+    var cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "pill";
+    cancel.textContent = "Cancel";
+    cancel.addEventListener("click", function () {
+      closeFix();
+      if (verdicts[i] === "corrected") {
+        var kept = reviewList.children[i];
+        if (kept) kept.querySelector(".cut").textContent = finals[i];
+      }
+    });
+
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        use.click();
+      }
+    });
+
+    row.appendChild(use);
+    row.appendChild(cancel);
+
+    wrap.appendChild(label);
+    wrap.appendChild(input);
+    wrap.appendChild(row);
+    return wrap;
+  }
+
+  function chooseSource(index) {
+    chosen = index;
+    rows.forEach(function (row) {
+      row.classList.toggle("is-selected", Number(row.getAttribute("data-index")) === index);
+    });
+    toDraft.disabled = false;
+    pickState.textContent = SOURCES[index].name + ", three sentences.";
+    verdicts = [null, null, null];
+    fixedText = [null, null, null];
+  }
+
+  function buildCuts() {
+    cuts = SOURCES[chosen].lines.map(clauseOf);
+    finals = cuts.slice();
+    verdicts = [null, null, null];
+    fixedText = [null, null, null];
+  }
+
+  function goDraft() {
+    if (chosen < 0) return;
+    buildCuts();
+    setStep(2, true);
+    composing.hidden = false;
+    cutList.innerHTML = "";
+    draftActs.hidden = true;
+    draftState.textContent = "composing";
+
+    window.clearTimeout(composingTimer);
+    composingTimer = window.setTimeout(function () {
+      composing.hidden = true;
+      renderCutList();
+      draftActs.hidden = false;
+      draftState.textContent = "draft, unreviewed";
+    }, reduceQuery.matches ? 0 : 460);
+  }
+
+  function goReview() {
+    reviewFresh = true;
+    buildReview();
+    setStep(3, true);
+  }
+
+  function goSign() {
+    if (decidedCount() !== 3) return;
+    var date = today();
+    signedState.textContent = "signed " + date;
+    signedSource.textContent = "source · " + SOURCES[chosen].name.toLowerCase();
+    signedSheet.innerHTML = "";
+    finals.forEach(function (line, i) {
+      var li = document.createElement("li");
+      li.style.setProperty("--i", String(i));
+      var p = document.createElement("p");
+      p.textContent = line;
+      li.appendChild(p);
+      signedSheet.appendChild(li);
+    });
+
+    var out = ["edition 001", "signed " + date, "", finals.join("\n\n"), "", "source · " + SOURCES[chosen].name];
+    SOURCES[chosen].lines.forEach(function (line, i) {
+      out.push((i + 1) + ". " + line);
+    });
+    out.push("");
+    finals.forEach(function (line, i) {
+      out.push("line " + (i + 1) + ": " + (verdicts[i] === "corrected" ? "corrected" : "kept as cut"));
+    });
+    out.push("");
+    out.push("Nothing publishes until you sign.");
+
+    var blob = new Blob([out.join("\n")], { type: "text/plain;charset=utf-8" });
+    if (blobUrl) URL.revokeObjectURL(blobUrl);
+    blobUrl = URL.createObjectURL(blob);
+    keep.href = blobUrl;
+    setStep(4, true);
+  }
+
+  function startOver() {
+    window.clearTimeout(composingTimer);
+    if (blobUrl) {
+      URL.revokeObjectURL(blobUrl);
+      blobUrl = null;
+    }
+    keep.removeAttribute("href");
+    radios.forEach(function (r) { r.checked = false; });
+    chosen = -1;
+    cuts = [];
+    finals = [];
+    verdicts = [null, null, null];
+    fixedText = [null, null, null];
+    rows.forEach(function (row) { row.classList.remove("is-selected"); });
+    toDraft.disabled = true;
+    pickState.textContent = "Choose one source to begin.";
+    cutList.innerHTML = "";
+    reviewList.innerHTML = "";
+    setStep(1, true);
+  }
+
+  radios.forEach(function (radio) {
+    radio.addEventListener("change", function () {
+      chooseSource(Number(radio.value));
+    });
+  });
+
+  toDraft.addEventListener("click", goDraft);
+  toReview.addEventListener("click", goReview);
+  back1.addEventListener("click", function () { setStep(1, true); });
+  back2.addEventListener("click", function () {
+    openFixIndex = -1;
+    setStep(2, true);
+  });
+  toSign.addEventListener("click", goSign);
+  reopen.addEventListener("click", goReview);
+  restart.addEventListener("click", startOver);
+
+  // No focus move on first paint: the page must not steal it.
+  setStep(1);
+})();
+</script>
+</body>
+</html>
