@@ -1,0 +1,5 @@
+{
+  "endpoint": "/api/mcp",
+  "transport": "streamable-http",
+  "authorization": { "servers": ["https://auth.ready.example/"] }
+}

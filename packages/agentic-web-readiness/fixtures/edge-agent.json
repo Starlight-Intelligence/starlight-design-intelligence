@@ -1,0 +1,5 @@
+{
+  "name": "edge-example",
+  "discovery": { "mcpEndpoint": "/api/mcp" },
+  "mcp": { "authorization": { "servers": "not-an-array" } }
+}

@@ -1,0 +1,21 @@
+{
+  "name": "@starlight/agentic-web-readiness",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deterministic CLI audit scoring how well a live site works for AI agents as well as humans. Zero runtime dependencies — Node 24 built-ins only.",
+  "bin": {
+    "agentic-web-readiness-audit": "./bin/audit.mjs"
+  },
+  "engines": {
+    "node": ">=24.14.0 <25"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:engine": "node --test tests/audit.test.mjs tests/cli.test.mjs",
+    "verify:sources": "node scripts/verify-sources.mjs",
+    "smoke": "node scripts/smoke-live.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

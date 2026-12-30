@@ -1,0 +1,4 @@
+:root { --font-sans: system-ui, sans-serif; --radius-md: 8px; --color-ink: #1f2937; }
+body { font-family: var(--font-sans); line-height: 1.5; }
+button:focus { outline: 2px solid var(--color-ink); }
+.smallprint { font-size: 14px; }

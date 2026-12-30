@@ -1,0 +1,11 @@
+# Ready Example
+
+> A reference site for the Starlight agentic web readiness audit.
+
+- [Home](https://ready.example/): the fixture homepage.
+- [Docs](https://ready.example/docs): documentation index.
+
+## Docs
+
+- [Audit guide](https://ready.example/audit.md): how the audit reads this site.
+- [Agent surfaces](https://ready.example/agents.md): MCP, A2A and WebMCP notes.
