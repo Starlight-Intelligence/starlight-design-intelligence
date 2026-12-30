@@ -4,6 +4,8 @@ Related issue: #178. This is report-only; existing review, branch protection, se
 
 Run `node scripts/report-release-risk.mjs <full-base-sha> <full-head-sha>` in an authorized checkout. The result identifies a narrow homepage path candidate for independent full-diff inspection, normal review, or full review. It does not inspect semantic metadata or confirm deployment, identity, security, provenance, repository adoption, or release approval. A candidate is not a low-risk verdict. Never feed these results to promotion, merge, or access-control decisions.
 
+A proposed metadata-only classifier (`scripts/classify-metadata-fast-track.mjs`, contract in `evals/frontier-experience-review.md`) implements the narrow static literal check for opted-in metadata files and emits a `fast_track` signal in the scoped review workflow. It is inactive in every repository until that repository lands a reviewed base-branch `.starlight/frontier-fast-track.json` manifest; existing gates stay in force until then.
+
 ## Pilot acceptance
 
 - Test known metadata-only, ordinary visual, mixed, sensitive, lifecycle and invalid cases.
