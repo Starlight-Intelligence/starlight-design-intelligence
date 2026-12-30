@@ -2,9 +2,10 @@
 
 import { useId, type ReactNode } from 'react'
 import { Approval, Receipt } from './Approval'
-import { openRequest, type Run, type Runtime } from './contracts'
+import { openRequest, version, type Run, type Runtime } from './contracts'
 import { Findings } from './Findings'
 import { Halted } from './Halted'
+import { Outcome } from './outcome'
 import { RunHead, Spend } from './RunHead'
 import { Steps } from './Steps'
 
@@ -39,10 +40,15 @@ export function Desk({ run, runtime, heads, quiet = 'Nothing needs you yet. You 
           {run.halt
             ? <Halted run={run} runtime={runtime} />
             : request
-              ? <Approval key={request.id} request={request} run={run} runtime={runtime} className="orb-glass" />
+              ? (
+                <>
+                  <Approval request={request} run={run} runtime={runtime} className="orb-glass" />
+                  {run.receipts.map((r) => <Receipt key={r.reference} folded receipt={r} ended={run.ended?.[r.reference]} />)}
+                </>
+              )
               : run.receipts.length
-                ? run.receipts.map((r) => <Receipt key={r.reference} receipt={r} />)
-                : <p className="orb-desk-quiet">{last?.state === 'declined' ? `You said not now. ${last.ifNot}` : run.state === 'done' ? 'Nothing is waiting for you.' : quiet}</p>}
+                ? run.receipts.map((r) => <Receipt key={r.reference} receipt={r} ended={run.ended?.[r.reference]} />)
+                : <Outcome className="orb-desk-quiet">{last?.state === 'declined' ? `You said not now. ${last.ifNot}` : last?.state === 'approved' ? `You said yes to version ${version(last.print)}. It is under way.` : run.state === 'done' ? 'Nothing is waiting for you.' : quiet}</Outcome>}
           {children}
         </section>
       </div>

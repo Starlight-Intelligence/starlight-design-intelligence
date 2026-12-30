@@ -24,6 +24,18 @@ export function changes(before: string, after: string): { text: string; fresh: b
   return out
 }
 
+/** What changed between two texts, in one short sentence. */
+export function whatChanged(before: string, after: string): string {
+  const fresh = (from: string, to: string) => changes(from, to).filter((c) => c.fresh && c.text.trim()).map((c) => c.text.trim().replace(/[.,;:!?]+$/, ''))
+  const came = fresh(before, after), went = fresh(after, before)
+  const short = (text: string) => (text.length > 40 ? `${text.slice(0, 38).trimEnd()}…` : text)
+  if (came.length === 1 && went.length === 1 && came[0] && went[0] && came[0] !== went[0]) return `“${short(went[0])}” became “${short(came[0])}”.`
+  if (came.length + went.length > 2) return 'More than one thing changed.'
+  if (came[0] && !went.length) return `“${short(came[0])}” was added.`
+  if (went[0] && !came.length) return `“${short(went[0])}” was taken out.`
+  return 'The text changed.'
+}
+
 /** The thing being made. Every version keeps its author, and a change by you is a version too. */
 export function Letter({ run, runtime, locked }: { run: Run; runtime: Runtime; locked?: boolean }) {
   const versions = run.draft?.versions ?? []

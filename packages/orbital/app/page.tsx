@@ -9,11 +9,11 @@ import { Masthead } from '../kit/site/Masthead'
 import { Questions } from '../kit/site/Questions'
 import { ButtonLink } from '../kit/ui/Button'
 import { Clip } from './Clip'
+import { First } from './First'
 import { Fit } from './Fit'
-import { Hero } from './Hero'
 import { Looks } from './Looks'
-import { Seal } from './Seal'
 import { Signature } from './Signature'
+import { Through } from './Through'
 import { Wall } from './Wall'
 import { YourName } from './YourName'
 
@@ -37,12 +37,11 @@ export default function Storefront() {
     <>
       <Masthead name="Orbital" home="/" places={PLACES} action={ACTION} mark={<Signature />} />
       <main id="main">
-        <Hero />
+        <First />
+        <Through />
 
-        <section id="yes" className="orb-section orb-frame orb-yes" data-expression="porcelain" data-reach="approval">
-          <h2 className="orb-display" data-at="wide">Change one word and your yes is gone</h2>
-          <p className="orb-lead">Approve this letter. Then change anything in it.</p>
-          <div data-try="approval"><Seal /></div>
+        <section className="orb-section orb-frame" data-expression="porcelain">
+          <h2 className="orb-head" data-at="wide">It also tells you what was checked, stopped or lost</h2>
           <ul className="orb-holds">
             {HOLDS.map((h) => (
               <li key={h.say}>

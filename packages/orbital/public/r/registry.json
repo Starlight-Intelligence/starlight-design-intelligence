@@ -222,7 +222,7 @@
     {
       "name": "run-head",
       "title": "Run head: Task progress and cost meter",
-      "description": "Where the work is, in one sentence, with pause and stop. Includes the spend line, where the estimate is a mark and never the bar.",
+      "description": "Where the work is, in one sentence, with pause and stop. It names the version that waits for you, and says when a check or a yes belongs to an older one. Includes the spend line, where the estimate is a mark and never the bar.",
       "docs": "Needs the styles item. Use it: At the top of every run. Avoid: More than one per screen, because it owns the live region.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
@@ -331,7 +331,7 @@
     {
       "name": "approval",
       "title": "Approval and receipt: Human approval and audit receipt",
-      "description": "One decision about one exact action, tied to a fingerprint of the text a person is reading. The receipt keeps the moment of approval apart from the moment it happened.",
+      "description": "One decision about one exact version. The yes names the version it covers, and the receipt keeps it. When the version changes, the receipt says that the yes no longer counts, since when and why. The moment of approval is kept apart from the moment it happened.",
       "docs": "Needs the styles item. Use it: Before anything is sent, signed, paid, booked or deleted. Avoid: For reading or drafting. If everything asks, nobody reads.",
       "dependencies": [
         "@ui-sdk/react@0.1.0-beta.24",
@@ -343,6 +343,11 @@
           "path": "kit/ax/Approval.tsx",
           "type": "registry:file",
           "target": "~/components/orbital/ax/Approval.tsx"
+        },
+        {
+          "path": "kit/ax/Receipt.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Receipt.tsx"
         },
         {
           "path": "kit/ax/Why.tsx",
@@ -358,6 +363,11 @@
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/outcome.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/outcome.tsx"
         },
         {
           "path": "kit/ax/rules.ts",
@@ -388,6 +398,11 @@
           "target": "~/components/orbital/ax/Approval.tsx"
         },
         {
+          "path": "kit/ax/Receipt.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Receipt.tsx"
+        },
+        {
           "path": "kit/ax/Why.tsx",
           "type": "registry:file",
           "target": "~/components/orbital/ax/Why.tsx"
@@ -401,6 +416,11 @@
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/outcome.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/outcome.tsx"
         },
         {
           "path": "kit/ax/rules.ts",
@@ -472,6 +492,11 @@
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/outcome.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/outcome.tsx"
         },
         {
           "path": "kit/ui/Button.tsx",
@@ -611,6 +636,11 @@
           "target": "~/components/orbital/ax/Halted.tsx"
         },
         {
+          "path": "kit/ax/Receipt.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/Receipt.tsx"
+        },
+        {
           "path": "kit/ax/RunHead.tsx",
           "type": "registry:file",
           "target": "~/components/orbital/ax/RunHead.tsx"
@@ -634,6 +664,11 @@
           "path": "kit/ax/contracts.ts",
           "type": "registry:file",
           "target": "~/components/orbital/ax/contracts.ts"
+        },
+        {
+          "path": "kit/ax/outcome.tsx",
+          "type": "registry:file",
+          "target": "~/components/orbital/ax/outcome.tsx"
         },
         {
           "path": "kit/ax/rules.ts",

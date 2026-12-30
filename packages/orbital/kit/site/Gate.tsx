@@ -11,7 +11,9 @@ type Props = {
   onSight?: () => void
   /** Gives the place behind the ring an address, for links on the page. */
   id?: string
-  /** The words of the first screen. */
+  /** For a gate further down a page. Its picture then waits, and it starts below what stands before it. */
+  later?: boolean
+  /** The words in front of the ring. */
   children: ReactNode
 }
 
@@ -24,7 +26,7 @@ const FILLS = 0.7154, FILLS_TALL = 0.94
  * The first screen is a ring of glass. Scrolling opens it like an eye and takes you through it, into
  * the product. Without film, motion or script it is a still ring with the product underneath.
  */
-export function Gate({ beyond, onSight, id, children }: Props) {
+export function Gate({ beyond, onSight, id, later, children }: Props) {
   const section = useRef<HTMLElement>(null)
   const surface = useRef<HTMLCanvasElement>(null)
   const rest = useRef<HTMLDivElement>(null)
@@ -39,7 +41,7 @@ export function Gate({ beyond, onSight, id, children }: Props) {
   useEffect(() => onCalm(() => again((n) => n + 1)), [])
 
   useEffect(() => {
-    const host = section.current!, canvas = surface.current!, calm = rest.current!, goal = arrival.current!, first = words.current!
+    const host = section.current!, canvas = surface.current!, calm = rest.current!, goal = arrival.current!, front = words.current!.parentElement!
     const tell = () => { if (!told.current) { told.current = true; sight.current?.() } }
     const watch = new IntersectionObserver(([entry]) => { if (entry?.isIntersecting) { watch.disconnect(); tell() } }, { threshold: 0.15 })
     // The still version: a ring, and the product as the next thing on the page. Nothing of the way through may stay behind.
@@ -129,9 +131,18 @@ export function Gate({ beyond, onSight, id, children }: Props) {
     })
     // Someone who moves with the keyboard never lands on something they cannot see.
     const reach = () => { if (place < 0.98) scrollTo({ top: scrollY + host.getBoundingClientRect().top + track() + 1, behavior: 'instant' }) }
-    const back = () => { if (place > 0.05) scrollTo({ top: scrollY + host.getBoundingClientRect().top, behavior: 'instant' }) }
+    const back = (event: FocusEvent) => {
+      if (!(event.target as Element).matches(':focus-visible')) return
+      const go = () => {
+        const { top } = host.getBoundingClientRect()
+        if (host.isConnected && (top > 1 || -top > track() * 0.05)) scrollTo({ top: scrollY + top, behavior: 'instant' })
+      }
+      go()
+      // The browser brings the focus into view by itself, and further down a page that can open the ring.
+      requestAnimationFrame(go)
+    }
     goal.addEventListener('focusin', reach)
-    first.addEventListener('focusin', back)
+    front.addEventListener('focusin', back)
     return () => {
       gone = true
       wait()
@@ -140,20 +151,20 @@ export function Gate({ beyond, onSight, id, children }: Props) {
       film?.close()
       goal.style.filter = ''
       goal.removeEventListener('focusin', reach)
-      first.removeEventListener('focusin', back)
+      front.removeEventListener('focusin', back)
       delete host.dataset.ready
     }
   }, [turn])
 
   return (
-    <section ref={section} className="orb-gate">
+    <section ref={section} className="orb-gate" data-later={later || undefined}>
       {id && <span id={id} className="orb-gate-mark" />}
       <div className="orb-gate-stage">
         <canvas ref={surface} aria-hidden="true" />
         <div ref={rest} className="orb-gate-rest orb-loop">
           <picture>
             <source type="image/avif" srcSet={`${LOOP}-first.avif`} />
-            <img src={`${LOOP}-first.webp`} width={1600} height={1000} alt="" fetchPriority="high" />
+            <img src={`${LOOP}-first.webp`} width={1600} height={1000} alt="" {...(later ? { loading: 'lazy' as const } : { fetchPriority: 'high' as const })} />
           </picture>
           <Reel src={LOOP} video={video} />
         </div>

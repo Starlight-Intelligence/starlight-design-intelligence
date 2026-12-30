@@ -1,14 +1,27 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 import { clean, jump } from '../rules'
+
+/** Where the way through the ring begins on the page, and how long it is. */
+const way = (page: Page) => page.evaluate(() => {
+  const gate = document.querySelector<HTMLElement>('.orb-gate')!
+  return { from: gate.getBoundingClientRect().top + scrollY, track: gate.offsetHeight - document.querySelector<HTMLElement>('.orb-gate-beyond')!.offsetHeight }
+})
+
+/** The ring wakes up when it comes near the window. This goes to the words in front of it and waits for that. */
+const near = async (page: Page) => {
+  await jump(page, (await way(page)).from)
+  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
+}
 
 test('scrolling goes through the ring and arrives at a product that is already working', async ({ page }, info) => {
   await page.goto('/')
   await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
-  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
+  await near(page)
+  await expect(page.getByRole('heading', { name: 'Watch an agent work' })).toBeInViewport()
   await page.waitForTimeout(3000)
-  const track = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-gate')!.offsetHeight - document.querySelector<HTMLElement>('.orb-gate-beyond')!.offsetHeight)
+  const { from, track } = await way(page)
   for (const at of [0, 0.12, 0.25, 0.4, 0.55, 0.75, 1]) {
-    await jump(page, track * at)
+    await jump(page, from + track * at)
     await page.waitForTimeout(700)
     await page.screenshot({ path: `e2e/.shots/gate-${String(Math.round(at * 100)).padStart(3, '0')}-${info.project.name}.png` })
   }
@@ -20,9 +33,9 @@ test('scrolling goes through the ring and arrives at a product that is already w
 
 test('the page holds still while the work behind the ring grows', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
-  const track = await page.evaluate(() => document.querySelector<HTMLElement>('.orb-gate')!.offsetHeight - document.querySelector<HTMLElement>('.orb-gate-beyond')!.offsetHeight)
-  await jump(page, track + 4)
+  await near(page)
+  const { from, track } = await way(page)
+  await jump(page, from + track + 4)
   await expect(page.locator('.orb-gate')).toHaveAttribute('data-through', '')
   await page.waitForTimeout(300)
   const top = async () => (await page.locator('.orb-working .orb-run-head').boundingBox())!.y
@@ -32,33 +45,33 @@ test('the page holds still while the work behind the ring grows', async ({ page 
   expect(Math.abs(await top() - before)).toBeLessThanOrEqual(1)
 })
 
-test('the first button takes you through the ring', async ({ page }) => {
+test('a link on the first screen takes you through the ring', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
   await page.getByRole('link', { name: 'Watch it work' }).first().click()
   await expect(page).toHaveURL(/#working$/)
   await expect(page.locator('.orb-live .orb-run-head')).toBeInViewport({ timeout: 8000 })
 })
 
-test('if the film breaks off on the way, the first screen comes back whole', async ({ page }) => {
+test('if the film breaks off on the way, the words before the ring come back whole', async ({ page }) => {
   let breakOff = () => {}
   const waiting = new Promise<void>((done) => { breakOff = done })
   await page.route('**/through*.film', async (route) => { await waiting; await route.abort() })
   await page.goto('/')
-  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
-  await jump(page, 900)
+  await near(page)
+  const { from } = await way(page)
+  await jump(page, from + 900)
   await page.waitForTimeout(500)
   breakOff()
   await expect(page.locator('.orb-gate')).toHaveAttribute('data-still', '')
-  await jump(page, 0)
+  await jump(page, from)
   await expect(page.locator('.orb-gate-words')).toHaveCSS('opacity', '1')
-  await expect(page.getByRole('heading', { level: 1 })).toBeInViewport()
+  await expect(page.getByRole('heading', { name: 'Watch an agent work' })).toBeInViewport()
   await clean(page, '.orb-gate-words')
 })
 
 test('someone who turns motion off on the way gets the still page at once', async ({ page }) => {
   await page.goto('/')
-  await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
+  await near(page)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.locator('.orb-gate')).toHaveAttribute('data-still', '')
   await expect(page.locator('.orb-gate-words')).toHaveCSS('opacity', '1')
@@ -108,37 +121,39 @@ for (const [say, name] of Object.entries({ short: 'Noor', middle: 'Halden Works'
 test('a yes holds for exactly the words that were read', async ({ page }, info) => {
   await page.goto('/#yes')
   const seal = page.locator('.orb-seal')
-  await seal.getByRole('button', { name: 'Approve this letter' }).click()
-  await expect(seal.getByRole('heading', { name: 'Your yes holds, for this text' })).toBeVisible()
+  await seal.getByRole('button', { name: /^Sign off/ }).click()
+  await expect(seal.getByText('Your yes counts', { exact: true })).toBeVisible()
   const text = seal.getByRole('textbox')
   const first = await text.inputValue()
-  await text.fill(first.replace('€48,000', '€84,000'))
-  await expect(seal.getByRole('heading', { name: 'You did not say yes to this text' })).toBeVisible()
-  await expect(seal.locator('ins')).toHaveText('€84,000')
+  await text.fill(first.replace('this exact order', 'every order'))
+  await expect(seal.getByText('Your yes no longer counts', { exact: true })).toBeVisible()
+  await expect(seal.locator('ins')).toHaveText('every')
   await clean(page, '.orb-seal')
   await seal.screenshot({ path: `e2e/.shots/seal-${info.project.name}.png`, animations: 'disabled' })
   await seal.getByRole('button', { name: 'Put the old words back' }).click()
-  await expect(seal.getByRole('heading', { name: 'Your yes holds, for this text' })).toBeVisible()
+  await expect(seal.getByText('Your yes counts', { exact: true })).toBeVisible()
+  await expect(text).toHaveValue(first)
 })
 
 test('a yes ignores a script, and a click on words nobody can have read yet', async ({ page }) => {
   await page.clock.install()
   await page.goto('/#yes')
   const seal = page.locator('.orb-seal')
-  const yes = seal.getByRole('button', { name: 'Approve this letter' })
+  const yes = seal.getByRole('button', { name: /^Sign off/ })
+  const counts = seal.getByText('Your yes counts', { exact: true })
   await expect(yes).toBeEnabled()
   await yes.evaluate((button: HTMLElement) => button.click())
-  await expect(seal.getByRole('heading', { name: 'Your yes holds, for this text' })).toHaveCount(0)
+  await expect(counts).toHaveCount(0)
 
   await page.clock.pauseAt(Date.now() + 60_000)
-  await seal.getByRole('textbox').fill('We accept your offer of €84,000 for the east unit.')
+  await seal.getByRole('textbox').fill('An order goes out without asking.')
   await expect(yes).toBeDisabled()
   await page.clock.runFor(400)
   await expect(yes).toBeDisabled()
   await page.clock.runFor(1000)
   await expect(yes).toBeEnabled()
   await yes.click()
-  await expect(seal.getByRole('heading', { name: 'Your yes holds, for this text' })).toBeVisible()
+  await expect(counts).toBeVisible()
 })
 
 test('the menu closes and takes you to a place on the same page', async ({ page }, info) => {

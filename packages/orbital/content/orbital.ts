@@ -27,6 +27,12 @@ export const FIRST = {
   text: 'Approvals, sources, costs and errors, already designed and tested. With five finished sites around them, in React code you own.',
 }
 
+/** The words in front of the ring, further down the page. */
+export const THROUGH = {
+  title: 'Watch an agent work',
+  text: 'Scroll through the ring. Behind it an agent reads a sample lease, shows where each answer comes from, and stops to ask you.',
+}
+
 /** What people have to see before they trust an agent. Each heading stands over the part that shows it. */
 export const PROOF = ['It reads every page', 'It shows you the line', 'It waits for your yes'] as const
 

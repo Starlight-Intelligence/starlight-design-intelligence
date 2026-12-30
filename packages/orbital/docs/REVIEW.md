@@ -43,7 +43,7 @@ Two models from other makers saw the same 22 rows of pictures, desktop and phone
 | Phone bar is crowded | DeepSeek | Fixed on the first screen, which has its own buttons. After that the button stays, because it is the one thing we want people to find |
 | Unclear words | Qwen | Five rewritten: "its line", "the yes", "better elsewhere", "when the line drops", "let your agent ask". Three kept, because the picture beside them explains them |
 | "24 parts, all of them running" was not what the wall showed | DeepSeek | Fixed. The page counts what is running and says so |
-| Put the sample case in the first screen | Qwen | Not done. The first line has to say what is for sale, and the case is one scroll away |
+| Put the sample case in the first screen | Qwen | Done on 30 December 2026, after a second reviewer asked for it, with a real case |
 | One column at a time instead of three | Qwen | Not done. It is the real interface, so it is shown whole |
 | The four-pointed star alone reads as the common sign for AI | DeepSeek | Open, for Frank. The star is the approved signature, so the pages always show it with its ring and pearl |
 | Looks related to Linear, Apple, Stripe and Vercel | DeepSeek | Open. No layout, colour or text was taken from them. Dark screens with thin lines are common ground, and what should set this apart is the ring, the three looks and the case |
@@ -56,7 +56,20 @@ GPT-6.2 Sol, by OpenAI, played a senior designer who already pays for two librar
 
 **17 of 30**, and 3 of 10 for paying 199 euros instead of the next renewal. The bar for a release is 26, so this version is not ready to sell. In its own words: "I wouldn't buy Orbital for €199 because the approval demo is excellent, but after five minutes I still couldn't tell how much of the kit I could use in my own product."
 
-It wants the approval that falls away on the first screen, where a visitor can try it at once. Qwen had asked for the sample case there and we said no. Two reviewers from two makers now want the same, so that comes next. It also wants a second kind of work beside the lease, less scrolling on a phone, a clearer moment of decision, and a private office that shows its briefing sooner. None of this has been done yet.
+It wants the approval that falls away on the first screen, where a visitor can try it at once. Qwen had asked for the sample case there and we said no. Two reviewers from two makers now want the same, so that was built on 30 December 2026. It also wants a second kind of work beside the lease, less scrolling on a phone, a clearer moment of decision, and a private office that shows its briefing sooner. The first screen now shows a second kind of work and one clear decision. The scrolling on a phone and the private office have not been touched. Nobody has scored the new first screen yet.
+
+### The first screen, chosen from two
+
+The maker made this choice, so it is not a review. Two quick versions were looked at on a desktop and at phone size.
+
+| | What it was | What happened |
+|---|---|---|
+| The sheet | The headline on the left, and on the right the text with the approval and the receipt under it | Built. It shows a thing a buyer can install, and the word and what it does to the yes are within one glance |
+| The sentence | One line of the rule as large as a poster, with the two versions on a line below it | Set aside. It made the headline small, put a whole screen between the word and the yes, had no receipt, and read like an advertisement |
+
+The sentence did one thing better: the old and the new version stood side by side. The receipt does that now.
+
+Three free kits were read on the same day: UI Stacks, assistant-ui and affectUI. The waiting button, the failed answer and the focus on the outcome are things UI Stacks did better than this kit did. No code was taken. None of the three parts that were read ties a yes to a version.
 
 ### The approval, next to the one in `packages/agent-ready`
 
@@ -84,6 +97,10 @@ Codex looked again, at commit `387fb45`, and found two edges of the fixes themse
 
 Found in the same files while fixing them: a run that a person had stopped was announced as finished, two quick presses could answer one approval twice, and for a moment after a yes the page could say that the connection had dropped. All three are fixed. The first and the last need a live chat to see, so no test covers them yet.
 
+### Code, by Codex on commit `a97e0df`
+
+It looked at the approval on the first screen and found two faults in the sample runtime, both P2, both real and fixed. After a yes was lost, a later no to the same request was believed, although the yes had been carried out. And looking up the same answer twice wrote a second receipt and said that the text had changed. Two unit tests cover them. The page and the receipt had no findings.
+
 ### Code, by DeepSeek on commit `21c175f`
 
 DeepSeek V4.1 Flash got 14 files twice and ran out of room before writing its answer, so this is not a finished review. Its notes hold one real fault, and it is fixed: after a dropped connection the sample runtime always ended with a receipt, even when the outside world would have said that nothing arrived. It can now end with no receipt and a new question to the person, and a test covers that.
@@ -94,6 +111,6 @@ The page jumped when the approval appeared behind the ring, because a browser ca
 
 ## Still open
 
-1. A second round of design scores after the fixes.
+1. A second round of design scores, now with the approval on the first screen.
 2. A person who uses a screen reader. The automatic checks pass, and they cannot tell whether it makes sense when spoken.
-3. Real phones. Every phone picture comes from Chromium at phone size.
+3. Real phones. Every phone picture comes from Chromium at phone size. Safari and Firefox have not been tried either.

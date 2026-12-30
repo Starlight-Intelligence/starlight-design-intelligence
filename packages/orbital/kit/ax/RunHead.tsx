@@ -2,7 +2,7 @@
 
 import { Orbit, type OrbitState } from '../identity/Orbit'
 import { Button } from '../ui/Button'
-import { describe, money, standing, type Run, type Runtime } from './contracts'
+import { describe, money, openRequest, standing, version, type Run, type Runtime } from './contracts'
 
 /** A finished run earns its second orbit only when someone else checked this exact version. */
 export function orbitOf(run: Run): OrbitState {
@@ -20,6 +20,7 @@ export function RunHead({ run, runtime, size = 76 }: Props) {
       <Orbit state={orbitOf(run)} size={size} label={describe(run)} />
       <div className="orb-run-now">
         <p className="orb-title" role="status">{describe(run)}</p>
+        <Versions run={run} />
         {run.question && <p className="orb-note">{run.question}</p>}
       </div>
       {(active || held) && (
@@ -29,6 +30,20 @@ export function RunHead({ run, runtime, size = 76 }: Props) {
         </div>
       )}
     </header>
+  )
+}
+
+/** Which version waits for a person, and what was only ever said about an older one. */
+function Versions({ run }: { run: Run }) {
+  const waits = run.state === 'needs-you' ? openRequest(run)?.print : undefined
+  const check = standing(run) === 'out of date'
+  const yes = run.receipts.some((r) => run.ended?.[r.reference])
+  if (!waits && !check && !yes) return null
+  return (
+    <p className="orb-run-version">
+      {waits && <>Version <code>{version(waits)}</code> waits for you. </>}
+      {(check || yes) && <span data-older="">{check && yes ? 'The check and your yes belong' : check ? 'The check belongs' : 'Your yes belongs'} to an older version.</span>}
+    </p>
   )
 }
 

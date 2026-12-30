@@ -23,7 +23,7 @@ test('a keyboard goes straight through the ring and never lands on something hid
   await page.goto('/')
   await expect(page.locator('.orb-gate')).toHaveAttribute('data-ready', '')
   let inside = 0
-  for (let i = 0; i < 30 && inside < 3; i++) {
+  for (let i = 0; i < 40 && inside < 3; i++) {
     await page.keyboard.press('Tab')
     await page.waitForTimeout(700)
     const now = await page.evaluate(() => {
@@ -59,10 +59,10 @@ test('a letter can be approved without a mouse, and the focus is always visible'
 })
 
 test('every press that sends, pays or raises a limit is marked for a person', async ({ page }) => {
-  for (const path of ['/workspace/', '/private/', '/company/contact/', '/founder/', '/docs/approval/', '/docs/write/']) {
+  for (const path of ['/', '/workspace/', '/private/', '/company/contact/', '/founder/', '/docs/approval/', '/docs/write/']) {
     await page.goto(path)
     await page.waitForTimeout(900)
-    const loose = await page.evaluate(() => [...document.querySelectorAll('button')].filter((b) => (b.type === 'submit' || /^(Send|Release|Approve|Pay|Raise)\b/.test(b.textContent ?? '')) && !b.dataset.agentConfirm).map((b) => b.textContent))
+    const loose = await page.evaluate(() => [...document.querySelectorAll('button')].filter((b) => (location.pathname !== '/' || b.closest('.orb-first')) && (b.type === 'submit' || /^(Send|Release|Approve|Sign off|Pay|Raise)\b/.test(b.textContent ?? '')) && !b.dataset.agentConfirm).map((b) => b.textContent))
     expect(loose, path).toEqual([])
   }
 })

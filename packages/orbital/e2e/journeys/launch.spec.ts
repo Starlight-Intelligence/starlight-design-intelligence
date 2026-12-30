@@ -49,12 +49,15 @@ test('the first line has two versions, and only one is ever read', async ({ page
   await expect(line).toHaveAccessibleName('The interface kit for AI agents that ask first')
 })
 
-test('the first button takes you to an approval you can press', async ({ page }) => {
+test('the first screen holds an approval you can press, and links to it still arrive there', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: 'Try an approval' }).click()
-  await expect(page.getByRole('heading', { name: 'Change one word and your yes is gone' })).toBeInViewport({ timeout: 10_000 })
-  await page.getByRole('button', { name: 'Approve this letter' }).click()
-  await expect(page.getByRole('heading', { name: 'Your yes holds, for this text' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Say yes. Then change one word.' })).toBeInViewport({ ratio: 1 })
+  await page.getByRole('button', { name: /^Sign off/ }).click()
+  await expect(page.getByText('Your yes counts', { exact: true })).toBeVisible()
+  await page.goto('/docs/')
+  await page.goto('/#yes')
+  await expect(page.getByRole('button', { name: /^Sign off/ })).toBeInViewport({ ratio: 1 })
+  await expect(page.locator('#yes')).toHaveCount(1)
 })
 
 test('the picker says what arrives, and leaves out what you leave out', async ({ page }, info) => {

@@ -81,6 +81,8 @@ ${JOBS.map((j) => `- ${j.need}: ${parts.filter((p) => p.job === j.id).map((p) =>
 - A yes that ran out is not a yes. Check \`until\` on the server as well.
 - Silence is never an answer. A question stays open until a person replies or says "you decide".
 - After a lost connection, say what is unknown and look it up before trying again.
+- Let decide() return a promise. Reject it with Refused only when nothing was done. Any other error counts as a lost answer, and lookUp() asks about it under the same request. Your server acts once for each request id.
+- Never remove a receipt. When the version changes, give it \`ended\` with when and what.
 - Keep \`data-agent-confirm\` on every button that sends, signs, pays, books or deletes.
 - One film on a page, with a button that stops it. Everything else moves because a person scrolled or pressed.
 - Sentence case everywhere. No capitals for labels, no gradient text, no glass where nothing passes behind.
