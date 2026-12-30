@@ -322,6 +322,21 @@ test('parseArgs rejects aliased output paths (hardlink alias of the same file)',
   );
 });
 
+test('--help and -h print usage to stdout and exit 0, with no network calls', async () => {
+  for (const flag of ['--help', '-h']) {
+    const fetchImpl = await cliFetch();
+    const stdout = out();
+    const stderr = err();
+    const { exitCode } = await cli([flag], { fetchImpl, stdout, stderr });
+    assert.equal(exitCode, 0, flag);
+    assert.match(stdout.text(), /^Usage: node bin\/audit\.mjs/);
+    assert.match(stdout.text(), /--gift/);
+    assert.match(stdout.text(), /Exit codes:/);
+    assert.equal(stderr.text(), '');
+    assert.equal(fetchImpl.calls.length, 0);
+  }
+});
+
 test('parseArgs: option matrix', () => {
   const parsed = parseArgs(['a.example', 'b.example', '--url', 'c.example', '--json', 'j.json', '--html', 'h.html', '--gift', '--timeout', '2500', '--fail-fast']);
   assert.deepEqual(parsed.urls, ['https://a.example/', 'https://b.example/', 'https://c.example/']);

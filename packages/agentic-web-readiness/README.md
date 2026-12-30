@@ -31,6 +31,7 @@ node bin/audit.mjs <url> [url2 url3 ...] [--url <url>]... [--json <path>] [--htm
 
 | Option | Meaning |
 |---|---|
+| `-h`, `--help` | print usage to stdout and exit **0** (no network call) |
 | `--url <url>` | additional target (repeatable) |
 | `--json <path>` | write the report JSON to `<path>` (2-space indent + trailing newline) |
 | `--html <path>` | render a standalone HTML report from the same JSON (renderer module: `src/render-html.mjs`, built by the renderer lane; if it is missing or throws the run exits **3** with stage `html-render` — no placeholder renderer is shipped here) |
@@ -217,7 +218,7 @@ approximate rendering and say so in every evidence string ("static signal"). Con
 
 ```pwsh
 cd packages/agentic-web-readiness
-node --test                      # offline, zero network: 90 tests (engine, CLI, renderer)
+node --test                      # offline, zero network: 93 tests (engine, CLI, renderer)
 node scripts/verify-sources.mjs  # re-fetch the 12 grounding URLs (network; manual)
 node scripts/smoke-live.mjs      # live audit of the three estate properties (network; manual)
 ```
@@ -226,7 +227,7 @@ From the repo root the same suite runs as
 `node --test "packages/agentic-web-readiness/tests/*.test.mjs"` (Node 24 on Windows treats a
 directory argument to `--test` as a module, so pass the glob or run from the package directory).
 
-- **Tests**: 90 tests, zero network (helpers stub `globalThis.fetch` to throw and supply an
+- **Tests**: 93 tests, zero network (helpers stub `globalThis.fetch` to throw and supply an
   offline `PUBLIC_RESOLVE` DNS resolver; the pinned-transport test uses a loopback HTTP
   server only). Fixtures
   under `fixtures/` model four sites:
@@ -236,7 +237,11 @@ directory argument to `--test` as a module, so pass the glob or run from the pac
   (escaping, href allow-list, determinism, and the staged gift section).
 - **HTML renderer**: `src/render-html.mjs` + `src/report-styles.mjs`. `--html` imports
   `renderHtml(report, { includeGift })` dynamically; a missing or throwing renderer exits 3
-  with stage `html-render`.
+  with stage `html-render`. The report opens with a verdict strip (level, fail/warn counts,
+  deep links to the first fail then warn checks), keeps fail and warn cards fully open while
+  pass cards collapse source and evidence behind a `<details>`, carries a CSP `default-src
+  'none'` meta and an inline `data:` icon so a hosted copy makes no request, and meets WCAG
+  AA contrast on every text token (`--ink-3` #646970 measures ≥4.6:1 on paper, card and rail).
 - **smoke-live** writes to `<home>/starlight/logs/agentic-web-readiness/<date>/` by default
   (`STARLIGHT_LOGS_DIR` overrides the logs root; `--out` overrides the whole directory); pass
   `--gift` to include the staged waitlist-gift band.

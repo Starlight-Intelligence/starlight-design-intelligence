@@ -231,15 +231,15 @@ export function a4(ctx) {
     const typeValue = sample ? (sample['@type'] ?? (Array.isArray(sample['@graph']) ? `${sample['@graph'].length} @graph node(s)` : undefined)) : undefined;
     return {
       status: 'pass',
-      evidence: `${scripts.length} JSON-LD script(s) in served HTML; ${valid.length} parse(s) to a valid schema.org graph (static signal): @context "${clip(String(sample?.['@context'] ?? ''), 60)}", @type ${clip(JSON.stringify(typeValue ?? ''), 60)}.`,
-      remediation: 'Keep the JSON-LD graph valid and current (schema.org).',
+      evidence: `${scripts.length} JSON-LD script(s) in served HTML; ${valid.length} parse(s) as JSON-LD with a schema.org @context and typed node (vocabulary validation not performed) (static signal): @context "${clip(String(sample?.['@context'] ?? ''), 60)}", @type ${clip(JSON.stringify(typeValue ?? ''), 60)}.`,
+      remediation: 'Keep the JSON-LD graph current (schema.org vocabulary; run a schema validator before publishing).',
       evidenceUrl: ctx.targetHref,
     };
   }
   if (parsed.some((p) => p.ok)) {
     return {
       status: 'warn',
-      evidence: `${scripts.length} JSON-LD script(s) present but none parses to a valid schema.org graph (parses as JSON; empty or missing @context/@type/@graph) (static signal).`,
+      evidence: `${scripts.length} JSON-LD script(s) present but none carries a parseable JSON-LD object with a schema.org @context and typed node (empty or missing @context/@type/@graph) (static signal).`,
       remediation: A4_REMEDIATION,
       evidenceUrl: ctx.targetHref,
     };
@@ -406,7 +406,7 @@ export function a6(ctx) {
     if (keys.length > 0) {
       return {
         status: 'pass',
-        evidence: `${prefix} → GET HTTP 200 with MCP signal (response keys: ${keys.join(', ')}).${notes}`,
+        evidence: `${prefix} → GET HTTP 200 with MCP signal (response keys: ${keys.join(', ')}). Discovery-level check only: no MCP initialize exchange was performed (PRD R3).${notes}`,
         remediation: 'Keep the MCP endpoint live and documented (MCP 2025-06-18 lifecycle).',
         evidenceUrl: url,
       };
@@ -422,8 +422,8 @@ export function a6(ctx) {
     const allow = r.headers['allow'];
     return {
       status: 'pass',
-      evidence: `${prefix} → GET HTTP 405${allow ? ` with Allow: ${clip(allow, 60)}` : ' (Allow header absent)'}; method-negotiated MCP endpoint (POST expected). POST was NOT probed (v0 limitation, PRD R3).${notes}`,
-      remediation: 'Keep the endpoint documented in mcp.json so agents know the transport.',
+      evidence: `${prefix} → GET HTTP 405${allow ? ` with Allow: ${clip(allow, 60)}` : ' (Allow header absent)'}; method-negotiated MCP endpoint (POST expected). Discovery only: POST and the MCP lifecycle exchange were not probed (v0 limitation, PRD R3).${notes}`,
+      remediation: 'Keep the endpoint documented in /.well-known/agent.json (or /.well-known/mcp.json) so agents know the transport.',
       evidenceUrl: url,
     };
   }

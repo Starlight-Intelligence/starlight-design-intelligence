@@ -30,12 +30,17 @@ export const DEFAULT_TIMEOUT_MS = 15000;
 
 const USAGE_TEXT = [
   'Usage: node bin/audit.mjs <url> [url2 url3 ...] [--url <url>]... [--json <path>] [--html <path>] [--gift] [--timeout <ms>] [--fail-fast]',
+  '  -h, --help       show this help and exit 0',
   '  --url <url>      additional target (repeatable)',
   '  --json <path>    write the report JSON to <path>',
   '  --html <path>    render a standalone HTML report to <path>',
   '  --gift           include the staged waitlist-gift section in the HTML report',
   '  --timeout <ms>   per-request timeout in milliseconds (default 15000)',
   '  --fail-fast      stop at the first runtime failure',
+  '',
+  'With no --json or --html the summary is printed to stdout.',
+  'Exit codes: 0 every requested audit ran (findings never change the exit code);',
+  '            2 usage or input error; 3 runtime failure or every target unreachable.',
   '',
 ].join('\n');
 
@@ -55,6 +60,9 @@ export function parseArgs(argv) {
     if (endOfOptions) {
       positional.push(arg);
       continue;
+    }
+    if (arg === '--help' || arg === '-h') {
+      return { help: true, urls: [], jsonPath: null, htmlPath: null, gift: false, timeoutMs: DEFAULT_TIMEOUT_MS, failFast: false };
     }
     if (arg === '--') {
       endOfOptions = true;
@@ -196,6 +204,11 @@ export async function runCli(argv, inject = {}) {
       return { exitCode: 2 };
     }
     throw err;
+  }
+
+  if (parsed.help) {
+    stdout.write(USAGE_TEXT);
+    return { exitCode: 0 };
   }
 
   const fetcher = createFetcher({

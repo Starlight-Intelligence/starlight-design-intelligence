@@ -70,10 +70,15 @@ function actionChip(url, text) {
   return `<span class="act act-plain">${escapeHtml(text)}</span>`;
 }
 
-function renderCheck(check, targetNumber, index) {
+function checkAnchor(check, targetNumber, index) {
   const id = String(check?.id ?? `check-${index + 1}`);
-  const anchor = `t${targetNumber}-${id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+  return `t${targetNumber}-${id.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+}
+
+function renderCheck(check, targetNumber, index) {
+  const anchor = checkAnchor(check, targetNumber, index);
   const status = String(check?.status ?? "not-applicable");
+  const isPass = status === "pass";
 
   const rows = [];
   rows.push(
@@ -81,10 +86,11 @@ function renderCheck(check, targetNumber, index) {
   );
   if (check?.remediation) {
     rows.push(
-      `<div class="row"><dt>Remediation</dt><dd>${escapeHtml(check.remediation)}</dd></div>`,
+      `<div class="row"><dt>Remediation</dt><dd>${escapeHtml(isPass ? "No action." : check.remediation)}</dd></div>`,
     );
   }
 
+  const extra = [];
   const source = check?.source ?? {};
   const sourceUrl = String(source.url ?? "");
   const sourceBits = [];
@@ -101,7 +107,7 @@ function renderCheck(check, targetNumber, index) {
     sourceBits.push(`<span class="srcmeta">HTTP ${escapeHtml(source.status)}</span>`);
   }
   if (sourceBits.length) {
-    rows.push(`<div class="row"><dt>Source</dt><dd class="src">${sourceBits.join(" ")}</dd></div>`);
+    extra.push(`<div class="row"><dt>Source</dt><dd class="src">${sourceBits.join(" ")}</dd></div>`);
   }
 
   const evidenceUrl = String(check?.evidenceUrl ?? "");
@@ -110,18 +116,27 @@ function renderCheck(check, targetNumber, index) {
     const evChip = evHref
       ? `<a class="act" href="${escapeHtml(evHref)}">Open evidence</a>`
       : `<span class="act act-plain">Evidence</span>`;
-    rows.push(
+    extra.push(
       `<div class="row"><dt>Evidence</dt><dd class="src">${evChip} <span class="u">${escapeHtml(evidenceUrl)}</span></dd></div>`,
     );
   }
 
+  // Pass cards keep their detail one click away; fail and warn cards stay
+  // fully open so the first screenful of an issue carries its source.
+  const extrasHtml = extra.length
+    ? isPass
+      ? `<details class="more"><summary>Source and evidence</summary><dl class="fields">${extra.join("")}</dl></details>`
+      : extra.join("")
+    : "";
+
   return `<li>
 <article class="check check-${escapeHtml(status)}" id="${escapeHtml(anchor)}" data-status="${escapeHtml(status)}">
 <header class="check-head">
-<h4><span class="cid">${escapeHtml(id)}</span><span class="ct">${escapeHtml(check?.title ?? "")}</span></h4>
+<h4><span class="cid">${escapeHtml(String(check?.id ?? `check-${index + 1}`))}</span><span class="ct">${escapeHtml(check?.title ?? "")}</span></h4>
 <p class="badge ${statusClass(status)}">${escapeHtml(STATUS_LABELS[status] ?? status)}</p>
 </header>
 <dl class="fields">${rows.join("")}</dl>
+${extrasHtml}
 </article>
 </li>`;
 }
@@ -144,7 +159,7 @@ function renderTarget(target, index) {
   const layerLines = LAYERS.map(({ key, label }) => {
     const level = layers[key]?.level;
     return `<li><span class="lname">${label}</span>${
-      level != null ? `<span class="${levelClass(level)}">${escapeHtml(levelLabel(level))}</span>` : ""
+      level != null ? `<span class="level ${levelClass(level)}">${escapeHtml(levelLabel(level))}</span>` : ""
     }</li>`;
   }).join("");
 
@@ -152,7 +167,7 @@ function renderTarget(target, index) {
     const level = layers[key]?.level;
     const own = checks.filter((check) => (check && check.layer) === key);
     const heading = `<h3 id="t${n}-${key}-h"><span>${label}</span>${
-      level != null ? `<span class="${levelClass(level)}">${escapeHtml(levelLabel(level))}</span>` : ""
+      level != null ? `<span class="level ${levelClass(level)}">${escapeHtml(levelLabel(level))}</span>` : ""
     }</h3>`;
     const body = own.length
       ? `<ol class="checks" role="list">${own.map((check, i) => renderCheck(check, n, i)).join("\n")}</ol>`
@@ -171,7 +186,7 @@ ${body}
 <p class="t-meta">Audited ${timeTag(target?.auditedAt)}${
     origin && origin !== url ? ` &middot; origin <span class="u">${escapeHtml(origin)}</span>` : ""
   }</p>
-<p class="t-overall"><span class="lbl">Overall</span><span class="${levelClass(overall)}">${escapeHtml(levelLabel(overall))}</span></p>
+<p class="t-overall"><span class="lbl">Overall</span><span class="level ${levelClass(overall)}">${escapeHtml(levelLabel(overall))}</span></p>
 <ul class="counts" role="list" aria-label="Check tally">${counts}</ul>
 <ul class="t-layers" role="list">${layerLines}</ul>
 </div>
@@ -218,6 +233,30 @@ export function renderHtml(report, options = {}) {
 
   const sections = targets.map((target, i) => renderTarget(target, i)).join("\n");
 
+  const verdictItems = targets.map((target, i) => {
+    const level = String(target?.overallLevel ?? "");
+    const summary = target?.summary ?? {};
+    const checks = Array.isArray(target?.checks) ? target.checks : [];
+    const starts = [
+      ...checks.map((c, idx) => ({ c, idx })).filter(({ c }) => c?.status === "fail"),
+      ...checks.map((c, idx) => ({ c, idx })).filter(({ c }) => c?.status === "warn"),
+    ].slice(0, 3);
+    const origin = String(target?.origin ?? target?.url ?? "");
+    const countLine = `fail ${escapeHtml(Number(summary.fail ?? 0))} &middot; warn ${escapeHtml(Number(summary.warn ?? 0))}`;
+    const actions = starts.length
+      ? `<p class="verdict-sub">Start with</p><ol class="start" role="list">${starts
+          .map(
+            ({ c, idx }) =>
+              `<li><a href="#${escapeHtml(checkAnchor(c, i + 1, idx))}"><span class="cid">${escapeHtml(String(c?.id ?? ""))}</span> ${escapeHtml(String(c?.title ?? ""))}</a></li>`,
+          )
+          .join("")}</ol>`
+      : `<p class="verdict-sub">No fail or warn checks recorded.</p>`;
+    return `<li class="vrow">
+<p class="verdict-line"><span class="level ${levelClass(level)}">${escapeHtml(levelLabel(level))}</span> <a class="t-link" href="#t${i + 1}">${escapeHtml(origin)}</a> <span class="vcounts">${countLine}</span></p>
+${actions}
+</li>`;
+  }).join("");
+
   const firstOrigin = String(targets[0]?.origin ?? targets[0]?.url ?? "");
   const more = targets.length - 1;
   const titleText = `Agentic web readiness audit &middot; ${escapeHtml(firstOrigin)}${more > 0 ? ` (+${more} more)` : ""}`;
@@ -229,6 +268,8 @@ export function renderHtml(report, options = {}) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:">
+<link rel="icon" href="data:,">
 <meta name="generator" content="${escapeHtml(toolName)} ${escapeHtml(toolVersion)}">
 <meta name="description" content="${escapeHtml(description)}">
 <title>${titleText}</title>
@@ -244,11 +285,15 @@ export function renderHtml(report, options = {}) {
 <p class="mast-meta">Tool ${escapeHtml(toolName)} ${escapeHtml(toolVersion)} &middot; schema ${escapeHtml(schemaVersion)} &middot; generated ${timeTag(generatedAt)} &middot; ${targets.length} target${targets.length === 1 ? "" : "s"}</p>
 </div>
 </header>
+<section class="verdict wrap" aria-label="Verdict and first actions">
+<h2 class="verdict-h">Verdict</h2>
+<ol class="verdict-list" role="list">${verdictItems}</ol>
+</section>
 <nav class="toc wrap" aria-label="Report contents">
 <h2 class="toc-h">Contents</h2>
 <ol role="list">${origins}</ol>
 </nav>
-<main id="report" class="wrap report">
+<main id="report" class="wrap report" tabindex="-1">
 <section class="scope" aria-label="What this measures">
 <p>Static signals from live pages. Rendered layout, contrast and interaction are not measured in v0.</p>
 </section>

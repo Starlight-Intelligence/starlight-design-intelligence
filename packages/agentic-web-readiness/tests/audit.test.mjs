@@ -357,7 +357,7 @@ test('A6 passes on 405 with Allow: POST and honestly records that POST was not p
   const report = await runAudit('https://mini.example', { fetcher });
   assert.equal(checkById(report, 'A6').status, 'pass');
   assert.match(checkById(report, 'A6').evidence, /HTTP 405 with Allow: POST/);
-  assert.match(checkById(report, 'A6').evidence, /POST was NOT probed/);
+  assert.match(checkById(report, 'A6').evidence, /POST and the MCP lifecycle exchange were not probed/);
   assert.equal(checkById(report, 'A6').evidenceUrl, 'https://mini.example/api/mcp');
 });
 

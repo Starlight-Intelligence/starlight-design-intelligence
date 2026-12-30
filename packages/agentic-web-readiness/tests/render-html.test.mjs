@@ -222,11 +222,13 @@ test("document shape: doctype, language, landmarks, headings", () => {
 
 test("self-contained: inline styles only, no scripts, no external assets", () => {
   assert.ok(html.includes("<style>"));
-  assert.ok(!html.includes("<link"));
+  assert.ok(!/<link(?![^>]*rel="icon"[^>]*href="data:,")/i.test(html)); // only the inline data icon
   assert.ok(!html.includes("<script"));
   assert.ok(!html.includes("@import"));
   assert.ok(!/(googleapis|gstatic|typekit|unpkg|jsdelivr|cdnjs)\.com/.test(html));
   assert.ok(!/https?:\/\/[^"<\s]*\.(woff2?|ttf|otf)/i.test(html)); // no font URLs at all
+  assert.ok(html.includes('http-equiv="Content-Security-Policy"'));
+  assert.ok(html.includes("default-src 'none'"));
 });
 
 test("accessibility hooks: viewport, focus ring, reduced motion, tap targets", () => {
@@ -249,7 +251,11 @@ test("all report data appears: urls, ids, titles, statuses, evidence, sources", 
     for (const c of target.checks) {
       assert.ok(html.includes(esc(c.title)));
       assert.ok(html.includes(esc(c.evidence)));
-      assert.ok(html.includes(esc(c.remediation)));
+      if (c.status === "pass") {
+        assert.ok(html.includes("No action.")); // pass cards stay compact
+      } else {
+        assert.ok(html.includes(esc(c.remediation)));
+      }
       assert.ok(html.includes(esc(c.source.title)));
       if (c.evidenceUrl) assert.ok(html.includes(c.evidenceUrl));
       assert.ok(html.includes(c.source.url));
@@ -299,6 +305,31 @@ test("gift section: absent by default, staged and honest when enabled", () => {
   assert.ok(!withGift.includes('href="#"'));
   assert.ok(!/\$\s?\d/.test(withGift)); // no price
   assert.ok(!/join\s+\d+\s+others/i.test(withGift)); // no seeded count
+});
+
+test("verdict strip comes before the contents and links the first actions", () => {
+  const verdictAt = html.indexOf('class="verdict wrap"');
+  const tocAt = html.indexOf('class="toc wrap"');
+  assert.ok(verdictAt > 0 && tocAt > verdictAt);
+  assert.match(html, /<section class="verdict wrap" aria-label="Verdict and first actions">/);
+  assert.ok(html.includes("Start with"));
+  assert.ok(html.includes("No fail or warn checks recorded.")); // targetReady has no fails
+  // Fail checks are listed before warn checks in the targetPartial verdict.
+  const partialVerdict = html.slice(html.indexOf('href="#t2"') - 400, html.indexOf('href="#t2"') + 400);
+  assert.match(partialVerdict, /fail 1 &middot; warn 1/);
+  // Deep links from the verdict resolve to a check article id in the document.
+  const hrefs = [...html.matchAll(/class="start"[\s\S]*?<\/ol>/g)].flatMap((m) => [...m[0].matchAll(/href="#([^"]+)"/g)].map((x) => x[1]));
+  assert.ok(hrefs.length > 0);
+  for (const id of hrefs) assert.ok(html.includes(`id="${id}"`), `verdict link #${id} has no target`);
+});
+
+test("level chips carry the shared .level base class and pass cards collapse detail", () => {
+  assert.ok(html.includes('class="level level-partial"'));
+  assert.ok(html.includes('class="level level-ready"'));
+  assert.ok(html.includes('class="level level-not-ready"'));
+  assert.ok(html.includes('class="level level-unreachable"'));
+  assert.ok(html.includes('<details class="more"><summary>Source and evidence</summary>'));
+  assert.ok(html.includes('<main id="report" class="wrap report" tabindex="-1">'));
 });
 
 test("deterministic: same report renders byte-identical output", () => {

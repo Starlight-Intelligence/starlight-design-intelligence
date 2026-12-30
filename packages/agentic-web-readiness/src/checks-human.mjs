@@ -137,7 +137,7 @@ export function h2(ctx) {
 // H3 ----------------------------------------------------------------------
 
 const H3_REMEDIATION =
-  'body { font-size: 16px; } and keep every text selector at 12px or larger (WCAG 2.2, 1.4.4 Resize text — body copy should comfortably exceed the 12px floor).';
+  'Declare an explicit px base font-size for body copy (for example body { font-size: 16px; }) and keep text selectors at 12px or larger. The 12px floor is this audit\'s static heuristic, not a WCAG threshold; confirm rendered text and 200% zoom in a browser (WCAG 2.2, 1.4.4 Resize text).';
 
 export function h3(ctx) {
   if (!ctx.signals.isHtml) {
@@ -199,14 +199,14 @@ export function h3(ctx) {
   if (violations === 1) {
     return {
       status: 'warn',
-      evidence: `one font-size violation class (static signal): ${basePart}; ${smallPart}.${relativeNote}${unresolvedNote}${notes}`,
+      evidence: `one font-size violation class (static signal): ${basePart}; ${smallPart}.${relativeNote}${unresolvedNote}${notes} Static candidates only: rendered text and 200% zoom are not verified.`,
       remediation: H3_REMEDIATION,
       evidenceUrl: ctx.targetHref,
     };
   }
   return {
     status: 'fail',
-    evidence: `systematic small text (static signal): ${violations} violation classes — ${basePart}; ${smallPart}.${relativeNote}${unresolvedNote}${notes}`,
+    evidence: `systematic small text (static signal): ${violations} violation classes — ${basePart}; ${smallPart}.${relativeNote}${unresolvedNote}${notes} Static candidates only: declarations in unused selectors may not render; rendered text and 200% zoom are not verified.`,
     remediation: H3_REMEDIATION,
     evidenceUrl: ctx.targetHref,
   };
