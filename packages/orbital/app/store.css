@@ -24,7 +24,9 @@ main:has(> .orb-first) { overflow-x: clip; }
 .orb-seal > :is(.orb-approval, .orb-receipt) { border-radius: 0; }
 .orb-seal > .orb-approval { background: var(--raised); box-shadow: inset 0 0 0 1px var(--line); animation: none; }
 .orb-seal > .orb-receipt.orb-receipt { padding-inline: clamp(1.1rem, 2.2vw, 1.85rem); }
-.orb-seal > :is(.orb-seal-text, .orb-receipt) { box-shadow: 0 0 0 1px var(--line); }
+/* A hairline around the paper, open where the receipt would be torn off. */
+.orb-seal > .orb-seal-text { box-shadow: -1px 0 0 0 var(--line), 1px 0 0 0 var(--line), 0 -1px 0 0 var(--line); }
+.orb-seal > .orb-receipt { box-shadow: -1px 0 0 0 var(--line), 1px 0 0 0 var(--line), 0 1px 0 0 var(--line); }
 .orb-seal > .orb-receipt { border-top: 1px dashed #b9b4a7; }
 .orb-seal-text { display: grid; justify-items: start; gap: 0.7rem; padding: clamp(1rem, 1.9vw, 1.6rem) clamp(1.1rem, 2.2vw, 1.85rem); background: #f6f3ec; color: #14161b; border-radius: var(--radius-cut) var(--radius-cut) 0 0; --ink: #14161b; --edge: #7c7f86; --action: #15171c; --action-ink: #f9f8f4; --action-hover: #2b2e36; --pearl: #4fa7ab; --pearl-text: #0c6469; --danger: #a8322a; }
 .orb-seal-head { display: flex; justify-content: space-between; gap: 0.25rem 1rem; width: 100%; font-size: var(--text-note); color: #5a5d65; }

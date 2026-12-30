@@ -58,11 +58,11 @@ class Camera {
 
   async open(path: string) {
     await this.page.addInitScript(setup)
-    await this.page.clock.install({ time: new Date('2026-12-22T09:00:00') })
+    await this.page.clock.install({ time: new Date('2026-12-30T09:00:00') })
     await this.page.goto(path)
     await this.page.evaluate(() => document.fonts.ready)
     // From here on time only passes when a frame is taken. Without this the page's own timers run on between two frames.
-    await this.page.clock.pauseAt(new Date('2026-12-22T09:01:00'))
+    await this.page.clock.pauseAt(new Date('2026-12-30T09:01:00'))
     await this.page.addStyleTag({ content: '.orb-hold { visibility: hidden } html { scrollbar-width: none }' })
     // Lets the page arrive, fetch its films and finish its entrance before the first frame.
     for (let i = 0; i < 40; i++) { await this.page.clock.runFor(100); await this.page.waitForTimeout(40) }
