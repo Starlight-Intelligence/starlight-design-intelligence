@@ -111,8 +111,20 @@ Four owned skills are canonical. Read on demand, never inlined.
 - `agent-loop` - PLAN -> BUILD -> VERIFY -> RECORD with a state file at `.loop/<slug>.md`.
 
 Two routers index the vendored upstream sets: `pstack` for `cursor/plugins/pstack` and
-`agent-skills` for `addyosmani/agent-skills` 0.6.19. Bodies are read on demand from
-`C:\Users\frank\.claude\skills-vendor\` and are not copied into the repo.
+`agent-skills` for `addyosmani/agent-skills` 0.6.19. On this machine, bodies are read on demand from
+`~/.claude/skills-vendor/`; elsewhere, read them from the upstream repos. They are not copied here.
 
 Ambition raises the standard, not the permissions. Money, credentials, publish, merge and
 delete stay with Frank.
+
+## Commands
+
+- Install: `npm ci --ignore-scripts`.
+- Validate the kernel: `npm run validate`. Test: `npm test`.
+- Prove a change with `.claude/skills/verify`.
+
+## Review policy
+
+- The maker is never the checker. A pull request written by Claude is reviewed at its exact head SHA by a different provider, Codex by default (`@codex review`), before anyone merges it.
+- A Claude review of Claude's own work is useful feedback. It never counts as the independent review.
+- Changes to money, auth, permissions, migrations, secrets or workflows wait for the maintainer.
