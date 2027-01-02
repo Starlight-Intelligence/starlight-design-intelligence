@@ -1,0 +1,579 @@
+{
+  "contract": "starlight.agent_ui_kit.brand_mapping.v1",
+  "revision": 2,
+  "author": "Claude Code (claude-fable-5-2)",
+  "created": "2027-01-02",
+  "reviewState": "revision 1 (2cc1b98) blocked by an independent Codex review; revision 2 answers it and awaits re-verification; nothing rendered",
+  "authority": "Each brand pack under brand-packs/<brand>/ wins any conflict with this file. Token values are copied from the named pack file and are not redefined here.",
+  "sourceRevision": "9a5c289",
+  "specs": {
+    "overview": "README.md",
+    "workbench": "agui-workbench-spec.md",
+    "integrationApprovalLearning": "composio-hitl-and-learning-spec.md",
+    "discoveryAndAx": "mcp-quick-connect-and-ax-spec.md"
+  },
+  "shared": {
+    "components": [
+      "RunFrame",
+      "ModeBadge",
+      "Transcript",
+      "ToolCallCard",
+      "EffectNotice",
+      "ProvenanceStamp",
+      "ReceiptDrawer",
+      "EventInspector",
+      "IntegrationCard",
+      "ApprovalGate",
+      "FeedbackControl",
+      "LearningDrawer",
+      "ConnectPanel"
+    ],
+    "runStates": ["idle", "connecting", "streaming", "paused", "finished", "failed", "cancelled", "cut-off"],
+    "modes": {
+      "sample": "Deterministic sample preview",
+      "live": "Live run",
+      "byok": "Live run · your key",
+      "unconfirmed": "Mode unconfirmed"
+    },
+    "customEvents": ["starlight.model", "starlight.provenance", "starlight.effect", "starlight.receipt"],
+    "riskClasses": {
+      "read": { "gate": "none" },
+      "write-private": { "gate": "first time per run", "standingAllowance": "this run only" },
+      "external-send": { "gate": "every time", "standingAllowance": "never", "failClosed": true },
+      "destructive": { "gate": "every time", "standingAllowance": "never", "failClosed": true },
+      "money": { "gate": "stage only; a person executes outside the run", "standingAllowance": "never", "failClosed": true },
+      "unknown": { "treatedAs": "destructive", "failClosed": true }
+    },
+    "tokenRoles": {
+      "surface": "page background behind the workbench",
+      "raised": "cards, drawers and dialogs",
+      "text": "body and labels",
+      "textMuted": "secondary text; held to 4.5:1",
+      "boundary": "edge of an interactive control or a gate; must reach 3:1 against its neighbours",
+      "stream": "live stream, running tool, model chip",
+      "decision": "the person's yes: approve button, saved and signed states",
+      "attention": "approval needed, stale, warning"
+    },
+    "layout": {
+      "desktop": { "viewport": 1440, "contentMax": 1280, "margin": 80, "header": 56, "stepRail": 280, "transcriptMin": 560, "inspector": 400, "gap": 24 },
+      "mobile": { "viewport": 375, "margin": 16, "header": 48, "sheetMaxHeight": "88dvh", "targetMin": 44, "bodyTextMin": 16 }
+    },
+    "accessibilityFloor": {
+      "standard": "WCAG 2.2 AA",
+      "textContrast": 4.5,
+      "boundaryAndFocusContrast": 3,
+      "focusRing": "2px outline, 2px offset",
+      "reducedMotion": "designed equivalents; no pulse, no sweep, no smooth scroll; text still streams"
+    },
+    "licences": {
+      "allowedInsidePaidProducts": ["shadcn/ui (MIT)", "Base UI (MIT)", "Radix (MIT)", "assistant-ui (MIT)", "AI Elements (Apache 2.0)", "Motion (MIT)", "Paper Shaders (Apache 2.0)"],
+      "ownSitesOnlyNeverInsidePaidProducts": ["React Bits (MIT plus Commons Clause)", "Animate UI (MIT plus Commons Clause)"],
+      "readLicenceFirst": ["GSAP", "any part not named in this list"],
+      "source": "Each project's own licence file, read 2026-12-23. Read the licence again before selling anything that contains the part."
+    },
+    "contrastMethod": "WCAG 2.x relative luminance, computed with node on 2027-01-02 from the hex values in each pack; alpha tokens composited over their stated surface. These are token calculations; no rendered page was measured."
+  },
+  "brands": {
+    "sis": {
+      "name": "Starlight Intelligence",
+      "pack": "brand-packs/sis/",
+      "site": "https://starlightintelligence.ai",
+      "workbenchSurfaceMode": "Operator",
+      "register": {
+        "voice": "Calm, precise, direct. Explains capability through visible systems, decisions and outcomes.",
+        "source": "brand-packs/sis/BRAND.md, Operator mode",
+        "copyRules": ["Sentence case", "Product claims show the mechanism", "Name the real model, tool and check beside each claim", "No gimmick imperatives"]
+      },
+      "tokens": {
+        "source": "brand-packs/sis/site-tokens/starlightintelligence-home.tokens.css",
+        "status": "observed on the lab site profile; operator adoption needs its own specimen",
+        "color": {
+          "surface": "#070a10",
+          "raised": "#0d1118",
+          "text": "#ede6d8",
+          "textMuted": "rgb(237 230 216 / 0.68)",
+          "rule": "rgb(237 230 216 / 0.14)",
+          "paper": "#efede7",
+          "ink": "#070a10",
+          "inkMuted": "rgb(7 10 16 / 0.64)",
+          "connection": "#82d8e6",
+          "arrival": "#c9a15c",
+          "arrivalBright": "#f0c87e"
+        },
+        "type": {
+          "interface": "Instrument Sans",
+          "accent": "Instrument Serif italic, brief accents only",
+          "mono": "IBM Plex Mono"
+        },
+        "shape": {
+          "source": "brand-packs/sis/foundations/tokens.json (status: candidate)",
+          "radiusPanel": "24px",
+          "radiusControl": "12px"
+        },
+        "motion": {
+          "source": "brand-packs/sis/foundations/tokens.json and brand-packs/sis/MOTION.md",
+          "micro": "120ms",
+          "base": "220ms",
+          "system": "360ms",
+          "explain": "640ms",
+          "easeEnter": "cubic-bezier(0.2, 0.8, 0.2, 1)",
+          "easeExit": "cubic-bezier(0.4, 0, 1, 1)",
+          "named": {
+            "toolRunning": "Signal sweep",
+            "receiptOpening": "Trace reveal",
+            "toolSettled": "Confidence settle",
+            "approvalNeeded": "Escalation pulse"
+          }
+        }
+      },
+      "roleBinding": {
+        "status": "proposed by this kit; follows DESIGN.md colour meanings (cyan for intelligence and connection, warm gold for human contribution)",
+        "surface": "surface",
+        "raised": "raised",
+        "text": "text",
+        "textMuted": "textMuted",
+        "stream": "connection",
+        "decision": "arrival",
+        "attention": "arrivalBright",
+        "boundary": "[OPEN] the rule token is 1.36:1 and cannot mark a control edge; a boundary token at 3:1 or more is needed"
+      },
+      "contrast": {
+        "textOnSurface": 15.95,
+        "textMutedOnSurface": 7.58,
+        "textOnRaised": 15.23,
+        "connectionOnSurface": 12.18,
+        "arrivalOnSurface": 8.24,
+        "inkOnArrival": 8.24,
+        "ruleOnSurface": 1.36,
+        "inkOnPaper": 16.92,
+        "inkMutedOnPaper": 5.72
+      },
+      "surfaceNotes": [
+        "Stable shell: header, step rail and inspector keep position while state updates inside them.",
+        "ProvenanceStamp from @starlight/materials is used as built: fresh, stale, unknown. A stale or sample value never counts up.",
+        "Glass follows the candidate material foundations and is off under reduced transparency.",
+        "Orbital Glass is the current signature; the workbench uses the mark from the owning kit and draws no new one."
+      ],
+      "forbidden": [
+        "Command-centre chrome on a page that monitors nothing",
+        "Generic starfield or cosmic decoration behind a run",
+        "Anonymous robots, floating glass cards, decorative brains",
+        "Decorative science-fiction type carrying essential information",
+        "Pulses, parallax or rapid movement for essential status under reduced motion",
+        "A governance-consultancy tone or slogans in place of the method"
+      ],
+      "openGaps": [
+        "No operator-mode token specimen exists for the workbench at 1440 and 375.",
+        "Boundary token below 3:1."
+      ]
+    },
+    "frankx": {
+      "name": "FrankX",
+      "pack": "brand-packs/frankx/",
+      "site": "https://frankx.ai",
+      "workbenchSurfaceMode": "Product and technical (read SURFACE_MODES.md first)",
+      "register": {
+        "voice": "Clear, sharp, founder to founder. Practical before poetic. Confident claims backed by mechanism, examples or operational detail.",
+        "source": "brand-packs/frankx/BRAND.md",
+        "copyRules": ["Human language in front; agent and infrastructure taxonomy only where it explains proof", "No mythic Arcanea language", "No enterprise fog", "No empty hustle copy"]
+      },
+      "tokens": {
+        "source": "brand-packs/frankx/DESIGN.md section 2; starter values in brand-packs/frankx/TOKENS.md",
+        "status": "DESIGN.md is the pack's source of truth; TOKENS.md is a starter posture and differs from it",
+        "color": {
+          "surface": "#0a0a0b",
+          "raised": "#111113",
+          "elevated": "#1a1a1f",
+          "border": "#1e1e1e",
+          "borderStrong": "#2f2f2f",
+          "techPrimary": "#10b981",
+          "techSecondary": "#06b6d4",
+          "soulPrimary": "#f59e0b",
+          "soulSecondary": "#fbbf24"
+        },
+        "starterColor": {
+          "bg": "#0B0F14",
+          "surface": "#111827",
+          "text": "#F8FAFC",
+          "muted": "#94A3B8",
+          "accent": "#14B8A6",
+          "signal": "#F59E0B"
+        },
+        "type": {
+          "interface": "Inter",
+          "mono": "JetBrains Mono",
+          "display": "Poppins as a compatibility face on existing product surfaces only"
+        },
+        "shape": { "radiusCard": "8px", "radiusControl": "6px", "spaceUnit": "4px" },
+        "motion": { "fast": "140ms", "base": "220ms", "reveal": "420ms", "source": "brand-packs/frankx/TOKENS.md" }
+      },
+      "roleBinding": {
+        "status": "proposed by this kit",
+        "surface": "surface",
+        "raised": "raised",
+        "text": "starterColor.text",
+        "textMuted": "starterColor.muted",
+        "stream": "techSecondary",
+        "decision": "techPrimary",
+        "attention": "soulPrimary",
+        "boundary": "[OPEN] borderStrong is 1.48:1 and cannot mark a control edge"
+      },
+      "contrast": {
+        "textOnSurface": 18.91,
+        "textMutedOnSurface": 7.72,
+        "textMutedOnElevated": 6.76,
+        "techPrimaryOnSurface": 7.8,
+        "surfaceOnTechPrimary": 7.8,
+        "techSecondaryOnSurface": 8.15,
+        "soulPrimaryOnSurface": 9.21,
+        "borderStrongOnSurface": 1.48
+      },
+      "surfaceNotes": [
+        "The obsidian spectrum is for product and technical surfaces. An editorial or relationship page that embeds a run starts from its own material and may be light.",
+        "Glass is the package gate: GlassSurface and gpuPlan() in @starlight/materials, 8 ms budget, CSS tier on phones, three glass surfaces and one metal accent at most.",
+        "Motion animates state, delta, progress and causal connection, and stays interruptible.",
+        "One signature sequence ships before any secondary polish."
+      ],
+      "forbidden": [
+        "Repeated equal-weight cards, floating glass panels, ornamental grids",
+        "Dashboard chrome on an editorial surface",
+        "Animating prose line by line",
+        "Persistent ambient motion behind reading text",
+        "A synthesised likeness, quotation or endorsement of a named person as evidence",
+        "A run shown as grey timeline bars, or an invented client letter as proof"
+      ],
+      "openGaps": [
+        "Two colour sets in the pack (DESIGN.md and TOKENS.md starter). The workbench needs one.",
+        "No text colour is named in DESIGN.md; the binding borrows the starter value.",
+        "Boundary token below 3:1."
+      ]
+    },
+    "agentic-income": {
+      "name": "Agentic Income",
+      "pack": "brand-packs/agentic-income/",
+      "site": "https://agenticincome.ai",
+      "relatedSite": "https://agenticpassiveincome.com",
+      "workbenchSurfaceMode": "Machinery-first: one operating contract, one outcome pack, one review path",
+      "register": {
+        "voice": "Say what it does. A number carries its date and source. No earnings promises.",
+        "source": "brand-packs/agentic-income/BRAND.md and FOUNDATIONS.md (FOUNDATIONS.md is unsigned)",
+        "copyRules": ["Lead with the public skill, schema, scaffold, validator, costs and evidence", "Paid access stays visibly unavailable until checkout exists", "No income guarantees, fake urgency or undisclosed affiliate routes"]
+      },
+      "tokens": {
+        "source": "brand-packs/agentic-income/DESIGN.md",
+        "status": "[OPEN] the pack defines no colour, type or motion tokens and lists claim-status tokens, disclosure patterns, economics tables, checkout states and proof attestation UI as missing",
+        "color": null,
+        "type": null,
+        "motion": null
+      },
+      "roleBinding": {
+        "status": "[OPEN] blocked on tokens",
+        "guidance": "Restrained financial signals, legible economics, dated evidence"
+      },
+      "contrast": null,
+      "surfaceNotes": [
+        "Rates and fees are drawn with TermBar and parseRate() from @starlight/materials: a plain percentage fills a track, a flat fee is a stub, a range, cap, tier or unpublished rate is a hollow dashed rule.",
+        "Every figure in a run or receipt prints its date and source through ProvenanceStamp.",
+        "The money risk class is the common case here: the gate stages and never executes.",
+        "A sample run never shows an income, revenue or payout figure, including as sample data.",
+        "An affiliate relationship is disclosed next to any tool or offer a run recommends."
+      ],
+      "forbidden": [
+        "Income guarantees or implied earnings",
+        "Timers, seat counts and other invented urgency",
+        "An undisclosed affiliate route",
+        "A price or checkout control for an offer that cannot be bought",
+        "A bar that makes a range or an unpublished rate look settled"
+      ],
+      "openGaps": [
+        "No tokens of any kind in the pack.",
+        "FOUNDATIONS.md is unsigned.",
+        "Whether agenticpassiveincome.com shares this pack or needs its own row."
+      ]
+    },
+    "arcanea": {
+      "name": "Arcanea",
+      "pack": "brand-packs/arcanea/",
+      "site": "https://arcanea.ai",
+      "owningProduct": "frankxai/arcanea-ai-app",
+      "workbenchSurfaceMode": "Creator-tool chrome: the product's restrained interface contract. Mythic characters, worlds and lore stay in the work the creator makes.",
+      "register": {
+        "voice": "Poetic but concrete. Mythic, never vague. In tool chrome: plain sentence-case labels.",
+        "source": "brand-packs/arcanea/BRAND.md and DESIGN.md",
+        "copyRules": ["Tools are artifacts and workflows are rituals only where the surface is truly Arcanea", "State labels, approval titles and error messages stay literal", "Sentence case in interface labels and headings"]
+      },
+      "tokens": {
+        "source": "brand-packs/arcanea/DESIGN.md section 2 (source references, not a runtime palette)",
+        "status": "resolve the owning product's application tokens and specimens before adoption",
+        "color": {
+          "atlanteanTeal": "#00bcd4",
+          "cosmicBlue": "#0d47a1",
+          "arcaneanGold": "#ffd700",
+          "aquamarineReferenceOnly": "#7fffd4",
+          "surface": "[OPEN] three references disagree: #09090b (TASTE.md), #0b0e14 (package cosmic.void), #05070f (older cinematic DESIGN.md)"
+        },
+        "type": {
+          "interface": "Geist",
+          "accent": "Instrument Serif",
+          "mono": "Geist Mono"
+        },
+        "icons": "Phosphor duotone per the owning TASTE.md; package version and licence not verified here",
+        "motion": {
+          "source": "brand-packs/arcanea/MOTION.md",
+          "micro": "120-180ms",
+          "base": "240-360ms",
+          "ritual": "500-900ms",
+          "cinematic": "900-1600ms"
+        }
+      },
+      "roleBinding": {
+        "status": "proposed by this kit",
+        "stream": "atlanteanTeal",
+        "decision": "arcaneanGold, as the single metal accent on the surface",
+        "attention": "[OPEN]",
+        "text": "[OPEN] no text token in the pack",
+        "boundary": "[OPEN] cosmicBlue is 2.31:1 on #09090b and cannot mark a control edge or carry text"
+      },
+      "contrast": {
+        "assumedSurface": "#09090b",
+        "tealOnSurface": 8.66,
+        "goldOnSurface": 14.18,
+        "surfaceOnGold": 14.18,
+        "cosmicBlueOnSurface": 2.31
+      },
+      "surfaceNotes": [
+        "Workbench motion uses micro and base only. Ritual and cinematic durations belong to first-run, launch and story moments, never to a repeated tool call or an approval.",
+        "The material budget is countable: three glass surfaces and one metal accent, checked with materialBudget() from @starlight/materials.",
+        "A cinematic world reveal needs a static equivalent, interruption recovery and measured performance before it sits near a run.",
+        "An approval title stays literal. A mythic name for an action would hide what is being approved.",
+        "The endpoint requires an account (401 on 2027-01-02); the connect panel says so before any command."
+      ],
+      "forbidden": [
+        "Generic purple fantasy UI",
+        "Mythic vocabulary in approval dialogs, risk lines, error messages or receipts",
+        "Long entrances as an interface default",
+        "Lighting or glow required to read text",
+        "Emoji or Unicode glyphs in place of interface icons",
+        "Higgsfield tools, and any generated asset without its provenance sidecar"
+      ],
+      "openGaps": [
+        "Background token unresolved in the pack.",
+        "No text, muted, boundary or attention token.",
+        "Live server card uses an earlier layout with a tools array."
+      ]
+    },
+    "gencreator": {
+      "name": "GenCreator",
+      "pack": "brand-packs/gencreator/",
+      "site": "https://gencreator.ai",
+      "workbenchSurfaceMode": "Territory B, new creative publishing: light paper, ink, one spot of red per object",
+      "register": {
+        "voice": "Authorship first. Shows the source, the review state and what actually works at this revision.",
+        "source": "brand-packs/gencreator/BRAND.md and DESIGN.md",
+        "copyRules": ["Sentence case", "Saved, approved, exported and published each need evidence of that action", "Unavailable products and proposed pricing are labelled as such"]
+      },
+      "tokens": {
+        "source": "brand-packs/gencreator/DESIGN.md",
+        "status": "Territory B visual direction accepted 2026-08-22; wordmark and application proofs pending",
+        "color": {
+          "paper": "#fbf9f5",
+          "ink": "#221f1b",
+          "spotRed": "#c8322a"
+        },
+        "type": {
+          "display": "Instrument Serif",
+          "interface": "Instrument Sans",
+          "mono": "reserved for source IDs, hashes and timestamps"
+        },
+        "motion": {
+          "source": "brand-packs/gencreator/DESIGN.md",
+          "allowed": ["gather source fragments", "reveal a fold", "resolve a relationship", "confirm the creator's decision"]
+        },
+        "adoptionAttribute": "data-territory=\"b\""
+      },
+      "roleBinding": {
+        "status": "proposed by this kit",
+        "surface": "paper",
+        "text": "ink",
+        "decision": "ink fill with a paper label",
+        "stream": "ink, with state carried by word and icon",
+        "signature": "spotRed, once per run object, on the saved receipt",
+        "attention": "[OPEN] a separate accessible semantic treatment; brand red alone must not carry meaning",
+        "textMuted": "[OPEN] no muted token in the pack",
+        "boundary": "[OPEN]"
+      },
+      "contrast": {
+        "inkOnPaper": 15.6,
+        "spotRedOnPaper": 5.06,
+        "paperOnSpotRed": 5.06,
+        "paperOnInk": 15.6
+      },
+      "surfaceNotes": [
+        "Paper and ink carry at least 90 percent of the composition. The workbench is light by default.",
+        "The run's receipt is the signed edition: its id, hash and timestamp are the mono details, and the single red mark registers the saved state.",
+        "EvidenceLadder from @starlight/materials draws the surface's own evidence levels (for example source, draft, measured, signal) beside their printed labels.",
+        "Destructive and external-send gates are marked by word, icon and a heavier ink border, because red is already spent on the signature.",
+        "Nothing publishes: the public gateway is draft-only, and the connect panel and every gate say so."
+      ],
+      "forbidden": [
+        "Perpetual orbit, ambient glow and generic reveal sequences",
+        "Brand red as the only signal of danger or error",
+        "More than one spot of red on one object",
+        "The old blue, cyan and green loop-arrow promoted as the future identity",
+        "Saved, approved, exported or published shown without the action having happened",
+        "A generated sketch standing in for a vector wordmark"
+      ],
+      "openGaps": [
+        "No muted, boundary or attention token in the pack.",
+        "No approved production wordmark.",
+        "Live server card carries a capabilities field the schema does not define."
+      ]
+    }
+  },
+  "liveAxRemediation": {
+    "measured": "2027-01-02",
+    "method": "curl from one machine, redirects followed; MCP endpoints asked with server/discover, protocol 2026-07-28, header Mcp-Method set. Figures describe that moment.",
+    "releaseNote": "Each item changes a public route on a live site. The owning site lane stages it and releases it through that site's own gate.",
+    "sites": [
+      {
+        "site": "starlightintelligence.ai",
+        "brand": "sis",
+        "observed": {
+          "serverCard": 404,
+          "aiCatalog": 404,
+          "agentJson": 200,
+          "llmsTxt": 200,
+          "mcpEndpoint": "https://starlightintelligence.ai/mcp",
+          "getOnEndpoint": 405,
+          "discover": { "supportedVersions": ["2026-07-28"], "serverName": "starlight-department-catalog", "serverVersion": "0.3.0", "extensions": ["io.modelcontextprotocol/skills"] },
+          "humanConnectPage": "none; /mcp is the endpoint",
+          "title": "Starlight Intelligence: build your own team of AI agents"
+        },
+        "actions": [
+          { "id": "sis-1", "priority": 1, "do": "Publish /.well-known/mcp/server-card.json in the schema shape from the server/discover answer", "check": "HTTP 200, validates, name and version equal serverInfo" },
+          { "id": "sis-2", "priority": 2, "do": "After sis-1 is live and validated, publish /.well-known/ai-catalog.json with one Server Card entry", "check": "the entry url and /.well-known/mcp/server-card.json already return 200 with a valid card; then catalog HTTP 200, Content-Type application/ai-catalog+json" },
+          { "id": "sis-3", "priority": 3, "do": "Add a human connect page and name it in the endpoint's 405 text", "check": "page returns 200 and lists tested client commands with a date" },
+          { "id": "sis-4", "priority": 4, "do": "Probe the legacy versions agent.json lists (2025-11-25) before the card repeats them", "check": "initialize answered at each listed version" }
+        ]
+      },
+      {
+        "site": "frankx.ai",
+        "brand": "frankx",
+        "observed": {
+          "serverCard": 404,
+          "aiCatalog": 200,
+          "agentJson": 200,
+          "llmsTxt": 200,
+          "mcpEndpoint": "https://www.frankx.ai/api/mcp",
+          "discover": { "supportedVersions": "rejects 2026-07-28", "listedByError": ["2025-11-25", "2025-06-18", "2025-03-26", "2024-11-05", "2024-10-07"] },
+          "humanConnectPage": "/mcp returns 404",
+          "title": "FrankX · Music, books and imagined worlds by Frank Riemer"
+        },
+        "actions": [
+          { "id": "frankx-1", "priority": 1, "do": "Publish /.well-known/mcp/server-card.json listing only the versions the endpoint answered", "check": "HTTP 200, validates, versions match a live probe" },
+          { "id": "frankx-2", "priority": 2, "do": "Add a human connect page at /mcp", "check": "HTTP 200, endpoint and tested commands shown" },
+          { "id": "frankx-3", "priority": 3, "do": "Decide whether /api/mcp adopts 2026-07-28", "check": "server/discover returns resultType complete", "owner": "site lane with Frank" },
+          { "id": "frankx-4", "priority": 4, "do": "Decide the root title; it carries no AI architecture or agent-team words", "check": "title names the category buyers search for in 60 characters or fewer", "owner": "Frank; wording is not set here" },
+          { "id": "frankx-5", "priority": 5, "do": "Record the server version so the card can state it", "check": "version present in serverInfo" }
+        ]
+      },
+      {
+        "site": "agenticincome.ai",
+        "brand": "agentic-income",
+        "observed": {
+          "serverCard": 404,
+          "aiCatalog": 200,
+          "agentJson": 200,
+          "llmsTxt": 200,
+          "mcpEndpoint": "https://www.agenticincome.ai/api/mcp",
+          "discover": { "supportedVersions": ["2026-07-28"], "serverName": "agentic-income", "serverVersion": "1.0.0" },
+          "humanConnectPage": "/mcp returns 200",
+          "title": "Evidence-backed offers and scoped agent implementation",
+          "otherManifest": "agent.json points at /.well-known/mcp.json"
+        },
+        "actions": [
+          { "id": "ai-1", "priority": 1, "do": "Publish /.well-known/mcp/server-card.json in the schema shape", "check": "HTTP 200, validates, name and version equal serverInfo" },
+          { "id": "ai-2", "priority": 2, "do": "Reference the card from agent.json and from the existing ai-catalog.json", "check": "both links return 200" },
+          { "id": "ai-3", "priority": 3, "do": "Serve ai-catalog.json as application/ai-catalog+json", "check": "Content-Type header" }
+        ]
+      },
+      {
+        "site": "agenticpassiveincome.com",
+        "brand": "agentic-income",
+        "observed": {
+          "serverCard": 404,
+          "aiCatalog": 404,
+          "agentJson": 200,
+          "llmsTxt": 200,
+          "mcpEndpoint": "https://www.agenticpassiveincome.com/api/mcp",
+          "discover": { "supportedVersions": ["2026-07-28"], "serverName": "agentic-passive-income", "serverVersion": "1.0.0" },
+          "humanConnectPage": "[OPEN] agent.json names /mcp as docs; not probed as a page",
+          "title": "Find the income stream your life can actually sustain"
+        },
+        "actions": [
+          { "id": "api-1", "priority": 1, "do": "Publish /.well-known/mcp/server-card.json in the schema shape", "check": "HTTP 200, validates, name and version equal serverInfo" },
+          { "id": "api-2", "priority": 2, "do": "After api-1 is live and validated, publish /.well-known/ai-catalog.json", "check": "the entry url and /.well-known/mcp/server-card.json already return 200 with a valid card; then catalog HTTP 200, Content-Type application/ai-catalog+json" },
+          { "id": "api-3", "priority": 3, "do": "Confirm the /mcp connect page returns 200 and carries tested commands", "check": "HTTP 200" }
+        ]
+      },
+      {
+        "site": "arcanea.ai",
+        "brand": "arcanea",
+        "observed": {
+          "serverCard": 200,
+          "serverCardShape": "earlier layout: schemaVersion, serverInfo, transport, tools array",
+          "aiCatalog": 200,
+          "agentJson": 200,
+          "llmsTxt": 200,
+          "mcpEndpoint": "https://www.arcanea.ai/api/mcp",
+          "discover": "401 authentication required",
+          "humanConnectPage": "/mcp returns 200",
+          "title": "Arcanea: create worlds, characters and stories with AI"
+        },
+        "actions": [
+          { "id": "arc-1", "priority": 1, "do": "Move the card to the schema shape and drop the tools array", "check": "validates against the extension schema" },
+          { "id": "arc-2", "priority": 2, "do": "State the account requirement in the card's _meta and on the connect page before any command", "check": "visible text on /mcp" }
+        ]
+      },
+      {
+        "site": "gencreator.ai",
+        "brand": "gencreator",
+        "observed": {
+          "serverCard": 200,
+          "serverCardShape": "schema shape, plus a top-level capabilities field the schema does not define",
+          "aiCatalog": 200,
+          "agentJson": 200,
+          "llmsTxt": 200,
+          "mcpEndpoint": "https://gencreator.ai/api/mcp",
+          "discover": { "supportedVersions": ["2026-07-28"], "serverName": "gencreator", "serverVersion": "0.5.3" },
+          "cardListsVersions": ["2026-07-28", "2025-11-25", "2025-06-18", "2025-03-26"],
+          "humanConnectPage": "/mcp returns 200",
+          "title": "GenCreator — Creative director"
+        },
+        "actions": [
+          { "id": "gen-1", "priority": 1, "do": "Remove the top-level capabilities field from the card", "check": "validates against the extension schema" },
+          { "id": "gen-2", "priority": 2, "do": "Probe each legacy version the card lists through initialize, and remove any that is not answered", "check": "one recorded probe per version" },
+          { "id": "gen-3", "priority": 3, "do": "Update the connect page's curl probe for 2026-07-28: add the Mcp-Method header and a server/discover example", "check": "the printed command returns resultType complete" }
+        ]
+      }
+    ],
+    "worker": {
+      "endpoint": "https://starlight-mcp.frankxai.workers.dev/mcp",
+      "observed": {
+        "discover": { "supportedVersions": ["2026-07-28"], "serverName": "starlight-mcp", "serverVersion": "0.1.0", "extensions": ["io.modelcontextprotocol/skills"] },
+        "legacyInitialize": "answered at 2025-06-18",
+        "serverCard": 404
+      },
+      "actions": [
+        { "id": "worker-1", "priority": 1, "do": "Serve a server card at /mcp/server-card or list the Worker in an ai-catalog.json on a domain the estate controls", "check": "card retrievable and equal to the server/discover answer" }
+      ]
+    },
+    "estateWide": [
+      { "id": "all-1", "do": "Validate every card against the extension repository's schema.json; the required $schema URL returned 404 on 2027-01-02", "check": "validator output per site" },
+      { "id": "all-2", "do": "Serve card responses with the CORS, Cache-Control and ETag headers from the extension's discovery document", "check": "response headers" },
+      { "id": "all-3", "do": "Use one agent.json schema value; two are live (starlight.agent-discovery.v1 and agent.discovery.v1)", "check": "same schema value on all six sites" },
+      { "id": "all-4", "do": "Make an explicit robots.txt decision per AI crawler and fetcher on each site", "check": "owner-approved robots.txt" },
+      { "id": "all-5", "do": "Re-run the probe block in mcp-quick-connect-and-ax-spec.md section 6 after each release and store the output with its date", "check": "dated probe log" }
+    ]
+  }
+}
