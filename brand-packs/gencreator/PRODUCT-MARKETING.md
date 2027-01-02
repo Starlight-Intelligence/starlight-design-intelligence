@@ -27,7 +27,7 @@
 
 ## 5. Required Language & Positioning
 
-- Visual-first creative studio language: show media as media on a canvas, real continuity, voice fidelity, shot lists, finished artifacts, editable exports, distribution-ready packs.
+- Visual-first creative studio language with explicit AI discovery (`AI media studio`, `AI content workflows in your voice`): show media as media on a canvas, real continuity, voice fidelity, shot lists, finished artifacts, editable exports, distribution-ready packs.
 
 ## 6. Hard Bans (From `TASTE_FEEDBACK_LEDGER.jsonl`)
 

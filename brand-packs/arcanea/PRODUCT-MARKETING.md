@@ -28,9 +28,8 @@
 
 ## 5. Required Language & Positioning
 
-- Direct verb + thing the creator makes: e.g., **"Create worlds, characters and stories."**
-- Canon depth, visual continuity, character sheets, style coherence, world bible, automated taste scoring.
-- Keep mythic lore inside the world and rituals — never let lore hide the button, outcome, or honest requirement (account/BYOK).
+- Direct verb + thing the creator makes: e.g., **"Create worlds, characters and stories with AI."**
+- Explicit AI discovery on Category/Offer lines (`AI worldbuilding`, `AI character continuity`, `taste-scored AI media`). Keep mythic lore inside the world and rituals — never let lore hide the button, outcome, or honest requirement (account/BYOK).
 
 ## 6. Hard Bans (From `TASTE_FEEDBACK_LEDGER.jsonl`)
 

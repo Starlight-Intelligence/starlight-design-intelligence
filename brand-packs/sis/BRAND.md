@@ -20,19 +20,21 @@ Humanity is still early. We have inherited extraordinary tools and equally extra
 
 Starlight exists to help more people see themselves inside that story. It turns advanced technology into practical capability, and it turns long-horizon ambition into work people can begin now.
 
-## Surface modes
+## Surface modes and web hosts
+
+Starlight operates across three web hosts: `starlightintelligence.ai` (product and commercial front door), `starlightintelligence.academy` (applied operator and engineering gym), and `docs.starlightintelligence.ai` (specifications, contracts, receipts, and technical caveats).
 
 ### Horizon
 
-Use Horizon mode for the public institution, manifesto, movement, research frontiers, cultural work, and major launches. The voice is expansive, vivid, warm, and future-facing. Every vision should still reveal a path people can enter.
+Use Horizon mode for the public institution, manifesto, research frontiers, cultural work, and major launches. The voice is expansive, vivid, warm, and future-facing. Every vision should still reveal a path people can enter.
 
 ### Operator
 
-Use Operator mode for SIS, governance, enterprise architecture, agent operations, evaluation, and command surfaces. The voice is calm, precise, and direct. Explain capability through visible systems, decisions, and outcomes.
+Use Operator mode for SIS, agent operations, evaluation, and command surfaces. The voice is calm, precise, and direct. Explain capability through real workflows, decisions, and outcomes.
 
 ### Academy
 
-Use Academy mode for learning, skill progression, mentors, and student portfolios. The voice is intelligent, generous, and developmental. Learners should feel challenged, respected, and increasingly independent.
+Use Academy mode for `starlightintelligence.academy`: applied operator and engineering drills, fault-injection labs, and guided cohorts. The voice is intelligent, direct, and demanding in a good way. Learners build in their own tools and verify their work honestly.
 
 ### Cultural
 
