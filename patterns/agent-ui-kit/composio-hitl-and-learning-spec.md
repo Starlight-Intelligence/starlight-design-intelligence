@@ -123,20 +123,24 @@ UPDATE approvals
    SET status = 'consumed', consumed_at = now()
  WHERE id = $1
    AND status = 'approved'
-   AND tool_call_id = $2
-   AND action_index = $3
-   AND args_hash = $4
+   AND run_id = $2
+   AND tool_call_id = $3
+   AND action_index = $4
+   AND tool_name = $5
+   AND args_hash = $6
+   AND envelope_hash IS NOT DISTINCT FROM $7
+   AND decided_by = $8
    AND expires_at > now()
 RETURNING *;
 ```
 
-Any store may be used if it offers the same guarantee: a compare-and-set from `approved` to `consumed` that succeeds for exactly one caller. Reading the record and writing it in two steps does not qualify. The clock is the database's `now()`; the browser's clock is never consulted.
+Here `$7` is the recomputed `envelopeHash` (or `NULL` for a direct call), and `$8` is the authenticated account/user id for the active session. Any store may be used if it offers the same guarantee: a compare-and-set from `approved` to `consumed` that succeeds for exactly one caller. Reading the record and writing it in two steps does not qualify. The clock is the database's `now()`; the browser's clock is never consulted.
 
 | Result of the claim | What the server does |
 | --- | --- |
 | One row returned | Dispatches that one action with the arguments it hashed, then writes the result to `outcomeRef` |
-| No row; the record is `consumed` and the call id, action index and hash all match (a retry or a duplicate delivery) | Dispatches nothing. Answers `409` with code `APPROVAL_ALREADY_CONSUMED` and the recorded outcome from `outcomeRef`, or `in-progress` when the first dispatch has not reported yet. |
-| No row; the record is `consumed` and any of the three differs (a replay against another action) | Dispatches nothing. Answers `409 APPROVAL_ALREADY_CONSUMED` with no outcome, and logs a security event. |
+| No row; the record is `consumed` and all seven bindings (`run_id`, `tool_call_id`, `action_index`, `tool_name`, `args_hash`, `envelope_hash`, and authenticated account `decided_by`) match (a retry or a duplicate delivery) | Dispatches nothing. Answers `409` with code `APPROVAL_ALREADY_CONSUMED` and the recorded outcome from `outcomeRef`, or `in-progress` when the first dispatch has not reported yet. |
+| No row; the record is `consumed` and any of those seven bindings differs (a replay against another run, tool, envelope, argument set, or account) | Dispatches nothing. Answers `409 APPROVAL_ALREADY_CONSUMED` with no outcome, and logs a security event. |
 | No row; `expires_at` has passed | Dispatches nothing. Sets `status` to `expired` and answers `409 APPROVAL_EXPIRED`. |
 | No row; the record is `pending`, `rejected`, `voided` or `staged`, or does not exist | Dispatches nothing. Answers `409 APPROVAL_NOT_VALID`. |
 
