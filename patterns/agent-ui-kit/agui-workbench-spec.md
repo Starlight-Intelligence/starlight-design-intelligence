@@ -1,6 +1,6 @@
 # AG-UI workbench specification
 
-Lead author: Claude Code (`claude-fable-5-2`), 2 January 2027, revision 1. Review state: maker draft, no independent review, nothing rendered yet. Protocol facts come from the [AG-UI 1.0 event reference](https://docs.ag-ui.com/spec/1.0/events) and its [`events.proto`](https://github.com/ag-ui-protocol/ag-ui/blob/main/sdks/typescript/packages/proto/src/proto/events.proto), read on 2 January 2027.
+Lead author: Claude Code (`claude-fable-5-2`), 2 January 2027, revision 2. Review state: revision 1 (`2cc1b98`) was blocked by an independent Codex review; this revision aligns run endings with the AG-UI lifecycle and waits for re-verification. Nothing rendered yet. Protocol facts come from the [AG-UI 1.0 event reference](https://docs.ag-ui.com/spec/1.0/events), its [Runs and Steps](https://docs.ag-ui.com/spec/1.0/events/lifecycle) page, its [schema](https://docs.ag-ui.com/spec/1.0/schema) and its [`events.proto`](https://github.com/ag-ui-protocol/ag-ui/blob/main/sdks/typescript/packages/proto/src/proto/events.proto), read on 2 January 2027.
 
 The workbench is the surface where a person watches one agent run from prompt to receipt. It receives AG-UI events over server-sent events, draws each one with a fixed component, and tells the truth about three things at all times: whether the run is real, what the agent is doing right now, and what it changed.
 
@@ -50,11 +50,11 @@ Check 768 and 1024 as well. From 768 to 1199 the step rail is the 56 icon rail a
 | Idle | No run on this thread, or the last run settled | Nothing beside the title | Enabled, Send | none |
 | Connecting | Request sent, no event yet | "Connecting" with a bounded progress mark | Disabled, Stop | "Starting run" |
 | Streaming | `RUN_STARTED` received | "Running", step name if `STEP_STARTED` named one | Disabled, Stop | "Run started" |
-| Paused | A tool call waits for a connection or an approval, or `RUN_FINISHED` carries interrupts | "Waiting for you" | Disabled, Stop | Assertive: "Approval needed: " plus the action title |
-| Finished | `RUN_FINISHED` with a success outcome and no open interrupt | "Finished", elapsed time, Receipt button enabled | Enabled, Send | "Run finished" |
+| Paused | A tool call waits for a connection or an approval, or `RUN_FINISHED` arrives with `outcome.type` `"interrupt"` | "Waiting for you" | Disabled, Stop | Assertive: "Approval needed: " plus the action title |
+| Finished | `RUN_FINISHED` with no `outcome`, or with `outcome.type` `"success"` | "Finished", elapsed time, Receipt button enabled | Enabled, Send | "Run finished" |
 | Failed | `RUN_ERROR` | "Failed" plus the error message | Enabled, Send, "Try again" | Assertive: "Run failed: " plus the message |
-| Cancelled | The person pressed Stop and the stream closed | "Stopped by you" | Enabled, Send | "Run stopped" |
-| Cut off | The stream closed with neither `RUN_FINISHED` nor `RUN_ERROR` | "Connection lost before the run finished" | Enabled, Send, "Start again" | Assertive: "Connection lost. The run did not finish." |
+| Cancelled | `RUN_FINISHED` arrives with `outcome.type` `"cancelled"`. Nothing else enters this state. | "Stopped by you" when this page asked for the stop, otherwise "Stopped before it finished" | Enabled, Send | "Run stopped" |
+| Cut off | The stream closed with neither `RUN_FINISHED` nor `RUN_ERROR`, whoever closed it. AG-UI calls this a truncated run. | "Connection lost before the run finished" | Enabled, Send, "Start again" | Assertive: "Connection lost. The run did not finish." |
 
 Rules:
 
@@ -62,7 +62,28 @@ Rules:
 - "Try again" and "Start again" create a new run with a new run id. The interface does not promise to resume the old one.
 - Connecting shows a bounded mark for at most 10 seconds, then the text "Still connecting" with the elapsed seconds. No spinner turns forever without words beside it.
 - Elapsed time and token usage appear only when the stream supplied them. `RUN_FINISHED` carries `usage` per provider and model; the header sums it and the receipt lists it per entry.
-- Stop is available from Connecting through Paused. Closing the stream is the cancellation. The interface states that work already applied outside the run stays applied, and lists it from `starlight.effect`.
+- Stop is available from Connecting through Paused. It asks the producer to stop and then waits for the producer's own ending, as set out below. The interface states that work already applied outside the run stays applied, and lists it from `starlight.effect`.
+
+### Stopping a run
+
+AG-UI 1.0 separates two endings that look alike on screen ([Cancelled runs](https://docs.ag-ui.com/spec/1.0/events/lifecycle#cancelled-runs) and [Truncation](https://docs.ag-ui.com/spec/1.0/basic/transports#truncation), read on 2 January 2027). A cancelled run is the producer's report: it stopped the run on purpose, closed every message, tool call, step and subagent the run had opened, and sent `RUN_FINISHED` with `outcome: { "type": "cancelled" }`. A truncated run is a stream that ended with no terminal event. A consumer must never turn the second into the first, so this interface does not write a `RUN_FINISHED` of its own, and it records `cancelled` only for a run whose cancelled outcome it received.
+
+| Who stops the run | What this page does | What the producer sends, in order | State and label |
+| --- | --- | --- | --- |
+| The person (Stop button, or `Ctrl` or `Cmd` + `.`) | Sends the stop request, keeps the stream open, shows "Stopping" in the header and disables Stop | Closing events for whatever is open; any `starlight.effect` and the `starlight.receipt`; then `RUN_FINISHED` with the cancelled outcome, no `result`, optional `usage` | Cancelled, "Stopped by you" |
+| The operator, application code or a producer limit such as a budget or a time cap | Nothing | The same sequence. `starlight.receipt` carries `stoppedBy` so the page can say who. | Cancelled, "Stopped before it finished" plus the reason from the receipt |
+| Anyone, and the producer cannot close in order | Nothing more | `RUN_ERROR`, which the protocol names as the event for a run that did not end cleanly | Failed, with the message. If a stop was pending the header adds "after you asked it to stop". |
+| The person, and no terminal event arrives within 10 seconds of the stop request | Closes the stream itself | Nothing this page will see | Cut off, "You stopped listening before the run reported an ending. It may still be running." |
+| The tab closes or the connection drops | Nothing | Nothing this page will see | Cut off on return |
+
+Rules:
+
+- "Stopping" is a label on the current state. The state changes only when a terminal event arrives or the stream closes, so the count of eight states holds.
+- No `CUSTOM` event ends a run or stands in for a terminal event. `starlight.effect` and `starlight.receipt` for a stopped run arrive before its `RUN_FINISHED`. The protocol admits only a late `RUN_ERROR` or a new `RUN_STARTED` after a close, and the page rejects anything else as a protocol violation.
+- A cancelled run is drawn as neither success nor failure. Its header carries no success mark and no error styling, its last message keeps a "Stopped here" tag, and everything it delivered stays on screen.
+- A cancelled run waits for nothing. Its outcome has no interrupts, so every gate still pending becomes Voided with the line "The run ended first", and no approval from it can be claimed. The next message starts an ordinary new run with a new run id.
+- A Cut off run has no outcome. The local receipt records `truncated`, never `cancelled`, and the run is not reported as finished, stopped or failed to anything downstream.
+- AG-UI 1.0 defines the report and leaves the request to the application. The lifecycle, transports and interrupt pages and the schema name no cancel message `[OPEN]`. This kit requires the run service to expose one authenticated stop action bound to `threadId` and `runId`, and a stop request for a run that has already closed is a no-op.
 
 ## 3. Mode badges
 
@@ -93,8 +114,8 @@ The five families below cover what the brief names. The workbench also receives 
 | Event | Fields the interface reads | Effect |
 | --- | --- | --- |
 | `RUN_STARTED` | `threadId`, `runId`, optional `parentRunId`, optional protocol version | State becomes Streaming. Run id appears in the inspector. A run with `parentRunId` is drawn nested under its parent in the step rail. |
-| `RUN_FINISHED` | `threadId`, `runId`, optional `result`, outcome, `interrupts`, `usage`, pending tool call ids | No interrupts: state becomes Finished. One or more interrupts: state becomes Paused and each interrupt opens an `ApprovalGate` or an input request. Pending tool calls are listed as "waiting on this page". |
-| `RUN_ERROR` | `message`, optional `code`, optional `usage` | State becomes Failed. The message is shown as given. The code is shown in monospace beneath it. No stack trace and no raw provider payload is rendered. |
+| `RUN_FINISHED` | `threadId`, `runId`, optional `result`, optional `usage`, optional `outcome` whose `type` is `success`, `interrupt` or `cancelled` | By outcome. Absent or `success`: state becomes Finished, and any `pendingToolCallIds` on the outcome are listed as "waiting on this page". `interrupt`: state becomes Paused and each entry in `outcome.interrupts` opens an `ApprovalGate` or an input request. `cancelled`: state becomes Cancelled as set out in [Stopping a run](#stopping-a-run); `result` is ignored, no gate opens, and the run is never drawn as finished or failed. A `type` this page does not know is stripped, as the protocol requires, and noted in the inspector. |
+| `RUN_ERROR` | `message`, optional `code`, optional `usage` | State becomes Failed. The message is shown as given. The code is shown in monospace beneath it. No stack trace and no raw provider payload is rendered. A `RUN_ERROR` that follows `RUN_FINISHED` for the same run changes the state to Failed, as the protocol allows for a late failure. |
 
 ### Text
 
@@ -175,10 +196,11 @@ Effects are listed in order in the step rail and again in the receipt. After Sto
 | Needed | Use |
 | --- | --- |
 | `receiptId`, `persisted`: boolean, `persistedAt` | Drawer state and id |
+| `stoppedBy` on a cancelled run: `user`, `operator` or `limit`, with a short `stopReason` | The Cancelled label and its reason line |
 | `contentHash` | Shown and copyable |
 | `verifyUrl` when one exists | "Check this receipt" link |
 
-Emitted before `RUN_FINISHED` when the run completes, and on a failed run when at least one effect was applied.
+Emitted before `RUN_FINISHED` when the run completes or is cancelled, and before `RUN_ERROR` on a failed run when at least one effect was applied. It is never emitted after the run has closed.
 
 ## 6. Receipt drawer
 
@@ -229,7 +251,7 @@ Target: WCAG 2.2 level AA, plus the items below.
 | --- | --- | --- |
 | `Enter` | Composer | Send |
 | `Shift` + `Enter` | Composer | New line |
-| `Ctrl` or `Cmd` + `.` | Anywhere during a run | Stop |
+| `Ctrl` or `Cmd` + `.` | Anywhere during a run | Stop: sends the stop request and waits for the producer's ending |
 | `Esc` | Overlay, sheet or dialog | Close it and return focus to the opener. In an approval dialog it collapses to the inline pending card and decides nothing. |
 | `Tab`, `Shift` + `Tab` | Everywhere | DOM order: header, step rail, transcript, composer, inspector |
 | `F6`, `Shift` + `F6` | Desktop | Cycle regions: steps, transcript, composer, inspector |
@@ -272,6 +294,7 @@ Rules:
 | 429 | "The provider is rate limiting this key" plus the retry time if the response gave one | Wait, or switch to the sample |
 | `RUN_ERROR` | The message, the code, and "What was already applied" when effects exist | Try again as a new run |
 | Stream cut off | Cut off state, last message tagged Incomplete | Start again |
+| Stop requested and no ending within 10 seconds | Cut off state with "It may still be running" and the link to "What was already applied" | Start again, or open the receipt |
 | Malformed event | The run continues; the inspector counts it under "Could not parse" | Open the inspector |
 | Tool result missing | Card reads "No result received" | Open the receipt |
 | Receipt failed to save | Receipt status line says so; the JSON is still downloadable | Download |
@@ -285,7 +308,7 @@ A surface built from this spec is reviewable when each line below has evidence: 
 
 1. All eight run states reached and captured at 1440 and 375, from a recorded AG-UI fixture.
 2. Sample, Live, BYOK and Unconfirmed badges captured. A fixture that reports `sample` on a page configured for live shows the sample badge.
-3. A stream closed mid-message renders Cut off and never Finished.
+3. A stream closed mid-message renders Cut off and never Finished or Cancelled. A fixture ending in `RUN_FINISHED` with the cancelled outcome renders Cancelled, with no success mark and no error styling. A Stop with no terminal event renders Cut off after 10 seconds, and no `RUN_FINISHED` appears in the page's own event log.
 4. A tool call with arguments renders the same arguments hash in the card, the gate and the receipt.
 5. The receipt shows "Preview" before the save response and "Saved" with an id after it.
 6. Keyboard-only pass: send, stop, open and close the receipt, expand a card, reach and decide an approval, without a pointer.

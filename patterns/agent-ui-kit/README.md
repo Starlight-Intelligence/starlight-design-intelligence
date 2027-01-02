@@ -1,6 +1,6 @@
 # Agent UI kit
 
-Lead author: Claude Code (`claude-fable-5-2`), 2 January 2027, revision 1. Review state: maker draft, no independent review yet. Sources are linked where each claim is made; live measurements carry their date.
+Lead author: Claude Code (`claude-fable-5-2`), 2 January 2027, revision 2. Review state: revision 1 (`2cc1b98`) was blocked by an independent Codex review on approval gating, single use, the cancelled run ending and catalog order; revision 2 answers those four points and waits for re-verification. Sources are linked where each claim is made; live measurements carry their date.
 
 This folder is the cross-brand design specification for every surface where a visitor watches an agent work, approves what it does, connects their tools, teaches it, or sends their own agent to read the site. It covers five brands (`sis`, `frankx`, `agentic-income`, `arcanea`, `gencreator`) with one component grammar and five skins.
 
@@ -47,7 +47,7 @@ Thirteen components. A brand may restyle any of them through tokens. A brand may
 
 | Component | Driven by | States | Spec |
 | --- | --- | --- | --- |
-| `RunFrame` | `RUN_STARTED`, `RUN_FINISHED`, `RUN_ERROR`, stream close | idle, connecting, streaming, paused, finished, failed, cancelled, cut off | [workbench](agui-workbench-spec.md#2-run-states) |
+| `RunFrame` | `RUN_STARTED`, `RUN_FINISHED` and its outcome, `RUN_ERROR`, stream close | idle, connecting, streaming, paused, finished, failed, cancelled, cut off | [workbench](agui-workbench-spec.md#2-run-states) |
 | `ModeBadge` | `CUSTOM starlight.model` | sample, live, byok, unconfirmed | [workbench](agui-workbench-spec.md#3-mode-badges) |
 | `Transcript` | `TEXT_MESSAGE_*` | streaming, complete, incomplete | [workbench](agui-workbench-spec.md#4-event-to-component-map) |
 | `ToolCallCard` | `TOOL_CALL_*` | proposed, awaiting connection, awaiting approval, running, succeeded, failed, rejected | [workbench](agui-workbench-spec.md#4-event-to-component-map) |
@@ -56,7 +56,7 @@ Thirteen components. A brand may restyle any of them through tokens. A brand may
 | `ReceiptDrawer` | `CUSTOM starlight.receipt` | unavailable, sample, preview, persisted, failed to persist | [workbench](agui-workbench-spec.md#6-receipt-drawer) |
 | `EventInspector` | every event | collapsed, open | [workbench](agui-workbench-spec.md#4-event-to-component-map) |
 | `IntegrationCard` | Composio connection status | discovered, needs connection, connecting, connected, stale, failed | [Composio and HITL](composio-hitl-and-learning-spec.md#1-integration-cards) |
-| `ApprovalGate` | tool call in a gated risk class | pending, approved, rejected, expired, voided, staged | [Composio and HITL](composio-hitl-and-learning-spec.md#2-approval-gates) |
+| `ApprovalGate` | tool call in a gated risk class | pending, approved, consumed, rejected, expired, voided, staged | [Composio and HITL](composio-hitl-and-learning-spec.md#2-approval-gates) |
 | `FeedbackControl` | finished or failed run | empty, drafting, sent, persisted, failed | [learning](composio-hitl-and-learning-spec.md#3-trajectory-feedback) |
 | `LearningDrawer` | skill candidate | preview, saved as candidate, rejected, superseded, blocked by redaction | [learning](composio-hitl-and-learning-spec.md#4-skill-candidate-diff-drawer) |
 | `ConnectPanel` | static, from the server card | ready, copied, endpoint unreachable | [AX](mcp-quick-connect-and-ax-spec.md#3-quick-connect) |
@@ -66,7 +66,7 @@ Thirteen components. A brand may restyle any of them through tokens. A brand may
 ## Four rules that hold on every brand
 
 1. **The badge comes from the stream.** `ModeBadge` reads the mode the server reports in `starlight.model`. A page setting cannot label a fixture replay as a live run. No report means the badge reads "Mode unconfirmed".
-2. **Approval binds to bytes.** An approval covers one tool call and the SHA-256 of its canonical arguments. If the arguments change, the approval is void and the gate reopens. Money, destructive and external-send actions always gate, and every failure path ends in "not executed".
+2. **Approval binds to bytes, once.** An approval covers one underlying action and the SHA-256 of its canonical arguments. A Composio meta tool call is opened and every action inside it is gated on its own; the envelope is never approved. The server claims the approval atomically before dispatch, so it runs at most one action, and a duplicate or replay runs nothing. If the arguments change, the approval is void and the gate reopens. Money, destructive and external-send actions always gate, and every failure path ends in "not executed".
 3. **Preview and persisted never share a label.** Anything held only in the browser says "Preview, not saved". Anything stored shows its id and timestamp. This applies to receipts, feedback and skill candidates.
 4. **Secrets never render.** Keys, tokens, authorization headers, connect links after use and arguments marked secret are redacted before they reach the client and again before they paint.
 

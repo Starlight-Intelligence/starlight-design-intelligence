@@ -1,6 +1,6 @@
 # Composio, approval gates and learning
 
-Lead author: Claude Code (`claude-fable-5-2`), 2 January 2027, revision 1. Review state: maker draft, no independent review, nothing rendered yet. Composio facts come from [its documentation](https://docs.composio.dev/docs/sessions-vs-direct-execution) and the [`COMPOSIO_MANAGE_CONNECTIONS` reference](https://docs.composio.dev/toolkits/meta-tools/manage_connections); Learning SDK facts from the [letta-ai/learning-sdk README](https://github.com/letta-ai/learning-sdk); all read on 2 January 2027.
+Lead author: Claude Code (`claude-fable-5-2`), 2 January 2027, revision 2. Review state: revision 1 (`2cc1b98`) was blocked by an independent Codex review; this revision answers that block in section 2 and waits for re-verification. Nothing rendered yet. Composio facts come from [its documentation](https://docs.composio.dev/docs/sessions-vs-direct-execution) and its references for [`COMPOSIO_MANAGE_CONNECTIONS`](https://docs.composio.dev/toolkits/meta-tools/manage_connections), [`COMPOSIO_MULTI_EXECUTE_TOOL`](https://docs.composio.dev/toolkits/meta-tools/multi_execute_tool), [`COMPOSIO_REMOTE_WORKBENCH`](https://docs.composio.dev/toolkits/meta-tools/remote_workbench) and [sandbox settings](https://docs.composio.dev/docs/sessions/sandbox-settings); Learning SDK facts from the [letta-ai/learning-sdk README](https://github.com/letta-ai/learning-sdk); all read on 2 January 2027.
 
 This file covers the three moments where a run asks something of the person: connect an account, allow an action, and teach the agent. Each one is a trust decision, so each one shows the exact thing being decided and ends in a state the person can verify.
 
@@ -14,8 +14,10 @@ A Composio session is created per user (`composio.create(user_id)`). The agent r
 | --- | --- |
 | `COMPOSIO_SEARCH_TOOLS` | Finds tools for a task and reports whether their toolkit has an active connection |
 | `COMPOSIO_MANAGE_CONNECTIONS` | Checks a toolkit's connection and returns an authentication link when one is needed |
-| `COMPOSIO_MULTI_EXECUTE_TOOL` | Runs one or more discovered tools |
-| `COMPOSIO_REMOTE_WORKBENCH` | Runs code in Composio's sandbox |
+| `COMPOSIO_MULTI_EXECUTE_TOOL` | Runs up to 50 discovered tools in parallel. Its `tools` array holds one `tool_slug` and one `arguments` object per action. |
+| `COMPOSIO_REMOTE_WORKBENCH` | Runs Python in Composio's sandbox, where the helpers `run_composio_tool` and `proxy_execute` act on connected accounts |
+
+The last two are envelopes. Approval policy is never applied to the envelope. The server opens it and gates every underlying action inside it, one by one, before anything is dispatched. [Meta tools are envelopes](#meta-tools-are-envelopes) in section 2 is binding for both, and the sandbox is off unless a deployment meets the conditions there.
 
 Authentication can happen in the conversation through that link, or ahead of time with `session.authorize(toolkit)`, which returns a redirect URL and a `wait_for_connection` call whose default timeout is 60 seconds.
 
@@ -65,28 +67,84 @@ Every tool carries a risk class. The server assigns it from the tool registry; t
 
 The last three classes fail closed: any path that is not an explicit, verified approval ends with the action not executed.
 
+### Meta tools are envelopes
+
+The model reaches app tools through Composio's meta tools, so a `TOOL_CALL_START` named `COMPOSIO_MULTI_EXECUTE_TOOL` says nothing about what will happen. A meta tool call has no risk class of its own and can never be approved as a unit. These rules apply on the server, before dispatch:
+
+1. **Resolve first.** On `TOOL_CALL_END` the server parses the `tools` array into underlying actions. Each action gets an `actionIndex` (its position in the array), its `tool_slug`, its `arguments`, a risk class from the registry and its own `argsHash`. A slug the registry does not know is class unknown and is treated as `destructive`. A payload the server cannot parse into actions is refused whole with `OPAQUE_EXECUTION_REFUSED`.
+2. **Gate each action.** Every underlying action in a gated class must hold its own approval record, matched on `toolCallId`, `actionIndex`, `toolName` and `argsHash`. No record type exists for an envelope, and no control creates one. An approval for action 2 gives action 3 nothing.
+3. **Dispatch only what cleared.** The server never forwards the envelope as the model wrote it. What it sends to Composio contains only actions that are `read`, or whose approval it has just claimed under [Single use](#single-use). Rejected, expired and undecided actions are left out, and the tool result tells the model which actions did not run and why. A `money` action is staged and is never in anything sent.
+4. **A mixed batch stays mixed.** Ten reads and one send produce one gate, for the send. The reads may run at once, because Composio requires batched tools to be independent of each other. The single tool result for the call is returned when every action in it has settled: ran, rejected, expired or staged. The `ToolCallCard` lists all eleven actions with their classes, so the person sees the whole batch and decides only the part that needs them.
+5. **The envelope is hashed as well.** `envelopeHash` covers the ordered list of slugs and argument hashes. When the model resends the call with an action added, removed, reordered or changed, every approval from the earlier envelope becomes Voided and each gated action is asked again.
+6. **Code is opaque, so the sandbox is off.** `COMPOSIO_REMOTE_WORKBENCH` and `COMPOSIO_REMOTE_BASH_TOOL` run code inside Composio's sandbox. Calls made there through `run_composio_tool` or `proxy_execute` never pass this server, so it cannot gate them. Sessions are therefore created with the sandbox disabled (`sandbox: { enable: false }`; Composio then removes both tools and rejects direct sandbox calls). The server also sets `sync_response_to_workbench` to `false` on every call it rebuilds.
+7. **Turning the sandbox on has a price.** A deployment may enable it only if the server resolves the submitted code into a complete list of literal actions before dispatch: every `run_composio_tool` and `proxy_execute` call, each with a literal slug or endpoint and literal arguments. Each resolved action is then gated under rules 1 to 3, with `proxy_execute` always class unknown, and the gate shows the full code. Code with a computed slug, computed arguments, tool calls fed by run-time data, dynamic evaluation or its own network access is refused with `OPAQUE_EXECUTION_REFUSED`, and nothing reaches the sandbox. How to make that resolution airtight for Python is `[OPEN]`; a deployment without an answer keeps the sandbox off.
+
+`COMPOSIO_SEARCH_TOOLS` is class `read`. `COMPOSIO_MANAGE_CONNECTIONS` opens an `IntegrationCard`, which carries its own consent.
+
 ### What an approval is bound to
 
-An approval is a server record for exactly one action:
+An approval is a server record for exactly one underlying action:
 
 ```json
 {
-  "approvalId": "apr_...",
+  "approvalId": "3f6c1e0a-9b7d-4c2e-8a51-0d9e4b7f2c63",
+  "status": "approved",
   "runId": "run_...",
   "toolCallId": "call_...",
+  "actionIndex": 0,
   "toolName": "GMAIL_SEND_EMAIL",
-  "argsHash": "sha256 of the canonical JSON arguments",
+  "argsHash": "sha256 of the canonical JSON arguments of this one action",
+  "envelopeHash": "sha256 of the ordered slugs and argument hashes of the meta tool call, or null for a direct call",
   "riskClass": "external-send",
-  "decision": "approved",
   "decidedBy": "signed-in user id",
   "decidedAt": "2027-01-02T10:15:00Z",
-  "expiresAt": "2027-01-02T10:20:00Z"
+  "expiresAt": "2027-01-02T10:20:00Z",
+  "consumedAt": null,
+  "outcomeRef": null
 }
 ```
 
-The server recomputes the hash from the arguments it is about to execute and refuses on any mismatch. The browser's answer is a request for that record. This matters with CopilotKit in particular: the repo's own assessment records that a `useHumanInTheLoop` response alone is not a durable server authorization.
+`toolCallId` is the AG-UI tool call that carried the action. `actionIndex` is the action's position inside a meta tool envelope and is 0 for a direct call, so the pair identifies one action, and storage holds at most one record per pair and `argsHash`. `toolName` is always the underlying tool and never a `COMPOSIO_*` meta tool. `status` moves one way: `pending` to `approved`, `rejected`, `expired`, `voided` or `staged`, and from `approved` to `consumed`, `expired` or `voided`. Nothing leaves `consumed`.
+
+The server recomputes the hash from the arguments of the action it is about to execute and refuses on any mismatch. The browser's answer is a request for that record. This matters with CopilotKit in particular: the repo's own assessment records that a `useHumanInTheLoop` response alone is not a durable server authorization.
 
 Where the transport is MCP 2026-07-28, the same pause can be carried as a multi round-trip request: the tool returns `resultType: "input_required"` with its input requests, and the client retries the call with the responses. Where it is AG-UI, `RUN_FINISHED` carries the interrupts. The gate looks identical in both cases.
+
+### Single use
+
+An approval allows one execution. The server spends it before the side effect happens, in one atomic step, so two deliveries of the same call cannot both run.
+
+**The id is the single-use key.** `approvalId` is generated by the server as a UUID version 4 (122 random bits), or as another value with at least that many bits from a CSPRNG, and it is the primary key of the approvals table. Under those two conditions no separate nonce field is required: the id cannot be guessed and storage cannot hold it twice. A deployment whose ids are sequential, shorter or supplied by the client does not meet the conditions, and adds a random nonce column that is checked in the same statement.
+
+**Claim, then dispatch.** Immediately before the tool is dispatched, the server runs one conditional write and dispatches only if it returns a row:
+
+```sql
+UPDATE approvals
+   SET status = 'consumed', consumed_at = now()
+ WHERE id = $1
+   AND status = 'approved'
+   AND tool_call_id = $2
+   AND action_index = $3
+   AND args_hash = $4
+   AND expires_at > now()
+RETURNING *;
+```
+
+Any store may be used if it offers the same guarantee: a compare-and-set from `approved` to `consumed` that succeeds for exactly one caller. Reading the record and writing it in two steps does not qualify. The clock is the database's `now()`; the browser's clock is never consulted.
+
+| Result of the claim | What the server does |
+| --- | --- |
+| One row returned | Dispatches that one action with the arguments it hashed, then writes the result to `outcomeRef` |
+| No row; the record is `consumed` and the call id, action index and hash all match (a retry or a duplicate delivery) | Dispatches nothing. Answers `409` with code `APPROVAL_ALREADY_CONSUMED` and the recorded outcome from `outcomeRef`, or `in-progress` when the first dispatch has not reported yet. |
+| No row; the record is `consumed` and any of the three differs (a replay against another action) | Dispatches nothing. Answers `409 APPROVAL_ALREADY_CONSUMED` with no outcome, and logs a security event. |
+| No row; `expires_at` has passed | Dispatches nothing. Sets `status` to `expired` and answers `409 APPROVAL_EXPIRED`. |
+| No row; the record is `pending`, `rejected`, `voided` or `staged`, or does not exist | Dispatches nothing. Answers `409 APPROVAL_NOT_VALID`. |
+
+Where the call arrives over MCP or AG-UI and has no HTTP status of its own, the same code is returned as the tool error code.
+
+**At most once.** The claim and the provider call are separate steps, so a crash between them leaves a `consumed` record with no outcome. The server never retries that action on its own. After the tool's timeout the outcome is recorded as `unknown`, the card reads "We could not confirm whether this ran. Check the account before asking again.", and running the action again needs a new approval.
+
+**Standing allowances mint records.** "Allow for this run" on a `write-private` tool does not make one approval reusable. It lets the server create a fresh record for each later action of that tool in that run without opening a dialog, and each record is claimed once in the same way.
 
 ### Dialog anatomy
 
@@ -107,7 +165,8 @@ An optional "Why the agent wants this" disclosure may show the model's stated re
 | State | Meaning | Shown as |
 | --- | --- | --- |
 | Pending | Waiting for a decision. The run is paused. | Dialog, or the inline card after `Esc` |
-| Approved | Server stored the approval and the action ran or is running | Inline card: "Approved by you at 10:15", hash |
+| Approved | Server stored the approval. It has not been claimed yet. | Inline card: "Approved by you at 10:15", hash |
+| Consumed | The approval was claimed once and the action was dispatched. It cannot be used again. | Inline card: "Approved by you at 10:15. Used once at 10:15.", hash, then the outcome: sent, failed, or not confirmed |
 | Rejected | The person said no | Inline card: "Rejected. Nothing was sent." The run continues and is told the action was declined. |
 | Expired | `expiresAt` passed with no decision | "This request expired. Nothing was sent." plus "Ask again" |
 | Voided | The arguments changed after approval, or the run ended first | "The request changed, so your approval no longer applies" and a new Pending gate for the new arguments |
@@ -116,8 +175,10 @@ An optional "Why the agent wants this" disclosure may show the model's stated re
 ### Fail-closed rules
 
 - No decision, no execution. Closing the tab, losing the connection, pressing `Esc`, letting the request expire or an error while storing the approval all leave the action not executed.
-- A stream that drops while a gate is pending cancels the run. On return the person sees the gate as Expired with the arguments intact.
-- One gate, one action. Approving a batch requires each gated action to be listed with its own arguments and its own checkbox; "Approve all" is offered only for `write-private`.
+- A stream that drops while a gate is pending leaves the run Cut off, which AG-UI calls a truncated run, and the action not executed. On return the person sees the gate as Expired with the arguments intact.
+- One gate, one action. A batch, including every action inside a `COMPOSIO_MULTI_EXECUTE_TOOL` call, lists each gated action with its own arguments, its own hash and its own checkbox, and each checked action gets its own approval record. "Approve all" is offered only for `write-private`, and it still creates one record per action.
+- No envelope approval. A meta tool call is opened and gated action by action under [Meta tools are envelopes](#meta-tools-are-envelopes); a payload the server cannot resolve is refused.
+- One approval, one execution. The record is claimed atomically before dispatch under [Single use](#single-use). A duplicate, a replay or an expired claim dispatches nothing.
 - No "don't ask again" for `external-send`, `destructive` or `money`, and no setting that adds one.
 - Approve is disabled until the full argument table has been rendered. When the table scrolls, the primary button stays disabled until the end has been reached or the "Expand all" control has been used.
 - A request that arrives with different arguments after an approval is a new request. The earlier approval is marked Voided in the receipt.
@@ -244,3 +305,8 @@ Desktop: docked in the inspector at 400, with an "Expand" control that widens it
 10. A saved candidate is absent from every installed skill list.
 11. Sample mode disables Approve, Connect and Save, with the reason in text.
 12. Reduced motion capture: no pulse on the gate, no animated diff.
+13. Mixed batch: a `COMPOSIO_MULTI_EXECUTE_TOOL` fixture with two `read` actions, one `external-send` and one `destructive` opens exactly two gates. Approving the send and rejecting the delete dispatches the two reads and the send, never the delete, and the request log shows the envelope was not forwarded as written.
+14. Envelope change: resending that call with one more action voids the earlier approvals and asks again for each gated action.
+15. Duplicate delivery: the same approved call delivered twice, and 20 concurrent deliveries of it, cause exactly one provider call. Every other attempt receives `APPROVAL_ALREADY_CONSUMED` with the recorded outcome.
+16. Replay and expiry: a consumed approval presented for a different action or different arguments, and an approval claimed after `expiresAt`, each dispatch nothing and return their code.
+17. Opaque execution: with the sandbox enabled in a test deployment, workbench code that computes a tool slug at run time is refused with `OPAQUE_EXECUTION_REFUSED`; with the default configuration the session offers no workbench tool at all.

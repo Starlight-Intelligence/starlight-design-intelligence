@@ -1,6 +1,6 @@
 # MCP quick connect, agent experience and AI search
 
-Lead author: Claude Code (`claude-fable-5-2`), 2 January 2027, revision 1. Review state: maker draft, no independent review. Every live figure below was measured on 2 January 2027 with `curl` from one machine and describes that moment. Protocol facts come from the [MCP 2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), the [`server/discover` page](https://modelcontextprotocol.io/specification/2026-07-28/server/discover), [SEP-2127](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) and the Server Card extension's [`docs/discovery.md`](https://github.com/modelcontextprotocol/experimental-ext-server-card/blob/main/docs/discovery.md) and [`schema.ts`](https://github.com/modelcontextprotocol/experimental-ext-server-card/blob/main/schema.ts).
+Lead author: Claude Code (`claude-fable-5-2`), 2 January 2027, revision 2. Review state: revision 1 (`2cc1b98`) was blocked by an independent Codex review; this revision adds the card-before-catalog prerequisite and waits for re-verification. Every live figure below was measured on 2 January 2027 with `curl` from one machine and describes that moment. Protocol facts come from the [MCP 2026-07-28 changelog](https://modelcontextprotocol.io/specification/2026-07-28/changelog), the [`server/discover` page](https://modelcontextprotocol.io/specification/2026-07-28/server/discover), [SEP-2127](https://modelcontextprotocol.io/seps/2127-mcp-server-cards) and the Server Card extension's [`docs/discovery.md`](https://github.com/modelcontextprotocol/experimental-ext-server-card/blob/main/docs/discovery.md) and [`schema.ts`](https://github.com/modelcontextprotocol/experimental-ext-server-card/blob/main/schema.ts).
 
 Agent experience (AX) is what a visitor's agent meets when it is sent to one of our sites: can it find the product, read what it is, connect to it, and finish a task with a clear result. This file gives the checklist, the measured state of six sites, and templates for the four discovery files and three JSON-LD types.
 
@@ -95,7 +95,7 @@ Each line is a pass or fail check against the deployed origin.
 
 - [ ] `/.well-known/mcp/server-card.json` returns 200 with a body that validates against the Server Card schema. This path is the estate's convention and the one our sweeps probe.
 - [ ] The same card is served at `<mcp-endpoint>/server-card`, the location the extension reserves, with `Content-Type: application/mcp-server-card+json` when the client sends that `Accept` value.
-- [ ] `/.well-known/ai-catalog.json` returns 200 with `Content-Type: application/ai-catalog+json` and one entry per server whose `type` is `application/mcp-server-card+json`.
+- [ ] `/.well-known/ai-catalog.json` returns 200 with `Content-Type: application/ai-catalog+json` and one entry per server whose `type` is `application/mcp-server-card+json`. Every entry's `url` already answers 200 with a valid card; the catalog is published after the card, never before it.
 - [ ] Card responses carry `Access-Control-Allow-Origin: *`, `Access-Control-Allow-Methods: GET`, `Access-Control-Allow-Headers: Content-Type, If-None-Match`, `Access-Control-Expose-Headers: ETag`, `Cache-Control: public, max-age=3600` and an `ETag`.
 - [ ] `/.well-known/agent.json` returns 200 and every URL inside it returns 200.
 - [ ] `/llms.txt` returns 200 as `text/plain`, and every link in it returns 200.
@@ -196,6 +196,8 @@ The identity, version, endpoint and protocol version in this example are the val
 Field rules from the schema: `name` is reverse DNS with exactly one slash, 3 to 200 characters, pattern `^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$`. `version` is an exact version with no range, at most 255 characters. `description` and `title` are 1 to 100 characters. `remotes[].type` is `streamable-http` or `sse`. `_meta` keys are namespaced by reverse DNS and never advertise capabilities.
 
 ### 5.2 `/.well-known/ai-catalog.json`
+
+Prerequisite: the card comes first. A catalog entry must not be published until the server card it points to is live and validated. Both addresses must answer a `GET` with HTTP 200 and a body that parses as JSON and passes the field rules in 5.1: the site's `/.well-known/mcp/server-card.json`, and the `url` written in the entry. Run the probes in section 6 against the deployed origin and keep the output as evidence. The block below is a future template. On 2 January 2027 starlightintelligence.ai answered 404 at `/.well-known/mcp/server-card.json`, at `/mcp/server-card` and at `/.well-known/ai-catalog.json`, so it ships only after remediation item 1 is done and checked.
 
 ```json
 {
@@ -393,7 +395,7 @@ curl -s -L "$HOST/.well-known/mcp/server-card.json" | grep -c "REPLACE_"
 The machine-readable list with owners and evidence is in [`brand-mapping.json`](brand-mapping.json) under `liveAxRemediation`.
 
 1. Publish a schema-shaped server card on starlightintelligence.ai, frankx.ai, agenticincome.ai and agenticpassiveincome.com, each built from that site's own `server/discover` answer.
-2. Add `/.well-known/ai-catalog.json` on starlightintelligence.ai and agenticpassiveincome.com.
+2. Add `/.well-known/ai-catalog.json` on starlightintelligence.ai and agenticpassiveincome.com, once item 1 is live there and each card answers 200 and validates.
 3. Give frankx.ai a human connect page at `/mcp`.
 4. Decide whether frankx.ai's endpoint adopts `2026-07-28`. Until it does, its card lists only the versions it answered.
 5. Decide the frankx.ai root title. The gap is measured; the wording is the owner's call.

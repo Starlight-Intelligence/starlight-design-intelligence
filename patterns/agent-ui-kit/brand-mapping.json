@@ -1,9 +1,9 @@
 {
   "contract": "starlight.agent_ui_kit.brand_mapping.v1",
-  "revision": 1,
+  "revision": 2,
   "author": "Claude Code (claude-fable-5-2)",
   "created": "2027-01-02",
-  "reviewState": "maker draft; no independent review; nothing rendered",
+  "reviewState": "revision 1 (2cc1b98) blocked by an independent Codex review; revision 2 answers it and awaits re-verification; nothing rendered",
   "authority": "Each brand pack under brand-packs/<brand>/ wins any conflict with this file. Token values are copied from the named pack file and are not redefined here.",
   "sourceRevision": "9a5c289",
   "specs": {
@@ -451,7 +451,7 @@
         },
         "actions": [
           { "id": "sis-1", "priority": 1, "do": "Publish /.well-known/mcp/server-card.json in the schema shape from the server/discover answer", "check": "HTTP 200, validates, name and version equal serverInfo" },
-          { "id": "sis-2", "priority": 2, "do": "Publish /.well-known/ai-catalog.json with one Server Card entry", "check": "HTTP 200, Content-Type application/ai-catalog+json" },
+          { "id": "sis-2", "priority": 2, "do": "After sis-1 is live and validated, publish /.well-known/ai-catalog.json with one Server Card entry", "check": "the entry url and /.well-known/mcp/server-card.json already return 200 with a valid card; then catalog HTTP 200, Content-Type application/ai-catalog+json" },
           { "id": "sis-3", "priority": 3, "do": "Add a human connect page and name it in the endpoint's 405 text", "check": "page returns 200 and lists tested client commands with a date" },
           { "id": "sis-4", "priority": 4, "do": "Probe the legacy versions agent.json lists (2025-11-25) before the card repeats them", "check": "initialize answered at each listed version" }
         ]
@@ -512,7 +512,7 @@
         },
         "actions": [
           { "id": "api-1", "priority": 1, "do": "Publish /.well-known/mcp/server-card.json in the schema shape", "check": "HTTP 200, validates, name and version equal serverInfo" },
-          { "id": "api-2", "priority": 2, "do": "Publish /.well-known/ai-catalog.json", "check": "HTTP 200, Content-Type application/ai-catalog+json" },
+          { "id": "api-2", "priority": 2, "do": "After api-1 is live and validated, publish /.well-known/ai-catalog.json", "check": "the entry url and /.well-known/mcp/server-card.json already return 200 with a valid card; then catalog HTTP 200, Content-Type application/ai-catalog+json" },
           { "id": "api-3", "priority": 3, "do": "Confirm the /mcp connect page returns 200 and carries tested commands", "check": "HTTP 200" }
         ]
       },
