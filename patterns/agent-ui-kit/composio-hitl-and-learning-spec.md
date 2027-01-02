@@ -72,7 +72,7 @@ The last three classes fail closed: any path that is not an explicit, verified a
 The model reaches app tools through Composio's meta tools, so a `TOOL_CALL_START` named `COMPOSIO_MULTI_EXECUTE_TOOL` says nothing about what will happen. A meta tool call has no risk class of its own and can never be approved as a unit. These rules apply on the server, before dispatch:
 
 1. **Resolve first.** On `TOOL_CALL_END` the server parses the `tools` array into underlying actions. Each action gets an `actionIndex` (its position in the array), its `tool_slug`, its `arguments`, a risk class from the registry and its own `argsHash`. A slug the registry does not know is class unknown and is treated as `destructive`. A payload the server cannot parse into actions is refused whole with `OPAQUE_EXECUTION_REFUSED`.
-2. **Gate each action.** Every underlying action in a gated class must hold its own approval record, matched on `toolCallId`, `actionIndex`, `toolName` and `argsHash`. No record type exists for an envelope, and no control creates one. An approval for action 2 gives action 3 nothing.
+2. **Gate each action.** Every underlying action in a gated class must hold its own approval record, matched on `runId`, `toolCallId`, `actionIndex`, `toolName`, `argsHash`, `envelopeHash`, `connectedAccountId`, and authenticated user `decidedBy`. No record type exists for an envelope, and no control creates one. An approval for action 2 gives action 3 nothing.
 3. **Dispatch only what cleared.** The server never forwards the envelope as the model wrote it. What it sends to Composio contains only actions that are `read`, or whose approval it has just claimed under [Single use](#single-use). Rejected, expired and undecided actions are left out, and the tool result tells the model which actions did not run and why. A `money` action is staged and is never in anything sent.
 4. **A mixed batch stays mixed.** Ten reads and one send produce one gate, for the send. The reads may run at once, because Composio requires batched tools to be independent of each other. The single tool result for the call is returned when every action in it has settled: ran, rejected, expired or staged. The `ToolCallCard` lists all eleven actions with their classes, so the person sees the whole batch and decides only the part that needs them.
 5. **The envelope is hashed as well.** `envelopeHash` covers the ordered list of slugs and argument hashes. When the model resends the call with an action added, removed, reordered or changed, every approval from the earlier envelope becomes Voided and each gated action is asked again.
@@ -95,6 +95,7 @@ An approval is a server record for exactly one underlying action:
   "toolName": "GMAIL_SEND_EMAIL",
   "argsHash": "sha256 of the canonical JSON arguments of this one action",
   "envelopeHash": "sha256 of the ordered slugs and argument hashes of the meta tool call, or null for a direct call",
+  "connectedAccountId": "connected provider account id, or null when no external account acts",
   "riskClass": "external-send",
   "decidedBy": "signed-in user id",
   "decidedAt": "2027-01-02T10:15:00Z",
@@ -104,7 +105,7 @@ An approval is a server record for exactly one underlying action:
 }
 ```
 
-`toolCallId` is the AG-UI tool call that carried the action. `actionIndex` is the action's position inside a meta tool envelope and is 0 for a direct call, so the pair identifies one action, and storage holds at most one record per pair and `argsHash`. `toolName` is always the underlying tool and never a `COMPOSIO_*` meta tool. `status` moves one way: `pending` to `approved`, `rejected`, `expired`, `voided` or `staged`, and from `approved` to `consumed`, `expired` or `voided`. Nothing leaves `consumed`.
+`toolCallId` is the AG-UI tool call that carried the action. `actionIndex` is the action's position inside a meta tool envelope and is 0 for a direct call, so the pair identifies one action. Storage enforces at most one **active** (`pending` or `approved`) record per `(runId, toolCallId, actionIndex, toolName, argsHash, connectedAccountId)` (for example via a partial unique index `WHERE status IN ('pending', 'approved')`); `consumed`, `expired`, `voided`, or `rejected` records never block minting a replacement approval with a new `approvalId` after expiry, envelope change, or retry. `toolName` is always the underlying tool and never a `COMPOSIO_*` meta tool. `status` moves one way: `pending` to `approved`, `rejected`, `expired`, `voided` or `staged`, and from `approved` to `consumed`, `expired` or `voided`. Nothing leaves `consumed`.
 
 The server recomputes the hash from the arguments of the action it is about to execute and refuses on any mismatch. The browser's answer is a request for that record. This matters with CopilotKit in particular: the repo's own assessment records that a `useHumanInTheLoop` response alone is not a durable server authorization.
 
@@ -130,17 +131,18 @@ UPDATE approvals
    AND args_hash = $6
    AND envelope_hash IS NOT DISTINCT FROM $7
    AND decided_by = $8
+   AND connected_account_id IS NOT DISTINCT FROM $9
    AND expires_at > now()
 RETURNING *;
 ```
 
-Here `$7` is the recomputed `envelopeHash` (or `NULL` for a direct call), and `$8` is the authenticated account/user id for the active session. Any store may be used if it offers the same guarantee: a compare-and-set from `approved` to `consumed` that succeeds for exactly one caller. Reading the record and writing it in two steps does not qualify. The clock is the database's `now()`; the browser's clock is never consulted.
+Here `$7` is the recomputed `envelopeHash` (or `NULL` for a direct call), `$8` is the authenticated account/user id for the active session, and `$9` is the resolved connected provider account id (`NULL` when no external account acts). Any store may be used if it offers the same guarantee: a compare-and-set from `approved` to `consumed` that succeeds for exactly one caller. Reading the record and writing it in two steps does not qualify. The clock is the database's `now()`; the browser's clock is never consulted.
 
 | Result of the claim | What the server does |
 | --- | --- |
 | One row returned | Dispatches that one action with the arguments it hashed, then writes the result to `outcomeRef` |
-| No row; the record is `consumed` and all seven bindings (`run_id`, `tool_call_id`, `action_index`, `tool_name`, `args_hash`, `envelope_hash`, and authenticated account `decided_by`) match (a retry or a duplicate delivery) | Dispatches nothing. Answers `409` with code `APPROVAL_ALREADY_CONSUMED` and the recorded outcome from `outcomeRef`, or `in-progress` when the first dispatch has not reported yet. |
-| No row; the record is `consumed` and any of those seven bindings differs (a replay against another run, tool, envelope, argument set, or account) | Dispatches nothing. Answers `409 APPROVAL_ALREADY_CONSUMED` with no outcome, and logs a security event. |
+| No row; the record is `consumed` and all eight bindings (`run_id`, `tool_call_id`, `action_index`, `tool_name`, `args_hash`, `envelope_hash`, `connected_account_id`, and authenticated user `decided_by`) match (a retry or a duplicate delivery) | Dispatches nothing. Answers `409` with code `APPROVAL_ALREADY_CONSUMED` and the recorded outcome from `outcomeRef`, or `in-progress` when the first dispatch has not reported yet. |
+| No row; the record is `consumed` and any of those eight bindings differs (a replay against another run, tool, envelope, argument set, connected provider account, or user) | Dispatches nothing. Answers `409 APPROVAL_ALREADY_CONSUMED` with no outcome, and logs a security event. |
 | No row; `expires_at` has passed | Dispatches nothing. Sets `status` to `expired` and answers `409 APPROVAL_EXPIRED`. |
 | No row; the record is `pending`, `rejected`, `voided` or `staged`, or does not exist | Dispatches nothing. Answers `409 APPROVAL_NOT_VALID`. |
 
